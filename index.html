@@ -3318,28 +3318,28 @@
             <!-- Quick Nav Buttons inside Slide 3 (Balanced 2x4 grid on desktop, 2x4 compact on mobile) -->
       <nav aria-label="ניווט פנימי במערכת העצבים" class="mt-3.5 max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
         <a href="#section-cns-pns" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          א. מרכזית והיקפית
+          מרכזית והיקפית
         </a>
         <a href="#section-pathways" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ב1. נתיבי מידע
+          נתיבי מידע
         </a>
         <a href="#section-reflex" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ב2. קשת רפלקס
+          קשת רפלקס
         </a>
         <a href="#section-neuron-structure" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ג1. הנוירון
+          הנוירון
         </a>
         <a href="#section-soma-organelles" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ג2. אברוני הסומה
+          אברוני הסומה
         </a>
         <a href="#section-synapse-sim" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ד. תקשורת וסינפסה
+          תקשורת וסינפסה
         </a>
         <a href="#section-protein-synthesis" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ה. סינתזת חלבונים
+          סינתזת חלבונים
         </a>
         <a href="#section-neuron-types" class="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm">
-          ו. סוגי נוירונים
+          סוגי נוירונים
         </a>
       </nav>
     </header>
@@ -3351,7 +3351,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>א. מערכת העצבים — מרכזית והיקפית</span>
+          <span>מערכת העצבים — מרכזית והיקפית</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           מבנה מערכת העצבים: המרכזית (CNS) וההיקפית (PNS)
@@ -3387,11 +3387,11 @@
           </div>
         </div>
 
-        <!-- 2. MAIN 3-COLUMN DISPLAY -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" dir="ltr">
+        <!-- 2. MAIN 3-COLUMN SYMMETRIC DISPLAY (Left 1fr | Exact Center Person | Right 1fr) -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_minmax(300px,350px)_1fr] gap-5 items-start" dir="ltr">
           
           <!-- LEFT COLUMN: CNS (מערכת עצבים מרכזית) -->
-          <div class="lg:col-span-3 space-y-3 order-2 lg:order-1" dir="rtl">
+          <div class="space-y-3 order-2 lg:order-1" dir="rtl">
             <div class="text-right border-b-2 border-[#f2bfd4] pb-2">
               <h4 class="hofont-title text-xl sm:text-2xl text-[#a63a66]">
                 מערכת עצבים מרכזית
@@ -3430,8 +3430,8 @@
             </div>
           </div>
 
-          <!-- CENTER COLUMN: Human Body SVG (Natural Head/Neck, Brain Fully Inside Skull, Contained Nerves, Right-Side Nerve Label) -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-[#f2c6d8] p-3 sm:p-4 flex flex-col items-center justify-center relative order-1 lg:order-2 shadow-2xs" dir="ltr">
+          <!-- CENTER COLUMN: Human Body Standing Directly on Main Stage (NO Inner Box, Centered 50.0% Under Title & Between Arrows!) -->
+          <div class="flex flex-col items-center justify-center relative order-1 lg:order-2 py-1" dir="ltr">
             
             <svg id="anatomy-body-svg" viewBox="0 0 430 560" class="w-full max-w-[395px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="איור מערכת העצבים המרכזית וההיקפית בתוך מתאר גוף האדם בפרופורציות טבעיות">
               <defs>
@@ -3585,7 +3585,7 @@
           </div>
 
           <!-- RIGHT COLUMN: PNS TREE HIERARCHY (Cheerful Soft Pastel Yellow Heading matching Nerves!) -->
-          <div class="lg:col-span-4 space-y-3 order-3" dir="rtl">
+          <div class="space-y-3 order-3" dir="rtl">
             
             <div class="text-right border-b-2 border-[#f2d46f] pb-2">
               <h4 class="hofont-title text-xl sm:text-2xl text-[#d6a115]">
@@ -3731,7 +3731,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ב1. נתיבי זרימת מידע</span>
+          <span>נתיבי זרימת מידע</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           נתיבי זרימת המידע במערכת העצבים
@@ -3831,7 +3831,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ב2. קשת רפלקס (Reflex Arc)</span>
+          <span>קשת רפלקס (Reflex Arc)</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           קשת רפלקס (Reflex) — מעקף חירום מהיר להגנה
@@ -4391,7 +4391,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ג1. הנוירון (Neuron)</span>
+          <span>הנוירון (Neuron)</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           הנוירון — מבנה תא העצב וכיוון זרימת המידע
@@ -4507,6 +4507,12 @@
               <circle cx="316" cy="284" r="25" fill="#A5D8FF" stroke="#4B8CC4" stroke-width="2.6"/>
               <!-- Nucleolus inside Nucleus (Final Pink Palette #F472B6 with #DB2777 outline) -->
               <circle cx="310" cy="280" r="8.5" fill="#F472B6" stroke="#DB2777" stroke-width="1.6"/>
+
+              <!-- Clickable Button Inside Soma: "לחצו כדי לראות את האברונים" -->
+              <g id="btn-soma-see-organelles" transform="translate(226, 338)" class="cursor-pointer">
+                <rect x="0" y="0" width="180" height="30" rx="15" fill="#ffffff" stroke="#d95b84" stroke-width="1.8"/>
+                <text x="90" y="20" text-anchor="middle" class="ns-svg-xs" fill="#6e1f43">לחצו כדי לראות את האברונים</text>
+              </g>
             </g>
 
             <!-- Pointer Line & Label: גרעין התא -->
@@ -4670,11 +4676,7 @@
           </svg>
         </div>
 
-        <div class="mt-3 text-center">
-          <a href="#section-soma-organelles" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-l from-[#d95b84] to-[#e47698] hover:from-[#c44871] hover:to-[#d95b84] text-white ns-bold text-sm shadow-sm transition inline-flex items-center justify-center gap-2">
-            <span>המשיכו לחלק ג2: אברוני הסומה במבט מיקרוסקופי ↓</span>
-          </a>
-        </div>
+
       </div>
     </section>
 
@@ -4685,7 +4687,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ג2. אברוני הסומה</span>
+          <span>אברוני הסומה</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           אברוני הסומה (גוף התא) במבט מיקרוסקופי מוגדל
@@ -4900,7 +4902,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ד. סימולציית תקשורת בין תאית</span>
+          <span>סימולציית תקשורת בין תאית</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           סימולציית מעבר הדחף החשמלי והסינפסה הכימית
@@ -4937,112 +4939,143 @@
 
         <!-- Enlarged 2-Neuron + Synapse Stage Filling the Whole Box (viewBox 860x285, zero empty dead space) -->
         <div class="w-full flex items-center justify-center">
-          <svg id="synapse-simulation-svg" viewBox="0 0 860 295" class="w-full h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="סימולציה מוגדלת של שני נוירונים עם תוויות דנדריטים, אקסון, כפתורים טרמינליים וסינפסה">
-            
+          <svg id="synapse-simulation-svg" viewBox="0 0 860 295" class="w-full h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="סימולציה סיבתית של שני נוירונים: דחף חשמלי זוהר בנוירון 1, שחרור נוירוטרנסמיטורים בסינפסה וקליטתם בדנדריטים של נוירון 2, והצתת דחף חשמלי בנוירון 2">
+            <defs>
+              <!-- Luminous Electric Yellow Aura Filter -->
+              <filter id="synElectricGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="5.5" result="blur1"/>
+                <feGaussianBlur stdDeviation="2.2" result="blur2"/>
+                <feMerge>
+                  <feMergeNode in="blur1"/>
+                  <feMergeNode in="blur2"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <!-- Luminous Mint Neurotransmitter Glow -->
+              <filter id="synNtGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.8" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <radialGradient id="electricOrbGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="40%" stop-color="#fef08a"/>
+                <stop offset="78%" stop-color="#facc15" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
             <!-- NEURON 1 (Large Presynaptic Neuron) -->
             <g id="sim-neuron-1">
-              <!-- Lush Dendrites 1 -->
               <path d="M 18 76 C 46 98 68 122 86 136 M 10 138 L 86 138 M 18 200 C 46 178 68 154 86 140 M 40 62 L 60 100 M 40 214 L 60 176" stroke="#f7a8cc" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-              <!-- Large Soma 1 -->
-              <ellipse cx="118" cy="138" rx="38" ry="34" fill="#e67aa8" stroke="#fce1ec" stroke-width="2.6"/>
+              <ellipse id="sim-soma-1" cx="118" cy="138" rx="38" ry="34" fill="#e67aa8" stroke="#fce1ec" stroke-width="2.6"/>
               <text x="118" y="144" text-anchor="middle" class="ns-svg-md" fill="#ffffff">נוירון 1</text>
-              <!-- Bold Axon 1 -->
               <line x1="156" y1="138" x2="342" y2="138" stroke="#d96294" stroke-width="8"/>
-              <!-- Large Pastel Myelin Sheath Segments 1 -->
               <rect x="168" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
               <rect x="212" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
               <rect x="256" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
               <rect x="300" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
-              <!-- Large Terminal Boutons 1 with visible synaptic vesicles inside -->
+              <!-- Terminal Boutons 1 (Light up when electric impulse arrives!) -->
               <path d="M 342 138 C 360 126 370 106 386 94 M 342 138 L 386 138 M 342 138 C 360 150 370 170 386 182" stroke="#e67aa8" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-              <circle cx="386" cy="94" r="13" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
-              <circle cx="386" cy="138" r="13" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
-              <circle cx="386" cy="182" r="13" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
-              <!-- Soft mint vesicles inside boutons -->
-              <circle cx="386" cy="94" r="4" fill="#c9f2dd"/>
-              <circle cx="386" cy="138" r="4" fill="#c9f2dd"/>
-              <circle cx="386" cy="182" r="4" fill="#c9f2dd"/>
+              <circle id="sim-bouton-1" cx="386" cy="94" r="13" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
+              <circle id="sim-bouton-2" cx="386" cy="138" r="13" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
+              <circle id="sim-bouton-3" cx="386" cy="182" r="13" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
+              <!-- Resting synaptic vesicles waiting INSIDE boutons -->
+              <circle cx="384" cy="94" r="3.6" fill="#95D5B2" opacity="0.9"/>
+              <circle cx="384" cy="138" r="3.6" fill="#95D5B2" opacity="0.9"/>
+              <circle cx="384" cy="182" r="3.6" fill="#95D5B2" opacity="0.9"/>
             </g>
 
-            <!-- ENLARGED SYNAPSE CLEFT (Soft Pastel Mint Highlight, x=368..492) -->
+            <!-- SYNAPSE CLEFT -->
             <g id="synapse-marker-box">
-              <rect x="368" y="54" width="124" height="168" rx="22" fill="rgba(167, 243, 208, 0.16)" stroke="#9be3c2" stroke-width="2.6" stroke-dasharray="7,4"/>
+              <rect x="368" y="54" width="124" height="168" rx="22" fill="rgba(167, 243, 208, 0.14)" stroke="#9be3c2" stroke-width="2.6" stroke-dasharray="7,4"/>
               <rect x="384" y="14" width="92" height="32" rx="9" fill="#c9f2dd" stroke="#6ec49e" stroke-width="1.6"/>
               <text x="430" y="35" text-anchor="middle" class="ns-svg-md" fill="#14533c">סינפסה</text>
             </g>
 
-            <!-- Large Clearly Visible Neurotransmitters Crossing the Synaptic Cleft -->
-            <g id="neurotransmitters-stream">
-              <circle class="nt-dot-1" cx="404" cy="98" r="5" fill="#a7f3d0"/>
-              <circle class="nt-dot-2" cx="408" cy="122" r="4.8" fill="#c9f2dd"/>
-              <circle class="nt-dot-3" cx="406" cy="144" r="5" fill="#9be3c2"/>
-              <circle class="nt-dot-4" cx="412" cy="164" r="4.5" fill="#d1fae5"/>
-              <circle class="nt-dot-5" cx="404" cy="180" r="4.8" fill="#a7f3d0"/>
+            <!-- CAUSAL NEUROTRANSMITTERS (100% HIDDEN UNTIL ELECTRIC IMPULSE REACHES BOUTONS!) -->
+            <g id="neurotransmitters-stream" filter="url(#synNtGlow)">
+              <!-- 6 molecules crossing and binding to Neuron 2 dendrite receptors -->
+              <circle id="nt-mol-0" cx="394" cy="94"  r="4.8" fill="#a7f3d0" stroke="#ffffff" stroke-width="0.9" opacity="0"/>
+              <circle id="nt-mol-1" cx="394" cy="94"  r="4.5" fill="#6ee7b7" stroke="#ffffff" stroke-width="0.9" opacity="0"/>
+              <circle id="nt-mol-2" cx="394" cy="138" r="5.0" fill="#a7f3d0" stroke="#ffffff" stroke-width="0.9" opacity="0"/>
+              <circle id="nt-mol-3" cx="394" cy="138" r="4.5" fill="#6ee7b7" stroke="#ffffff" stroke-width="0.9" opacity="0"/>
+              <circle id="nt-mol-4" cx="394" cy="182" r="4.8" fill="#a7f3d0" stroke="#ffffff" stroke-width="0.9" opacity="0"/>
+              <circle id="nt-mol-5" cx="394" cy="182" r="4.5" fill="#6ee7b7" stroke="#ffffff" stroke-width="0.9" opacity="0"/>
+              <!-- 2 diffusing cleft molecules (showing that SOME bind to receptors while others disperse) -->
+              <circle id="nt-mol-6" cx="394" cy="116" r="4.0" fill="#d1fae5" opacity="0"/>
+              <circle id="nt-mol-7" cx="394" cy="160" r="4.0" fill="#d1fae5" opacity="0"/>
             </g>
 
-            <!-- NEURON 2 (Large Postsynaptic Neuron with Pastel Sky Receptors on Dendrites) -->
+            <!-- NEURON 2 (Large Postsynaptic Neuron with Glowing Receptors) -->
             <g id="sim-neuron-2">
-              <!-- Receiving Dendrites 2 -->
               <path id="neuron2-dendrites" d="M 474 94 C 492 108 504 126 520 138 M 474 138 L 520 138 M 474 182 C 492 168 504 150 520 138" stroke="#f7a8cc" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-              <!-- Visible Pastel Sky-Blue Receptor Dots on Dendrite Tips -->
-              <circle cx="474" cy="94" r="6" fill="#bae0fb" stroke="#4b89bd" stroke-width="1.6"/>
-              <circle cx="474" cy="138" r="6" fill="#bae0fb" stroke="#4b89bd" stroke-width="1.6"/>
-              <circle cx="474" cy="182" r="6" fill="#bae0fb" stroke="#4b89bd" stroke-width="1.6"/>
-              <!-- Large Soma 2 -->
+              <!-- Receptors on Neuron 2 Dendrites (flash bright cyan-gold on binding!) -->
+              <circle id="sim-rec-1" cx="474" cy="94"  r="6.2" fill="#A5D8FF" stroke="#4B8CC4" stroke-width="1.8"/>
+              <circle id="sim-rec-2" cx="474" cy="138" r="6.2" fill="#A5D8FF" stroke="#4B8CC4" stroke-width="1.8"/>
+              <circle id="sim-rec-3" cx="474" cy="182" r="6.2" fill="#A5D8FF" stroke="#4B8CC4" stroke-width="1.8"/>
               <ellipse id="neuron2-soma" cx="556" cy="138" rx="38" ry="34" fill="#e67aa8" stroke="#fce1ec" stroke-width="2.6"/>
               <text x="556" y="144" text-anchor="middle" class="ns-svg-md" fill="#ffffff">נוירון 2</text>
-              <!-- Bold Axon 2 -->
               <line id="neuron2-axon" x1="594" y1="138" x2="780" y2="138" stroke="#d96294" stroke-width="8"/>
-              <!-- Large Pastel Myelin Sheath Segments 2 -->
               <rect x="606" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
               <rect x="650" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
               <rect x="694" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
               <rect x="738" y="120" width="38" height="36" rx="10" fill="#f9c2d6" stroke="#d96294" stroke-width="1.8"/>
-              <!-- Terminal Buttons 2 -->
               <path d="M 780 138 C 798 126 810 106 826 94 M 780 138 L 826 138 M 780 138 C 798 150 810 170 826 182" stroke="#e67aa8" stroke-width="4.2" fill="none" stroke-linecap="round"/>
               <circle cx="826" cy="94" r="11" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
               <circle cx="826" cy="138" r="11" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
               <circle cx="826" cy="182" r="11" fill="#f089ab" stroke="#fff2f7" stroke-width="2"/>
             </g>
 
-            <!-- Soft Buttercup Gold Electrical Impulse Waves -->
-            <path id="sim-electric-pulse-1" d="M 22 138 L 386 138" stroke="#fef08a" stroke-width="5.5" fill="none" class="electric-current-anim"/>
-            <path id="sim-electric-pulse-2" d="M 474 138 L 826 138" stroke="#fef08a" stroke-width="5.5" fill="none" class="electric-current-anim" style="animation-delay: 1.3s;"/>
+            <!-- GLOWING YELLOW ELECTRICAL IMPULSE 1 (With Bright Electric Halo Aura!) -->
+            <g id="syn-elec-1-group" opacity="0" filter="url(#synElectricGlow)">
+              <!-- Luminous trailing yellow energy beam -->
+              <line id="syn-elec-trail-1" x1="20" y1="138" x2="64" y2="138" stroke="#fde047" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+              <line id="syn-elec-core-1"  x1="28" y1="138" x2="64" y2="138" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Radiant golden electric orb head -->
+              <circle id="syn-elec-aura-1" cx="64" cy="138" r="20" fill="url(#electricOrbGrad)"/>
+              <circle id="syn-elec-head-1" cx="64" cy="138" r="7.5" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
+            </g>
 
-            <!-- Clear Part Labels Inside Diagram (דנדריטים, אקסון, כפתורים טרמינליים — Zero Confusion in Flow Direction!) -->
-            <!-- 1. דנדריטים (Neuron 1 left) -->
+            <!-- GLOWING YELLOW ELECTRICAL IMPULSE 2 (Ignites ONLY AFTER Neurotransmitters Bind!) -->
+            <g id="syn-elec-2-group" opacity="0" filter="url(#synElectricGlow)">
+              <line id="syn-elec-trail-2" x1="474" y1="138" x2="518" y2="138" stroke="#fde047" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+              <line id="syn-elec-core-2"  x1="482" y1="138" x2="518" y2="138" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+              <circle id="syn-elec-aura-2" cx="518" cy="138" r="20" fill="url(#electricOrbGrad)"/>
+              <circle id="syn-elec-head-2" cx="518" cy="138" r="7.5" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
+            </g>
+
+            <!-- Clear Part Labels Inside Diagram -->
             <line x1="50" y1="42" x2="50" y2="74" stroke="#f7a8cc" stroke-width="1.5" stroke-dasharray="3,2"/>
             <rect x="8" y="14" width="84" height="28" rx="8" fill="rgba(255, 242, 248, 0.18)" stroke="#f7a8cc" stroke-width="1.4"/>
             <text x="50" y="33" text-anchor="middle" class="ns-svg-xs" fill="#ffeaf3">דנדריטים</text>
 
-            <!-- 2. אקסון (Neuron 1 center-left) -->
             <line x1="214" y1="84" x2="214" y2="118" stroke="#f9c2d6" stroke-width="1.5" stroke-dasharray="3,2"/>
             <rect x="178" y="56" width="72" height="28" rx="8" fill="rgba(255, 242, 248, 0.18)" stroke="#f9c2d6" stroke-width="1.4"/>
             <text x="214" y="75" text-anchor="middle" class="ns-svg-xs" fill="#ffeaf3">אקסון</text>
 
-            <!-- 3. כפתורים טרמינליים (Above Neuron 1 terminals, left of Synapse) -->
             <line x1="340" y1="42" x2="378" y2="86" stroke="#f089ab" stroke-width="1.5" stroke-dasharray="3,2"/>
             <rect x="234" y="14" width="136" height="28" rx="8" fill="rgba(255, 242, 248, 0.18)" stroke="#f089ab" stroke-width="1.4"/>
             <text x="302" y="33" text-anchor="middle" class="ns-svg-xs" fill="#ffeaf3">כפתורים טרמינליים</text>
 
-            <!-- 4. דנדריטים (Receiving Neuron 2) -->
             <line x1="528" y1="42" x2="496" y2="96" stroke="#bae0fb" stroke-width="1.5" stroke-dasharray="3,2"/>
             <rect x="494" y="14" width="84" height="28" rx="8" fill="rgba(186, 224, 251, 0.18)" stroke="#bae0fb" stroke-width="1.4"/>
             <text x="536" y="33" text-anchor="middle" class="ns-svg-xs" fill="#e6f4ff">דנדריטים</text>
 
-            <!-- 5. אקסון (Neuron 2) -->
             <line x1="690" y1="84" x2="690" y2="118" stroke="#f9c2d6" stroke-width="1.5" stroke-dasharray="3,2"/>
             <rect x="654" y="56" width="72" height="28" rx="8" fill="rgba(255, 242, 248, 0.18)" stroke="#f9c2d6" stroke-width="1.4"/>
             <text x="690" y="75" text-anchor="middle" class="ns-svg-xs" fill="#ffeaf3">אקסון</text>
 
-            <!-- Clean Bottom Summary Labels -->
-            <rect x="58" y="246" width="248" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.3"/>
+            <!-- Phase-Synced Bottom Summary Labels -->
+            <rect id="syn-step-pill-1" x="58" y="246" width="248" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.4"/>
             <text x="182" y="269" text-anchor="middle" class="ns-svg-sm" fill="#ffe6f0">1. זרימה חשמלית בנוירון 1</text>
 
-            <rect x="322" y="246" width="216" height="36" rx="10" fill="rgba(167, 243, 208, 0.18)" stroke="#9be3c2" stroke-width="1.3"/>
+            <rect id="syn-step-pill-2" x="322" y="246" width="216" height="36" rx="10" fill="rgba(167, 243, 208, 0.16)" stroke="#9be3c2" stroke-width="1.4"/>
             <text x="430" y="269" text-anchor="middle" class="ns-svg-sm" fill="#d1fae5">2. הפרשה כימית בסינפסה</text>
 
-            <rect x="554" y="246" width="248" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.3"/>
+            <rect id="syn-step-pill-3" x="554" y="246" width="248" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.4"/>
             <text x="678" y="269" text-anchor="middle" class="ns-svg-sm" fill="#ffe6f0">3. הצתת דחף חשמלי בנוירון 2</text>
           </svg>
         </div>
@@ -5075,7 +5108,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ה. סינתזת חלבונים</span>
+          <span>סינתזת חלבונים</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           סינתזת חלבונים — מסע מולקולרי בתוך הסומה
@@ -5363,7 +5396,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>ו. סוגי נוירונים לפי תפקיד</span>
+          <span>סוגי נוירונים לפי תפקיד</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           סוגי נוירונים לפי תפקיד
@@ -7027,44 +7060,235 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     selectOrganelle('membrane');
 
     // =========================================================================
-    // Synapse Simulation Elements
+    // Synapse Causal Simulation Engine (Electric Glow 1 -> NT Release & Binding -> Electric Glow 2)
     // =========================================================================
     const btnPlaySynapse = document.getElementById('btn-play-synapse');
     const btnStepSynapse = document.getElementById('btn-step-synapse');
     const btnPauseSynapse = document.getElementById('btn-pause-synapse');
-    const simElectricPulse1 = document.getElementById('sim-electric-pulse-1');
-    const simElectricPulse2 = document.getElementById('sim-electric-pulse-2');
-    const neurotransmittersStream = document.getElementById('neurotransmitters-stream');
 
-    function setSynapsePlayState(state) {
-      if (simElectricPulse1) simElectricPulse1.style.animationPlayState = state;
-      if (simElectricPulse2) simElectricPulse2.style.animationPlayState = state;
-      if (neurotransmittersStream) {
-        neurotransmittersStream.querySelectorAll('circle').forEach(c => {
-          c.style.animationPlayState = state;
-        });
+    const synElec1Group = document.getElementById('syn-elec-1-group');
+    const synElecTrail1 = document.getElementById('syn-elec-trail-1');
+    const synElecCore1  = document.getElementById('syn-elec-core-1');
+    const synElecAura1  = document.getElementById('syn-elec-aura-1');
+    const synElecHead1  = document.getElementById('syn-elec-head-1');
+
+    const synElec2Group = document.getElementById('syn-elec-2-group');
+    const synElecTrail2 = document.getElementById('syn-elec-trail-2');
+    const synElecCore2  = document.getElementById('syn-elec-core-2');
+    const synElecAura2  = document.getElementById('syn-elec-aura-2');
+    const synElecHead2  = document.getElementById('syn-elec-head-2');
+
+    const simSoma1 = document.getElementById('sim-soma-1');
+    const simSoma2 = document.getElementById('neuron2-soma');
+    const simBoutons = [
+      document.getElementById('sim-bouton-1'),
+      document.getElementById('sim-bouton-2'),
+      document.getElementById('sim-bouton-3')
+    ];
+    const simReceptors = [
+      document.getElementById('sim-rec-1'),
+      document.getElementById('sim-rec-2'),
+      document.getElementById('sim-rec-3')
+    ];
+    const synPills = [
+      document.getElementById('syn-step-pill-1'),
+      document.getElementById('syn-step-pill-2'),
+      document.getElementById('syn-step-pill-3')
+    ];
+
+    // 8 neurotransmitter trajectories: 6 bind directly to Neuron 2's 3 receptors, 2 diffuse partway in the cleft
+    const ntSpecs = [
+      { id: 'nt-mol-0', sx: 396, sy: 94,  ex: 472, ey: 94,  arc: -8, delay: 0.00, binds: true  },
+      { id: 'nt-mol-1', sx: 396, sy: 96,  ex: 472, ey: 98,  arc:  7, delay: 0.14, binds: true  },
+      { id: 'nt-mol-2', sx: 396, sy: 138, ex: 472, ey: 138, arc: -6, delay: 0.04, binds: true  },
+      { id: 'nt-mol-3', sx: 396, sy: 140, ex: 472, ey: 136, arc:  8, delay: 0.16, binds: true  },
+      { id: 'nt-mol-4', sx: 396, sy: 182, ex: 472, ey: 182, arc:  7, delay: 0.08, binds: true  },
+      { id: 'nt-mol-5', sx: 396, sy: 180, ex: 472, ey: 178, arc: -7, delay: 0.20, binds: true  },
+      { id: 'nt-mol-6', sx: 398, sy: 112, ex: 448, ey: 118, arc: -12, delay: 0.10, binds: false },
+      { id: 'nt-mol-7', sx: 398, sy: 162, ex: 446, ey: 156, arc:  12, delay: 0.12, binds: false }
+    ].map(s => ({ ...s, el: document.getElementById(s.id) }));
+
+    const SYN_CYCLE_MS = 4500;
+    let synMode = 'continuous'; // 'continuous' | 'single' | 'paused'
+    let synProgress = 0;
+    let synLastTs = null;
+    let synRafId = null;
+
+    function renderSynapseFrame(p) {
+      // Phase 1: 0.00 -> 0.36  (Glowing Electric Impulse inside Neuron 1; Cleft 100% EMPTY!)
+      // Phase 2: 0.36 -> 0.66  (Boutons flash -> Neurotransmitters emerge, cross cleft, 6 bind to receptors!)
+      // Phase 3: 0.66 -> 0.96  (Receptors ignite -> Glowing Electric Impulse races through Neuron 2!)
+      const inPhase1 = (p >= 0.00 && p < 0.36);
+      const inPhase2 = (p >= 0.36 && p < 0.68);
+      const inPhase3 = (p >= 0.64 && p < 0.97);
+
+      // 1. Neuron 1 Glowing Electric Impulse (x: 20 -> 386)
+      if (synElec1Group) {
+        if (inPhase1) {
+          const t1 = p / 0.36;
+          const hx = 20 + t1 * 366;
+          const tx = Math.max(16, hx - 58);
+          const cx = Math.max(18, hx - 34);
+          synElec1Group.setAttribute('opacity', t1 > 0.92 ? ((1 - t1) / 0.08).toFixed(2) : '1');
+          if (synElecTrail1) { synElecTrail1.setAttribute('x1', tx); synElecTrail1.setAttribute('x2', hx); }
+          if (synElecCore1)  { synElecCore1.setAttribute('x1', cx);  synElecCore1.setAttribute('x2', hx); }
+          if (synElecAura1)  { synElecAura1.setAttribute('cx', hx); }
+          if (synElecHead1)  { synElecHead1.setAttribute('cx', hx); }
+        } else {
+          synElec1Group.setAttribute('opacity', '0');
+        }
+      }
+
+      // Soma 1 brief golden flash when impulse passes x=80..156 (t1 ~ 0.16..0.38 -> p ~ 0.06..0.14)
+      if (simSoma1) {
+        const soma1Lit = (p >= 0.06 && p <= 0.16);
+        simSoma1.setAttribute('stroke', soma1Lit ? '#fef08a' : '#fce1ec');
+        simSoma1.setAttribute('stroke-width', soma1Lit ? '4.5' : '2.6');
+      }
+
+      // Terminal Boutons 1 flash golden-mint right when impulse arrives (p ~ 0.32..0.46)
+      const boutonsLit = (p >= 0.32 && p <= 0.46);
+      simBoutons.forEach(b => {
+        if (!b) return;
+        b.setAttribute('fill', boutonsLit ? '#fde047' : '#f089ab');
+        b.setAttribute('stroke', boutonsLit ? '#ffffff' : '#fff2f7');
+        b.setAttribute('stroke-width', boutonsLit ? '3.2' : '2');
+      });
+
+      // 2. Neurotransmitters ONLY emerge AFTER impulse arrives at boutons (p >= 0.36)!
+      let anyBound = false;
+      ntSpecs.forEach(nt => {
+        if (!nt.el) return;
+        if (p < 0.36) {
+          nt.el.setAttribute('opacity', '0');
+          return;
+        }
+        const localStart = 0.36 + nt.delay * 0.25;
+        const travelDur = 0.24;
+        const lt = (p - localStart) / travelDur;
+
+        if (lt <= 0) {
+          nt.el.setAttribute('opacity', '0');
+        } else if (lt < 1) {
+          // Smoothly crossing synaptic cleft from bouton to dendrite receptor
+          const ease = lt * (2 - lt);
+          const x = nt.sx + (nt.ex - nt.sx) * ease;
+          const y = nt.sy + (nt.ey - nt.sy) * ease + Math.sin(lt * Math.PI) * nt.arc;
+          const op = lt < 0.15 ? (lt / 0.15) : (nt.binds ? 1 : Math.max(0, 1 - Math.max(0, lt - 0.55) / 0.45));
+          nt.el.setAttribute('cx', x.toFixed(1));
+          nt.el.setAttribute('cy', y.toFixed(1));
+          nt.el.setAttribute('opacity', op.toFixed(2));
+        } else if (nt.binds && p < 0.74) {
+          // Docked briefly on Neuron 2 receptor while triggering electrical impulse!
+          anyBound = true;
+          const fadeOut = Math.max(0, (0.74 - p) / 0.10);
+          nt.el.setAttribute('cx', nt.ex);
+          nt.el.setAttribute('cy', nt.ey);
+          nt.el.setAttribute('opacity', Math.min(1, fadeOut).toFixed(2));
+        } else {
+          nt.el.setAttribute('opacity', '0');
+        }
+      });
+
+      // Neuron 2 Receptors flash luminous cyan-yellow upon neurotransmitter binding (p ~ 0.58..0.72)
+      const recLit = anyBound || (p >= 0.59 && p <= 0.71);
+      simReceptors.forEach(r => {
+        if (!r) return;
+        r.setAttribute('fill', recLit ? '#fef08a' : '#A5D8FF');
+        r.setAttribute('stroke', recLit ? '#ffffff' : '#4B8CC4');
+        r.setAttribute('r', recLit ? '7.5' : '6.2');
+      });
+
+      // 3. Neuron 2 Glowing Electric Impulse (Ignites ONLY AFTER neurotransmitters dock at p >= 0.64!)
+      if (synElec2Group) {
+        if (inPhase3) {
+          const t2 = (p - 0.64) / 0.33;
+          const hx = 474 + t2 * 352;
+          const tx = Math.max(474, hx - 58);
+          const cx = Math.max(474, hx - 34);
+          synElec2Group.setAttribute('opacity', t2 > 0.92 ? ((1 - t2) / 0.08).toFixed(2) : '1');
+          if (synElecTrail2) { synElecTrail2.setAttribute('x1', tx); synElecTrail2.setAttribute('x2', hx); }
+          if (synElecCore2)  { synElecCore2.setAttribute('x1', cx);  synElecCore2.setAttribute('x2', hx); }
+          if (synElecAura2)  { synElecAura2.setAttribute('cx', hx); }
+          if (synElecHead2)  { synElecHead2.setAttribute('cx', hx); }
+        } else {
+          synElec2Group.setAttribute('opacity', '0');
+        }
+      }
+
+      // Soma 2 brief golden flash when Neuron 2 impulse passes (p ~ 0.70..0.80)
+      if (simSoma2) {
+        const soma2Lit = (p >= 0.70 && p <= 0.80);
+        simSoma2.setAttribute('stroke', soma2Lit ? '#fef08a' : '#fce1ec');
+        simSoma2.setAttribute('stroke-width', soma2Lit ? '4.5' : '2.6');
+      }
+
+      // Highlight matching bottom explanation pill
+      if (synPills[0]) synPills[0].setAttribute('stroke-width', inPhase1 ? '2.6' : '1.3');
+      if (synPills[1]) synPills[1].setAttribute('stroke-width', (inPhase2 && !inPhase3) ? '2.6' : '1.3');
+      if (synPills[2]) synPills[2].setAttribute('stroke-width', inPhase3 ? '2.6' : '1.3');
+    }
+
+    function synapseTick(ts) {
+      if (synMode === 'paused') {
+        synLastTs = null;
+        return;
+      }
+      if (synLastTs === null) synLastTs = ts;
+      const dt = Math.min(60, ts - synLastTs);
+      synLastTs = ts;
+      synProgress += dt / SYN_CYCLE_MS;
+
+      if (synProgress >= 1) {
+        if (synMode === 'single') {
+          synProgress = 0;
+          synMode = 'paused';
+          renderSynapseFrame(0);
+          synLastTs = null;
+          return;
+        }
+        synProgress = synProgress % 1;
+      }
+      renderSynapseFrame(synProgress);
+      synRafId = requestAnimationFrame(synapseTick);
+    }
+
+    function startSynapseLoop(mode) {
+      cancelAnimationFrame(synRafId);
+      synMode = mode;
+      synLastTs = null;
+      if (mode === 'single') {
+        synProgress = 0;
+        renderSynapseFrame(0);
+      }
+      if (mode !== 'paused') {
+        synRafId = requestAnimationFrame(synapseTick);
       }
     }
 
+    // Exposed helper for deterministic visual verification at any phase
+    window.setSynapseProofProgress = function(p) {
+      cancelAnimationFrame(synRafId);
+      synMode = 'paused';
+      synProgress = p;
+      renderSynapseFrame(p);
+    };
+
     if (btnPlaySynapse) {
-      btnPlaySynapse.addEventListener('click', () => {
-        setSynapsePlayState('running');
-      });
+      btnPlaySynapse.addEventListener('click', () => startSynapseLoop('continuous'));
     }
-
     if (btnPauseSynapse) {
-      btnPauseSynapse.addEventListener('click', () => {
-        setSynapsePlayState('paused');
-      });
+      btnPauseSynapse.addEventListener('click', () => startSynapseLoop('paused'));
+    }
+    if (btnStepSynapse) {
+      btnStepSynapse.addEventListener('click', () => startSynapseLoop('single'));
     }
 
-    if (btnStepSynapse) {
-      btnStepSynapse.addEventListener('click', () => {
-        setSynapsePlayState('running');
-        setTimeout(() => {
-          setSynapsePlayState('paused');
-        }, 1300);
-      });
+    // Start clean continuous causal simulation (respecting prefers-reduced-motion)
+    if (prefersReducedMotion) {
+      renderSynapseFrame(0.50);
+    } else {
+      startSynapseLoop('continuous');
     }
 
     // =========================================================================
