@@ -3275,14 +3275,7 @@
         <circle class="twinkle-star-3" cx="48" cy="40" r="2" fill="#f472b6"/>
       </svg>
 
-      <!-- Top Mini Heart & Fairy Badge -->
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-0.5 fairy-pill-badge rounded-full text-xs text-pink-800 font-bold mb-1.5">
-        <svg class="w-3.5 h-3.5 text-pink-500 princess-crown-icon" viewBox="0 0 24 24" fill="#f9a8d4" stroke="#db2777" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-        <span>הדמיה אינטראקטיבית בפסיכולוגיה פיזיולוגית</span>
-        <span class="text-pink-400">✦</span>
-      </div>
+
 
       <!-- Main Title -->
       <div class="flex items-center justify-center gap-2 sm:gap-3">
@@ -3373,7 +3366,7 @@
           </div>
         </div>
 
-        <!-- 2. MAIN 3-COLUMN DISPLAY (Desktop: CNS Left | Body Center | PNS Right; Mobile: Body -> CNS -> PNS cleanly stacked) -->
+        <!-- 2. MAIN 3-COLUMN DISPLAY -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" dir="ltr">
           
           <!-- LEFT COLUMN: CNS (מערכת עצבים מרכזית) -->
@@ -3403,9 +3396,9 @@
             </div>
 
             <div class="p-3.5 rounded-xl bg-gradient-to-l from-[#fff5f8] via-[#fdf6f0] to-[#fff7fa] border-2 border-[#eab8cb] text-right shadow-2xs">
-              <div class="flex items-center gap-1.5 text-[#8f2952] ns-bold text-sm mb-1">
+              <div class="flex items-center gap-1.5 text-[#8f2952] text-sm mb-1">
                 <span>★</span>
-                <span>*למוח עצמו אין קולטני כאב*</span>
+                <strong>למוח עצמו אין קולטני כאב</strong>
               </div>
               <p class="text-sm text-[#5c3344] leading-relaxed">
                 למוח עצמו אין קולטני כאב (נוציצפטורים), ולכן ניתוחי מוח מסוימים מבוצעים כשהמטופל ער. כאבי ראש מורגשים בקרומי המוח ובכלי הדם בלבד.
@@ -3413,124 +3406,122 @@
             </div>
           </div>
 
-          <!-- CENTER COLUMN: Human Body SVG (Balanced, Soft Pastel Silhouette & Delicate Gold Nerves) -->
+          <!-- CENTER COLUMN: Human Body SVG (Natural Head/Neck, Brain Fully Inside Skull, Strictly Contained Nerves) -->
           <div class="lg:col-span-5 bg-white rounded-2xl border border-[#f2c6d8] p-3 sm:p-4 flex flex-col items-center justify-center relative order-1 lg:order-2 shadow-2xs" dir="ltr">
             
-            <svg id="anatomy-body-svg" viewBox="0 0 420 490" class="w-full max-w-[390px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="איור מערכת העצבים המרכזית בוורוד והעצבים ההיקפיים בזהב פסטלי">
+            <svg id="anatomy-body-svg" viewBox="0 0 420 490" class="w-full max-w-[390px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="איור מערכת העצבים המרכזית וההיקפית בתוך מתאר גוף האדם">
               <defs>
                 <filter id="cnsGlowSoft" x="-15%" y="-15%" width="130%" height="130%">
-                  <feGaussianBlur stdDeviation="1.8" result="blur"/>
+                  <feGaussianBlur stdDeviation="1.6" result="blur"/>
                   <feComposite in="SourceGraphic" in2="blur" operator="over"/>
                 </filter>
               </defs>
 
-              <!-- SOFT BALANCED HUMAN SILHOUETTE (Shorter balanced legs, gentle organic contours, warm mauve-brown outline) -->
+              <!-- NATURAL PROPORTIONAL HUMAN SILHOUETTE (Head encloses brain cleanly, proportional 34px neck, generous arms) -->
               <path d="
-                M 236 30
-                C 256 30 272 42 274 62
-                C 276 77 270 91 261 99
-                L 262 114
-                C 282 118 306 128 318 150
-                C 330 172 338 206 348 242
-                L 358 286
-                C 361 298 358 312 349 316
-                C 340 319 332 308 329 294
-                L 317 240
-                C 310 206 303 176 296 160
-                L 291 218
+                M 239 20
+                C 262 20 278 36 278 60
+                C 278 76 270 88 258 96
+                C 254 99 253 105 253 114
+                C 276 118 302 128 317 150
+                C 330 170 338 202 346 238
+                L 357 288
+                C 360 301 356 315 346 318
+                C 336 320 328 309 325 294
+                L 312 238
+                C 306 210 300 184 294 166
+                L 291 220
                 C 290 250 288 278 285 304
                 L 281 378
                 C 279 412 276 442 273 460
                 C 271 469 257 469 255 460
                 L 251 384
                 C 248 348 245 318 242 296
-                C 240 289 234 289 230 296
+                C 240 289 232 289 230 296
                 C 227 318 224 348 221 384
                 L 217 460
                 C 215 469 201 469 199 460
                 C 196 442 193 412 191 378
                 L 187 304
-                C 184 278 182 250 181 218
-                L 176 160
-                C 169 176 162 206 155 240
-                L 143 294
-                C 140 308 132 319 123 316
-                C 114 312 111 298 114 286
-                L 124 242
-                C 134 206 142 172 154 150
-                C 166 128 190 118 210 114
-                L 211 99
-                C 206 94 202 88 200 82
-                C 198 79 195 77 196 74
-                C 197 71 200 70 198 67
-                C 196 64 201 61 204 58
-                C 208 42 219 30 236 30 Z
+                C 184 278 182 250 181 220
+                L 178 166
+                C 172 184 166 210 160 238
+                L 147 294
+                C 144 309 136 320 126 318
+                C 116 315 112 301 115 288
+                L 126 238
+                C 134 202 142 170 155 150
+                C 170 128 196 118 219 114
+                C 219 105 218 99 214 95
+                C 208 93 203 88 202 82
+                C 201 79 200 76 198 73
+                C 196 70 194 67 196 64
+                C 198 61 200 58 201 53
+                C 203 33 218 20 239 20 Z
               " fill="#fffafd" stroke="#997082" stroke-width="2" stroke-linejoin="round"/>
 
-              <!-- 1. CNS: BRAIN & SPINAL CORD (SOFT BLUSH & ROSE PINK) -->
+              <!-- 1. CNS: BRAIN & SPINAL CORD (SITTING COMPLETELY INSIDE THE SKULL & NECK) -->
               <g id="cns-anatomy" filter="url(#cnsGlowSoft)">
-                <!-- Brain in left-facing profile -->
-                <path d="M 212 58 C 212 44 224 37 238 37 C 253 37 264 46 264 60 C 264 71 257 79 247 81 C 237 82 225 80 218 75 C 213 71 212 64 212 58 Z" fill="#f7a8cc" stroke="#c85082" stroke-width="1.6"/>
+                <!-- Brain cleanly enclosed inside cranium (x=211..266, y=31..75) -->
+                <path d="M 212 53 C 212 39 224 31 239 31 C 254 31 266 40 266 55 C 266 66 259 74 248 76 C 238 77 226 75 219 70 C 214 66 212 59 212 53 Z" fill="#f7a8cc" stroke="#c85082" stroke-width="1.6"/>
                 <!-- Gentle gyri folds -->
-                <path d="M 220 51 Q 231 45 242 51 Q 252 47 257 55" stroke="#fff5f9" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-                <path d="M 218 61 Q 231 55 244 61 Q 253 57 259 65" stroke="#fff5f9" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-                <path d="M 225 70 Q 237 66 250 72" stroke="#fff5f9" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <path d="M 220 46 Q 231 40 243 46 Q 253 42 259 50" stroke="#fff5f9" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+                <path d="M 218 56 Q 231 50 245 56 Q 254 52 260 60" stroke="#fff5f9" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+                <path d="M 226 65 Q 238 61 251 67" stroke="#fff5f9" stroke-width="1.2" fill="none" stroke-linecap="round"/>
                 
-                <!-- Cerebellum & Brainstem -->
-                <ellipse cx="250" cy="81" rx="7" ry="4.8" fill="#f9bfd8" stroke="#c85082" stroke-width="1"/>
-                <path d="M 234 81 L 238 81 L 238 97 L 234 97 Z" fill="#e879a6"/>
+                <!-- Cerebellum & Brainstem centered inside natural neck -->
+                <ellipse cx="252" cy="77" rx="7" ry="4.5" fill="#f9bfd8" stroke="#c85082" stroke-width="1"/>
+                <path d="M 234 75 L 238 75 L 238 98 L 234 98 Z" fill="#e879a6"/>
 
                 <!-- Spinal Cord -->
-                <line x1="236" y1="95" x2="236" y2="274" stroke="#d95c8f" stroke-width="4.5" stroke-linecap="round"/>
-                <line x1="236" y1="95" x2="236" y2="274" stroke="#fce7f3" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="236" y1="96" x2="236" y2="274" stroke="#d95c8f" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="236" y1="96" x2="236" y2="274" stroke="#fce7f3" stroke-width="1.6" stroke-linecap="round"/>
               </g>
 
-              <!-- 2. PNS: DELICATE PASTEL GOLD / PEACH-GOLD NERVES (Clean, Thin, Strictly Contained) -->
+              <!-- 2. PNS: DELICATE PERIPHERAL NERVES (100% STRICTLY CONTAINED INSIDE ARMS, TORSO & LEGS!) -->
               <g id="pns-anatomy" stroke="#cfa058" stroke-linecap="round" fill="none">
-                <!-- Left Arm Brachial Plexus -->
-                <path d="M 234 114 C 212 119 186 134 170 158 C 156 178 147 212 138 248 L 128 292" stroke-width="1.7"/>
-                <path d="M 234 123 C 216 129 193 144 177 170 L 160 226 L 146 276 L 135 302" stroke-width="1.35"/>
-                <!-- Natural finger endings (Left Hand) -->
-                <path d="M 128 292 L 122 304 M 128 292 L 126 308 M 128 292 L 131 307" stroke-width="1.15"/>
+                <!-- Left Arm Nerves (Centered cleanly inside arm walls: outer 147->115, inner 178->147) -->
+                <path d="M 234 119 C 206 123 176 136 159 164 C 151 186 144 214 139 240 L 128 294" stroke-width="1.7"/>
+                <path d="M 234 126 C 210 132 183 145 166 172 C 159 194 152 220 146 246 L 136 296" stroke-width="1.3"/>
+                <!-- Tiny finger twigs strictly inside rounded left hand (x=120..140, y=294..311) -->
+                <path d="M 128 294 L 123 306 M 128 294 L 128 310 M 136 296 L 134 309" stroke-width="1.1"/>
 
-                <!-- Right Arm Brachial Plexus -->
-                <path d="M 238 114 C 260 119 286 134 302 158 C 316 178 325 212 334 248 L 344 292" stroke-width="1.7"/>
-                <path d="M 238 123 C 256 129 279 144 295 170 L 312 226 L 326 276 L 337 302" stroke-width="1.35"/>
-                <!-- Natural finger endings (Right Hand) -->
-                <path d="M 344 292 L 350 304 M 344 292 L 346 308 M 344 292 L 341 307" stroke-width="1.15"/>
+                <!-- Right Arm Nerves (Exact symmetric mirror inside right arm walls: inner 294->325, outer 325->357) -->
+                <path d="M 238 119 C 266 123 296 136 313 164 C 321 186 328 214 333 240 L 344 294" stroke-width="1.7"/>
+                <path d="M 238 126 C 262 132 289 145 306 172 C 313 194 320 220 326 246 L 336 296" stroke-width="1.3"/>
+                <!-- Tiny finger twigs strictly inside rounded right hand (x=332..352, y=294..311) -->
+                <path d="M 344 294 L 349 306 M 344 294 L 344 310 M 336 296 L 338 309" stroke-width="1.1"/>
 
-                <!-- Delicate Intercostal Nerves inside torso -->
-                <path d="M 236 134 C 220 138 205 145 196 156" stroke-width="1.35"/>
-                <path d="M 236 134 C 252 138 267 145 276 156" stroke-width="1.35"/>
-                <path d="M 236 148 C 218 153 202 162 193 176" stroke-width="1.35"/>
-                <path d="M 236 148 C 254 153 270 162 279 176" stroke-width="1.35"/>
-                <path d="M 236 163 C 216 168 201 180 193 195" stroke-width="1.35"/>
-                <path d="M 236 163 C 256 168 271 180 279 195" stroke-width="1.35"/>
-                <path d="M 236 179 C 216 185 202 198 195 214" stroke-width="1.35"/>
-                <path d="M 236 179 C 256 185 270 198 277 214" stroke-width="1.35"/>
-                <path d="M 236 196 C 218 202 206 216 199 232" stroke-width="1.35"/>
-                <path d="M 236 196 C 254 202 266 216 273 232" stroke-width="1.35"/>
-                <path d="M 236 214 C 220 220 209 234 203 249" stroke-width="1.35"/>
-                <path d="M 236 214 C 252 220 263 234 269 249" stroke-width="1.35"/>
+                <!-- Delicate Intercostal Nerves strictly inside torso (x=194..278) -->
+                <path d="M 236 136 C 220 140 206 147 196 158" stroke-width="1.35"/>
+                <path d="M 236 136 C 252 140 266 147 276 158" stroke-width="1.35"/>
+                <path d="M 236 150 C 218 155 203 164 194 178" stroke-width="1.35"/>
+                <path d="M 236 150 C 254 155 269 164 278 178" stroke-width="1.35"/>
+                <path d="M 236 165 C 216 170 202 182 194 197" stroke-width="1.35"/>
+                <path d="M 236 165 C 256 170 270 182 278 197" stroke-width="1.35"/>
+                <path d="M 236 181 C 216 187 203 200 196 216" stroke-width="1.35"/>
+                <path d="M 236 181 C 256 187 269 200 276 216" stroke-width="1.35"/>
+                <path d="M 236 198 C 218 204 206 218 199 234" stroke-width="1.35"/>
+                <path d="M 236 198 C 254 204 266 218 273 234" stroke-width="1.35"/>
+                <path d="M 236 216 C 220 222 209 236 203 251" stroke-width="1.35"/>
+                <path d="M 236 216 C 252 222 263 236 269 251" stroke-width="1.35"/>
 
-                <!-- Lumbosacral Plexus down Legs (Ending naturally inside lower legs/ankles) -->
-                <!-- Left Leg -->
+                <!-- Lumbosacral Plexus down Legs (Strictly inside leg contours) -->
                 <path d="M 234 252 C 222 272 212 302 209 338 L 205 394 L 204 446" stroke-width="1.7"/>
                 <path d="M 234 264 C 227 288 221 318 218 354 L 214 406 L 211 449" stroke-width="1.3"/>
                 <path d="M 204 446 L 202 456 M 211 449 L 212 457" stroke-width="1.1"/>
 
-                <!-- Right Leg -->
                 <path d="M 238 252 C 250 272 260 302 263 338 L 267 394 L 268 446" stroke-width="1.7"/>
                 <path d="M 238 264 C 245 288 251 318 254 354 L 258 406 L 261 449" stroke-width="1.3"/>
                 <path d="M 268 446 L 270 456 M 261 449 L 260 457" stroke-width="1.1"/>
               </g>
 
-              <!-- 3. LABELS & POINTERS (Clean Pills, Assistant Font, Zero Collision) -->
+              <!-- 3. LABELS & POINTERS -->
               <!-- Brain -> "מוח" -->
-              <line x1="212" y1="58" x2="94" y2="58" stroke="#c85082" stroke-width="1.6"/>
-              <circle cx="212" cy="58" r="3.5" fill="#c85082"/>
-              <rect x="26" y="42" width="68" height="30" rx="8" fill="#fff2f7" stroke="#d96b94" stroke-width="1.5"/>
-              <text x="60" y="62" text-anchor="middle" class="ns-svg-md" fill="#7a1f47">מוח</text>
+              <line x1="212" y1="53" x2="94" y2="53" stroke="#c85082" stroke-width="1.6"/>
+              <circle cx="212" cy="53" r="3.5" fill="#c85082"/>
+              <rect x="26" y="37" width="68" height="30" rx="8" fill="#fff2f7" stroke="#d96b94" stroke-width="1.5"/>
+              <text x="60" y="57" text-anchor="middle" class="ns-svg-md" fill="#7a1f47">מוח</text>
 
               <!-- Spinal Cord -> "חוט השדרה" -->
               <line x1="233" y1="168" x2="112" y2="168" stroke="#c85082" stroke-width="1.6"/>
@@ -3538,29 +3529,29 @@
               <rect x="12" y="152" width="100" height="30" rx="8" fill="#fff2f7" stroke="#d96b94" stroke-width="1.5"/>
               <text x="62" y="172" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">חוט השדרה</text>
 
-              <!-- Peripheral Nerve -> "עצב (Nerve)" in Soft Pastel Gold -->
-              <line x1="145" y1="262" x2="108" y2="338" stroke="#c29248" stroke-width="1.6"/>
-              <circle cx="145" cy="262" r="3.2" fill="#c29248"/>
+              <!-- Peripheral Nerve -> "עצב (Nerve)" pointing cleanly inside arm & leg -->
+              <line x1="135" y1="262" x2="108" y2="338" stroke="#c29248" stroke-width="1.6"/>
+              <circle cx="135" cy="262" r="3.2" fill="#c29248"/>
               <line x1="208" y1="364" x2="108" y2="348" stroke="#c29248" stroke-width="1.6"/>
               <circle cx="208" cy="364" r="3.2" fill="#c29248"/>
               <rect x="8" y="328" width="104" height="32" rx="8" fill="#fdf8ee" stroke="#cfa058" stroke-width="1.6"/>
               <text x="60" y="349" text-anchor="middle" class="ns-svg-sm" fill="#6b4a1b">עצב (Nerve)</text>
             </svg>
 
-            <!-- Legend -->
-            <div class="mt-2 flex flex-wrap items-center justify-center gap-3 text-sm" dir="rtl">
+            <!-- Legend (Color dots speak for themselves — NO color names in text!) -->
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-4 text-sm" dir="rtl">
               <span class="inline-flex items-center gap-1.5 text-[#7a1f47] ns-bold">
                 <span class="w-3 h-3 rounded-full bg-[#e06c9b] inline-block"></span>
-                <span>ורוד: מרכזית (CNS)</span>
+                <span>מרכזית (CNS)</span>
               </span>
               <span class="inline-flex items-center gap-1.5 text-[#755120] ns-bold">
                 <span class="w-3 h-3 rounded-full bg-[#cfa058] inline-block"></span>
-                <span>זהב פסטלי: היקפית (PNS)</span>
+                <span>היקפית (PNS)</span>
               </span>
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: PNS TREE HIERARCHY (Soft Warm Gold & Beige Pastel Palette) -->
+          <!-- RIGHT COLUMN: PNS TREE HIERARCHY -->
           <div class="lg:col-span-4 space-y-3 order-3" dir="rtl">
             
             <div class="text-right border-b-2 border-[#e6c896] pb-2">
@@ -3582,43 +3573,87 @@
               </svg>
             </div>
 
-            <!-- Side-by-side Branches: Somatic & Autonomic -->
+            <!-- Side-by-side Branches: Somatic & Autonomic (Symmetrical Matching Icon Grids!) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right">
               
-              <!-- 1. SOMATIC SYSTEM -->
-              <div class="bg-white border-2 border-[#e8cfa3] rounded-2xl p-3.5 shadow-2xs">
-                <div class="border-b border-[#f0dfc0] pb-1.5 mb-2">
-                  <h5 class="text-base text-[#7d551e] ns-bold">
-                    מערכת סומטית
-                  </h5>
-                  <span class="text-xs text-[#916931]">Somatic System</span>
+              <!-- 1. SOMATIC SYSTEM + MATCHING VOLUNTARY MOVEMENT ICONS -->
+              <div class="bg-white border-2 border-[#e8cfa3] rounded-2xl p-3.5 shadow-2xs flex flex-col justify-between">
+                <div>
+                  <div class="border-b border-[#f0dfc0] pb-1.5 mb-2">
+                    <h5 class="text-base text-[#7d551e] ns-bold">
+                      מערכת סומטית
+                    </h5>
+                    <span class="text-xs text-[#916931]">Somatic System</span>
+                  </div>
+                  
+                  <p class="text-sm text-[#5c3344] ns-bold mb-1">
+                    שליטה רצונית (ידיים, רגליים, ראש):
+                  </p>
+                  <p class="text-sm text-[#6b3d50] leading-relaxed mb-2.5">
+                    פקודות מוטוריות רצוניות וקלט תחושתי: מישוש, ראייה ושמיעה.
+                  </p>
                 </div>
-                
-                <p class="text-sm text-[#5c3344] ns-bold mb-1">
-                  שליטה רצונית (ידיים, רגליים, ראש):
-                </p>
-                <p class="text-sm text-[#6b3d50] leading-relaxed">
-                  פקודות מוטוריות רצוניות וקלט תחושתי: מישוש, ראייה ושמיעה.
-                </p>
+
+                <!-- Matching Pastel Pink Line-Art Icons (Hand, Leg, Tilted Head) -->
+                <div class="grid grid-cols-2 gap-2 text-center pt-2 border-t border-[#f5e7cf]">
+                  <!-- Hand (יד) -->
+                  <div class="p-1.5 rounded-xl bg-[#fff4f8] border border-[#f2c6d8] flex flex-col items-center">
+                    <svg viewBox="0 0 48 38" class="w-8 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M 16 24 L 13 18 C 12 16 14 14 16 16 L 18 19 L 18 10 C 18 8 21 8 21 10 L 21 17 L 22 7 C 22 5 25 5 25 7 L 25 17 L 26 8 C 26 6 29 6 29 8 L 29 18 L 30 12 C 30 10 33 10 33 12 L 33 23 C 33 30 29 34 23 34 C 18 34 16 30 16 24 Z" fill="#fce7f3"/>
+                    </svg>
+                    <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">יד</span>
+                  </div>
+
+                  <!-- Leg (רגל) -->
+                  <div class="p-1.5 rounded-xl bg-[#fff4f8] border border-[#f2c6d8] flex flex-col items-center">
+                    <svg viewBox="0 0 48 38" class="w-8 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M 20 5 L 28 5 L 27 17 L 25 28 L 34 31 C 36 32 36 35 33 35 L 18 35 C 16 35 16 32 17 29 L 19 18 Z" fill="#fce7f3"/>
+                      <path d="M 20 17 Q 23 18 26 17" stroke-width="1.3"/>
+                    </svg>
+                    <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">רגל</span>
+                  </div>
+
+                  <!-- Tilted Head with Neck & Voluntary Motion Arrow (תנועת ראש) -->
+                  <div class="col-span-2 p-1.5 rounded-xl bg-[#fff4f8] border border-[#f2c6d8] flex flex-col items-center">
+                    <svg viewBox="0 0 56 38" class="w-10 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <!-- Gently tilted head & neck -->
+                      <g transform="rotate(-11 28 24)">
+                        <path d="M 24 25 L 24 34 L 32 34 L 32 25" fill="#fce7f3"/>
+                        <circle cx="28" cy="16" r="9.5" fill="#fce7f3"/>
+                        <!-- Soft side-tilt facial cue -->
+                        <circle cx="24.5" cy="15" r="1" fill="currentColor" stroke="none"/>
+                        <path d="M 23.5 19.5 Q 26 21 28.5 19.5" stroke-width="1.2"/>
+                      </g>
+                      <!-- Small curved voluntary-turn arrow near neck/head -->
+                      <path d="M 41 12 C 45 16 45 23 41 27" stroke-width="1.5"/>
+                      <path d="M 41 12 L 45 13 M 41 12 L 42 16" stroke-width="1.4"/>
+                      <path d="M 14 14 C 11 18 11 23 14 27" stroke-width="1.5"/>
+                      <path d="M 14 27 L 10 26 M 14 27 L 13 23" stroke-width="1.4"/>
+                    </svg>
+                    <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">תנועת ראש</span>
+                  </div>
+                </div>
               </div>
 
-              <!-- 2. AUTONOMIC SYSTEM + 4 ORGAN SKETCHES -->
-              <div class="bg-white border-2 border-[#e8cfa3] rounded-2xl p-3.5 shadow-2xs">
-                <div class="border-b border-[#f0dfc0] pb-1.5 mb-2">
-                  <h5 class="text-base text-[#7d551e] ns-bold">
-                    מערכת אוטונומית
-                  </h5>
-                  <span class="text-xs text-[#916931]">Autonomic System</span>
+              <!-- 2. AUTONOMIC SYSTEM + 4 CLEAN ORGAN SKETCHES -->
+              <div class="bg-white border-2 border-[#e8cfa3] rounded-2xl p-3.5 shadow-2xs flex flex-col justify-between">
+                <div>
+                  <div class="border-b border-[#f0dfc0] pb-1.5 mb-2">
+                    <h5 class="text-base text-[#7d551e] ns-bold">
+                      מערכת אוטונומית
+                    </h5>
+                    <span class="text-xs text-[#916931]">Autonomic System</span>
+                  </div>
+
+                  <p class="text-sm text-[#5c3344] ns-bold mb-1">
+                    לב, ריאות, כליות, עיכול:
+                  </p>
+                  <p class="text-sm text-[#6b3d50] leading-relaxed mb-2.5">
+                    פועלת עצמאית; מעורבת בתגובות פחד וחרדה (אדרנלין, דופק) – ללא הרגעה רצונית ישירה.
+                  </p>
                 </div>
 
-                <p class="text-sm text-[#5c3344] ns-bold mb-1">
-                  לב, ריאות, כליות, עיכול:
-                </p>
-                <p class="text-sm text-[#6b3d50] leading-relaxed mb-2.5">
-                  פועלת עצמאית; מעורבת בתגובות פחד וחרדה (אדרנלין, דופק) – ללא הרגעה רצונית ישירה.
-                </p>
-
-                <!-- 4 Delicate Pastel Pink Line-art Organs -->
+                <!-- 4 Delicate Pastel Pink Line-art Organs (Clean Heart + Clear Stomach/Intestines Digestion!) -->
                 <div class="grid grid-cols-2 gap-2 text-center pt-2 border-t border-[#f5e7cf]">
                   <div class="p-1.5 rounded-xl bg-[#fff4f8] border border-[#f2c6d8] flex flex-col items-center">
                     <svg viewBox="0 0 48 38" class="w-8 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3630,9 +3665,9 @@
                     <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">ריאות</span>
                   </div>
 
+                  <!-- Clean Heart (top curl/loop removed!) -->
                   <div class="p-1.5 rounded-xl bg-[#fff4f8] border border-[#f2c6d8] flex flex-col items-center">
                     <svg viewBox="0 0 48 38" class="w-8 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M24 10 C24 4 29 4 29 9"/>
                       <path d="M24 34 C14 25 8 19 8 13 C8 8 14 6 19 10 C22 13 24 15 24 15 C24 15 26 13 29 10 C34 6 40 8 40 13 C40 19 34 25 24 34 Z" fill="#fbcfe8"/>
                     </svg>
                     <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">לב</span>
@@ -3647,10 +3682,13 @@
                     <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">כליות</span>
                   </div>
 
+                  <!-- Recognizable Rounded J-Stomach + Coiled Intestines (עיכול) -->
                   <div class="p-1.5 rounded-xl bg-[#fff4f8] border border-[#f2c6d8] flex flex-col items-center">
-                    <svg viewBox="0 0 48 38" class="w-8 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M16 6 C20 6 24 8 26 12 C28 16 26 20 22 20 C18 20 15 17 14 14 Z" fill="#fce7f3"/>
-                      <path d="M14 21 C20 19 28 19 34 21 C36 25 32 28 24 27 C16 26 12 29 14 33 C18 36 30 36 34 33" fill="none"/>
+                    <svg viewBox="0 0 48 38" class="w-8 h-7 text-[#c85082]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <!-- Esophagus into J-shaped rounded stomach -->
+                      <path d="M 21 3 L 21 8 C 26 7 33 10 33 16 C 33 21 28 23 23 22 C 19 21 17 19 15 21 C 14 18 16 14 19 13 C 19 11 19 8 19 3" fill="#fce7f3"/>
+                      <!-- Coiled intestines below stomach -->
+                      <path d="M 15 21 C 13 24 16 26 23 26 C 30 26 34 27 33 30 C 32 32 26 32 21 31 C 16 30 14 33 17 35 C 21 36 29 36 33 34" fill="none" stroke-width="1.6"/>
                     </svg>
                     <span class="text-xs text-[#6e1f43] ns-bold mt-0.5">עיכול</span>
                   </div>
@@ -3777,7 +3815,7 @@
           קשת רפלקס (Reflex) — מעקף חירום מהיר להגנה
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
-          החלטה ותגובה מהירה בחוט השדרה ללא המתנה לעיבוד מוחי מעמיק. התגובה מתבצעת מיידית (~30ms), וההבנה המודעת מגיעה בדיליי (~250ms).
+          החלטה ותגובה מהירה בחוט השדרה ללא המתנה לעיבוד מוחי מעמיק. התגובה מתבצעת במהירות דרך חוט השדרה, והמוח מקבל דיווח מאוחר יותר.
         </p>
       </div>
 
@@ -3789,11 +3827,11 @@
               הדמיית קשת רפלקס חיה: משיכת יד מחפץ לוהט
             </h3>
             <p class="text-sm text-[#7a495d]">
-              לחצו על הכפתור כדי להפעיל את הרפלקס ולעקוב אחר כל שלב למטה בקצב נוח.
+              עקבו אחר התגובה המהירה דרך חוט השדרה לעומת הדיווח המאוחר למוח.
             </p>
           </div>
           <button id="btn-trigger-reflex" type="button" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d95b84] via-[#c94a76] to-[#db6b8e] hover:from-[#c44871] hover:to-[#b83f69] text-white ns-bold text-sm shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer w-full sm:w-auto">
-            <span>🔥 הפעל דחף רפלקס כעת</span>
+            <span>🔥 הפעל רפלקס</span>
           </button>
         </div>
 
@@ -3801,9 +3839,9 @@
         <div class="w-full bg-white rounded-2xl border border-[#f2c6d8] p-2.5 sm:p-4 relative shadow-2xs mb-4">
           
           <!-- =============================================================== -->
-          <!-- A. DESKTOP / TABLET HORIZONTAL REFLEX SVG (SIMPLIFIED, ZERO OVERLAP) -->
+          <!-- A. DESKTOP / TABLET HORIZONTAL REFLEX SVG (CLEAR HAND & FLAME!) -->
           <!-- =============================================================== -->
-          <svg id="reflex-svg" viewBox="0 0 780 390" class="hidden sm:block w-full h-auto select-none mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים קשת רפלקס: מסיר לוהט ויד, דרך נתיב אפרנטי לחוט השדרה, מעקף אינטר-נוירון, נתיב EXIT לשריר הזרוע, ועלייה בדיליי למוח">
+          <svg id="reflex-svg" viewBox="0 0 780 390" class="hidden sm:block w-full h-auto select-none mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים קשת רפלקס: אצבע מושטת נוגעת בסיר לוהט ולהבה, אות נכנס לחוט השדרה, מעקף אינטר-נוירון, נתיב EXIT לשריר הזרוע, ודיווח מאוחר למוח">
             <defs>
               <marker id="arrow-pastel-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="#4b89bd"/>
@@ -3814,39 +3852,79 @@
               <marker id="arrow-pastel-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="#c29248"/>
               </marker>
+              <linearGradient id="handSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffe7d6"/>
+                <stop offset="100%" stop-color="#f7cfb4"/>
+              </linearGradient>
+              <linearGradient id="flameOuterGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                <stop offset="0%" stop-color="#f2743b"/>
+                <stop offset="65%" stop-color="#f9a452"/>
+                <stop offset="100%" stop-color="#fde07a"/>
+              </linearGradient>
             </defs>
 
             <!-- 3 CLEAN BACKGROUND ZONES -->
-            <rect x="8" y="10" width="214" height="370" rx="16" fill="#fffaf5" stroke="#f0d5be" stroke-width="1.5"/>
-            <text x="115" y="38" text-anchor="middle" class="ns-svg-md" fill="#754928">עור ושריר</text>
+            <rect x="8" y="10" width="216" height="370" rx="16" fill="#fffaf5" stroke="#f0d5be" stroke-width="1.5"/>
+            <text x="116" y="38" text-anchor="middle" class="ns-svg-md" fill="#754928">עור ושריר</text>
 
-            <rect x="240" y="10" width="300" height="370" rx="16" fill="#f3fbf7" stroke="#bfe3d0" stroke-width="1.5"/>
-            <text x="390" y="38" text-anchor="middle" class="ns-svg-md" fill="#18543d">חוט השדרה (מעקף הרפלקס)</text>
+            <rect x="242" y="10" width="298" height="370" rx="16" fill="#f3fbf7" stroke="#bfe3d0" stroke-width="1.5"/>
+            <text x="391" y="38" text-anchor="middle" class="ns-svg-md" fill="#18543d">חוט השדרה (מעקף הרפלקס)</text>
 
             <rect x="558" y="10" width="214" height="370" rx="16" fill="#fff5f9" stroke="#f0c8d9" stroke-width="1.5"/>
             <text x="665" y="38" text-anchor="middle" class="ns-svg-md" fill="#7a1f47">קליפת המוח (בדיליי)</text>
 
-            <!-- ZONE 1: SOFT PASTEL POT, HAND & ARM MUSCLE -->
-            <g transform="translate(22, 108)">
-              <path d="M 24 10 Q 20 4 26 -2 M 38 8 Q 34 2 40 -4" stroke="#d9a7b8" stroke-width="2" stroke-linecap="round" fill="none"/>
-              <ellipse cx="32" cy="18" rx="20" ry="5" fill="#d9c6d2" stroke="#9e7f93" stroke-width="1.5"/>
-              <circle cx="32" cy="12" r="3.5" fill="#e598b5" stroke="#a64d71" stroke-width="1.2"/>
-              <path d="M 12 20 L 52 20 L 56 52 C 56 58 50 62 32 62 C 14 62 8 58 8 52 Z" fill="#e4d6e0" stroke="#9e7f93" stroke-width="1.6"/>
-              <path d="M 24 80 C 16 72 18 63 32 58 C 46 63 48 72 40 80 Z" fill="#f6a87b"/>
-              <path d="M 28 80 C 24 75 26 69 32 65 C 38 69 40 75 36 80 Z" fill="#fde68a"/>
-              <text x="32" y="100" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
+            <!-- ZONE 1: BRIGHT FLAME / HOT POT + RECOGNIZABLE OUTSTRETCHED HAND WITH FINGERNAIL & JOINTS -->
+            <g transform="translate(18, 108)">
+              <!-- Soft rising steam / heat wisps -->
+              <path d="M 22 6 Q 18 -2 24 -8 M 36 4 Q 32 -4 38 -10" stroke="#e49482" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+              <!-- Hot pot with lid & glow -->
+              <ellipse cx="32" cy="18" rx="21" ry="5" fill="#d9c6d2" stroke="#8f6e83" stroke-width="1.5"/>
+              <circle cx="32" cy="11.5" r="3.5" fill="#e598b5" stroke="#a64d71" stroke-width="1.2"/>
+              <path d="M 11 20 L 53 20 L 57 52 C 57 59 50 63 32 63 C 14 63 7 59 7 52 Z" fill="#e6d6e0" stroke="#8f6e83" stroke-width="1.6"/>
+              <!-- Warm flame underneath + glow radiating right toward finger -->
+              <path d="M 20 84 C 11 75 15 62 32 54 C 49 62 53 75 44 84 Z" fill="url(#flameOuterGrad)"/>
+              <path d="M 26 84 C 22 77 24 69 32 63 C 40 69 42 77 38 84 Z" fill="#fef08a"/>
+              <!-- Radiating heat sparks next to pot side -->
+              <path d="M 60 32 L 66 28 M 61 40 L 68 40 M 60 48 L 66 52" stroke="#e87a46" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="32" y="102" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
             </g>
 
-            <!-- Hand Touching Pot -->
+            <!-- Recognizable Outstretched Hand & Pointing Index Finger Touching Hot Pot -->
             <g id="reflex-hand-group" style="transform-box: fill-box; transform-origin: right center;">
-              <path d="M 208 134 L 122 134 C 110 134 104 140 104 147 C 104 154 110 159 122 159 L 154 159 C 150 165 154 172 164 172 L 208 172 Z" fill="#fde2cf" stroke="#d49876" stroke-width="1.8" stroke-linejoin="round"/>
-              <ellipse cx="113" cy="144" rx="5" ry="3.2" fill="#fff5ee" stroke="#e2b49a" stroke-width="1"/>
-              <circle cx="110" cy="147" r="5.5" fill="#e56b8c" stroke="#9e2a4b" stroke-width="1.5"/>
+              <!-- Wrist & Palm + Curled Fingers + Extended Index Finger -->
+              <path d="
+                M 218 134
+                L 196 134
+                C 188 134 181 131 174 132
+                C 166 133 158 137 148 138
+                L 94 139
+                C 85 139 81 143 81 148
+                C 81 153 86 157 95 157
+                L 140 156
+                C 138 159 138 164 143 166
+                C 141 169 143 174 149 175
+                C 148 179 152 183 160 183
+                L 186 182
+                C 194 181 200 177 206 175
+                L 218 175 Z
+              " fill="url(#handSkinGrad)" stroke="#c28563" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Curled Thumb tucked nicely along upper palm -->
+              <path d="M 164 134 C 156 125 144 123 138 128 C 134 131 136 136 144 137" fill="#fce0cc" stroke="#c28563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Distinct Curled Finger Separation Creases (middle, ring, pinky) -->
+              <path d="M 140 156 L 160 156 M 143 166 L 161 166 M 149 175 L 163 175" stroke="#c98e6d" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Delicate Index Finger Joint / Knuckle Creases -->
+              <path d="M 106 141 Q 108 148 106 154" stroke="#d19877" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <path d="M 124 140 Q 126 147 124 154" stroke="#d19877" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <!-- Delicate Soft Fingernail on Index Fingertip -->
+              <path d="M 84 143 C 88 141 94 141 96 144 C 96 148 93 150 84 148 C 82 147 82 144 84 143 Z" fill="#fff6f0" stroke="#d9a184" stroke-width="1.1"/>
+              <!-- Glowing Pain Receptor Point at Fingertip Contact -->
+              <circle cx="84" cy="151" r="4.5" fill="#e56b8c" stroke="#9e2a4b" stroke-width="1.4"/>
             </g>
-            <!-- Clean straight label above hand -->
-            <rect x="94" y="64" width="114" height="32" rx="9" fill="#fff1f5" stroke="#e39bb1" stroke-width="1.4"/>
-            <text x="151" y="85" text-anchor="middle" class="ns-svg-sm" fill="#8a2849">קולטן כאב</text>
-            <line x1="140" y1="96" x2="114" y2="140" stroke="#d96b8c" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+            <!-- Clean straight label above hand (ZERO overlap with hand or Afferent arrow) -->
+            <rect x="92" y="62" width="114" height="32" rx="9" fill="#fff1f5" stroke="#e39bb1" stroke-width="1.4"/>
+            <text x="149" y="83" text-anchor="middle" class="ns-svg-sm" fill="#8a2849">קולטן כאב</text>
+            <line x1="136" y1="94" x2="88" y2="145" stroke="#d96b8c" stroke-width="1.5" stroke-dasharray="3,2"/>
 
             <!-- Arm Muscle -->
             <g transform="translate(36, 286)">
@@ -3884,20 +3962,19 @@
               <circle id="brain-awareness-light" cx="84" cy="58" r="24" fill="#fde68a" stroke="#e5b84b" stroke-width="2" opacity="0.18"/>
             </g>
 
-            <!-- Brain Delay Callout -->
+            <!-- Brain Delay Callout (Qualitative — NO invented ms numbers!) -->
             <rect x="576" y="294" width="178" height="58" rx="10" fill="#ffffff" stroke="#e39bb8" stroke-width="1.5"/>
-            <text x="665" y="317" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">מודעות בדיליי (~250ms):</text>
+            <text x="665" y="317" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">דיווח מאוחר למוח:</text>
             <text x="665" y="340" text-anchor="middle" class="ns-svg-md" fill="#b53d6e">״איי! זה רותח!״</text>
 
             <!-- PATHWAY 1: AFFERENT (PASTEL SKY BLUE) -->
-            <path id="path-afferent" d="M 208 148 C 262 146 314 156 362 182" fill="none" stroke="#4b89bd" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-pastel-blue)"/>
+            <path id="path-afferent" d="M 218 152 C 268 150 316 158 362 182" fill="none" stroke="#4b89bd" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-pastel-blue)"/>
             <rect x="246" y="64" width="174" height="36" rx="9" fill="#eef6ff" stroke="#7fb3e0" stroke-width="1.5"/>
             <text x="333" y="87" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">1. נכנס (Afferent)</text>
 
-            <!-- PATHWAY 2: EFFERENT (PASTEL MINT) + CLEAN EXIT SIGN (NO OVERLAPPING ICON!) -->
+            <!-- PATHWAY 2: EFFERENT (PASTEL MINT) + CLEAN EXIT SIGN -->
             <path id="path-efferent" d="M 364 242 C 310 272 252 302 180 310" fill="none" stroke="#3a926d" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrow-pastel-mint)"/>
 
-            <!-- Crystal-Clear Pastel Mint EXIT Sign (Runner icon removed per user request so EXIT is 100% readable) -->
             <g transform="translate(154, 212)" direction="ltr">
               <rect x="0" y="0" width="150" height="44" rx="10" fill="#d1fae5" stroke="#4fa883" stroke-width="2.2"/>
               <text x="75" y="20" text-anchor="middle" class="ns-svg-md" fill="#0f4733" style="letter-spacing: 1.5px;">EXIT</text>
@@ -3910,15 +3987,15 @@
             <text x="525" y="87" text-anchor="middle" class="ns-svg-sm" fill="#6b4a1b">3. עולה למוח (איטי)</text>
 
             <!-- LIVE PULSES (DESKTOP) -->
-            <circle id="pulse-afferent" cx="208" cy="148" r="7" fill="#4b89bd" stroke="#ffffff" stroke-width="2" opacity="0"/>
+            <circle id="pulse-afferent" cx="218" cy="152" r="7" fill="#4b89bd" stroke="#ffffff" stroke-width="2" opacity="0"/>
             <circle id="pulse-efferent" cx="364" cy="242" r="7" fill="#3a926d" stroke="#ffffff" stroke-width="2" opacity="0"/>
             <circle id="pulse-brain" cx="390" cy="176" r="7" fill="#c99646" stroke="#ffffff" stroke-width="2" opacity="0"/>
           </svg>
 
           <!-- =============================================================== -->
-          <!-- B. DEDICATED VERTICAL MOBILE 390px REFLEX SVG (LARGE & CRISP!)  -->
+          <!-- B. DEDICATED VERTICAL MOBILE 390px REFLEX SVG (CLEAR HAND!)     -->
           <!-- =============================================================== -->
-          <svg id="reflex-svg-mobile" viewBox="0 0 360 650" class="block sm:hidden w-full h-auto select-none mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים קשת רפלקס אנכי למובייל">
+          <svg id="reflex-svg-mobile" viewBox="0 0 360 660" class="block sm:hidden w-full h-auto select-none mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים קשת רפלקס אנכי למובייל">
             <defs>
               <marker id="m-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="#4b89bd"/>
@@ -3929,39 +4006,78 @@
               <marker id="m-arrow-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="#c29248"/>
               </marker>
+              <linearGradient id="handSkinGradM" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffe7d6"/>
+                <stop offset="100%" stop-color="#f7cfb4"/>
+              </linearGradient>
+              <linearGradient id="flameOuterGradM" x1="50%" y1="100%" x2="50%" y2="0%">
+                <stop offset="0%" stop-color="#f2743b"/>
+                <stop offset="65%" stop-color="#f9a452"/>
+                <stop offset="100%" stop-color="#fde07a"/>
+              </linearGradient>
             </defs>
 
-            <!-- 1. TOP CARD: HOT POT + HAND + PAIN RECEPTOR -->
-            <rect x="8" y="8" width="344" height="142" rx="16" fill="#fffaf5" stroke="#f0d5be" stroke-width="1.6"/>
+            <!-- 1. TOP CARD: HOT POT + CLEAR OUTSTRETCHED HAND + PAIN RECEPTOR -->
+            <rect x="8" y="8" width="344" height="156" rx="16" fill="#fffaf5" stroke="#f0d5be" stroke-width="1.6"/>
             <text x="180" y="34" text-anchor="middle" class="ns-svg-md" fill="#754928">1. גירוי חום בעור (קולטן כאב)</text>
 
-            <!-- Cute Pastel Pot on left -->
-            <g transform="translate(36, 48)">
-              <ellipse cx="30" cy="16" rx="18" ry="4.5" fill="#d9c6d2" stroke="#9e7f93" stroke-width="1.5"/>
-              <path d="M 12 18 L 48 18 L 52 46 C 52 52 46 56 30 56 C 14 56 8 52 8 46 Z" fill="#e4d6e0" stroke="#9e7f93" stroke-width="1.6"/>
-              <path d="M 22 72 C 16 65 18 57 30 52 C 42 57 44 65 38 72 Z" fill="#f6a87b"/>
-              <path d="M 26 72 C 23 68 25 63 30 59 C 35 63 37 68 34 72 Z" fill="#fde68a"/>
-              <text x="30" y="90" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
+            <!-- Hot Pot & Bright Flame on left -->
+            <g transform="translate(26, 52)">
+              <path d="M 22 4 Q 18 -2 24 -7 M 34 2 Q 30 -4 36 -9" stroke="#e49482" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <ellipse cx="30" cy="16" rx="19" ry="4.5" fill="#d9c6d2" stroke="#8f6e83" stroke-width="1.5"/>
+              <circle cx="30" cy="10" r="3" fill="#e598b5" stroke="#a64d71" stroke-width="1.2"/>
+              <path d="M 11 18 L 49 18 L 53 46 C 53 52 47 56 30 56 C 13 56 7 52 7 46 Z" fill="#e6d6e0" stroke="#8f6e83" stroke-width="1.6"/>
+              <path d="M 19 74 C 12 66 15 55 30 48 C 45 55 48 66 41 74 Z" fill="url(#flameOuterGradM)"/>
+              <path d="M 24 74 C 21 69 23 62 30 57 C 37 62 39 69 36 74 Z" fill="#fef08a"/>
+              <path d="M 55 29 L 61 25 M 56 36 L 62 36 M 55 43 L 61 47" stroke="#e87a46" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="30" y="92" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
             </g>
 
-            <!-- Pastel Hand on right touching pot -->
+            <!-- Clear Outstretched Hand & Pointing Finger on right touching pot (ZERO overlap with label below) -->
             <g id="reflex-hand-group-m" style="transform-box: fill-box; transform-origin: right center;">
-              <path d="M 284 74 L 136 74 C 122 74 114 80 114 88 C 114 96 122 102 136 102 L 184 102 C 180 110 186 118 198 118 L 284 118 Z" fill="#fde2cf" stroke="#d49876" stroke-width="1.8" stroke-linejoin="round"/>
-              <circle cx="122" cy="88" r="6" fill="#e56b8c" stroke="#9e2a4b" stroke-width="1.6"/>
+              <path d="
+                M 326 68
+                L 288 68
+                C 278 68 270 64 260 66
+                C 250 68 240 72 226 73
+                L 124 74
+                C 113 74 108 79 108 85
+                C 108 91 114 96 125 96
+                L 206 95
+                C 203 99 204 105 211 107
+                C 209 111 212 117 220 118
+                C 220 123 226 127 236 127
+                L 278 125
+                C 288 124 298 119 306 116
+                L 326 116 Z
+              " fill="url(#handSkinGradM)" stroke="#c28563" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Curled Thumb -->
+              <path d="M 244 68 C 234 57 220 55 212 61 C 207 65 210 71 220 72" fill="#fce0cc" stroke="#c28563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Curled Finger Creases -->
+              <path d="M 206 95 L 234 95 M 211 107 L 236 107 M 220 118 L 238 118" stroke="#c98e6d" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Index Finger Joint Creases -->
+              <path d="M 146 77 Q 148 85 146 92" stroke="#d19877" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <path d="M 176 76 Q 178 84 176 92" stroke="#d19877" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+              <!-- Delicate Fingernail -->
+              <path d="M 112 79 C 117 76 125 76 128 80 C 128 85 124 88 112 85 C 110 84 110 80 112 79 Z" fill="#fff6f0" stroke="#d9a184" stroke-width="1.1"/>
+              <!-- Glowing Pain Receptor Point -->
+              <circle cx="113" cy="89" r="5" fill="#e56b8c" stroke="#9e2a4b" stroke-width="1.5"/>
             </g>
-            <rect x="190" y="122" width="128" height="22" rx="6" fill="#fff1f5" stroke="#e39bb1" stroke-width="1.2"/>
-            <text x="254" y="138" text-anchor="middle" class="ns-svg-xs" fill="#8a2849">קולטן כאב וחום</text>
+            <!-- Clean Pain Receptor Label Below Finger Tip (Zero Overlap!) -->
+            <line x1="116" y1="95" x2="148" y2="134" stroke="#d96b8c" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <rect x="136" y="132" width="124" height="24" rx="7" fill="#fff1f5" stroke="#e39bb1" stroke-width="1.2"/>
+            <text x="198" y="149" text-anchor="middle" class="ns-svg-xs" fill="#8a2849">קולטן כאב וחום</text>
 
             <!-- ARROW 1 DOWN: AFFERENT -->
-            <line x1="180" y1="150" x2="180" y2="206" stroke="#4b89bd" stroke-width="3.6" marker-end="url(#m-arrow-blue)"/>
-            <rect x="86" y="162" width="188" height="32" rx="9" fill="#eef6ff" stroke="#7fb3e0" stroke-width="1.5"/>
-            <text x="180" y="183" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">1. נתיב נכנס (Afferent)</text>
+            <line x1="180" y1="164" x2="180" y2="218" stroke="#4b89bd" stroke-width="3.6" marker-end="url(#m-arrow-blue)"/>
+            <rect x="86" y="175" width="188" height="32" rx="9" fill="#eef6ff" stroke="#7fb3e0" stroke-width="1.5"/>
+            <text x="180" y="196" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">1. נתיב נכנס (Afferent)</text>
 
             <!-- 2. MIDDLE CARD: SPINAL CORD & INTERNEURON -->
-            <rect x="8" y="214" width="344" height="178" rx="16" fill="#f3fbf7" stroke="#bfe3d0" stroke-width="1.6"/>
-            <text x="180" y="240" text-anchor="middle" class="ns-svg-md" fill="#18543d">2. חוט השדרה — מעקף הרפלקס</text>
+            <rect x="8" y="226" width="344" height="176" rx="16" fill="#f3fbf7" stroke="#bfe3d0" stroke-width="1.6"/>
+            <text x="180" y="252" text-anchor="middle" class="ns-svg-md" fill="#18543d">2. חוט השדרה — מעקף הרפלקס</text>
 
-            <g transform="translate(88, 250)">
+            <g transform="translate(88, 262)">
               <ellipse cx="92" cy="56" rx="82" ry="50" fill="#faf8fc" stroke="#b8acc2" stroke-width="2"/>
               <path d="M 68 28 C 78 40 82 48 72 60 C 62 72 78 84 88 73 C 90 69 94 69 96 73 C 106 84 122 72 112 60 C 102 48 106 40 116 28 C 106 18 92 32 88 42 C 85 32 78 18 68 28 Z" fill="#e5dceb" stroke="#998aa6" stroke-width="1.6"/>
               <circle cx="76" cy="36" r="5.5" fill="#6aa5d9" stroke="#2c5f8a" stroke-width="1.5"/>
@@ -3970,35 +4086,35 @@
               <line x1="84" y1="56" x2="76" y2="76" stroke="#3a926d" stroke-width="2.6"/>
               <circle cx="76" cy="76" r="5.5" fill="#e57393" stroke="#9e2a4b" stroke-width="1.5"/>
             </g>
-            <rect x="104" y="356" width="152" height="28" rx="8" fill="#eefbf4" stroke="#7ec7a6" stroke-width="1.4"/>
-            <text x="180" y="375" text-anchor="middle" class="ns-svg-sm" fill="#14533c">אינטר-נוירון מקשר</text>
+            <rect x="104" y="366" width="152" height="28" rx="8" fill="#eefbf4" stroke="#7ec7a6" stroke-width="1.4"/>
+            <text x="180" y="385" text-anchor="middle" class="ns-svg-sm" fill="#14533c">אינטר-נוירון מקשר</text>
 
             <!-- SPLIT ARROWS DOWN TO TWO BOTTOM CARDS -->
             <!-- Left Branch: EFFERENT (EXIT) -->
-            <line x1="94" y1="392" x2="94" y2="464" stroke="#3a926d" stroke-width="3.6" marker-end="url(#m-arrow-mint)"/>
-            <g transform="translate(16, 404)" direction="ltr">
+            <line x1="94" y1="402" x2="94" y2="474" stroke="#3a926d" stroke-width="3.6" marker-end="url(#m-arrow-mint)"/>
+            <g transform="translate(16, 414)" direction="ltr">
               <rect x="0" y="0" width="154" height="44" rx="10" fill="#d1fae5" stroke="#4fa883" stroke-width="2"/>
               <text x="77" y="19" text-anchor="middle" class="ns-svg-md" fill="#0f4733" style="letter-spacing: 1.5px;">EXIT</text>
               <text x="77" y="36" text-anchor="middle" class="ns-svg-xs" fill="#18543d">יוצא (Efferent)</text>
             </g>
 
             <!-- Right Branch: ASCENDING TO BRAIN (DELAYED) -->
-            <line x1="266" y1="392" x2="266" y2="464" stroke="#c29248" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#m-arrow-gold)"/>
-            <rect x="188" y="408" width="156" height="36" rx="9" fill="#fdf8ee" stroke="#d9b272" stroke-width="1.5"/>
-            <text x="266" y="431" text-anchor="middle" class="ns-svg-sm" fill="#6b4a1b">עולה למוח (בדיליי)</text>
+            <line x1="266" y1="402" x2="266" y2="474" stroke="#c29248" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#m-arrow-gold)"/>
+            <rect x="188" y="418" width="156" height="36" rx="9" fill="#fdf8ee" stroke="#d9b272" stroke-width="1.5"/>
+            <text x="266" y="441" text-anchor="middle" class="ns-svg-sm" fill="#6b4a1b">עולה למוח (בדיליי)</text>
 
-            <!-- 3A. BOTTOM-LEFT CARD: ARM MUSCLE (~30ms) -->
-            <rect x="8" y="472" width="166" height="168" rx="16" fill="#fff5f8" stroke="#f0c8d9" stroke-width="1.5"/>
-            <text x="91" y="498" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">תגובה מיידית (~30ms)</text>
-            <ellipse id="reflex-muscle-m" cx="91" cy="552" rx="54" ry="22" fill="#f3a6b8" stroke="#c95b7a" stroke-width="2" style="transform-box: fill-box; transform-origin: center; transition: all 0.25s ease;"/>
-            <path d="M 55 550 Q 91 542 127 550 M 61 556 Q 91 549 121 556" stroke="#fff5f8" stroke-width="1.6" fill="none"/>
-            <text x="91" y="604" text-anchor="middle" class="ns-svg-md" fill="#7a1f47">שריר הזרוע</text>
-            <text x="91" y="624" text-anchor="middle" class="ns-svg-xs ns-svg-sub" fill="#6b3d50">היד נמשכת לאחור</text>
+            <!-- 3A. BOTTOM-LEFT CARD: ARM MUSCLE (Qualitative — NO ms!) -->
+            <rect x="8" y="482" width="166" height="168" rx="16" fill="#fff5f8" stroke="#f0c8d9" stroke-width="1.5"/>
+            <text x="91" y="508" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">תגובה מהירה</text>
+            <ellipse id="reflex-muscle-m" cx="91" cy="562" rx="54" ry="22" fill="#f3a6b8" stroke="#c95b7a" stroke-width="2" style="transform-box: fill-box; transform-origin: center; transition: all 0.25s ease;"/>
+            <path d="M 55 560 Q 91 552 127 560 M 61 566 Q 91 559 121 566" stroke="#fff5f8" stroke-width="1.6" fill="none"/>
+            <text x="91" y="614" text-anchor="middle" class="ns-svg-md" fill="#7a1f47">שריר הזרוע</text>
+            <text x="91" y="634" text-anchor="middle" class="ns-svg-xs ns-svg-sub" fill="#6b3d50">היד נמשכת לאחור</text>
 
-            <!-- 3B. BOTTOM-RIGHT CARD: CUTE BRAIN (~250ms) -->
-            <rect x="186" y="472" width="166" height="168" rx="16" fill="#fff5f9" stroke="#f0c8d9" stroke-width="1.5"/>
-            <text x="269" y="498" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">מודעות (~250ms)</text>
-            <g transform="translate(206, 506) scale(0.76)">
+            <!-- 3B. BOTTOM-RIGHT CARD: CUTE BRAIN (Qualitative — NO ms!) -->
+            <rect x="186" y="482" width="166" height="168" rx="16" fill="#fff5f9" stroke="#f0c8d9" stroke-width="1.5"/>
+            <text x="269" y="508" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">דיווח מאוחר למוח</text>
+            <g transform="translate(206, 516) scale(0.76)">
               <path d="M 78 106 C 78 120 82 130 86 138 L 98 138 C 96 128 96 118 98 108 Z" fill="#f7bfd6" stroke="#c8628b" stroke-width="1.8"/>
               <path d="M 96 98 C 118 96 134 106 130 120 C 126 132 104 134 94 122 Z" fill="#f5b0cd" stroke="#c8628b" stroke-width="1.8"/>
               <path d="M 32 92 C 16 84 14 60 26 42 C 38 22 64 12 92 14 C 120 16 144 30 150 52 C 156 72 146 92 128 99 C 112 105 94 104 80 108 C 62 112 46 106 32 92 Z" fill="#fbd2e4" stroke="#c85685" stroke-width="2.4"/>
@@ -4006,32 +4122,32 @@
               <path d="M 34 74 C 48 66 64 70 76 78 C 88 68 108 66 122 76" stroke="#d96b94" stroke-width="2" fill="none" stroke-linecap="round"/>
               <circle id="brain-awareness-light-m" cx="84" cy="58" r="24" fill="#fde68a" stroke="#e5b84b" stroke-width="2" opacity="0.18"/>
             </g>
-            <text x="269" y="626" text-anchor="middle" class="ns-svg-md" fill="#b53d6e">״איי! זה רותח!״</text>
+            <text x="269" y="636" text-anchor="middle" class="ns-svg-md" fill="#b53d6e">״איי! זה רותח!״</text>
 
             <!-- LIVE PULSES (MOBILE) -->
-            <circle id="pulse-afferent-m" cx="180" cy="154" r="7" fill="#4b89bd" stroke="#ffffff" stroke-width="2" opacity="0"/>
-            <circle id="pulse-efferent-m" cx="94" cy="396" r="7" fill="#3a926d" stroke="#ffffff" stroke-width="2" opacity="0"/>
-            <circle id="pulse-brain-m" cx="266" cy="396" r="7" fill="#c99646" stroke="#ffffff" stroke-width="2" opacity="0"/>
+            <circle id="pulse-afferent-m" cx="180" cy="166" r="7" fill="#4b89bd" stroke="#ffffff" stroke-width="2" opacity="0"/>
+            <circle id="pulse-efferent-m" cx="94" cy="404" r="7" fill="#3a926d" stroke="#ffffff" stroke-width="2" opacity="0"/>
+            <circle id="pulse-brain-m" cx="266" cy="404" r="7" fill="#c99646" stroke="#ffffff" stroke-width="2" opacity="0"/>
           </svg>
         </div>
 
         <!-- ================================================================= -->
-        <!-- ROW-BY-ROW STEP EXPLANATION (MUTED LEGIBLE GRAY -> ROSY-BROWN LIT) -->
+        <!-- ROW-BY-ROW STEP EXPLANATION (QUALITATIVE — ZERO ms TIMESTAMPS!)   -->
         <!-- ================================================================= -->
         <div class="w-full bg-white rounded-2xl border border-[#f2c6d8] p-3.5 sm:p-5 shadow-2xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5d8e5] pb-2.5 mb-3">
             <h4 class="text-[#5c2438] text-sm sm:text-base">
-              שלבי תהליך קשת הרפלקס (לחצו על כל שלב לצפייה או הפעילו את ההדמיה):
+              שלבי התהליך:
             </h4>
             <span id="reflex-badge-timer" class="px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs">
-              0 ms
+              מוכן להפעלה
             </span>
           </div>
 
           <div class="space-y-2.5" id="reflex-steps-container">
             <button type="button" id="reflex-step-row-1" data-step="1" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
               <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 1 • 0ms
+                שלב 1
               </span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
@@ -4045,7 +4161,7 @@
 
             <button type="button" id="reflex-step-row-2" data-step="2" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
               <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 2 • 10ms
+                שלב 2
               </span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
@@ -4059,7 +4175,7 @@
 
             <button type="button" id="reflex-step-row-3" data-step="3" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
               <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 3 • 25ms
+                שלב 3
               </span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
@@ -4073,28 +4189,28 @@
 
             <button type="button" id="reflex-step-row-4" data-step="4" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
               <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 4 • ~35ms
+                שלב 4
               </span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
                   נתיב Efferent (E / EXIT) – פקודה יוצאת לשריר ומשיכת היד
                 </div>
                 <p class="text-sm text-[#5c5156] leading-relaxed step-desc">
-                  פקודה מוטורית יוצאת החוצה (EXIT) אל שריר הזרוע. השריר מתכווץ והיד נמשכת לאחור בהגנה מיידית.
+                  פקודה מוטורית יוצאת החוצה (EXIT) אל שריר הזרוע. השריר מתכווץ והיד נמשכת לאחור בהגנה מהירה.
                 </p>
               </div>
             </button>
 
             <button type="button" id="reflex-step-row-5" data-step="5" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
               <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 5 • ~250ms
+                שלב 5
               </span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
-                  מסלול עולה לקליפת המוח (דיליי מודעות)
+                  דיווח מאוחר לקליפת המוח (מודעות)
                 </div>
                 <p class="text-sm text-[#5c5156] leading-relaxed step-desc">
-                  במקביל למעקף המהיר, עותק איטי של האות עולה אל קליפת המוח. רק עכשיו מבינים במודעות: <strong>״איי! זה היה רותח!״</strong> — כשהיד כבר בטוחה.
+                  במקביל למעקף המהיר בחוט השדרה, המוח מקבל דיווח מאוחר יותר. רק אז מבינים במודעות: <strong>״איי! זה היה רותח!״</strong> — כשהיד כבר בטוחה.
                 </p>
               </div>
             </button>
@@ -4117,7 +4233,7 @@
           הנוירון — מבנה תא העצב וכיוון זרימת המידע
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
-          אבן הבניין הבסיסית של מערכת העצבים. כל חלקי הנוירון מודגשים בגווני ורוד עדינים, עם חץ זרימת המידע החד-כיווני.
+          אבן הבניין הבסיסית של מערכת העצבים, כולל חלקי הנוירון וכיוון זרימת המידע החד-כיווני.
         </p>
       </div>
 
@@ -4580,7 +4696,7 @@
                   <h4 id="org-info-title" class="text-[#4c2e7a] text-base sm:text-lg leading-snug">
                     1. ממברנה (קרום התא)
                   </h4>
-                  <span id="org-info-latin" class="text-xs text-[#6e4b9e] ns-bold">Cell Membrane • סגול לילך</span>
+                  <span id="org-info-latin" class="text-xs text-[#6e4b9e] ns-bold">Cell Membrane</span>
                 </div>
               </div>
               <p id="org-info-desc" class="text-sm text-[#5c3344] leading-relaxed">
@@ -4631,7 +4747,7 @@
           <div class="synapse-green-mark px-3.5 py-1.5 rounded-xl flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#4fa883] shrink-0"></span>
             <span class="ns-bold text-sm text-[#14533c]">
-              אזור הסינפסה ממורקר בירוק מנטה: <strong>״סינפסה״</strong>
+              <strong>סינפסה:</strong> המרווח הזעיר שבו עובר האות הכימי בין הנוירונים
             </span>
           </div>
         </div>
@@ -4744,7 +4860,7 @@
     </section>
 
         <!-- ========================================================================= -->
-    <!-- SECTION ה: PROTEIN SYNTHESIS (עיגולים מקוננים: סומה -> גרעין -> גרעינון + DNA) -->
+    <!-- SECTION ה: PROTEIN SYNTHESIS (סומה עיגולית, נקבובית עדינה, mRNA גלי, DNA מפורט) -->
     <!-- ========================================================================= -->
     <section id="section-protein-synthesis" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
       <div class="mb-4 text-center">
@@ -4756,7 +4872,7 @@
           סינתזת חלבונים — מסע מולקולרי בתוך הסומה
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
-          הגרעינון בתוך הגרעין מייצר את חלקי הריבוזום, הם יוצאים דרך נקבובית הגרעין לציטופלזמה ומתחברים לריבוזום שלם, וה-DNA משועתק ל-mRNA שמתורגם לחלבון. לחצו על כל שלב למטה כדי לדלג אליו.
+          הגרעינון בתוך הגרעין מייצר את חלקי הריבוזום, הם יוצאים דרך נקבובית הגרעין לציטופלזמה ומתחברים לריבוזום שלם, וה-DNA משועתק ל-mRNA שמתורגם לחלבון.
         </p>
       </div>
 
@@ -4767,18 +4883,18 @@
         </button>
       </div>
 
-      <!-- Nested Concentric Circles Diagram (Soma -> Nucleus -> Nucleolus + Detailed DNA + Cytoplasm Ribosome/mRNA/Protein) -->
+      <!-- Circular Nested Soma Diagram (Canva Page 4 inspiration + mandatory organelle palette) -->
       <div class="w-full bg-white rounded-2xl border-2 border-[#f2c6d8] p-2 sm:p-4 mb-4 relative flex items-center justify-center shadow-2xs">
-        <svg id="ps-svg" viewBox="0 0 860 460" class="w-full h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים עיגולים מקוננים של סינתזת חלבונים: סומה עם ממברנה לילך וציטופלזמה צהובה־ירקרקה, בתוכה גרעין כחול בהיר עם נקבובית, בתוך הגרעין גרעינון סגול שזיף וסליל DNA כפול, ובציטופלזמה ריבוזום, mRNA ושרשרת חלבון">
+        <svg id="ps-svg" viewBox="0 0 860 490" class="w-full h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים עיגולים מקוננים של סינתזת חלבונים: סומה עיגולית, גרעין עם נקבובית עדינה, גרעינון וסליל DNA כפול, ובציטופלזמה ריבוזום, גדיל mRNA גלי ושרשרת חלבון">
           <defs>
-            <!-- Soma Cytoplasm: Soft Pastel Banana-Greenish Yellow (matching ג2) -->
+            <!-- Soma Cytoplasm: Soft Pastel Banana-Greenish Yellow -->
             <radialGradient id="psCytoBananaGrad" cx="46%" cy="50%" r="56%">
               <stop offset="0%" stop-color="#fcfbe4"/>
               <stop offset="68%" stop-color="#f5f5cf"/>
               <stop offset="100%" stop-color="#e5eebd"/>
             </radialGradient>
 
-            <!-- Nucleus: Soft Pastel Light Blue (matching ג2) -->
+            <!-- Nucleus: Soft Pastel Light Blue -->
             <radialGradient id="psNucBlueGrad" cx="44%" cy="42%" r="58%">
               <stop offset="0%" stop-color="#f2f9ff"/>
               <stop offset="55%" stop-color="#cde8fc"/>
@@ -4794,205 +4910,213 @@
           </defs>
 
           <!-- ============================================================= -->
-          <!-- 1. OUTER CIRCLE/OVAL: SOMA (ממברנה סגול לילך + ציטופלזמה צהוב-בננה ירקרק) -->
+          <!-- 1. OUTER CIRCULAR SOMA (עיגולית כמו בקנבה עמוד 4)            -->
           <!-- ============================================================= -->
           <g id="ps-soma-outer">
-            <ellipse cx="430" cy="235" rx="276" ry="184" fill="url(#psCytoBananaGrad)" stroke="#a78bfa" stroke-width="6"/>
-            <ellipse cx="430" cy="235" rx="268" ry="176" fill="none" stroke="#c4b5fd" stroke-width="2.2" stroke-dasharray="5,3"/>
+            <circle cx="430" cy="242" r="204" fill="url(#psCytoBananaGrad)" stroke="#a78bfa" stroke-width="5.5"/>
+            <circle cx="430" cy="242" r="196" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5,3"/>
             <!-- Subtle cytoplasm droplets -->
-            <circle cx="216" cy="148" r="4.5" fill="#d5e29e" opacity="0.75"/>
-            <circle cx="204" cy="318" r="4.5" fill="#d5e29e" opacity="0.75"/>
-            <circle cx="320" cy="354" r="4" fill="#cbd98f" opacity="0.75"/>
-            <circle cx="326" cy="116" r="4" fill="#dce7ab" opacity="0.75"/>
+            <circle cx="286" cy="142" r="4" fill="#d5e29e" opacity="0.72"/>
+            <circle cx="272" cy="340" r="4.5" fill="#d5e29e" opacity="0.72"/>
+            <circle cx="358" cy="382" r="3.8" fill="#cbd98f" opacity="0.72"/>
+            <circle cx="378" cy="102" r="3.8" fill="#dce7ab" opacity="0.72"/>
           </g>
 
           <!-- ============================================================= -->
-          <!-- 2. NESTED CIRCLE: NUCLEUS (כחול בהיר פסטלי עם נקבובית גרעין)  -->
+          <!-- 2. NESTED CIRCLE: NUCLEUS WITH SMALL DELICATE NUCLEAR PORE    -->
           <!-- ============================================================= -->
           <g id="ps-nucleus-zone">
             <!-- Pastel Sky-Blue Nucleus Fill -->
-            <circle cx="520" cy="235" r="144" fill="url(#psNucBlueGrad)"/>
+            <circle cx="504" cy="246" r="114" fill="url(#psNucBlueGrad)"/>
 
-            <!-- Double Nuclear Membrane Arc with WIDE OPEN Nuclear Pore on the left side (x=376, y=207..263) -->
-            <path d="M 379 207 A 144 144 0 1 1 379 263" fill="none" stroke="#5393c7" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M 384 209 A 139 139 0 1 1 384 261" fill="none" stroke="#dbeeff" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Delicate Nuclear Membrane with a SMALL subtle opening on the left (y=236..256, 20px gap) -->
+            <!-- Distance from (504,246) to (390.5,236): dx=-113.5, dy=-10 -> r=113.94 ≈ 114 -->
+            <path d="M 390.5 236 A 114 114 0 1 1 390.5 256" fill="none" stroke="#5393c7" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M 395 237 A 109.5 109.5 0 1 1 395 255" fill="none" stroke="#dbeeff" stroke-width="1.6" stroke-linecap="round"/>
 
-            <!-- Nuclear Pore Channel Collars -->
-            <rect x="369" y="198" width="16" height="12" rx="5" fill="#ffffff" stroke="#5393c7" stroke-width="2.2"/>
-            <rect x="369" y="260" width="16" height="12" rx="5" fill="#ffffff" stroke="#5393c7" stroke-width="2.2"/>
-            <!-- Soft open channel through pore -->
-            <rect x="371" y="210" width="12" height="50" rx="4" fill="#ffffff" opacity="0.78"/>
+            <!-- Subtle Tiny Nuclear Pore Rim Beads (small & organic, NOT a giant eye cornea!) -->
+            <circle cx="390.5" cy="235.5" r="3.4" fill="#ffffff" stroke="#5393c7" stroke-width="1.8"/>
+            <circle cx="390.5" cy="256.5" r="3.4" fill="#ffffff" stroke="#5393c7" stroke-width="1.8"/>
           </g>
 
           <!-- ============================================================= -->
-          <!-- 3. INNERMOST CIRCLE: NUCLEOLUS (סגול שזיף עמוק ורך — אחיד עם ג2) -->
+          <!-- 3. INNERMOST CIRCLE: NUCLEOLUS (סגול שזיף עמוק ורך — אחיד)    -->
           <!-- ============================================================= -->
           <g id="ps-nucleolus-group">
-            <circle cx="578" cy="166" r="38" fill="url(#psNucleolusPlumGrad)" stroke="#4f1f49" stroke-width="2.6"/>
-            <circle cx="567" cy="153" r="9.5" fill="#c78ac0" opacity="0.52"/>
-            <circle cx="589" cy="177" r="5" fill="#b471ac" opacity="0.4"/>
+            <circle cx="554" cy="190" r="31" fill="url(#psNucleolusPlumGrad)" stroke="#4f1f49" stroke-width="2.4"/>
+            <circle cx="545" cy="179" r="7.5" fill="#c78ac0" opacity="0.52"/>
+            <circle cx="563" cy="199" r="4" fill="#b471ac" opacity="0.4"/>
           </g>
 
           <!-- ============================================================= -->
           <!-- 4. DETAILED 3D TWISTING DOUBLE-HELIX DNA INSIDE NUCLEUS       -->
           <!-- ============================================================= -->
-          <g id="ps-dna-group" transform="translate(432, 270)">
-            <!-- Base-pair Rungs (two-tone complementary nucleotide halves meeting at center hydrogen bond) -->
-            <!-- Turn 1 (x = 16, 31, 46) -->
-            <line x1="16"  y1="14" x2="16"  y2="29" stroke="#6ea5d8" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="16"  y1="31" x2="16"  y2="46" stroke="#e48bb0" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="31"  y1="8"  x2="31"  y2="29" stroke="#e0aa58" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="31"  y1="31" x2="31"  y2="52" stroke="#62b58f" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="46"  y1="14" x2="46"  y2="29" stroke="#e48bb0" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="46"  y1="31" x2="46"  y2="46" stroke="#6ea5d8" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- Turn 2 (x = 78, 93, 108) -->
-            <line x1="78"  y1="14" x2="78"  y2="29" stroke="#62b58f" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="78"  y1="31" x2="78"  y2="46" stroke="#e0aa58" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="93"  y1="8"  x2="93"  y2="29" stroke="#6ea5d8" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="93"  y1="31" x2="93"  y2="52" stroke="#e48bb0" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="108" y1="14" x2="108" y2="29" stroke="#e0aa58" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="108" y1="31" x2="108" y2="46" stroke="#62b58f" stroke-width="3.2" stroke-linecap="round"/>
-            <!-- Turn 3 (x = 140, 155, 170) -->
-            <line x1="140" y1="14" x2="140" y2="29" stroke="#e48bb0" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="140" y1="31" x2="140" y2="46" stroke="#6ea5d8" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="155" y1="8"  x2="155" y2="29" stroke="#62b58f" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="155" y1="31" x2="155" y2="52" stroke="#e0aa58" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="170" y1="14" x2="170" y2="29" stroke="#6ea5d8" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="170" y1="31" x2="170" y2="46" stroke="#e48bb0" stroke-width="3.2" stroke-linecap="round"/>
+          <g id="ps-dna-group" transform="translate(424, 272) scale(0.83)">
+            <!-- Base-pair Rungs (two-tone complementary nucleotide halves) -->
+            <line x1="16"  y1="14" x2="16"  y2="29" stroke="#6ea5d8" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="16"  y1="31" x2="16"  y2="46" stroke="#e48bb0" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="31"  y1="8"  x2="31"  y2="29" stroke="#e0aa58" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="31"  y1="31" x2="31"  y2="52" stroke="#62b58f" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="46"  y1="14" x2="46"  y2="29" stroke="#e48bb0" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="46"  y1="31" x2="46"  y2="46" stroke="#6ea5d8" stroke-width="3.4" stroke-linecap="round"/>
 
-            <!-- Back-to-Front Twisting Strand A (Soft Pink-Coral Backbone) -->
-            <path d="M 0 30 C 16 3 46 3 62 30 C 78 57 108 57 124 30 C 140 3 170 3 186 30" fill="none" stroke="#e879a8" stroke-width="5.2" stroke-linecap="round"/>
+            <line x1="78"  y1="14" x2="78"  y2="29" stroke="#62b58f" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="78"  y1="31" x2="78"  y2="46" stroke="#e0aa58" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="93"  y1="8"  x2="93"  y2="29" stroke="#6ea5d8" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="93"  y1="31" x2="93"  y2="52" stroke="#e48bb0" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="108" y1="14" x2="108" y2="29" stroke="#e0aa58" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="108" y1="31" x2="108" y2="46" stroke="#62b58f" stroke-width="3.4" stroke-linecap="round"/>
 
-            <!-- Subtle white depth halo where Strand B crosses OVER Strand A -->
+            <line x1="140" y1="14" x2="140" y2="29" stroke="#e48bb0" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="140" y1="31" x2="140" y2="46" stroke="#6ea5d8" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="155" y1="8"  x2="155" y2="29" stroke="#62b58f" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="155" y1="31" x2="155" y2="52" stroke="#e0aa58" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="170" y1="14" x2="170" y2="29" stroke="#6ea5d8" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="170" y1="31" x2="170" y2="46" stroke="#e48bb0" stroke-width="3.4" stroke-linecap="round"/>
+
+            <!-- Strand A (Soft Pink-Coral Backbone) -->
+            <path d="M 0 30 C 16 3 46 3 62 30 C 78 57 108 57 124 30 C 140 3 170 3 186 30" fill="none" stroke="#e879a8" stroke-width="5.4" stroke-linecap="round"/>
+            <!-- Depth halo where Strand B crosses OVER Strand A -->
             <path d="M 52 40 C 57 36 60 32 62 30 C 64 28 67 24 72 20" fill="none" stroke="#dceeff" stroke-width="8.5" stroke-linecap="round"/>
             <path d="M 114 20 C 119 24 122 28 124 30 C 126 32 129 36 134 40" fill="none" stroke="#dceeff" stroke-width="8.5" stroke-linecap="round"/>
-
-            <!-- Twisting Strand B (Deep Rose-Berry Backbone) -->
-            <path d="M 0 30 C 16 57 46 57 62 30 C 78 3 108 3 124 30 C 140 57 170 57 186 30" fill="none" stroke="#b83b70" stroke-width="5.2" stroke-linecap="round"/>
-
-            <!-- Re-draw Strand A OVER Strand B at midpoint crossover (x=62 -> wait: alternate over/under at x=124 for true 3D twist!) -->
+            <!-- Strand B (Deep Rose-Berry Backbone) -->
+            <path d="M 0 30 C 16 57 46 57 62 30 C 78 3 108 3 124 30 C 140 57 170 57 186 30" fill="none" stroke="#b83b70" stroke-width="5.4" stroke-linecap="round"/>
+            <!-- Alternate Strand A OVER Strand B at x=124 for true 3D weave -->
             <path d="M 114 40 C 119 36 122 32 124 30 C 126 28 129 24 134 20" fill="none" stroke="#dceeff" stroke-width="8.5" stroke-linecap="round"/>
-            <path d="M 112 42 C 118 37 121 33 124 30 C 127 27 130 23 136 18" fill="none" stroke="#e879a8" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M 112 42 C 118 37 121 33 124 30 C 127 27 130 23 136 18" fill="none" stroke="#e879a8" stroke-width="5.4" stroke-linecap="round"/>
           </g>
 
-          <!-- Subtle Dashed Pathway Guides through the Nuclear Pore -->
-          <path d="M 538 178 C 464 192 422 218 318 232" stroke="#6ec49e" stroke-width="2" stroke-dasharray="5,5" fill="none" opacity="0.65"/>
-          <path d="M 442 292 C 414 276 404 244 334 244" stroke="#cfa058" stroke-width="2" stroke-dasharray="5,5" fill="none" opacity="0.65"/>
+          <!-- Subtle Dashed Pathway Guides through the Small Nuclear Pore -->
+          <path d="M 522 198 C 464 214 428 238 352 246" stroke="#6ec49e" stroke-width="1.9" stroke-dasharray="5,5" fill="none" opacity="0.65"/>
+          <path d="M 432 292 C 410 278 406 250 356 254" stroke="#cfa058" stroke-width="1.9" stroke-dasharray="5,5" fill="none" opacity="0.65"/>
 
           <!-- ============================================================= -->
           <!-- 5. ANIMATED MOLECULES (4 STAGES)                              -->
           <!-- ============================================================= -->
           <!-- Stage 1 -> 2: Ribosome Subunits (40S + 60S) in Pastel Mint Green -->
-          <g id="anim-ribo-subunits" transform="translate(432, 166)" style="transition: all 2.1s cubic-bezier(0.4, 0, 0.2, 1);">
-            <path d="M 4 16 C 18 0 50 0 64 16 C 58 36 10 36 4 16 Z" fill="#9ee3be" stroke="#2d7a56" stroke-width="2.2"/>
-            <ellipse cx="34" cy="-3" rx="22" ry="9.5" fill="#c9f2dd" stroke="#2d7a56" stroke-width="2"/>
+          <g id="anim-ribo-subunits" transform="translate(432, 184)" style="transition: all 2.1s cubic-bezier(0.4, 0, 0.2, 1);">
+            <path d="M 4 15 C 16 1 44 1 56 15 C 51 32 9 32 4 15 Z" fill="#9ee3be" stroke="#2d7a56" stroke-width="2.1"/>
+            <ellipse cx="30" cy="-3" rx="19" ry="8.5" fill="#c9f2dd" stroke="#2d7a56" stroke-width="1.9"/>
           </g>
 
-          <!-- Stage 2, 3, 4: Full Assembled Ribosome (80S) in Cytoplasm (Inside Soma, Left of Nucleus) -->
-          <g id="anim-full-ribosome" transform="translate(226, 224)" opacity="0" style="transition: all 1.5s ease;">
-            <path d="M 0 22 C 20 2 68 2 88 22 C 80 54 8 54 0 22 Z" fill="#9ee3be" stroke="#2d7a56" stroke-width="2.4"/>
-            <ellipse cx="44" cy="-2" rx="32" ry="14" fill="#c9f2dd" stroke="#2d7a56" stroke-width="2.2"/>
+          <!-- Stage 2, 3, 4: Full Assembled Ribosome (80S) in Left Cytoplasm (Inside Circular Soma) -->
+          <g id="anim-full-ribosome" transform="translate(264, 240)" opacity="0" style="transition: all 1.5s ease;">
+            <!-- Upper dome subunit -->
+            <path d="M 4 14 C 12 -14 68 -14 76 14 C 66 20 14 20 4 14 Z" fill="#9ee3be" stroke="#2d7a56" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Lower rounded subunit -->
+            <path d="M 10 28 C 22 23 58 23 70 28 C 66 44 14 44 10 28 Z" fill="#c9f2dd" stroke="#2d7a56" stroke-width="2.1" stroke-linejoin="round"/>
           </g>
 
-          <!-- Stage 3, 4: mRNA Strand (Warm Pastel Gold) moving from DNA through Pore into Ribosome -->
-          <g id="anim-mrna-strand" transform="translate(438, 298)" opacity="0" style="transition: all 2.3s cubic-bezier(0.2, 1, 0.3, 1);">
-            <path d="M 0 0 C 44 -5 92 5 148 0" stroke="#cf9a48" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <circle cx="22"  cy="0" r="3" fill="#8f6428"/>
-            <circle cx="56"  cy="0" r="3" fill="#8f6428"/>
-            <circle cx="92"  cy="0" r="3" fill="#8f6428"/>
-            <circle cx="126" cy="0" r="3" fill="#8f6428"/>
+          <!-- Stage 3, 4: Soft Wavy Ribbed mRNA Strand (Canva Page 4 style — gentle wave + colorful nucleotide base pegs!) -->
+          <g id="anim-mrna-strand" transform="translate(426, 296)" opacity="0" style="transition: all 2.3s cubic-bezier(0.2, 1, 0.3, 1);">
+            <!-- Soft nucleotide base pegs rising along the gentle mRNA wave -->
+            <line x1="8"   y1="4"  x2="8"   y2="-4"  stroke="#e57ca8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="18"  y1="0"  x2="18"  y2="-8"  stroke="#6ea5d8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="28"  y1="-2" x2="28"  y2="-10" stroke="#62b58f" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="38"  y1="0"  x2="38"  y2="-8"  stroke="#e0aa58" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="48"  y1="3"  x2="48"  y2="-5"  stroke="#e57ca8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="58"  y1="1"  x2="58"  y2="-7"  stroke="#62b58f" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="68"  y1="-2" x2="68"  y2="-10" stroke="#6ea5d8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="78"  y1="-1" x2="78"  y2="-9"  stroke="#e0aa58" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="88"  y1="2"  x2="88"  y2="-6"  stroke="#e57ca8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="98"  y1="1"  x2="98"  y2="-7"  stroke="#6ea5d8" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="108" y1="-2" x2="108" y2="-10" stroke="#62b58f" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="118" y1="-1" x2="118" y2="-9"  stroke="#e0aa58" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="128" y1="2"  x2="128" y2="-6"  stroke="#e57ca8" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Soft Wavy Single-Strand mRNA Backbone -->
+            <path d="M 0 6 C 14 -3 26 -5 40 1 C 54 7 66 -5 80 0 C 94 5 106 -5 120 0 C 127 2 133 3 138 0" stroke="#d4983f" stroke-width="3.6" stroke-linecap="round" fill="none"/>
           </g>
 
-          <!-- Stage 4: Growing Protein Chain emerging from Full Ribosome in Cytoplasm -->
-          <g id="anim-protein-chain" transform="translate(274, 210)" opacity="0" style="transition: all 1.8s ease-out;">
-            <path d="M 0 4 Q -14 -12 -30 -24 Q -46 -36 -60 -42" stroke="#b88ba3" stroke-width="3" fill="none"/>
-            <circle cx="0"   cy="4"   r="7.2" fill="#9ccbf2" stroke="#4b86b8" stroke-width="1.8"/>
-            <circle cx="-15" cy="-10" r="7.2" fill="#9ee3be" stroke="#2d7a56" stroke-width="1.8"/>
-            <circle cx="-30" cy="-23" r="7.2" fill="#f7d894" stroke="#b88435" stroke-width="1.8"/>
-            <circle cx="-45" cy="-34" r="7.2" fill="#f7a8cc" stroke="#c85082" stroke-width="1.8"/>
-            <circle cx="-60" cy="-42" r="7.2" fill="#c4b5fd" stroke="#7c56b8" stroke-width="1.8"/>
+          <!-- Stage 4: Growing Protein Chain emerging cleanly inside Upper-Left Cytoplasm -->
+          <g id="anim-protein-chain" transform="translate(304, 224)" opacity="0" style="transition: all 1.8s ease-out;">
+            <path d="M 0 2 Q -8 -16 -16 -32 Q -22 -48 -24 -64" stroke="#b88ba3" stroke-width="2.8" fill="none"/>
+            <circle cx="0"   cy="2"   r="6.8" fill="#9ccbf2" stroke="#4b86b8" stroke-width="1.8"/>
+            <circle cx="-8"  cy="-14" r="6.8" fill="#9ee3be" stroke="#2d7a56" stroke-width="1.8"/>
+            <circle cx="-15" cy="-31" r="6.8" fill="#f7d894" stroke="#b88435" stroke-width="1.8"/>
+            <circle cx="-21" cy="-47" r="6.8" fill="#f7a8cc" stroke="#c85082" stroke-width="1.8"/>
+            <circle cx="-24" cy="-64" r="6.8" fill="#c4b5fd" stroke="#7c56b8" stroke-width="1.8"/>
           </g>
 
           <!-- ============================================================= -->
           <!-- 6. OUTSIDE MARGIN LABELS WITH CLEAN STRAIGHT LEADER LINES     -->
-          <!-- (ZERO OVERLAPS, ZERO CLIPPING — ALL OUTSIDE THE SOMA!)        -->
+          <!-- (ALL OUTSIDE THE CIRCULAR SOMA — ZERO OVERLAPS, ZERO CLIPPING) -->
           <!-- ============================================================= -->
 
           <!-- Static Label 1: ממברנה (סומה) — Top-Left -->
-          <line x1="158" y1="46" x2="238" y2="103" stroke="#8b6bbf" stroke-width="1.7"/>
-          <circle cx="238" cy="103" r="3.5" fill="#8b6bbf"/>
-          <rect x="8" y="28" width="150" height="32" rx="9" fill="#f5f0ff" stroke="#a78bfa" stroke-width="1.5"/>
-          <text x="83" y="49" text-anchor="middle" class="ns-svg-sm" fill="#4c2e7a">ממברנה (סומה)</text>
+          <line x1="184" y1="48" x2="294" y2="90" stroke="#8b6bbf" stroke-width="1.7"/>
+          <circle cx="294" cy="90" r="3.5" fill="#8b6bbf"/>
+          <rect x="34" y="32" width="150" height="32" rx="9" fill="#f5f0ff" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="109" y="53" text-anchor="middle" class="ns-svg-sm" fill="#4c2e7a">ממברנה (סומה)</text>
 
           <!-- Static Label 2: ציטופלזמה — Bottom-Left -->
-          <line x1="184" y1="422" x2="254" y2="358" stroke="#9fa844" stroke-width="1.7"/>
-          <circle cx="254" cy="358" r="3.5" fill="#9fa844"/>
-          <rect x="66" y="422" width="124" height="30" rx="9" fill="#faf9e4" stroke="#b8bc6c" stroke-width="1.5"/>
-          <text x="128" y="442" text-anchor="middle" class="ns-svg-sm" fill="#4f521e">ציטופלזמה</text>
+          <line x1="202" y1="444" x2="294" y2="376" stroke="#9fa844" stroke-width="1.7"/>
+          <circle cx="294" cy="376" r="3.5" fill="#9fa844"/>
+          <rect x="84" y="440" width="124" height="30" rx="9" fill="#faf9e4" stroke="#b8bc6c" stroke-width="1.5"/>
+          <text x="146" y="460" text-anchor="middle" class="ns-svg-sm" fill="#4f521e">ציטופלזמה</text>
 
           <!-- Static Label 3: נקבובית הגרעין — Bottom-Center -->
-          <line x1="365" y1="422" x2="376" y2="272" stroke="#5393c7" stroke-width="1.7" stroke-dasharray="4,2"/>
-          <circle cx="376" cy="272" r="3.5" fill="#5393c7"/>
-          <rect x="294" y="422" width="142" height="30" rx="9" fill="#ffffff" stroke="#5393c7" stroke-width="1.5"/>
-          <text x="365" y="442" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">נקבובית הגרעין</text>
+          <line x1="390" y1="446" x2="390" y2="262" stroke="#5393c7" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <circle cx="390" cy="262" r="3.2" fill="#5393c7"/>
+          <rect x="319" y="446" width="142" height="30" rx="9" fill="#ffffff" stroke="#5393c7" stroke-width="1.5"/>
+          <text x="390" y="466" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">נקבובית הגרעין</text>
 
           <!-- Static Label 4: גרעין (Nucleus) — Top-Right -->
-          <line x1="684" y1="50" x2="618" y2="130" stroke="#4b86b8" stroke-width="1.7"/>
-          <circle cx="618" cy="130" r="3.5" fill="#4b86b8"/>
-          <rect x="684" y="34" width="162" height="32" rx="9" fill="#eef7ff" stroke="#5393c7" stroke-width="1.5"/>
-          <text x="765" y="55" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">גרעין (Nucleus)</text>
+          <line x1="664" y1="54" x2="584" y2="164" stroke="#4b86b8" stroke-width="1.7"/>
+          <circle cx="584" cy="164" r="3.5" fill="#4b86b8"/>
+          <rect x="664" y="38" width="162" height="32" rx="9" fill="#eef7ff" stroke="#5393c7" stroke-width="1.5"/>
+          <text x="745" y="59" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">גרעין (Nucleus)</text>
 
           <!-- Static Label 5: גרעינון (סגול שזיף) — Right-Upper -->
-          <line x1="726" y1="166" x2="616" y2="166" stroke="#6b2d62" stroke-width="1.8"/>
-          <circle cx="616" cy="166" r="3.5" fill="#6b2d62"/>
-          <rect x="726" y="150" width="122" height="32" rx="9" fill="#f6ebf5" stroke="#74366b" stroke-width="1.6"/>
-          <text x="787" y="171" text-anchor="middle" class="ns-svg-sm" fill="#471940">גרעינון</text>
+          <line x1="696" y1="190" x2="586" y2="190" stroke="#6b2d62" stroke-width="1.8"/>
+          <circle cx="586" cy="190" r="3.5" fill="#6b2d62"/>
+          <rect x="696" y="174" width="126" height="32" rx="9" fill="#f6ebf5" stroke="#74366b" stroke-width="1.6"/>
+          <text x="759" y="195" text-anchor="middle" class="ns-svg-sm" fill="#471940">גרעינון</text>
 
           <!-- Static Label 6: DNA — Right-Lower -->
-          <line x1="726" y1="300" x2="620" y2="300" stroke="#b83b70" stroke-width="1.8"/>
-          <circle cx="620" cy="300" r="3.5" fill="#b83b70"/>
-          <rect x="726" y="284" width="122" height="32" rx="9" fill="#fff2f7" stroke="#d96b94" stroke-width="1.6"/>
-          <text x="787" y="305" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">DNA</text>
+          <line x1="696" y1="297" x2="580" y2="297" stroke="#b83b70" stroke-width="1.8"/>
+          <circle cx="580" cy="297" r="3.5" fill="#b83b70"/>
+          <rect x="696" y="281" width="126" height="32" rx="9" fill="#fff2f7" stroke="#d96b94" stroke-width="1.6"/>
+          <text x="759" y="302" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">DNA</text>
 
           <!-- Dynamic Label A (Step 1): תת-יחידות 40S + 60S — Top-Center Margin -->
           <g id="ps-lbl-subunits" style="transition: opacity 0.45s ease;">
-            <line x1="454" y1="40" x2="464" y2="152" stroke="#2d7a56" stroke-width="1.7"/>
-            <circle cx="464" cy="152" r="3.5" fill="#2d7a56"/>
+            <line x1="454" y1="40" x2="462" y2="174" stroke="#2d7a56" stroke-width="1.7"/>
+            <circle cx="462" cy="174" r="3.5" fill="#2d7a56"/>
             <rect x="366" y="8" width="174" height="32" rx="9" fill="#eefbf4" stroke="#2d7a56" stroke-width="1.5"/>
             <text x="453" y="29" text-anchor="middle" class="ns-svg-sm" fill="#14533c">תת-יחידות 40S + 60S</text>
           </g>
 
           <!-- Dynamic Label B (Steps 2–4): ריבוזום שלם (80S) — Left-Bottom Margin -->
           <g id="ps-lbl-ribosome" opacity="0" style="transition: opacity 0.45s ease;">
-            <line x1="152" y1="324" x2="232" y2="266" stroke="#2d7a56" stroke-width="1.7"/>
-            <circle cx="232" cy="266" r="3.5" fill="#2d7a56"/>
-            <rect x="6" y="308" width="146" height="32" rx="9" fill="#eefbf4" stroke="#2d7a56" stroke-width="1.5"/>
-            <text x="79" y="329" text-anchor="middle" class="ns-svg-sm" fill="#14533c">ריבוזום שלם (80S)</text>
+            <line x1="176" y1="340" x2="274" y2="278" stroke="#2d7a56" stroke-width="1.7"/>
+            <circle cx="274" cy="278" r="3.5" fill="#2d7a56"/>
+            <rect x="28" y="324" width="148" height="32" rx="9" fill="#eefbf4" stroke="#2d7a56" stroke-width="1.5"/>
+            <text x="102" y="345" text-anchor="middle" class="ns-svg-sm" fill="#14533c">ריבוזום שלם (80S)</text>
           </g>
 
           <!-- Dynamic Label C (Steps 3–4): גדיל mRNA — Left-Mid Margin -->
           <g id="ps-lbl-mrna" opacity="0" style="transition: opacity 0.45s ease;">
-            <line x1="126" y1="244" x2="196" y2="244" stroke="#b88435" stroke-width="1.8"/>
-            <circle cx="196" cy="244" r="3.5" fill="#b88435"/>
-            <rect x="8" y="228" width="118" height="32" rx="9" fill="#fdf8ee" stroke="#cf9a48" stroke-width="1.5"/>
-            <text x="67" y="249" text-anchor="middle" class="ns-svg-sm" fill="#6b4a1b">גדיל mRNA</text>
+            <line x1="158" y1="260" x2="236" y2="260" stroke="#b88435" stroke-width="1.8"/>
+            <circle cx="236" cy="260" r="3.5" fill="#b88435"/>
+            <rect x="38" y="244" width="120" height="32" rx="9" fill="#fdf8ee" stroke="#cf9a48" stroke-width="1.5"/>
+            <text x="98" y="265" text-anchor="middle" class="ns-svg-sm" fill="#6b4a1b">גדיל mRNA</text>
           </g>
 
           <!-- Dynamic Label D (Step 4): שרשרת חלבון חדשה — Left-Top Margin -->
           <g id="ps-lbl-protein" opacity="0" style="transition: opacity 0.45s ease;">
-            <line x1="152" y1="130" x2="210" y2="165" stroke="#7c56b8" stroke-width="1.7"/>
-            <circle cx="210" cy="165" r="3.5" fill="#7c56b8"/>
-            <rect x="4" y="114" width="148" height="32" rx="9" fill="#f5f0ff" stroke="#a78bfa" stroke-width="1.5"/>
-            <text x="78" y="135" text-anchor="middle" class="ns-svg-sm" fill="#4c2e7a">שרשרת חלבון חדשה</text>
+            <line x1="178" y1="146" x2="274" y2="160" stroke="#7c56b8" stroke-width="1.7"/>
+            <circle cx="274" cy="160" r="3.5" fill="#7c56b8"/>
+            <rect x="28" y="130" width="150" height="32" rx="9" fill="#f5f0ff" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="103" y="151" text-anchor="middle" class="ns-svg-sm" fill="#4c2e7a">שרשרת חלבון חדשה</text>
           </g>
         </svg>
       </div>
 
-      <!-- 4 CLICKABLE EXPLANATION CARDS (Jump directly to step; always readable neutral gray -> rosy-brown active) -->
+      <!-- 4 CLICKABLE EXPLANATION CARDS -->
       <div class="w-full">
-        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm ns-bold text-[#6e1f43]">שלבי התהליך (לחצו על כל שלב כדי לדלג אליו באנימציה):</span>
-          <span class="text-xs ns-bold text-[#7a1f47] bg-[#fff0f6] px-2.5 py-0.5 rounded-full border border-[#f2bfd4]">לחיץ ואינטראקטיבי</span>
+        <div class="mb-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 text-right">
+          <span class="text-sm sm:text-base ns-bold text-[#6e1f43]">שלבי התהליך:</span>
+          <span class="text-xs text-[#7a495d]">לחצו על כל שלב כדי לדלג אליו באנימציה</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -5209,14 +5333,14 @@
     <div class="w-full mt-4 mb-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
       <div class="flex items-center gap-2">
         <button id="btn-back-to-lobes-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>⏮ חזרה להמיספרות ואונות המוח</span>
+          <span>⏮ המיספרות ואונות המוח</span>
         </button>
         <button id="btn-back-to-split-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>◀ להדמיית מוח חצוי</span>
+          <span>◀ מוח חצוי</span>
         </button>
       </div>
       <button id="btn-scroll-top-nervous" type="button" class="px-4 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-950 font-extrabold text-xs sm:text-sm border border-pink-300 transition flex items-center gap-1.5">
-        <span>🔝 עלייה לראש הסלייד</span>
+        <span>🔝 לראש הסלייד</span>
       </button>
     </div>
 
@@ -6339,46 +6463,43 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           m.style.transform = 'scale(1)';
         });
 
-        reflexBadgeTimer.textContent = '0 ms';
-        reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs';
+        if (reflexBadgeTimer) {
+          reflexBadgeTimer.textContent = 'קליטת גירוי בעור';
+          reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs';
+        }
 
-        // Stage 1: Contact hot pot (0ms) — calm readable pace (~1.6s per step)
+        // Stage 1: Contact hot pot — calm readable pace
         setReflexStepState(1);
-
-        let timerMs = 0;
-        const timerInterval = setInterval(() => {
-          if (timerMs < 250) {
-            timerMs += 5;
-            reflexBadgeTimer.textContent = timerMs + ' ms';
-          } else {
-            clearInterval(timerInterval);
-          }
-        }, 120);
 
         // Stage 2: Afferent nerve pulse to spinal cord
         setTimeout(() => {
           setReflexStepState(2);
+          if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'אות נכנס לחוט השדרה';
           if (pulseAfferent) {
             pulseAfferent.style.opacity = '1';
             pulseAfferent.style.transition = 'all 0.8s ease-out';
-            pulseAfferent.style.transform = 'translate(160px, 36px)';
+            pulseAfferent.style.transform = 'translate(148px, 32px)';
           }
           if (pulseAfferentM) {
             pulseAfferentM.style.opacity = '1';
             pulseAfferentM.style.transition = 'all 0.8s ease-out';
-            pulseAfferentM.style.transform = 'translate(0px, 60px)';
+            pulseAfferentM.style.transform = 'translate(0px, 56px)';
           }
         }, 1500);
 
         // Stage 3: Spinal cord interneuron reflex bypass
         setTimeout(() => {
           setReflexStepState(3);
-          reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6] ns-bold text-xs';
+          if (reflexBadgeTimer) {
+            reflexBadgeTimer.textContent = 'מעקף מהיר בחוט השדרה';
+            reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6] ns-bold text-xs';
+          }
         }, 3200);
 
         // Stage 4: Efferent (EXIT) signal to muscle + hand pulls away
         setTimeout(() => {
           setReflexStepState(4);
+          if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'תגובה מהירה בשריר';
           if (pulseEfferent) {
             pulseEfferent.style.opacity = '1';
             pulseEfferent.style.transition = 'all 0.8s ease-out';
@@ -6397,15 +6518,15 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           });
           if (reflexHandGroup) {
             reflexHandGroup.style.transition = 'transform 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-            reflexHandGroup.style.transform = 'translate(22px, -10px) rotate(6deg)';
+            reflexHandGroup.style.transform = 'translate(20px, -10px) rotate(6deg)';
           }
           if (reflexHandGroupM) {
             reflexHandGroupM.style.transition = 'transform 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-            reflexHandGroupM.style.transform = 'translate(22px, -6px) rotate(4deg)';
+            reflexHandGroupM.style.transform = 'translate(18px, -6px) rotate(4deg)';
           }
         }, 4900);
 
-        // Stage 5: Delayed signal ascends to brain cortex (~250ms)
+        // Stage 5: Delayed signal ascends to brain cortex
         setTimeout(() => {
           setReflexStepState(5);
           if (pulseBrain) {
@@ -6425,8 +6546,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               b.style.opacity = '0.9';
               b.style.transition = 'opacity 0.4s ease';
             });
-            reflexBadgeTimer.textContent = '250 ms (דיליי מודעות)';
-            reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
+            if (reflexBadgeTimer) {
+              reflexBadgeTimer.textContent = 'דיווח מאוחר למוח';
+              reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
+            }
 
             setTimeout(() => {
               isReflexAnimating = false;
@@ -6453,7 +6576,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     const organelleData = {
       membrane: {
         title: '1. ממברנה (קרום התא)',
-        latin: 'Cell Membrane • סגול לילך פסטלי',
+        latin: 'Cell Membrane',
         desc: 'שכבה שומנית כפולה העוטפת ומגינה על פנים הנוירון. בממברנה שקועות תעלות יונים סלקטיביות (נתרן, אשלגן, כלור) וקולטנים מולקולריים המאפשרים את מתח המנוחה ויצירת פוטנציאל הפעולה החשמלי.',
         swatchBg: '#c4b5fd',
         accent: '#8b6bbf',
@@ -6464,7 +6587,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       },
       cytoplasm: {
         title: '2. ציטופלזמה (נוזל התא)',
-        latin: 'Cytoplasm • צהוב בננה ירקרק פסטלי',
+        latin: 'Cytoplasm',
         desc: 'נוזל צמיגי הממלא את נפח גוף התא (הסומה). בתוכו צפים כל האברונים החיוניים, מתרחשים תהליכים מטבוליים, ומתבצעת תנועה מתמדת של מולקולות וחלבונים בין הגרעין לשאר חלקי הנוירון.',
         swatchBg: '#eef3c6',
         accent: '#9fa844',
@@ -6475,7 +6598,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       },
       mitochondria: {
         title: '3. מיטוכונדריה (תחנות הכוח של התא)',
-        latin: 'Mitochondria • כתום אפרסק פסטלי',
+        latin: 'Mitochondria',
         desc: 'אברונים בעלי ממברנה כפולה מקופלת המייצרים אנרגיה זמינה לתא בצורת מולקולות ATP באמצעות נשימה תאית. הנוירונים צורכים אנרגיה רבה להפעלת משאבות יונים ולתקשורת עצבית רציפה.',
         swatchBg: '#fcd5b5',
         accent: '#d97336',
@@ -6486,7 +6609,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       },
       nucleus: {
         title: '4. גרעין התא',
-        latin: 'Cell Nucleus • כחול בהיר פסטלי',
+        latin: 'Cell Nucleus',
         desc: 'מרכז הפיקוד והבקרה של הנוירון. מוקף בקרום גרעיני בעל נקבוביות ומכיל את החומר הגנטי (DNA). בתוכו מתבצע תהליך השיעתוק (מ-DNA ל-mRNA) המווסת את ייצור החלבונים והאנזימים.',
         swatchBg: '#cde8fc',
         accent: '#4b86b8',
@@ -6497,7 +6620,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       },
       nucleolus: {
         title: '5. גרעינון',
-        latin: 'Nucleolus • סגול שזיף עמוק',
+        latin: 'Nucleolus',
         desc: 'מבנה צפוף הממוקם עמוק בתוך גרעין התא. הגרעינון אחראי על ייצור תת-היחידות של הריבוזומים (40S ו-60S), שיוצאות לאחר מכן דרך נקבוביות הגרעין אל הציטופלזמה.',
         swatchBg: '#74366b',
         accent: '#5c2454',
@@ -6508,7 +6631,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       },
       ribosome: {
         title: '6. ריבוזום',
-        latin: 'Ribosome • ירוק מנטה פסטלי',
+        latin: 'Ribosome',
         desc: 'מבנה מולקולרי הפועל בציטופלזמה. הריבוזום מתיישב על גדיל ה-mRNA שיצא מהגרעין, קורא את הקוד הגנטי ומתרגם אותו לשרשרת חומצות אמינו היוצרות חלבונים חדשים.',
         swatchBg: '#9ee3be',
         accent: '#2d7a56',
@@ -6697,11 +6820,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       });
 
-      // 2. Nested Concentric Circles SVG Animation Coordinates (viewBox 860x460)
+      // 2. Circular Nested Soma SVG Animation Coordinates (viewBox 860x490)
       if (stepIndex === 1) {
         if (animRiboSubunits) {
           animRiboSubunits.style.transition = 'all 1.5s ease';
-          animRiboSubunits.style.transform = 'translate(432px, 166px)';
+          animRiboSubunits.style.transform = 'translate(432px, 184px)';
           animRiboSubunits.style.opacity = '1';
         }
         if (animFullRibosome) animFullRibosome.style.opacity = '0';
@@ -6722,14 +6845,14 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (animRiboSubunits) {
           animRiboSubunits.style.opacity = '1';
           animRiboSubunits.style.transition = 'all 2.0s cubic-bezier(0.4, 0, 0.2, 1)';
-          animRiboSubunits.style.transform = 'translate(334px, 224px)';
+          animRiboSubunits.style.transform = 'translate(352px, 236px)';
         }
         psSubTimeout = setTimeout(() => {
           if (animRiboSubunits) animRiboSubunits.style.opacity = '0';
           if (animFullRibosome) {
             animFullRibosome.style.transition = 'opacity 0.9s ease, transform 1.1s ease';
             animFullRibosome.style.opacity = '1';
-            animFullRibosome.style.transform = 'translate(226px, 224px)';
+            animFullRibosome.style.transform = 'translate(264px, 240px)';
           }
           if (psLblRibosome) psLblRibosome.style.opacity = '1';
         }, 1150);
@@ -6741,17 +6864,17 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
         if (animFullRibosome) {
           animFullRibosome.style.opacity = '1';
-          animFullRibosome.style.transform = 'translate(226px, 224px)';
+          animFullRibosome.style.transform = 'translate(264px, 240px)';
         }
         if (psLblRibosome) psLblRibosome.style.opacity = '1';
 
         if (animMrnaStrand) {
           animMrnaStrand.style.transition = 'none';
-          animMrnaStrand.style.transform = 'translate(438px, 298px)';
+          animMrnaStrand.style.transform = 'translate(426px, 296px)';
           animMrnaStrand.style.opacity = '1';
           psSubTimeout = setTimeout(() => {
             animMrnaStrand.style.transition = 'all 2.3s cubic-bezier(0.16, 1, 0.3, 1)';
-            animMrnaStrand.style.transform = 'translate(198px, 244px)';
+            animMrnaStrand.style.transform = 'translate(238px, 260px)';
             if (psLblMrna) psLblMrna.style.opacity = '1';
           }, 120);
         }
@@ -6761,21 +6884,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
         if (animFullRibosome) {
           animFullRibosome.style.opacity = '1';
-          animFullRibosome.style.transform = 'translate(226px, 224px)';
+          animFullRibosome.style.transform = 'translate(264px, 240px)';
         }
         if (psLblRibosome) psLblRibosome.style.opacity = '1';
 
         if (animMrnaStrand) {
           animMrnaStrand.style.transition = 'none';
           animMrnaStrand.style.opacity = '1';
-          animMrnaStrand.style.transform = 'translate(198px, 244px)';
+          animMrnaStrand.style.transform = 'translate(238px, 260px)';
         }
         if (psLblMrna) psLblMrna.style.opacity = '1';
 
         if (animProteinChain) {
           animProteinChain.style.transition = 'opacity 0.9s ease, transform 1.8s ease-out';
           animProteinChain.style.opacity = '1';
-          animProteinChain.style.transform = 'translate(274px, 210px)';
+          animProteinChain.style.transform = 'translate(304px, 224px)';
         }
         if (psLblProtein) psLblProtein.style.opacity = '1';
       }
