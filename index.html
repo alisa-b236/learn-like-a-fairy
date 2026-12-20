@@ -837,14 +837,23 @@
     #view-nervous button:focus-visible,
     #view-nervous a:focus-visible,
     #view-nervous [tabindex]:focus-visible,
-    #view-helpers button:focus-visible,
-    #view-helpers a:focus-visible,
-    #view-helpers [tabindex]:focus-visible,
-    #view-helpers input[type="range"]:focus-visible,
     #floating-fairy-btn:focus-visible,
     #signature-toggle:focus-visible {
       outline: 3px solid #a63a66 !important;
       outline-offset: 2px !important;
+    }
+    #view-helpers .glia-node:focus {
+      outline: none !important;
+    }
+    #view-helpers button:focus-visible,
+    #view-helpers a:focus-visible,
+    #view-helpers input[type="range"]:focus-visible {
+      outline: 2.5px solid #d96b94 !important;
+      outline-offset: 2px !important;
+    }
+    #view-helpers .glia-node:focus-visible {
+      outline: 2.5px solid #c084fc !important;
+      outline-offset: 3px !important;
     }
 
     /* =========================================================================
@@ -974,8 +983,8 @@
 
     @keyframes micro-patrol {
       0%, 100% { transform: translate(0px, 0px); }
-      35% { transform: translate(18px, 12px); }
-      70% { transform: translate(28px, 4px); }
+      40% { transform: translate(18px, 4px); }
+      75% { transform: translate(24px, -2px); }
     }
     .micro-patrol-active {
       animation: micro-patrol 2.4s ease-in-out infinite;
@@ -5905,21 +5914,14 @@
             </svg>
           </div>
 
-          <!-- Handwritten Signature: Learn Like a Fairy -->
-          <div dir="ltr" class="mt-1 flex items-center justify-center sm:justify-end gap-1.5 select-none">
-            <span class="fairy-brand-cursive text-3xl sm:text-4xl text-[#c24d82] drop-shadow-xs">
-              Learn Like a Fairy
-            </span>
-          </div>
-
-          <p class="text-sm text-[#6b3d50] mt-2 max-w-xl mx-auto sm:mx-0 leading-relaxed">
+          <p class="text-sm text-[#6b3d50] mt-2.5 max-w-xl mx-auto sm:mx-0 leading-relaxed">
             מסע קצר אל תוך המוח, בעזרת החברים שעובדים מאחורי הקלעים — תאי גלייה, מחסום דם־מוח והדחף החשמלי.
           </p>
         </div>
 
-        <!-- Storybook Pastel Fairy Illustration Card (Inspired by Vision Board Slide 1) -->
+        <!-- Delicate Pastel Storybook Fairy Illustration Card (Refined face, wings & floral bun) -->
         <div class="w-36 h-40 sm:w-44 sm:h-48 rounded-3xl bg-white/95 border-2 border-[#eadbf9] shadow-md shadow-pink-100/80 p-2 flex items-center justify-center shrink-0 relative overflow-hidden">
-          <svg class="w-full h-full" viewBox="0 0 180 200" fill="none" role="img" aria-label="איור פיה פסטלית עם שרביט קסמים ונצנצים">
+          <svg class="w-full h-full" viewBox="0 0 180 200" fill="none" role="img" aria-label="איור פיה פסטלית עם כנפיים ושרביט כוכב">
             <defs>
               <radialGradient id="nh-fairy-bg-glow" cx="50%" cy="45%" r="55%">
                 <stop offset="0%" stop-color="#fdf4ff"/>
@@ -5927,9 +5929,14 @@
                 <stop offset="100%" stop-color="#ffffff"/>
               </radialGradient>
               <linearGradient id="nh-wing-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f3e8ff" stop-opacity="0.95"/>
-                <stop offset="60%" stop-color="#ddd6fe" stop-opacity="0.82"/>
-                <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.72"/>
+                <stop offset="0%" stop-color="#f5eaff" stop-opacity="0.96"/>
+                <stop offset="55%" stop-color="#e0d4fc" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.82"/>
+              </linearGradient>
+              <linearGradient id="nh-hair-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eab686"/>
+                <stop offset="60%" stop-color="#d49a6a"/>
+                <stop offset="100%" stop-color="#b87c4f"/>
               </linearGradient>
               <linearGradient id="nh-wand-glow" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#fef08a"/>
@@ -5940,26 +5947,29 @@
             <rect x="4" y="4" width="172" height="192" rx="22" fill="url(#nh-fairy-bg-glow)"/>
 
             <!-- Soft swirling sparkle trail -->
-            <path d="M 32 140 C 18 110, 32 82, 54 74" stroke="#f9a8d4" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.65"/>
-            <path d="M 136 146 C 154 128, 158 102, 148 82" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.7"/>
-            <circle cx="28" cy="126" r="2.2" fill="#f9a8d4" class="twinkle-star-2"/>
-            <circle cx="152" cy="116" r="2.4" fill="#c4b5fd" class="twinkle-star-1"/>
-            <path class="twinkle-star-3" d="M 36 164 L 38 169 L 43 171 L 38 173 L 36 178 L 34 173 L 29 171 L 34 169 Z" fill="#fde68a"/>
+            <path d="M 28 144 C 16 116, 28 84, 52 72" stroke="#f9a8d4" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.65"/>
+            <path d="M 136 146 C 154 128, 160 102, 150 80" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="26" cy="126" r="2.2" fill="#f9a8d4" class="twinkle-star-2"/>
+            <circle cx="154" cy="116" r="2.4" fill="#c4b5fd" class="twinkle-star-1"/>
+            <path class="twinkle-star-3" d="M 34 164 L 36 169 L 41 171 L 36 173 L 34 178 L 32 173 L 27 171 L 32 169 Z" fill="#fde68a"/>
             <path class="twinkle-star-2" d="M 148 156 L 150 160 L 154 162 L 150 164 L 148 168 L 146 164 L 142 162 L 146 160 Z" fill="#f9a8d4"/>
 
             <g class="nh-fairy-float">
-              <!-- Translucent Lavender Fairy Wings -->
-              <path d="M 86 96 C 54 62, 16 56, 22 86 C 26 104, 58 110, 84 106 Z" fill="url(#nh-wing-grad)" stroke="#c4b5fd" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M 84 106 C 56 108, 38 122, 46 135 C 54 146, 76 132, 86 116 Z" fill="#f3e8ff" fill-opacity="0.85" stroke="#c4b5fd" stroke-width="1.4"/>
-              <path d="M 102 96 C 128 66, 158 62, 154 88 C 150 104, 124 108, 102 105 Z" fill="url(#nh-wing-grad)" stroke="#c4b5fd" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M 102 105 C 124 108, 138 122, 130 133 C 122 142, 108 130, 100 116 Z" fill="#f3e8ff" fill-opacity="0.82" stroke="#c4b5fd" stroke-width="1.4"/>
+              <!-- Translucent Iridescent Fairy Wings with delicate veins -->
+              <path d="M 85 96 C 52 58, 12 52, 19 86 C 24 106, 56 112, 83 107 Z" fill="url(#nh-wing-grad)" stroke="#c084fc" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M 80 100 C 56 84, 34 78, 28 88" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+              <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#fce7f3" fill-opacity="0.88" stroke="#d8b4fe" stroke-width="1.3"/>
 
-              <!-- Delicate legs & lavender ballet slippers -->
-              <path d="M 84 144 C 78 160, 70 170, 62 178" stroke="#f7d3ba" stroke-width="6.5" stroke-linecap="round"/>
-              <path d="M 98 144 C 96 160, 90 172, 84 182" stroke="#f7d3ba" stroke-width="6.5" stroke-linecap="round"/>
-              <!-- Slippers -->
-              <ellipse cx="60" cy="180" rx="7" ry="4" transform="rotate(-24 60 180)" fill="#d8b4fe" stroke="#9333ea" stroke-width="1"/>
-              <ellipse cx="83" cy="184" rx="7" ry="4" transform="rotate(-18 83 184)" fill="#d8b4fe" stroke="#9333ea" stroke-width="1"/>
+              <path d="M 99 96 C 128 62, 162 58, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#nh-wing-grad)" stroke="#c084fc" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M 104 100 C 126 86, 144 82, 148 90" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+              <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#fce7f3" fill-opacity="0.85" stroke="#d8b4fe" stroke-width="1.3"/>
+
+              <!-- Delicate Neck, Legs & Pastel Ballet Slippers -->
+              <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
+              <path d="M 84 144 C 78 160, 70 170, 62 178" stroke="#f9d8c2" stroke-width="5.8" stroke-linecap="round"/>
+              <path d="M 98 144 C 96 160, 90 172, 84 182" stroke="#f9d8c2" stroke-width="5.8" stroke-linecap="round"/>
+              <ellipse cx="60" cy="180" rx="7" ry="3.8" transform="rotate(-24 60 180)" fill="#f472b6" stroke="#be185d" stroke-width="0.9"/>
+              <ellipse cx="83" cy="184" rx="7" ry="3.8" transform="rotate(-18 83 184)" fill="#f472b6" stroke="#be185d" stroke-width="0.9"/>
 
               <!-- Layered Pastel Petal Dress (Mint, Lavender, Pink) -->
               <path d="M 74 114 C 60 132, 54 146, 62 152 C 70 156, 80 144, 88 126 Z" fill="#d1fae5" stroke="#86c9a8" stroke-width="1.2"/>
@@ -5968,47 +5978,55 @@
               <path d="M 102 112 C 116 136, 116 156, 104 158 C 94 160, 92 142, 92 122 Z" fill="#ddd6fe" stroke="#a78bfa" stroke-width="1.2"/>
               <path d="M 92 112 C 80 134, 78 158, 92 162 C 106 158, 104 134, 92 112 Z" fill="#fbcfe8" stroke="#ec8ab9" stroke-width="1.3"/>
               <!-- Bodice -->
-              <path d="M 82 94 C 82 88, 102 88, 102 94 L 105 114 C 98 118, 86 118, 79 114 Z" fill="#e9d5ff" stroke="#b794f4" stroke-width="1.3"/>
-              <!-- Tiny waist flower -->
+              <path d="M 83 94 C 83 90, 101 90, 101 94 L 104 114 C 98 118, 86 118, 80 114 Z" fill="#e9d5ff" stroke="#b794f4" stroke-width="1.2"/>
               <circle cx="92" cy="113" r="3.2" fill="#f9a8d4"/>
               <circle cx="92" cy="113" r="1.4" fill="#fde047"/>
 
-              <!-- Arms -->
-              <path d="M 81 98 C 68 104, 58 108, 48 106" stroke="#f7d3ba" stroke-width="5.5" stroke-linecap="round"/>
-              <path d="M 103 98 C 116 102, 126 96, 134 86" stroke="#f7d3ba" stroke-width="5.5" stroke-linecap="round"/>
+              <!-- Delicate Arms -->
+              <path d="M 82 98 C 69 104, 58 108, 48 106" stroke="#f9d8c2" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 102 98 C 115 101, 125 95, 134 86" stroke="#f9d8c2" stroke-width="5" stroke-linecap="round"/>
 
               <!-- Magic Wand & Twinkling Star -->
-              <line x1="132" y1="88" x2="152" y2="54" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="152" cy="52" r="13" fill="#fef08a" opacity="0.38" class="twinkle-star-1"/>
+              <line x1="132" y1="88" x2="152" y2="54" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="152" cy="52" r="13" fill="#fef08a" opacity="0.4" class="twinkle-star-1"/>
               <path class="twinkle-star-1" d="M 152 38 L 155.3 47.4 L 165 48.2 L 157.5 54.4 L 159.8 64 L 152 58.6 L 144.2 64 L 146.5 54.4 L 139 48.2 L 148.7 47.4 Z" fill="url(#nh-wand-glow)" stroke="#d97706" stroke-width="1"/>
 
-              <!-- Hair Back & Cozy Top Bun -->
-              <circle cx="76" cy="34" r="15" fill="#c6956c" stroke="#9b6e4a" stroke-width="1.2"/>
-              <ellipse cx="92" cy="64" rx="24" ry="23" fill="#c6956c" stroke="#9b6e4a" stroke-width="1.2"/>
+              <!-- High Hair Bun & Soft Back Hair (stops cleanly behind upper cheeks — NO rim under chin!) -->
+              <circle cx="84" cy="31" r="14" fill="url(#nh-hair-grad)" stroke="#a87046" stroke-width="1"/>
+              <path d="M 73 59 C 71 42, 113 42, 111 59 C 112 67, 108 74, 105 76 C 98 68, 86 68, 79 76 C 76 74, 72 67, 73 59 Z" fill="url(#nh-hair-grad)"/>
 
-              <!-- Sweet Face -->
-              <ellipse cx="94" cy="67" rx="19" ry="18" fill="#ffe2cc" stroke="#d8a888" stroke-width="1.1"/>
-              <!-- Soft bangs -->
-              <path d="M 75 61 C 78 46, 108 44, 113 61 C 106 54, 96 53, 89 58 C 84 53, 79 55, 75 61 Z" fill="#c6956c"/>
-              <!-- Eyes -->
-              <circle cx="88" cy="68" r="2.9" fill="#4e2737"/>
-              <circle cx="87.2" cy="67" r="1" fill="#ffffff"/>
-              <circle cx="102" cy="68" r="2.9" fill="#4e2737"/>
-              <circle cx="101.2" cy="67" r="1" fill="#ffffff"/>
-              <!-- Rosy Cheeks & Gentle Smile -->
-              <ellipse cx="82.5" cy="73" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
-              <ellipse cx="106.5" cy="73" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
-              <path d="M 91 74 Q 95 78.5 99 74" stroke="#9d4b6a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <!-- Clean Delicate Fairy Face (Soft warm peach, clean jawline, no dark border!) -->
+              <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="0.9"/>
 
-              <!-- Pastel Flower Crown on Bun -->
-              <circle cx="72" cy="45" r="4.5" fill="#fbcfe8" stroke="#ec8ab9" stroke-width="0.9"/>
-              <circle cx="72" cy="45" r="1.6" fill="#fde047"/>
-              <circle cx="82" cy="41" r="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
-              <circle cx="82" cy="41" r="1.8" fill="#f472b6"/>
-              <circle cx="92" cy="43" r="4.4" fill="#ddd6fe" stroke="#a78bfa" stroke-width="0.9"/>
-              <circle cx="92" cy="43" r="1.5" fill="#fde047"/>
-              <ellipse cx="66" cy="49" rx="3.5" ry="1.8" transform="rotate(-30 66 49)" fill="#95d5b2"/>
-              <ellipse cx="98" cy="47" rx="3.5" ry="1.8" transform="rotate(24 98 47)" fill="#95d5b2"/>
+              <!-- Flowing Swept Honey-Brown Bangs framing forehead -->
+              <path d="M 75 63 C 75 47, 109 47, 109 63 C 104 56, 98 53, 92 58 C 86 53, 80 56, 75 63 Z" fill="url(#nh-hair-grad)"/>
+              <!-- Gentle side wisps above cheeks -->
+              <path d="M 76 58 C 72 64, 72 72, 75 76" stroke="#c88d5e" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M 108 58 C 112 64, 112 72, 109 76" stroke="#c88d5e" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+              <!-- Expressive Sparkling Eyes + Tiny Lashes -->
+              <circle cx="85.5" cy="68.5" r="2.8" fill="#5c3344"/>
+              <circle cx="84.7" cy="67.5" r="1.05" fill="#ffffff"/>
+              <path d="M 82 66.2 Q 85.5 64 88.5 66" stroke="#5c3344" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+
+              <circle cx="98.5" cy="68.5" r="2.8" fill="#5c3344"/>
+              <circle cx="97.7" cy="67.5" r="1.05" fill="#ffffff"/>
+              <path d="M 95.5 66 Q 98.5 64 102 66.2" stroke="#5c3344" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+
+              <!-- Rosy Pastel Cheeks & Sweet Smile -->
+              <ellipse cx="81" cy="74" rx="3.4" ry="1.9" fill="#f9a8d4" opacity="0.6"/>
+              <ellipse cx="103" cy="74" rx="3.4" ry="1.9" fill="#f9a8d4" opacity="0.6"/>
+              <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+              <!-- Pastel Flower Crown perched neatly across her bun -->
+              <ellipse cx="71" cy="45" rx="3.5" ry="1.8" transform="rotate(-28 71 45)" fill="#95d5b2"/>
+              <ellipse cx="102" cy="46" rx="3.5" ry="1.8" transform="rotate(24 102 46)" fill="#95d5b2"/>
+              <circle cx="77" cy="43" r="4.4" fill="#fbcfe8" stroke="#ec8ab9" stroke-width="0.8"/>
+              <circle cx="77" cy="43" r="1.5" fill="#fde047"/>
+              <circle cx="87" cy="40" r="4.8" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+              <circle cx="87" cy="40" r="1.7" fill="#f472b6"/>
+              <circle cx="96" cy="43" r="4.2" fill="#ddd6fe" stroke="#a78bfa" stroke-width="0.8"/>
+              <circle cx="96" cy="43" r="1.4" fill="#fde047"/>
             </g>
           </svg>
         </div>
@@ -6235,72 +6253,78 @@
           </g>
 
           <!-- =============================================================== -->
-          <!-- HELPER 2 (BOTTOM-RIGHT): OLIGODENDROCYTE (תמנון חמוד, כמה אקסונים) -->
+          <!-- HELPER 2 (BOTTOM-RIGHT): OLIGODENDROCYTE (תמנון עם 8 זרועות)    -->
           <!-- =============================================================== -->
-          <g id="glia-node-oligo" class="glia-node glia-dimmed" data-glia="oligo" tabindex="0" role="button" aria-label="אוליגודנדרוציט — תמנון חמוד העוטף כמה אקסונים במיאלין במערכת המרכזית">
+          <g id="glia-node-oligo" class="glia-node glia-dimmed" data-glia="oligo" tabindex="0" role="button" aria-label="אוליגודנדרוציט — תמנון חמוד עם שמונה זרועות העוטף כמה אקסונים במיאלין במערכת המרכזית">
             <rect x="546" y="248" width="276" height="214" rx="24" fill="#f3eeff" fill-opacity="0.78" stroke="#c4b5fd" stroke-width="1.8"/>
 
-            <!-- Multiple Parallel Axons (showing 1 octopus hugging SEVERAL axons!) -->
-            <g stroke="#b794f4" stroke-width="5" stroke-linecap="round" fill="none">
-              <path id="oligo-axon-1" d="M 564 282 C 625 274, 710 274, 804 282"/>
-              <path id="oligo-axon-2" d="M 564 334 C 625 326, 710 326, 804 334"/>
-              <path id="oligo-axon-3" d="M 564 410 C 625 404, 710 404, 804 410"/>
+            <!-- Multiple Parallel Axons (positioned cleanly below the top badge) -->
+            <g stroke="#b794f4" stroke-width="4.8" stroke-linecap="round" fill="none">
+              <path id="oligo-axon-1" d="M 560 298 C 625 292, 710 292, 808 298"/>
+              <path id="oligo-axon-2" d="M 560 352 C 625 346, 710 346, 808 352"/>
+              <path id="oligo-axon-3" d="M 560 406 C 625 402, 710 402, 808 406"/>
             </g>
 
             <!-- Myelin sleeves wrapped on multiple axons -->
             <g id="oligo-myelin-sleeves">
-              <rect x="594" y="270" width="44" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
-              <rect x="726" y="270" width="46" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
-              <rect x="588" y="322" width="44" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
-              <rect x="734" y="322" width="44" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
-              <rect x="610" y="398" width="46" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
-              <rect x="712" y="398" width="46" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+              <rect x="582" y="286" width="42" height="17" rx="8.5" fill="#d1fae5" stroke="#4fa883" stroke-width="1.7"/>
+              <rect x="742" y="286" width="42" height="17" rx="8.5" fill="#d1fae5" stroke="#4fa883" stroke-width="1.7"/>
+              <rect x="572" y="340" width="42" height="17" rx="8.5" fill="#d1fae5" stroke="#4fa883" stroke-width="1.7"/>
+              <rect x="752" y="340" width="42" height="17" rx="8.5" fill="#d1fae5" stroke="#4fa883" stroke-width="1.7"/>
+              <rect x="594" y="395" width="44" height="17" rx="8.5" fill="#d1fae5" stroke="#4fa883" stroke-width="1.7"/>
+              <rect x="728" y="395" width="44" height="17" rx="8.5" fill="#d1fae5" stroke="#4fa883" stroke-width="1.7"/>
             </g>
 
-            <!-- Active Job Animation Layer: Fast electrical zip across myelinated axons + badge -->
+            <!-- Active Job Animation Layer: Fast electrical zip + clear non-overlapping badge -->
             <g id="oligo-job-anim" opacity="0">
-              <path class="nh-axon-zip" d="M 564 282 C 625 274, 710 274, 804 282" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <path class="nh-axon-zip" d="M 564 334 C 625 326, 710 326, 804 334" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <rect x="698" y="253" width="112" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.3"/>
-              <text x="754" y="268.5" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">עד ~50 מקטעים</text>
+              <path class="nh-axon-zip" d="M 560 298 C 625 292, 710 292, 808 298" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path class="nh-axon-zip" d="M 560 352 C 625 346, 710 346, 808 352" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <rect x="688" y="254" width="124" height="24" rx="12" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+              <text x="750" y="271" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">עד ~50 מקטעים</text>
             </g>
 
-            <!-- Cute Smiling Pastel-Blue Octopus stretching tentacles to hug all 3 axons -->
+            <!-- Cute Smiling Pastel-Blue Octopus with 8 Distinct Curving Tentacles (4 Left + 4 Right) -->
             <g id="oligo-octopus">
-              <!-- Tentacles reaching up, sideways & down to the 3 axons -->
-              <g id="oligo-tentacles" stroke="#85c1f5" stroke-width="6.5" stroke-linecap="round" fill="none">
-                <path d="M 672 346 C 654 320, 636 300, 616 284"/>
-                <path d="M 696 346 C 714 320, 732 300, 748 284"/>
-                <path d="M 664 358 C 646 350, 628 342, 612 332"/>
-                <path d="M 704 358 C 722 350, 738 342, 756 332"/>
-                <path d="M 672 372 C 660 388, 646 398, 632 406"/>
-                <path d="M 696 372 C 708 388, 720 398, 736 406"/>
+              <!-- Outer blue contour for all 8 curving arms -->
+              <g stroke="#4b83c3" stroke-width="9.2" stroke-linecap="round" fill="none">
+                <!-- Left 4 arms (1: top-left axon, 2: mid-left axon, 3: bottom-left axon, 4: curled inner-left) -->
+                <path d="M 672 342 C 652 326, 632 308, 608 297"/>
+                <path d="M 664 351 C 642 349, 622 356, 598 349"/>
+                <path d="M 668 362 C 648 372, 636 392, 616 402"/>
+                <path d="M 676 367 C 668 386, 662 406, 650 409 C 644 410, 642 404, 647 401"/>
+                <!-- Right 4 arms (5: top-right axon, 6: mid-right axon, 7: bottom-right axon, 8: curled inner-right) -->
+                <path d="M 696 342 C 716 326, 736 308, 760 297"/>
+                <path d="M 704 351 C 726 349, 746 356, 770 349"/>
+                <path d="M 700 362 C 720 372, 732 392, 752 402"/>
+                <path d="M 692 367 C 700 386, 706 406, 718 409 C 724 410, 726 404, 721 401"/>
               </g>
-              <!-- Subtle blue outline on tentacles -->
-              <g stroke="#4b83c3" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.65">
-                <path d="M 672 346 C 654 320, 636 300, 616 284"/>
-                <path d="M 696 346 C 714 320, 732 300, 748 284"/>
-                <path d="M 664 358 C 646 350, 628 342, 612 332"/>
-                <path d="M 704 358 C 722 350, 738 342, 756 332"/>
-                <path d="M 672 372 C 660 388, 646 398, 632 406"/>
-                <path d="M 696 372 C 708 388, 720 398, 736 406"/>
+              <!-- Soft sky-blue inner fill for all 8 curving arms -->
+              <g id="oligo-tentacles" stroke="#a5d8ff" stroke-width="6.2" stroke-linecap="round" fill="none">
+                <path d="M 672 342 C 652 326, 632 308, 608 297"/>
+                <path d="M 664 351 C 642 349, 622 356, 598 349"/>
+                <path d="M 668 362 C 648 372, 636 392, 616 402"/>
+                <path d="M 676 367 C 668 386, 662 406, 650 409 C 644 410, 642 404, 647 401"/>
+                <path d="M 696 342 C 716 326, 736 308, 760 297"/>
+                <path d="M 704 351 C 726 349, 746 356, 770 349"/>
+                <path d="M 700 362 C 720 372, 732 392, 752 402"/>
+                <path d="M 692 367 C 700 386, 706 406, 718 409 C 724 410, 726 404, 721 401"/>
               </g>
-              <!-- Octopus Head -->
-              <ellipse cx="684" cy="352" rx="25" ry="22" fill="#a5d8ff" stroke="#4b83c3" stroke-width="2.2"/>
-              <ellipse cx="675" cy="342" rx="6" ry="3.2" transform="rotate(-22 675 342)" fill="#ffffff" opacity="0.65"/>
-              <!-- Cute Eyes, Cheeks & Smile -->
-              <circle cx="676" cy="354" r="3" fill="#2c3e50"/>
-              <circle cx="675" cy="353" r="1" fill="#ffffff"/>
-              <circle cx="692" cy="354" r="3" fill="#2c3e50"/>
-              <circle cx="691" cy="353" r="1" fill="#ffffff"/>
-              <ellipse cx="670" cy="359" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
-              <ellipse cx="698" cy="359" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
-              <path d="M 680 360 Q 684 364 688 360" stroke="#2c3e50" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <!-- Cute Octopus Dome Head -->
+              <path d="M 660 350 C 660 326, 708 326, 708 350 C 708 364, 698 371, 684 371 C 670 371, 660 364, 660 350 Z" fill="#a5d8ff" stroke="#4b83c3" stroke-width="2.2"/>
+              <ellipse cx="674" cy="338" rx="6" ry="3" transform="rotate(-22 674 338)" fill="#ffffff" opacity="0.7"/>
+              <!-- Sweet Octopus Eyes, Rosy Cheeks & Smile -->
+              <circle cx="676" cy="352" r="3" fill="#2c3e50"/>
+              <circle cx="675" cy="351" r="1" fill="#ffffff"/>
+              <circle cx="692" cy="352" r="3" fill="#2c3e50"/>
+              <circle cx="691" cy="351" r="1" fill="#ffffff"/>
+              <ellipse cx="670" cy="357" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.72"/>
+              <ellipse cx="698" cy="357" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.72"/>
+              <path d="M 680 358 Q 684 362 688 358" stroke="#2c3e50" stroke-width="1.6" stroke-linecap="round" fill="none"/>
             </g>
 
             <!-- Oligodendrocyte Pill Label -->
-            <rect x="602" y="425" width="164" height="28" rx="14" fill="#ffffff" stroke="#a78bfa" stroke-width="1.8"/>
-            <text x="684" y="444" text-anchor="middle" class="nh-svg-md" fill="#4c2e7a">אוליגודנדרוציט (CNS)</text>
+            <rect x="596" y="426" width="176" height="28" rx="14" fill="#ffffff" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="684" y="445" text-anchor="middle" class="nh-svg-md" fill="#4c2e7a">אוליגודנדרוציט (CNS)</text>
           </g>
 
           <!-- =============================================================== -->
@@ -6311,7 +6335,7 @@
 
             <!-- Debris & Invader Specks to be scanned & cleaned -->
             <g id="micro-debris-group">
-              <g class="micro-debris-target" transform="translate(226 102)">
+              <g class="micro-debris-target" transform="translate(232 106)">
                 <circle cx="0" cy="0" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>
                 <line x1="0" y1="-11" x2="0" y2="-8" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
                 <line x1="0" y1="8" x2="0" y2="11" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
@@ -6320,38 +6344,40 @@
                 <circle cx="-2.5" cy="-1.5" r="1.2" fill="#7f1d1d"/>
                 <circle cx="2.5" cy="-1.5" r="1.2" fill="#7f1d1d"/>
               </g>
-              <circle class="micro-debris-target" cx="250" cy="134" r="5.5" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.2"/>
-              <circle class="micro-debris-target" cx="214" cy="146" r="4.5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.2"/>
-              <rect x="200" y="34" width="80" height="24" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
-              <text x="240" y="50.5" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">פסולת ופולש</text>
+              <circle class="micro-debris-target" cx="254" cy="136" r="5.5" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.2"/>
+              <circle class="micro-debris-target" cx="218" cy="148" r="4.5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.2"/>
+              <rect x="190" y="28" width="92" height="24" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
+              <text x="236" y="45" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">פסולת ופולש</text>
             </g>
 
-            <!-- Cute Minimal Stick-Figure with Magnifying Glass (Vision Board Slide 2 motif!) -->
-            <g id="micro-walker" transform="translate(104 72)">
-              <!-- Soft pink scan ring around lens (visible when active) -->
-              <circle id="micro-scan-ring" cx="56" cy="24" r="24" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 4"/>
-              <!-- Stick-figure head -->
-              <circle cx="14" cy="18" r="13" fill="#ffffff" stroke="#5c3344" stroke-width="2.4"/>
-              <circle cx="10.5" cy="16.5" r="1.7" fill="#5c3344"/>
-              <circle cx="18" cy="16.5" r="1.7" fill="#5c3344"/>
-              <path d="M 11 22 Q 14.5 25 18 22" stroke="#5c3344" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-              <!-- Stick-figure body & legs (petite & agile!) -->
-              <line x1="14" y1="31" x2="14" y2="68" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="14" y1="68" x2="4" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="14" y1="68" x2="25" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
-              <!-- Arms: left relaxed, right holding magnifying glass -->
-              <line x1="14" y1="42" x2="-2" y2="56" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
-              <line x1="14" y1="42" x2="36" y2="42" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Magnifying Glass -->
-              <line x1="36" y1="42" x2="46" y2="33" stroke="#9d174d" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="56" cy="24" r="15" fill="#e0f2fe" fill-opacity="0.88" stroke="#db2777" stroke-width="3"/>
-              <path d="M 49 18 A 9 9 0 0 1 59 14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            </g>
-
-            <!-- Active Job Tag -->
+            <!-- Active Job Tag (Top-left, completely clear of stick-figure & magnifying glass!) -->
             <g id="micro-job-anim" opacity="0">
-              <rect x="30" y="34" width="88" height="24" rx="12" fill="#ffffff" stroke="#ec4899" stroke-width="1.4"/>
-              <text x="74" y="50.5" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">סריקה וניקוי</text>
+              <rect x="28" y="28" width="96" height="24" rx="12" fill="#ffffff" stroke="#ec4899" stroke-width="1.4"/>
+              <text x="76" y="45" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">סריקה וניקוי</text>
+            </g>
+
+            <!-- Outer positioned wrapper so CSS animation on inner #micro-walker stays 100% INSIDE card! -->
+            <g transform="translate(84 74)">
+              <g id="micro-walker">
+                <!-- Soft pink scan ring around lens (visible when active) -->
+                <circle id="micro-scan-ring" cx="56" cy="24" r="23" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Stick-figure head -->
+                <circle cx="14" cy="18" r="13" fill="#ffffff" stroke="#5c3344" stroke-width="2.4"/>
+                <circle cx="10.5" cy="16.5" r="1.7" fill="#5c3344"/>
+                <circle cx="18" cy="16.5" r="1.7" fill="#5c3344"/>
+                <path d="M 11 22 Q 14.5 25 18 22" stroke="#5c3344" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <!-- Stick-figure body & legs (petite & agile!) -->
+                <line x1="14" y1="31" x2="14" y2="68" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="14" y1="68" x2="4" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="14" y1="68" x2="25" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Arms: left relaxed, right holding magnifying glass -->
+                <line x1="14" y1="42" x2="-2" y2="56" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="14" y1="42" x2="36" y2="42" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Magnifying Glass -->
+                <line x1="36" y1="42" x2="46" y2="33" stroke="#9d174d" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="56" cy="24" r="15" fill="#e0f2fe" fill-opacity="0.88" stroke="#db2777" stroke-width="3"/>
+                <path d="M 49 18 A 9 9 0 0 1 59 14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              </g>
             </g>
 
             <!-- Microglia Pill Label -->
@@ -6372,20 +6398,22 @@
             <rect x="46" y="335" width="44" height="22" rx="11" fill="#fef3c7" stroke="#e5c06b" stroke-width="1.6" opacity="0.68"/>
             <rect x="220" y="335" width="44" height="22" rx="11" fill="#fef3c7" stroke="#e5c06b" stroke-width="1.6" opacity="0.68"/>
 
-            <!-- Featured Schwann Cell: Cute Hot Dog in a Pastel Bun wrapping ONE single segment -->
-            <g id="schwann-bun-group" transform="translate(155 346)">
-              <!-- Back Bun Half -->
-              <rect x="-50" y="-26" width="100" height="32" rx="16" fill="url(#nh-bun-grad)" stroke="#d99b38" stroke-width="2"/>
-              <!-- Cozy Sausage (wrapped right around the axon segment!) -->
-              <rect x="-56" y="-11" width="112" height="22" rx="11" fill="#f39a7e" stroke="#c25e42" stroke-width="2"/>
-              <!-- Wavy Golden Mustard Line (Vision Board Slide 2 motif!) -->
-              <path d="M -42 0 Q -32 -7 -22 0 T -2 0 T 18 0 T 38 0" stroke="#facc15" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-              <!-- Front Bun Lip hugging from below -->
-              <path d="M -48 8 C -48 24, 48 24, 48 8 C 30 14, -30 14, -48 8 Z" fill="#fde68a" stroke="#d99b38" stroke-width="2" stroke-linejoin="round"/>
-              <!-- Cute tiny kawaii eyes on the bun -->
-              <circle cx="-10" cy="-16" r="2.2" fill="#5c3344"/>
-              <circle cx="10" cy="-16" r="2.2" fill="#5c3344"/>
-              <path d="M -3 -13 Q 0 -10 3 -13" stroke="#7c4a1d" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <!-- Featured Schwann Cell: Outer positioned wrapper keeps Hot Dog Bun 100% solid & centered during pulse! -->
+            <g transform="translate(155 346)">
+              <g id="schwann-bun-group">
+                <!-- Back Bun Half -->
+                <rect x="-50" y="-26" width="100" height="32" rx="16" fill="url(#nh-bun-grad)" stroke="#d99b38" stroke-width="2"/>
+                <!-- Cozy Sausage (wrapped right around the axon segment!) -->
+                <rect x="-56" y="-11" width="112" height="22" rx="11" fill="#f39a7e" stroke="#c25e42" stroke-width="2"/>
+                <!-- Wavy Golden Mustard Line (Vision Board Slide 2 motif!) -->
+                <path d="M -42 0 Q -32 -7 -22 0 T -2 0 T 18 0 T 38 0" stroke="#facc15" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                <!-- Front Bun Lip hugging from below -->
+                <path d="M -48 8 C -48 24, 48 24, 48 8 C 30 14, -30 14, -48 8 Z" fill="#fde68a" stroke="#d99b38" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Cute tiny kawaii eyes on the bun -->
+                <circle cx="-10" cy="-16" r="2.2" fill="#5c3344"/>
+                <circle cx="10" cy="-16" r="2.2" fill="#5c3344"/>
+                <path d="M -3 -13 Q 0 -10 3 -13" stroke="#7c4a1d" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </g>
             </g>
 
             <!-- Active Job Animation Layer -->
@@ -6408,7 +6436,7 @@
           <div class="flex items-center gap-2.5">
             <span id="glia-info-swatch" class="w-4 h-4 rounded-full bg-[#f9d976] border-2 border-[#d49b1a] shrink-0" aria-hidden="true"></span>
             <h3 id="glia-info-title" class="text-lg sm:text-xl text-[#164e3a] nh-bold">
-              אסטרוציט (Astrocyte)
+              אסטרוציט
             </h3>
           </div>
           <span id="glia-info-tag" class="px-3 py-0.5 rounded-full text-xs nh-bold bg-white/90 text-[#164e3a] border border-[#95d5b2]">
@@ -6446,14 +6474,34 @@
                 </span>
                 <h3 class="text-lg sm:text-xl text-[#4c2e7a] nh-bold">אוליגודנדרוציט</h3>
               </div>
-              <!-- Mini Cute Octopus Badge -->
+              <!-- Mini Cute 8-Arm Octopus Badge -->
               <svg class="w-14 h-14 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                 <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.8"/>
-                <path d="M 22 38 C 16 44, 12 48, 10 50 M 26 40 C 22 46, 20 50, 19 53 M 38 40 C 42 46, 44 50, 45 53 M 42 38 C 48 44, 52 48, 54 50" stroke="#7db9f0" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="32" cy="28" rx="15" ry="13" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.8"/>
-                <circle cx="27" cy="29" r="2" fill="#2c3e50"/>
-                <circle cx="37" cy="29" r="2" fill="#2c3e50"/>
-                <path d="M 29.5 33 Q 32 35.5 34.5 33" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                <!-- 8 curving octopus arms (4 left, 4 right) -->
+                <g stroke="#4b83c3" stroke-width="4.2" stroke-linecap="round" fill="none">
+                  <path d="M 22 33 C 16 32, 11 35, 9 39"/>
+                  <path d="M 23 36 C 17 40, 13 44, 12 48"/>
+                  <path d="M 26 38 C 22 44, 20 49, 19 53"/>
+                  <path d="M 29 39 C 28 45, 27 50, 26 54"/>
+                  <path d="M 35 39 C 36 45, 37 50, 38 54"/>
+                  <path d="M 38 38 C 42 44, 44 49, 45 53"/>
+                  <path d="M 41 36 C 47 40, 51 44, 52 48"/>
+                  <path d="M 42 33 C 48 32, 53 35, 55 39"/>
+                </g>
+                <g stroke="#a5d8ff" stroke-width="2.6" stroke-linecap="round" fill="none">
+                  <path d="M 22 33 C 16 32, 11 35, 9 39"/>
+                  <path d="M 23 36 C 17 40, 13 44, 12 48"/>
+                  <path d="M 26 38 C 22 44, 20 49, 19 53"/>
+                  <path d="M 29 39 C 28 45, 27 50, 26 54"/>
+                  <path d="M 35 39 C 36 45, 37 50, 38 54"/>
+                  <path d="M 38 38 C 42 44, 44 49, 45 53"/>
+                  <path d="M 41 36 C 47 40, 51 44, 52 48"/>
+                  <path d="M 42 33 C 48 32, 53 35, 55 39"/>
+                </g>
+                <ellipse cx="32" cy="27" rx="14" ry="12.5" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.8"/>
+                <circle cx="27" cy="28" r="2" fill="#2c3e50"/>
+                <circle cx="37" cy="28" r="2" fill="#2c3e50"/>
+                <path d="M 29.5 32 Q 32 34.5 34.5 32" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round" fill="none"/>
               </svg>
             </div>
 
@@ -6471,7 +6519,7 @@
 
           <div class="mt-3.5 pt-3 border-t border-[#d8ccfc] rounded-xl bg-white/85 p-3">
             <div class="text-xs nh-bold text-[#6d28d9] mb-1">פגיעה במיאלין במרכזית:</div>
-            <div class="text-base nh-bold text-[#4c2e7a]">טרשת נפוצה (Multiple Sclerosis / MS)</div>
+            <div class="text-base nh-bold text-[#4c2e7a]">טרשת נפוצה (MS)</div>
             <p class="text-sm text-[#6b3d50] mt-0.5 leading-relaxed">
               פגיעה אוטואימונית במעטפת המיאלין במוח ובחוט השדרה, שמאטה או משבשת את העברת הדחפים העצביים.
             </p>
@@ -6511,7 +6559,7 @@
 
           <div class="mt-3.5 pt-3 border-t border-[#f5dfa5] rounded-xl bg-white/85 p-3">
             <div class="text-xs nh-bold text-[#b45309] mb-1">פגיעה במיאלין בהיקפית:</div>
-            <div class="text-base nh-bold text-[#78420c]">תסמונת גיליאן־ברה (Guillain-Barré)</div>
+            <div class="text-base nh-bold text-[#78420c]">תסמונת גיליאן־ברה</div>
             <p class="text-sm text-[#6b3d50] mt-0.5 leading-relaxed">
               פגיעה אוטואימונית במעטפת המיאלין של העצבים ההיקפיים, שפוגעת בהולכת אותות לשרירים וגורמת לחולשה.
             </p>
@@ -6611,18 +6659,39 @@
 
           <!-- ZONE 4 (LEFT): BRAIN TISSUE (רקמת המוח) -->
           <rect x="20" y="54" width="222" height="314" rx="26" fill="#f5f1ff" stroke="#c4b5fd" stroke-width="2.2"/>
-          <!-- Cute Pastel Brain Illustration (Vision Board Slide 3 motif) -->
-          <g transform="translate(128 214)">
-            <!-- Brain Stem -->
-            <path d="M -8 48 C -10 66, -4 80, 6 86 C 14 82, 16 66, 14 48 Z" fill="#f2a7be" stroke="#c95b7a" stroke-width="2"/>
-            <!-- Soft Cerebellum -->
-            <ellipse cx="26" cy="46" rx="20" ry="14" fill="#f7bfd0" stroke="#c95b7a" stroke-width="1.8"/>
-            <!-- Main Pink Brain Cloud -->
-            <path d="M -54 14 C -62 -10, -48 -40, -18 -46 C 2 -52, 32 -44, 46 -24 C 60 -6, 58 24, 40 38 C 24 50, -14 52, -38 40 C -52 34, -52 24, -54 14 Z" fill="#fbcfe8" stroke="#db6b95" stroke-width="2.4"/>
-            <!-- Gentle Brain Folds (Sulci) -->
-            <path d="M -36 -10 C -22 -24, 0 -22, 8 -8 M -16 -34 C 0 -28, 16 -32, 28 -18 M -34 14 C -16 4, 8 10, 22 2 M -14 28 C 2 22, 18 26, 32 16" stroke="#db6b95" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <!-- Recognizable Cute Pastel Brain Illustration (Scalloped gyri cortex + delicate sulci + tucked cerebellum) -->
+          <g transform="translate(131 224)">
+            <!-- Subtle tucked cerebellum at lower-back -->
+            <path d="M 10 34 C 14 50, 36 52, 46 38 C 52 28, 44 18, 30 22 Z" fill="#f4b3c8" stroke="#c95b7a" stroke-width="2"/>
+            <path d="M 20 35 Q 32 33 41 36 M 24 41 Q 33 40 40 42" stroke="#c95b7a" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+            <!-- Main Rounded Scalloped Cerebral Cortex Silhouette -->
+            <path d="M -56 10
+                     C -64 -2, -62 -20, -48 -30
+                     C -44 -44, -26 -54, -8 -50
+                     C 4 -58, 28 -54, 38 -40
+                     C 56 -36, 64 -16, 56 2
+                     C 62 16, 52 34, 34 34
+                     C 20 38, 2 34, -8 28
+                     C -18 38, -40 36, -50 24
+                     C -56 20, -58 14, -56 10 Z"
+                  fill="#fbcfe8" stroke="#d4608c" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Soft pastel highlight on top-left lobe -->
+            <path d="M -42 -26 C -30 -40, -12 -44, 4 -40" stroke="#fff5fa" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+            <!-- Delicate Organic Brain Folds (Sulci) -->
+            <g stroke="#d4608c" stroke-width="2" stroke-linecap="round" fill="none">
+              <!-- Central & frontal folds -->
+              <path d="M -44 -4 C -32 -14, -20 -8, -14 2 C -10 10, -20 18, -32 14"/>
+              <path d="M -30 -32 C -22 -22, -8 -24, -2 -34"/>
+              <path d="M -4 -44 C 2 -30, 0 -14, -6 -2"/>
+              <!-- Parietal & occipital folds -->
+              <path d="M 10 -38 C 18 -26, 32 -28, 40 -18"/>
+              <path d="M 6 -12 C 18 -16, 34 -12, 44 -2"/>
+              <path d="M 4 6 C 18 2, 30 8, 38 18"/>
+              <!-- Temporal fold -->
+              <path d="M -36 22 C -24 26, -10 22, 0 14"/>
+            </g>
             <!-- Soft sparkle beside brain -->
-            <path d="M -62 -44 L -59.5 -37.5 L -53 -35 L -59.5 -32.5 L -62 -26 L -64.5 -32.5 L -71 -35 L -64.5 -37.5 Z" fill="#fde68a" stroke="#eab308" stroke-width="0.8"/>
+            <path d="M -64 -46 L -61.5 -39.5 L -55 -37 L -61.5 -34.5 L -64 -28 L -66.5 -34.5 L -73 -37 L -66.5 -39.5 Z" fill="#fde68a" stroke="#eab308" stroke-width="0.8"/>
           </g>
           <rect x="52" y="330" width="158" height="24" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4"/>
           <text x="131" y="346.5" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">סביבה מוגנת למוח</text>
@@ -6681,10 +6750,14 @@
               </g>
             </g>
 
-            <!-- Dedicated Glucose Transporter Channel (נשא גלוקוז ייעודי) -->
-            <g id="bbb-glucose-transporter" transform="translate(543 285)">
+            <!-- Normal sealed nucleus for Cell 4 (shown when non-glucose substance is selected) -->
+            <g id="bbb-cell4-normal" style="transition: opacity 0.25s ease;">
+              <ellipse cx="542" cy="285" rx="20" ry="11" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.5"/>
+            </g>
+
+            <!-- Dedicated Glucose Transporter Channel (shown ONLY when Glucose is selected!) -->
+            <g id="bbb-glucose-transporter" transform="translate(543 285)" opacity="0" style="transition: opacity 0.25s ease;">
               <rect x="-58" y="-22" width="116" height="44" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
-              <!-- Top & Bottom Protein Channel Gates (slide slightly apart when active) -->
               <path id="bbb-trans-top" d="M -46 -18 C -20 -6, 20 -6, 46 -18 L 46 -6 C 20 2, -20 2, -46 -6 Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.6" style="transition: transform 0.35s ease;"/>
               <path id="bbb-trans-bot" d="M -46 18 C -20 6, 20 6, 46 18 L 46 6 C 20 -2, -20 -2, -46 6 Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.6" style="transition: transform 0.35s ease;"/>
               <text x="0" y="34" text-anchor="middle" class="nh-svg-xs" fill="#065f46">נשא גלוקוז</text>
@@ -6697,14 +6770,14 @@
           <g id="bbb-astro-layer">
             <!-- Astrocyte End-Feet wrapping outer wall of the capillary like border control! -->
             <g id="bbb-astro-feet" style="transition: filter 0.3s ease;">
-              <!-- Curved arms reaching from star to outer endothelial wall -->
-              <path d="M 358 176 C 402 146, 434 114, 472 90" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
-              <path d="M 366 196 C 408 188, 440 184, 472 184" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
-              <path d="M 358 216 C 402 246, 434 274, 472 296" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
+              <!-- Curved arms reaching from star to outer endothelial wall (clear top space for verdict stamp!) -->
+              <path d="M 358 184 C 400 164, 432 140, 472 122" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 366 200 C 408 196, 440 194, 472 194" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 358 218 C 402 248, 434 274, 472 296" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
               <!-- End-foot pads hugging outer surface of capillary -->
-              <rect x="466" y="64" width="18" height="60" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
-              <rect x="466" y="160" width="18" height="58" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
-              <rect x="466" y="258" width="18" height="60" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
+              <rect x="466" y="96" width="18" height="56" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
+              <rect x="466" y="168" width="18" height="56" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
+              <rect x="466" y="260" width="18" height="58" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
             </g>
 
             <!-- Golden-Yellow Star Astrocyte with Pink Sparkles (consistent with Part 2!) -->
@@ -6732,10 +6805,10 @@
             <!-- Populated dynamically per selected substance -->
           </g>
 
-          <!-- Result Stamp Pill (Shown clearly upon pass/block) -->
-          <g id="bbb-result-stamp" opacity="0" style="transition: opacity 0.3s ease;">
-            <rect id="bbb-stamp-bg" x="282" y="64" width="184" height="34" rx="17" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
-            <text id="bbb-stamp-text" x="374" y="86" text-anchor="middle" class="nh-svg-md" fill="#065f46">✓ עבר למוח!</text>
+          <!-- Result Stamp Pill (Cleanly placed in open mint zone with ZERO overlap on endothelial wall or astrocyte feet) -->
+          <g id="bbb-result-stamp" opacity="0">
+            <rect id="bbb-stamp-bg" x="248" y="54" width="204" height="34" rx="17" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+            <text id="bbb-stamp-text" x="350" y="76" text-anchor="middle" class="nh-svg-md" fill="#065f46"></text>
           </g>
         </svg>
       </div>
@@ -6903,23 +6976,25 @@
           <line x1="142" y1="274" x2="812" y2="274" stroke="#b794f4" stroke-width="2"/>
           <text x="478" y="298" text-anchor="middle" class="nh-svg-sm" fill="#5c3344">התקדמות הזמן →</text>
 
-          <!-- Soft Background Guide Curve (Full path) -->
-          <path id="ap-curve-bg" d="" stroke="#dcd2f7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Progressive Annotations (appear ONLY as the signal actually reaches each phase — NO spoilers on initial load!) -->
+          <g id="ap-ann-sub" opacity="0" style="transition: opacity 0.25s ease;">
+            <rect x="192" y="138" width="182" height="26" rx="13" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4"/>
+            <text x="283" y="156" text-anchor="middle" class="nh-svg-xs" fill="#6d28d9">גירוי מתחת לסף (נכבה)</text>
+            <line x1="283" y1="164" x2="283" y2="195" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </g>
 
-          <!-- Highlighted Subthreshold Annotation -->
-          <rect x="192" y="138" width="182" height="26" rx="13" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4"/>
-          <text x="283" y="156" text-anchor="middle" class="nh-svg-xs" fill="#6d28d9">גירוי מתחת לסף (נכבה)</text>
-          <line x1="283" y1="164" x2="283" y2="195" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <g id="ap-ann-peak" opacity="0" style="transition: opacity 0.25s ease;">
+            <rect x="490" y="10" width="128" height="26" rx="13" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+            <text x="554" y="28" text-anchor="middle" class="nh-svg-xs" fill="#92400e">קפיצה (שיא)</text>
+          </g>
 
-          <!-- Peak & Phase Crisp Non-Rotated Annotations -->
-          <rect x="490" y="10" width="128" height="26" rx="13" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
-          <text x="554" y="28" text-anchor="middle" class="nh-svg-xs" fill="#92400e">קפיצה (שיא)</text>
+          <g id="ap-ann-repol" opacity="0" style="transition: opacity 0.25s ease;">
+            <rect x="638" y="90" width="152" height="26" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+            <text x="714" y="108" text-anchor="middle" class="nh-svg-xs" fill="#1e40af">חזרה (רה-פולריזציה)</text>
+          </g>
 
-          <rect x="638" y="90" width="152" height="26" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-          <text x="714" y="108" text-anchor="middle" class="nh-svg-xs" fill="#1e40af">חזרה (רה-פולריזציה)</text>
-
-          <!-- Threshold Crossing Point Marker -->
-          <circle cx="464" cy="186" r="6" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <!-- Threshold Crossing Point Marker (appears ONLY once signal reaches threshold!) -->
+          <circle id="ap-threshold-ring" cx="462.6" cy="186" r="6" fill="#fbcfe8" stroke="#db2777" stroke-width="2" opacity="0" style="transition: opacity 0.2s ease;"/>
 
           <!-- Active Filled Area & Vibrant Active Curve up to slider t -->
           <path id="ap-curve-area" d="" fill="url(#ap-curve-fill)"/>
@@ -9114,7 +9189,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       // -----------------------------------------------------------------------
       const gliaData = {
         astro: {
-          title: 'אסטרוציט (Astrocyte)',
+          title: 'אסטרוציט',
           tag: 'הזנה · תמיכה · ניקוי סינפסות · מחסום דם־מוח',
           desc: 'מחבר בין נים הדם לבין הנוירון ומעביר אליו חומרי הזנה (כמו גלוקוז). בנוסף, האסטרוציט מעניק תמיכה מבנית לרקמת המוח, מנקה עודפי נוירוטרנסמיטרים מהסינפסות כדי לשמור על איזון, ועוטף את כלי הדם ברגליות שמשתתפות במחסום דם־מוח.',
           panelBg: '#f0fdf7',
@@ -9126,7 +9201,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
         },
         oligo: {
-          title: 'אוליגודנדרוציט (Oligodendrocyte)',
+          title: 'אוליגודנדרוציט',
           tag: 'מיאלין במערכת המרכזית (CNS) · עד ~50 מקטעים',
           desc: 'מייצר את מעטפת המיאלין במערכת העצבים המרכזית (המוח וחוט השדרה). כמו תמנון, תא אחד שולח שלוחות רבות ועוטף כמה אקסונים במקביל — עד כ-50 מקטעי מיאלין לתא אחד — כדי לבודד ולהאיץ את הולכת הדחף החשמלי.',
           panelBg: '#f4f0ff',
@@ -9138,7 +9213,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
         },
         micro: {
-          title: 'מיקרוגלייה (Microglia)',
+          title: 'מיקרוגלייה',
           tag: 'הכי קטנה · צוות סריקה, ניקיון והגנה חיסונית',
           desc: 'תא הגלייה הקטן ביותר והמערכת החיסונית המקומית של המוח. סורק כל הזמן את סביבת הנוירונים, מזהה פסולת תאית, תאים פגומים ופולשים — ומפנה אותם כדי לשמור על סביבה נקייה ובטוחה.',
           panelBg: '#fff0f6',
@@ -9150,7 +9225,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
         },
         schwann: {
-          title: 'תא שוואן (Schwann Cell)',
+          title: 'תא שוואן',
           tag: 'מיאלין במערכת ההיקפית (PNS) · מקטע אחד לתא',
           desc: 'מייצר את מעטפת המיאלין במערכת העצבים ההיקפית (העצבים שמחוץ למוח ולחוט השדרה). בניגוד לאוליגודנדרוציט, כל תא שוואן עוטף מקטע אקסון אחד בלבד — מקטע אחר מקטע לאורך העצב.',
           panelBg: '#fffbeb',
@@ -9319,8 +9394,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           badgeText: '#854d0e',
           tokenSvg: `
             <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
-            <text x="0" y="4" text-anchor="middle" class="nh-svg-xs" fill="#78350f">G</text>
-            <text x="0" y="30" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">גלוקוז</text>
+            <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#fffbeb" opacity="0.85"/>
+            <text x="0" y="31" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">גלוקוז</text>
           `
         },
         bacteria: {
@@ -9374,12 +9449,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           badgeBg: '#ffe4e6',
           badgeText: '#9f1239',
           tokenSvg: `
-            <g transform="rotate(-18)">
-              <rect x="-20" y="-10" width="20" height="20" rx="10" fill="#f9a8d4" stroke="#be185d" stroke-width="1.8"/>
-              <rect x="0" y="-10" width="20" height="20" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
-              <line x1="0" y1="-10" x2="0" y2="10" stroke="#be185d" stroke-width="1.6"/>
+            <g transform="rotate(-24)">
+              <defs>
+                <clipPath id="nh-pill-clip">
+                  <rect x="-23" y="-10" width="46" height="20" rx="10"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#nh-pill-clip)">
+                <rect x="-23" y="-10" width="23" height="20" fill="#f472b6"/>
+                <rect x="0" y="-10" width="23" height="20" fill="#ffffff"/>
+              </g>
+              <rect x="-23" y="-10" width="46" height="20" rx="10" fill="none" stroke="#9d174d" stroke-width="2.2"/>
+              <line x1="0" y1="-10" x2="0" y2="10" stroke="#9d174d" stroke-width="1.8"/>
+              <path d="M -15 -5 Q -6 -7 12 -5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.82" fill="none"/>
             </g>
-            <text x="0" y="29" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">תרופה</text>
+            <text x="0" y="30" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">תרופה</text>
           `
         }
       };
@@ -9387,6 +9471,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const bbbButtons = document.querySelectorAll('.btn-bbb-select');
       const bbbTokenLayer = document.getElementById('bbb-token-layer');
       const bbbGateArm = document.getElementById('bbb-gate-arm');
+      const bbbCell4Normal = document.getElementById('bbb-cell4-normal');
+      const bbbGlucoseTransporter = document.getElementById('bbb-glucose-transporter');
       const bbbTransTop = document.getElementById('bbb-trans-top');
       const bbbTransBot = document.getElementById('bbb-trans-bot');
       const bbbAstroFeet = document.getElementById('bbb-astro-feet');
@@ -9454,13 +9540,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           bbbInfoDesc.textContent = sub.desc;
         }
 
-        // Reset gate, transporter, astrocyte glow & stamp
+        // Toggle Glucose Transporter visibility: shown ONLY when glucose is selected!
+        const isGlucose = (key === 'glucose');
+        if (bbbGlucoseTransporter) bbbGlucoseTransporter.setAttribute('opacity', isGlucose ? '1' : '0');
+        if (bbbCell4Normal) bbbCell4Normal.setAttribute('opacity', isGlucose ? '0' : '1');
+
+        // Reset gate, transporter, astrocyte glow & immediately clear verdict stamp (ZERO stale text flash!)
         bbbTokenLayer.innerHTML = sub.tokenSvg;
         if (bbbGateArm) bbbGateArm.style.transform = 'rotate(0deg)';
         if (bbbTransTop) bbbTransTop.style.transform = 'translateY(0px)';
         if (bbbTransBot) bbbTransBot.style.transform = 'translateY(0px)';
         if (bbbAstroFeet) bbbAstroFeet.style.filter = 'none';
-        if (bbbResultStamp) bbbResultStamp.setAttribute('opacity', '0');
+        if (bbbResultStamp) {
+          bbbResultStamp.style.transition = 'none';
+          bbbResultStamp.setAttribute('opacity', '0');
+        }
+        if (bbbStampText) bbbStampText.textContent = '';
 
         const startX = 716;
         const startY = sub.yLane;
@@ -9526,6 +9621,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             bbbStampBg.setAttribute('stroke', isPass ? '#10b981' : '#e11d48');
             bbbStampText.setAttribute('fill', isPass ? '#065f46' : '#9f1239');
             bbbStampText.textContent = sub.stampText;
+            bbbResultStamp.style.transition = 'opacity 0.25s ease';
             bbbResultStamp.setAttribute('opacity', '1');
           }
 
@@ -9610,14 +9706,25 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         return d;
       }
 
-      const apCurveBg = document.getElementById('ap-curve-bg');
       const apCurveActive = document.getElementById('ap-curve-active');
       const apCurveArea = document.getElementById('ap-curve-area');
       const apCursorLine = document.getElementById('ap-cursor-line');
       const apCursorDot = document.getElementById('ap-cursor-dot');
+      const apAnnSub = document.getElementById('ap-ann-sub');
+      const apAnnPeak = document.getElementById('ap-ann-peak');
+      const apAnnRepol = document.getElementById('ap-ann-repol');
+      const apThresholdRing = document.getElementById('ap-threshold-ring');
       const apTimeSlider = document.getElementById('ap-time-slider');
       const btnApPlay = document.getElementById('btn-ap-play');
       const apStageButtons = document.querySelectorAll('.btn-ap-stage');
+
+      // Summation / Vote-weighing elements (synced bidirectionally with slider & stage buttons!)
+      const btnVoteExcite = document.getElementById('btn-vote-excite');
+      const btnVoteInhibit = document.getElementById('btn-vote-inhibit');
+      const btnVoteReset = document.getElementById('btn-vote-reset');
+      const apVoteMarker = document.getElementById('ap-vote-marker');
+      const apVoteStatus = document.getElementById('ap-vote-status');
+      let voteScore = 0; // range -2 .. +3 (threshold at +3)
 
       // Ion membrane elements
       const apNaLeft = document.getElementById('ap-na-left');
@@ -9641,11 +9748,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const apPhaseDesc = document.getElementById('ap-phase-desc');
       const apNaState = document.getElementById('ap-na-state');
       const apKState = document.getElementById('ap-k-state');
-
-      // Draw full background curve once
-      if (apCurveBg) {
-        apCurveBg.setAttribute('d', buildCurvePath(100));
-      }
 
       function getPhaseInfo(t) {
         if (t < 13 || t > 94) {
@@ -9726,7 +9828,53 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         };
       }
 
-      function updateActionPotential(tVal) {
+      function setVoteVisual(pct, markerColor, statusText) {
+        if (apVoteMarker) {
+          apVoteMarker.style.left = pct + '%';
+          apVoteMarker.style.backgroundColor = markerColor;
+        }
+        if (apVoteStatus && typeof statusText === 'string') {
+          apVoteStatus.textContent = statusText;
+        }
+      }
+
+      function syncVoteWidgetFromT(t) {
+        if (t < 13 || t > 94) {
+          voteScore = 0;
+          setVoteVisual(40, '#8b5cf6', 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.');
+        } else if (t < 35) {
+          voteScore = 1;
+          setVoteVisual(64, '#10b981', 'גירוי מתחת לסף: מסר מעורר קירב את המתח אל הסף, אך לא חצה אותו — ולכן הגירוי נכבה וחוזר למנוחה.');
+        } else if (t < 47.5) {
+          voteScore = 2;
+          setVoteVisual(76, '#10b981', 'מסרים מעוררים מצטברים ומקרבים את המתח במהירות אל קו הסף.');
+        } else if (t < 76.5) {
+          voteScore = 3;
+          setVoteVisual(88, '#ec4899', 'הסף נחצה! חוק "הכול או כלום" הופעל — פוטנציאל הפעולה מתקדם לאורך האקסון.');
+        } else {
+          voteScore = -1;
+          setVoteVisual(26, '#be185d', 'היפרפולריזציה: המתח ירד זמנית מתחת למנוחה (רחוק יותר מהסף) לפני שהוא חוזר לאיזון.');
+        }
+      }
+
+      function getActiveStageKey(t) {
+        if (t < 13 || t > 94) return '6';
+        if (t < 35) return '21';
+        if (t < 49.5) return '48';
+        if (t < 62) return '61';
+        if (t < 76.5) return '69';
+        return '83';
+      }
+
+      function ionLanePos(prog, homeX, channelX, startY, endY) {
+        // Funnel smoothly through channel center while crossing membrane, fan out cleanly to 3 distinct positions at both ends!
+        const pinch = Math.sin(prog * Math.PI);
+        const x = homeX + (channelX - homeX) * pinch * 0.72;
+        const y = startY + (endY - startY) * prog;
+        return { x, y };
+      }
+
+      function updateActionPotential(tVal, source = 'timeline') {
         const t = Math.max(0, Math.min(100, Number(tVal)));
         if (apTimeSlider && Math.abs(Number(apTimeSlider.value) - t) > 0.01) {
           apTimeSlider.value = t;
@@ -9748,27 +9896,61 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           apCursorDot.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
         }
 
-        // Sync Na+ channel opening & Na+ ion inward motion (active t = 47..62)
+        // Reveal graph annotations & threshold marker progressively ONLY after the signal reaches them!
+        if (apAnnSub) apAnnSub.setAttribute('opacity', t >= 17 ? '1' : '0');
+        if (apThresholdRing) apThresholdRing.setAttribute('opacity', t >= 47.5 ? '1' : '0');
+        if (apAnnPeak) apAnnPeak.setAttribute('opacity', t >= 56 ? '1' : '0');
+        if (apAnnRepol) apAnnRepol.setAttribute('opacity', t >= 66 ? '1' : '0');
+
+        // Sync Na+ channel opening & ALL 3 Na+ ions moving INWARD cleanly with ZERO overlap or hiding behind channel!
         const naOpen = (t >= 47 && t <= 62) ? Math.sin(((t - 47) / 15) * Math.PI) : 0;
         if (apNaLeft) apNaLeft.setAttribute('x', (-26 - naOpen * 10).toFixed(1));
         if (apNaRight) apNaRight.setAttribute('x', (4 + naOpen * 10).toFixed(1));
         if (apNaArrow) apNaArrow.setAttribute('opacity', naOpen > 0.15 ? '0.95' : '0');
 
-        const naProg = smoothstep(48, 62, t) * (1 - smoothstep(82, 95, t));
-        if (apNa1) apNa1.setAttribute('transform', `translate(${(242 + naProg * 18).toFixed(1)} ${(36 + naProg * 112).toFixed(1)})`);
-        if (apNa2) apNa2.setAttribute('transform', `translate(${(274 - naProg * 14).toFixed(1)} ${(32 + naProg * 118).toFixed(1)})`);
-        if (apNa3) apNa3.setAttribute('transform', `translate(${(210 + naProg * 16).toFixed(1)} ${(38 + naProg * 96).toFixed(1)})`);
+        const naReturn = 1 - smoothstep(82, 95, t);
+        const naP1 = smoothstep(48, 59, t) * naReturn;
+        const naP2 = smoothstep(50, 61, t) * naReturn;
+        const naP3 = smoothstep(52, 62, t) * naReturn;
+        const pNa1 = ionLanePos(naP1, 214, 260, 36, 148);
+        const pNa2 = ionLanePos(naP2, 260, 260, 34, 148);
+        const pNa3 = ionLanePos(naP3, 306, 260, 36, 148);
+        if (apNa1) apNa1.setAttribute('transform', `translate(${pNa1.x.toFixed(1)} ${pNa1.y.toFixed(1)})`);
+        if (apNa2) apNa2.setAttribute('transform', `translate(${pNa2.x.toFixed(1)} ${pNa2.y.toFixed(1)})`);
+        if (apNa3) apNa3.setAttribute('transform', `translate(${pNa3.x.toFixed(1)} ${pNa3.y.toFixed(1)})`);
 
-        // Sync K+ channel opening & K+ ion outward motion (active t = 61..86)
+        // Sync K+ channel opening & ALL 3 K+ ions moving OUTWARD cleanly with ZERO overlap!
         const kOpen = (t >= 61 && t <= 86) ? Math.sin(((t - 61) / 25) * Math.PI) : 0;
         if (apKLeft) apKLeft.setAttribute('x', (-26 - kOpen * 10).toFixed(1));
         if (apKRight) apKRight.setAttribute('x', (4 + kOpen * 10).toFixed(1));
         if (apKArrow) apKArrow.setAttribute('opacity', kOpen > 0.15 ? '0.95' : '0');
 
-        const kProg = smoothstep(61, 84, t) * (1 - smoothstep(90, 99, t));
-        if (apK1) apK1.setAttribute('transform', `translate(${(494 + kProg * 16).toFixed(1)} ${(148 - kProg * 112).toFixed(1)})`);
-        if (apK2) apK2.setAttribute('transform', `translate(${(526 - kProg * 16).toFixed(1)} ${(146 - kProg * 112).toFixed(1)})`);
-        if (apK3) apK3.setAttribute('transform', `translate(${(462 + kProg * 18).toFixed(1)} ${(148 - kProg * 98).toFixed(1)})`);
+        const kReturn = 1 - smoothstep(90, 99, t);
+        const kP1 = smoothstep(61, 76, t) * kReturn;
+        const kP2 = smoothstep(63, 79, t) * kReturn;
+        const kP3 = smoothstep(65, 82, t) * kReturn;
+        const pK1 = ionLanePos(kP1, 464, 510, 148, 36);
+        const pK2 = ionLanePos(kP2, 510, 510, 148, 34);
+        const pK3 = ionLanePos(kP3, 556, 510, 148, 36);
+        if (apK1) apK1.setAttribute('transform', `translate(${pK1.x.toFixed(1)} ${pK1.y.toFixed(1)})`);
+        if (apK2) apK2.setAttribute('transform', `translate(${pK2.x.toFixed(1)} ${pK2.y.toFixed(1)})`);
+        if (apK3) apK3.setAttribute('transform', `translate(${pK3.x.toFixed(1)} ${pK3.y.toFixed(1)})`);
+
+        // Highlight active stage pill
+        const activeStageKey = getActiveStageKey(t);
+        apStageButtons.forEach(btn => {
+          const isAct = btn.getAttribute('data-ap-t') === activeStageKey;
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+          btn.classList.toggle('ring-2', isAct);
+          btn.classList.toggle('ring-[#f472b6]', isAct);
+          btn.classList.toggle('bg-[#fff0f6]', isAct);
+          btn.classList.toggle('bg-white', !isAct);
+        });
+
+        // Keep Summation widget synchronized when driven by slider / play / stage buttons
+        if (source !== 'vote') {
+          syncVoteWidgetFromT(t);
+        }
 
         // Sync explanation box
         const info = getPhaseInfo(t);
@@ -9852,49 +10034,28 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       });
 
-      // Pre-Threshold Vote-Weighing Controls (שקלול קולות)
-      const btnVoteExcite = document.getElementById('btn-vote-excite');
-      const btnVoteInhibit = document.getElementById('btn-vote-inhibit');
-      const btnVoteReset = document.getElementById('btn-vote-reset');
-      const apVoteMarker = document.getElementById('ap-vote-marker');
-      const apVoteStatus = document.getElementById('ap-vote-status');
-
-      let voteScore = 0; // range -2 .. +3 (threshold at +3)
-
+      // Pre-Threshold Vote-Weighing Render (synced with graph & timeline!)
       function renderVoteMeter(triggerSpikeIfHit) {
-        // Map -2..+3 to 12%..88% (0 = 40%, +3 = 88%)
         const pctMap = { '-2': 12, '-1': 26, '0': 40, '1': 56, '2': 72, '3': 88 };
         const pct = pctMap[String(voteScore)] || 40;
-        if (apVoteMarker) {
-          apVoteMarker.style.left = pct + '%';
-          if (voteScore >= 3) {
-            apVoteMarker.style.backgroundColor = '#ec4899';
-          } else if (voteScore > 0) {
-            apVoteMarker.style.backgroundColor = '#10b981';
-          } else if (voteScore < 0) {
-            apVoteMarker.style.backgroundColor = '#be185d';
+        if (voteScore === 0) {
+          setVoteVisual(pct, '#8b5cf6', 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.');
+          stopApPlay();
+          updateActionPotential(6, 'vote');
+        } else if (voteScore < 0) {
+          setVoteVisual(pct, '#be185d', 'מסרים מעכבים מרחיקים את המתח מקו הסף ומקשים על הנוירון לירות דחף.');
+          stopApPlay();
+          updateActionPotential(6, 'vote');
+        } else if (voteScore === 1 || voteScore === 2) {
+          setVoteVisual(pct, '#10b981', `מסר מעורר קירב את המתח אל הסף (${voteScore}/3), אך זה עדיין מתחת לסף — גירוי כזה נכבה ולא יוצר דחף מלא.`);
+          stopApPlay();
+          updateActionPotential(21, 'vote');
+        } else {
+          setVoteVisual(pct, '#ec4899', 'הסף נחצה! שקלול הקולות הפעיל את חוק "הכול או כלום" — נוצר פוטנציאל פעולה מלא!');
+          if (triggerSpikeIfHit) {
+            startApPlay(45);
           } else {
-            apVoteMarker.style.backgroundColor = '#8b5cf6';
-          }
-        }
-        if (apVoteStatus) {
-          if (voteScore === 0) {
-            apVoteStatus.textContent = 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.';
-            stopApPlay();
-            updateActionPotential(6);
-          } else if (voteScore < 0) {
-            apVoteStatus.textContent = 'מסרים מעכבים מרחיקים את המתח מקו הסף ומקשים על הנוירון לירות דחף.';
-            stopApPlay();
-            updateActionPotential(6);
-          } else if (voteScore === 1 || voteScore === 2) {
-            apVoteStatus.textContent = `מסר מעורר קירב את המתח אל הסף (${voteScore}/3), אך זה עדיין מתחת לסף — גירוי כזה נכבה ולא יוצר דחף מלא.`;
-            stopApPlay();
-            updateActionPotential(21);
-          } else {
-            apVoteStatus.textContent = 'הסף נחצה! שקלול הקולות הפעיל את חוק "הכול או כלום" — נוצר פוטנציאל פעולה מלא!';
-            if (triggerSpikeIfHit) {
-              startApPlay(45);
-            }
+            updateActionPotential(48, 'vote');
           }
         }
       }
