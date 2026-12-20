@@ -982,23 +982,36 @@
     }
 
     @keyframes micro-patrol {
-      0%, 100% { transform: translate(0px, 0px); }
-      40% { transform: translate(18px, 4px); }
-      75% { transform: translate(24px, -2px); }
+      0%   { transform: translate(0px, 0px); }
+      28%  { transform: translate(62px, 4px); }
+      58%  { transform: translate(74px, -2px); }
+      82%  { transform: translate(14px, 0px); }
+      100% { transform: translate(0px, 0px); }
     }
     .micro-patrol-active {
-      animation: micro-patrol 2.4s ease-in-out infinite;
+      animation: micro-patrol 2.9s ease-in-out infinite;
     }
 
     @keyframes micro-debris-clear {
-      0%, 20% { opacity: 0.95; transform: scale(1); }
-      65%, 85% { opacity: 0.12; transform: scale(0.25); }
-      100% { opacity: 0.95; transform: scale(1); }
+      0%, 26%  { opacity: 1; transform: scale(1); }
+      44%      { opacity: 0.45; transform: scale(0.55) rotate(20deg); }
+      56%, 84% { opacity: 0; transform: scale(0.1); }
+      95%, 100%{ opacity: 1; transform: scale(1); }
     }
     .micro-debris-anim {
       transform-box: fill-box;
       transform-origin: center;
-      animation: micro-debris-clear 2.4s ease-in-out infinite;
+      animation: micro-debris-clear 2.9s ease-in-out infinite;
+    }
+
+    @keyframes micro-spark-clean {
+      0%, 34%, 74%, 100% { opacity: 0; transform: scale(0.4); }
+      48%, 62%           { opacity: 1; transform: scale(1.15) rotate(18deg); }
+    }
+    .micro-clean-spark-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: micro-spark-clean 2.9s ease-in-out infinite;
     }
 
     @keyframes schwann-wrap-glow {
@@ -3509,11 +3522,11 @@
       <!-- Navigation from Split-Brain to Next Slide: Nervous System -->
     <div class="mt-6 pt-4 border-t border-pink-200/90 flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
 <button id="btn-back-to-lobes" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
-        <span>◀ חזרה להמיספרות ואונות המוח</span>
+        <span>▶ חזרה להמיספרות ואונות המוח</span>
       </button>
       <button id="btn-goto-nervous" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-pink-200/60 transition flex items-center justify-center gap-2 group">
         <span>המשך לסלייד הבא: מערכת העצבים</span>
-        <span class="group-hover:translate-x-[-3px] transition-transform">➔</span>
+        <span class="group-hover:translate-x-[-3px] transition-transform">◀</span>
       </button>
     </div>
   </main>
@@ -5849,13 +5862,13 @@
     <div class="w-full mt-4 mb-8 sm:mb-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
       <div class="flex items-center gap-2">
         <button id="btn-back-to-lobes-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>⏮ המיספרות ואונות המוח</span>
+          <span>⏭ המיספרות ואונות המוח</span>
         </button>
         <button id="btn-back-to-split-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>◀ מוח חצוי</span>
+          <span>▶ מוח חצוי</span>
         </button>
         <button id="btn-goto-helpers-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-pink-950 border border-pink-300 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>צוות התמיכה של הנוירון ▶</span>
+          <span>צוות התמיכה של הנוירון ◀</span>
         </button>
       </div>
       <button id="btn-scroll-top-nervous" type="button" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#fff0f6] via-[#fce7f3] to-[#fff0f6] hover:from-[#fce7f3] hover:to-[#fbcfe8] text-pink-950 font-extrabold text-xs sm:text-sm border border-pink-300 shadow-xs transition flex items-center gap-2 cursor-pointer">
@@ -6296,24 +6309,29 @@
           </g>
 
           <!-- =============================================================== -->
-          <!-- HELPER 3 (TOP-LEFT): MICROGLIA (איש-קו קטנטן עם זכוכית מגדלת)     -->
+          <!-- HELPER 3 (TOP-LEFT): MICROGLIA (איש-קו צבעוני וחמוד שסורק ומנקה)  -->
           <!-- =============================================================== -->
           <g id="glia-node-micro" class="glia-node glia-dimmed" data-glia="micro" tabindex="0" role="button" aria-label="מיקרוגלייה — תא הגלייה הקטן ביותר, סורק ומנקה פסולת ופולשים">
             <rect x="18" y="18" width="276" height="202" rx="24" fill="#fff0f6" fill-opacity="0.82" stroke="#f9a8d4" stroke-width="1.8"/>
 
-            <!-- Debris & Invader Specks to be scanned & cleaned -->
+            <!-- Debris & Invader Specks positioned right along Microglia's patrol reach! -->
             <g id="micro-debris-group">
-              <g class="micro-debris-target" transform="translate(232 106)">
-                <circle cx="0" cy="0" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>
-                <line x1="0" y1="-11" x2="0" y2="-8" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="0" y1="8" x2="0" y2="11" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="-11" y1="0" x2="-8" y2="0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="8" y1="0" x2="11" y2="0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="-2.5" cy="-1.5" r="1.2" fill="#7f1d1d"/>
-                <circle cx="2.5" cy="-1.5" r="1.2" fill="#7f1d1d"/>
+              <g class="micro-debris-target" transform="translate(202 106)">
+                <circle cx="0" cy="0" r="9" fill="#fca5a5" stroke="#dc2626" stroke-width="1.6"/>
+                <line x1="0" y1="-12" x2="0" y2="-9" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="0" y1="9" x2="0" y2="12" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="-12" y1="0" x2="-9" y2="0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="9" y1="0" x2="12" y2="0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="-2.8" cy="-1.5" r="1.3" fill="#7f1d1d"/>
+                <circle cx="2.8" cy="-1.5" r="1.3" fill="#7f1d1d"/>
               </g>
-              <circle class="micro-debris-target" cx="254" cy="136" r="5.5" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.2"/>
-              <circle class="micro-debris-target" cx="218" cy="148" r="4.5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.2"/>
+              <circle class="micro-debris-target" cx="226" cy="130" r="6" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.4"/>
+              <circle class="micro-debris-target" cx="192" cy="136" r="5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.3"/>
+              <!-- Clean sparkle bursts appearing right when Microglia cleans the debris! -->
+              <g id="micro-clean-sparks" opacity="0">
+                <path class="micro-clean-spark-anim" d="M 204 94 L 206.5 101 L 213.5 103.5 L 206.5 106 L 204 113 L 201.5 106 L 194.5 103.5 L 201.5 101 Z" fill="#fde047" stroke="#eab308" stroke-width="0.9"/>
+                <path class="micro-clean-spark-anim" d="M 224 120 L 225.8 125 L 230.8 126.8 L 225.8 128.6 L 224 133.6 L 222.2 128.6 L 217.2 126.8 L 222.2 125 Z" fill="#95d5b2" stroke="#059669" stroke-width="0.8"/>
+              </g>
               <rect x="190" y="28" width="92" height="24" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
               <text x="236" y="45" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">פסולת ופולש</text>
             </g>
@@ -6324,27 +6342,41 @@
               <text x="76" y="45" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">סריקה וניקוי</text>
             </g>
 
-            <!-- Outer positioned wrapper so CSS animation on inner #micro-walker stays 100% INSIDE card! -->
-            <g transform="translate(84 74)">
+            <!-- Colorful Cute Petite Stick-Figure Microglia patrolling right up to the debris & cleaning it! -->
+            <g transform="translate(68 74)">
               <g id="micro-walker">
-                <!-- Soft pink scan ring around lens (visible when active) -->
-                <circle id="micro-scan-ring" cx="56" cy="24" r="23" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 4"/>
-                <!-- Stick-figure head -->
-                <circle cx="14" cy="18" r="13" fill="#ffffff" stroke="#5c3344" stroke-width="2.4"/>
-                <circle cx="10.5" cy="16.5" r="1.7" fill="#5c3344"/>
-                <circle cx="18" cy="16.5" r="1.7" fill="#5c3344"/>
-                <path d="M 11 22 Q 14.5 25 18 22" stroke="#5c3344" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                <!-- Stick-figure body & legs (petite & agile!) -->
-                <line x1="14" y1="31" x2="14" y2="68" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="14" y1="68" x2="4" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="14" y1="68" x2="25" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Arms: left relaxed, right holding magnifying glass -->
-                <line x1="14" y1="42" x2="-2" y2="56" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
-                <line x1="14" y1="42" x2="36" y2="42" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
-                <!-- Magnifying Glass -->
-                <line x1="36" y1="42" x2="46" y2="33" stroke="#9d174d" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="56" cy="24" r="15" fill="#e0f2fe" fill-opacity="0.88" stroke="#db2777" stroke-width="3"/>
-                <path d="M 49 18 A 9 9 0 0 1 59 14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <!-- Soft glowing pink-mint scan aura around lens (visible when active) -->
+                <circle id="micro-scan-ring" cx="62" cy="28" r="24" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Petite Cute Stick-Figure Body with Soft Pastel Pink/Lavender Tunic & Mint Cape -->
+                <path d="M 16 34 C 6 42, 4 56, 8 62 L 16 58 Z" fill="#d1fae5" stroke="#4fa883" stroke-width="1.4" stroke-linejoin="round"/>
+                <!-- Arms & nimble legs (warm plum-rose strokes + cute pink boots) -->
+                <line x1="16" y1="44" x2="2" y2="56" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="16" y1="44" x2="39" y2="44" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="16" y1="68" x2="6" y2="92" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="16" y1="68" x2="26" y2="92" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
+                <ellipse cx="5" cy="94" rx="4.5" ry="2.6" fill="#f472b6" stroke="#9d174d" stroke-width="1"/>
+                <ellipse cx="27" cy="94" rx="4.5" ry="2.6" fill="#f472b6" stroke="#9d174d" stroke-width="1"/>
+                <!-- Cute pastel tunic over stick torso -->
+                <path d="M 16 33 L 8 66 C 12 69, 20 69, 24 66 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="16" cy="50" r="2.2" fill="#fde047"/>
+                <!-- Sweet Blush Head + Mini Lavender Bow -->
+                <circle cx="16" cy="20" r="13.5" fill="#fff0f6" stroke="#db2777" stroke-width="2.2"/>
+                <!-- Cute tiny lavender bow on top -->
+                <path d="M 16 6 L 10 2 L 11 9 Z M 16 6 L 22 2 L 21 9 Z" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round"/>
+                <circle cx="16" cy="6.2" r="2" fill="#fde047"/>
+                <!-- Rosy cheeks, sparkling eyes & happy smile -->
+                <circle cx="12" cy="18.5" r="2" fill="#5c3344"/>
+                <circle cx="11.4" cy="17.8" r="0.7" fill="#ffffff"/>
+                <circle cx="20" cy="18.5" r="2" fill="#5c3344"/>
+                <circle cx="19.4" cy="17.8" r="0.7" fill="#ffffff"/>
+                <ellipse cx="8.8" cy="22.5" rx="2.6" ry="1.5" fill="#f9a8d4" opacity="0.75"/>
+                <ellipse cx="23.2" cy="22.5" rx="2.6" ry="1.5" fill="#f9a8d4" opacity="0.75"/>
+                <path d="M 12.5 24 Q 16 27.5 19.5 24" stroke="#9d174d" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <!-- Bright Colorful Magnifying Glass -->
+                <line x1="39" y1="44" x2="50" y2="35" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="62" cy="28" r="15.5" fill="#bae6fd" fill-opacity="0.88" stroke="#ec4899" stroke-width="3.2"/>
+                <circle cx="62" cy="28" r="11.5" fill="#e0f2fe" fill-opacity="0.7"/>
+                <path d="M 55 21 A 9 9 0 0 1 65 18" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
               </g>
             </g>
 
@@ -6480,7 +6512,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-[#7c3aed] nh-bold shrink-0">•</span>
-                <span><strong class="text-[#4c2e7a]">עבודה:</strong> תא אחד שולח זרועות ועוטף כמה אקסונים במקביל — עד כ-50 מקטעי מיאלין.</span>
+                <span><strong class="text-[#4c2e7a]">עבודה:</strong> תא אחד שולח זרועות ועוטף כמה אקסונים — עד כ־50&nbsp;מקטעי&nbsp;מיאלין.</span>
               </li>
             </ul>
           </div>
@@ -6621,9 +6653,11 @@
             <ellipse cx="776" cy="306" rx="7" ry="3.5" transform="rotate(-12 776 306)" fill="#fda4af"/>
             <ellipse cx="662" cy="322" rx="13" ry="7.5" transform="rotate(22 662 322)" fill="#fb7185" stroke="#e11d48" stroke-width="1.1"/>
           </g>
-          <!-- Direction hint arrow inside capillary -->
-          <path d="M 730 156 L 634 156" stroke="#db2777" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.55"/>
-          <path d="M 642 150 L 632 156 L 642 162" stroke="#db2777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+          <!-- Dynamic Direction Hint Arrow inside capillary (aligns straight to active lane / glucose transporter!) -->
+          <g id="bbb-dir-arrow" transform="translate(0 154)" style="transition: transform 0.3s ease;">
+            <path d="M 734 0 L 624 0" stroke="#db2777" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.7"/>
+            <path d="M 634 -6 L 622 0 L 634 6" stroke="#db2777" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          </g>
 
           <!-- ZONE 4 (LEFT): BRAIN TISSUE (רקמת המוח) -->
           <rect x="20" y="54" width="222" height="314" rx="26" fill="#f5f1ff" stroke="#c4b5fd" stroke-width="2.2"/>
@@ -6700,9 +6734,9 @@
               <line x1="576" y1="245" x2="576" y2="252"/>
             </g>
 
-            <!-- "No Gaps" Pill -->
-            <rect x="492" y="330" width="102" height="24" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
-            <text x="543" y="346.5" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">בלי סדקים!</text>
+            <!-- "No Gaps" Pill (cleanly spaced below transporter label) -->
+            <rect x="492" y="344" width="102" height="24" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
+            <text x="543" y="361" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">בלי סדקים!</text>
 
             <!-- Cute Striped Boom Barrier Gate (Vision Board Slide 3!) -->
             <g id="bbb-gate-group" transform="translate(543 154)">
@@ -6723,12 +6757,19 @@
               <ellipse cx="542" cy="285" rx="20" ry="11" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.5"/>
             </g>
 
-            <!-- Dedicated Glucose Transporter Channel (shown ONLY when Glucose is selected!) -->
+            <!-- Dedicated Specialized Glucose Transporter Protein (distinct lock-and-key carrier jaws + route!) -->
             <g id="bbb-glucose-transporter" transform="translate(543 285)" opacity="0" style="transition: opacity 0.25s ease;">
-              <rect x="-58" y="-22" width="116" height="44" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
-              <path id="bbb-trans-top" d="M -46 -18 C -20 -6, 20 -6, 46 -18 L 46 -6 C 20 2, -20 2, -46 -6 Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.6" style="transition: transform 0.35s ease;"/>
-              <path id="bbb-trans-bot" d="M -46 18 C -20 6, 20 6, 46 18 L 46 6 C 20 -2, -20 -2, -46 6 Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.6" style="transition: transform 0.35s ease;"/>
-              <text x="0" y="34" text-anchor="middle" class="nh-svg-xs" fill="#065f46">נשא גלוקוז</text>
+              <!-- Open golden-mint tunnel backing across full width of Cell 4 -->
+              <rect x="-60" y="-24" width="120" height="48" rx="14" fill="#fefce8" stroke="#10b981" stroke-width="2.2"/>
+              <!-- Guided route line right through the transporter -->
+              <line x1="56" y1="0" x2="-56" y2="0" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 4" opacity="0.8"/>
+              <!-- Upper Carrier Jaw with hexagonal glucose-binding pocket -->
+              <path id="bbb-trans-top" d="M -52 -21 L 52 -21 C 52 -9, 30 -7, 14 -6 L 8 -14 L -8 -14 L -14 -6 C -30 -7, -52 -9, -52 -21 Z" fill="#34d399" stroke="#047857" stroke-width="1.8" stroke-linejoin="round" style="transition: transform 0.35s ease;"/>
+              <!-- Lower Carrier Jaw with hexagonal glucose-binding pocket -->
+              <path id="bbb-trans-bot" d="M -52 21 L 52 21 C 52 9, 30 7, 14 6 L 8 14 L -8 14 L -14 6 C -30 7, -52 9, -52 21 Z" fill="#34d399" stroke="#047857" stroke-width="1.8" stroke-linejoin="round" style="transition: transform 0.35s ease;"/>
+              <!-- Crisp label directly below Cell 4 -->
+              <rect x="-58" y="25" width="116" height="22" rx="11" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+              <text x="0" y="41" text-anchor="middle" class="nh-svg-xs" fill="#065f46">נשא גלוקוז ייעודי</text>
             </g>
           </g>
 
@@ -6876,12 +6917,21 @@
         </div>
       </div>
 
-      <!-- STEP B: TIME SLIDER + PLAY/PAUSE + STAGE JUMP PILLS -->
+      <!-- STEP B: TIME SLIDER + PLAY/PAUSE + LIVE SPEED CONTROL (+/-) + STAGE JUMP PILLS -->
       <div class="rounded-2xl bg-[#fff8fb] border border-[#f2c6d8] p-3.5 mb-3.5">
-        <div class="flex flex-col sm:flex-row items-center gap-3 mb-3">
-          <button id="btn-ap-play" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-[#6e1f43] border-2 border-[#f472b6] text-sm nh-bold cursor-pointer transition shadow-2xs shrink-0">
-            ▶ הפעלת הגרף
-          </button>
+        <div class="flex flex-col md:flex-row items-center gap-3 mb-3">
+          <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+            <button id="btn-ap-play" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-[#6e1f43] border-2 border-[#f472b6] text-sm nh-bold cursor-pointer transition shadow-2xs shrink-0">
+              ▶ הפעלת הגרף
+            </button>
+            <!-- Compact Speed Control (+/-) matching Slide 3 Reflex & Protein Synthesis -->
+            <div class="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1.5 rounded-xl border border-[#f0c7d9] shadow-2xs" role="group" aria-label="התאמת מהירות פוטנציאל פעולה">
+              <span class="text-xs nh-bold text-[#6e1f43] pl-1">התאמת מהירות</span>
+              <button id="btn-ap-slower" type="button" aria-label="האט מהירות" class="w-7 h-7 rounded-lg bg-[#fff2f7] hover:bg-[#fce1ec] text-[#6e1f43] border border-[#e8b4ca] nh-bold text-sm flex items-center justify-center cursor-pointer transition">−</button>
+              <span id="ap-speed-label" class="text-xs nh-bold text-[#5c2438] min-w-[2.2rem] text-center" dir="ltr">1×</span>
+              <button id="btn-ap-faster" type="button" aria-label="הגבר מהירות" class="w-7 h-7 rounded-lg bg-[#fff2f7] hover:bg-[#fce1ec] text-[#6e1f43] border border-[#e8b4ca] nh-bold text-sm flex items-center justify-center cursor-pointer transition">+</button>
+            </div>
+          </div>
           <div class="w-full flex-1 flex items-center gap-3">
             <span class="text-xs nh-bold text-[#7a495d] shrink-0">ציר הזמן:</span>
             <input id="ap-time-slider" type="range" min="0" max="100" step="0.5" value="0" dir="ltr" aria-label="סליידר לאורך הזמן בגרף פוטנציאל הפעולה" class="nh-range-slider flex-1"/>
@@ -6893,7 +6943,7 @@
           <button type="button" data-ap-t="6" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מנוחה</button>
           <button type="button" data-ap-t="21" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מתחת לסף</button>
           <button type="button" data-ap-t="48" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#fff0f6] text-[#9d174d] border border-[#f9a8d4] cursor-pointer transition">סף</button>
-          <button type="button" data-ap-t="61" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] cursor-pointer transition">קפיצה</button>
+          <button type="button" data-ap-t="60" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] cursor-pointer transition">קפיצה</button>
           <button type="button" data-ap-t="69" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] cursor-pointer transition">חזרה</button>
           <button type="button" data-ap-t="83" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#f0fdf7] text-[#164e3a] border border-[#95d5b2] cursor-pointer transition">היפרפולריזציה</button>
         </div>
@@ -6951,6 +7001,12 @@
             <line x1="283" y1="164" x2="283" y2="195" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3 3"/>
           </g>
 
+          <g id="ap-ann-inhibit" opacity="0" style="transition: opacity 0.25s ease;">
+            <rect x="176" y="138" width="214" height="26" rx="13" fill="#fff0f6" stroke="#f472b6" stroke-width="1.5"/>
+            <text x="283" y="156" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">מסר מעכב (ירידה מתחת למנוחה)</text>
+            <line x1="283" y1="164" x2="283" y2="234" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </g>
+
           <g id="ap-ann-peak" opacity="0" style="transition: opacity 0.25s ease;">
             <rect x="490" y="10" width="128" height="26" rx="13" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
             <text x="554" y="28" text-anchor="middle" class="nh-svg-xs" fill="#92400e">קפיצה (שיא)</text>
@@ -6996,32 +7052,47 @@
           <rect x="640" y="142" width="176" height="26" rx="13" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
           <text id="ap-inside-polarity" x="728" y="159.5" text-anchor="middle" class="nh-svg-xs" fill="#831843">פנים התא: שלילי (−)</text>
 
-          <!-- VOLTAGE-GATED Na+ CHANNEL (Left-Center, x=260) -->
+          <!-- VOLTAGE-GATED Na+ CHANNEL (Left-Center, x=260): Distinct CLOSED latch vs WIDE-OPEN glowing passage + bold ↓ entry arrow! -->
           <g id="ap-na-channel" transform="translate(260 92)">
-            <!-- Left & Right channel walls that visibly slide open/closed -->
-            <rect id="ap-na-left" x="-26" y="-26" width="22" height="52" rx="8" fill="#ffc078" stroke="#c25e00" stroke-width="2"/>
-            <rect id="ap-na-right" x="4" y="-26" width="22" height="52" rx="8" fill="#ffc078" stroke="#c25e00" stroke-width="2"/>
+            <!-- Glowing open passage backing (visible ONLY when OPEN) -->
+            <rect id="ap-na-open-lumen" x="-16" y="-28" width="32" height="56" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8" opacity="0"/>
+            <!-- Left & Right channel walls: pressed shut when closed, wide open during depolarization/peak -->
+            <rect id="ap-na-left" x="-22" y="-26" width="22" height="52" rx="8" fill="#ffc078" stroke="#c25e00" stroke-width="2"/>
+            <rect id="ap-na-right" x="0" y="-26" width="22" height="52" rx="8" fill="#ffc078" stroke="#c25e00" stroke-width="2"/>
+            <!-- Closed gate latch bar (visible ONLY when CLOSED!) -->
+            <g id="ap-na-closed-bar" opacity="1">
+              <rect x="-15" y="-5" width="30" height="10" rx="5" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
             <!-- Label pill -->
-            <rect x="-162" y="-15" width="124" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-            <text x="-100" y="5" text-anchor="middle" class="nh-svg-sm" fill="#92400e">תעלת <tspan direction="ltr" unicode-bidi="isolate">Na⁺</tspan></text>
-            <!-- Flow arrow (visible when Na+ rushes IN) -->
+            <rect x="-176" y="-15" width="128" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="-112" y="5" text-anchor="middle" class="nh-svg-sm" fill="#92400e">תעלת <tspan direction="ltr" unicode-bidi="isolate">Na⁺</tspan></text>
+            <!-- Bold Inward Entry Arrow (clearly visible during depolarization & peak!) -->
             <g id="ap-na-arrow" opacity="0">
-              <line x1="0" y1="-44" x2="0" y2="42" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M -8 33 L 0 44 L 8 33" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <line x1="0" y1="-44" x2="0" y2="38" stroke="#ea580c" stroke-width="4.4" stroke-linecap="round"/>
+              <path d="M -10 26 L 0 41 L 10 26" stroke="#ea580c" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </g>
           </g>
 
-          <!-- VOLTAGE-GATED K+ CHANNEL (Center-Right, x=510) -->
+          <!-- VOLTAGE-GATED K+ CHANNEL (Center-Right, x=510): Distinct CLOSED latch vs WIDE-OPEN glowing passage + bold ↑ exit arrow! -->
           <g id="ap-k-channel" transform="translate(510 92)">
-            <rect id="ap-k-left" x="-26" y="-26" width="22" height="52" rx="8" fill="#a5d8ff" stroke="#2563eb" stroke-width="2"/>
-            <rect id="ap-k-right" x="4" y="-26" width="22" height="52" rx="8" fill="#a5d8ff" stroke="#2563eb" stroke-width="2"/>
+            <!-- Glowing open passage backing (visible ONLY when OPEN) -->
+            <rect id="ap-k-open-lumen" x="-16" y="-28" width="32" height="56" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8" opacity="0"/>
+            <!-- Left & Right channel walls -->
+            <rect id="ap-k-left" x="-22" y="-26" width="22" height="52" rx="8" fill="#a5d8ff" stroke="#2563eb" stroke-width="2"/>
+            <rect id="ap-k-right" x="0" y="-26" width="22" height="52" rx="8" fill="#a5d8ff" stroke="#2563eb" stroke-width="2"/>
+            <!-- Closed gate latch bar (visible ONLY when CLOSED!) -->
+            <g id="ap-k-closed-bar" opacity="1">
+              <rect x="-15" y="-5" width="30" height="10" rx="5" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#1e40af" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
             <!-- Label pill -->
-            <rect x="-162" y="-15" width="124" height="30" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
-            <text x="-100" y="5" text-anchor="middle" class="nh-svg-sm" fill="#1e40af">תעלת <tspan direction="ltr" unicode-bidi="isolate">K⁺</tspan></text>
-            <!-- Flow arrow (visible when K+ rushes OUT) -->
+            <rect x="-176" y="-15" width="128" height="30" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+            <text x="-112" y="5" text-anchor="middle" class="nh-svg-sm" fill="#1e40af">תעלת <tspan direction="ltr" unicode-bidi="isolate">K⁺</tspan></text>
+            <!-- Bold Outward Exit Arrow (clearly visible during repolarization!) -->
             <g id="ap-k-arrow" opacity="0">
-              <line x1="0" y1="42" x2="0" y2="-44" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M -8 -35 L 0 -46 L 8 -35" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <line x1="0" y1="40" x2="0" y2="-40" stroke="#2563eb" stroke-width="4.4" stroke-linecap="round"/>
+              <path d="M -10 -28 L 0 -43 L 10 -28" stroke="#2563eb" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </g>
           </g>
 
@@ -7085,13 +7156,13 @@
     <div class="w-full mt-4 mb-8 sm:mb-2 flex items-center justify-center p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
       <div class="flex flex-wrap items-center justify-center gap-2">
         <button id="btn-back-to-lobes-from-helpers" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>⏮ המיספרות ואונות המוח</span>
+          <span>⏭ המיספרות ואונות המוח</span>
         </button>
         <button id="btn-back-to-split-from-helpers" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>◀ מוח חצוי</span>
+          <span>▶ מוח חצוי</span>
         </button>
         <button id="btn-back-to-nervous-from-helpers" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-          <span>◀ מערכת העצבים</span>
+          <span>▶ מערכת העצבים</span>
         </button>
       </div>
     </div>
@@ -9213,6 +9284,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const microWalker = document.getElementById('micro-walker');
       const microScanRing = document.getElementById('micro-scan-ring');
       const microDebrisTargets = document.querySelectorAll('.micro-debris-target');
+      const microCleanSparks = document.getElementById('micro-clean-sparks');
       const schwannJobAnim = document.getElementById('schwann-job-anim');
       const schwannBunGroup = document.getElementById('schwann-bun-group');
 
@@ -9260,6 +9332,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (microWalker) microWalker.classList.toggle('micro-patrol-active', key === 'micro');
         if (microScanRing) microScanRing.setAttribute('opacity', key === 'micro' ? '0.65' : '0');
         microDebrisTargets.forEach(el => el.classList.toggle('micro-debris-anim', key === 'micro'));
+        if (microCleanSparks) microCleanSparks.setAttribute('opacity', key === 'micro' ? '1' : '0');
         if (schwannJobAnim) schwannJobAnim.setAttribute('opacity', key === 'schwann' ? '1' : '0');
         if (schwannBunGroup) schwannBunGroup.classList.toggle('schwann-wrap-active', key === 'schwann');
 
@@ -9431,6 +9504,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const bbbButtons = document.querySelectorAll('.btn-bbb-select');
       const bbbTokenLayer = document.getElementById('bbb-token-layer');
       const bbbGateArm = document.getElementById('bbb-gate-arm');
+      const bbbDirArrow = document.getElementById('bbb-dir-arrow');
       const bbbCell4Normal = document.getElementById('bbb-cell4-normal');
       const bbbGlucoseTransporter = document.getElementById('bbb-glucose-transporter');
       const bbbTransTop = document.getElementById('bbb-trans-top');
@@ -9502,6 +9576,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
         // Toggle Glucose Transporter visibility: shown ONLY when glucose is selected!
         const isGlucose = (key === 'glucose');
+        if (bbbDirArrow) bbbDirArrow.setAttribute('transform', `translate(0 ${sub.yLane})`);
         if (bbbGlucoseTransporter) bbbGlucoseTransporter.setAttribute('opacity', isGlucose ? '1' : '0');
         if (bbbCell4Normal) bbbCell4Normal.setAttribute('opacity', isGlucose ? '0' : '1');
 
@@ -9538,19 +9613,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               bbbGateArm.style.transform = 'rotate(0deg)';
             }
           } else if (sub.outcome === 'pass-transporter') {
-            // Glide into glucose transporter, pause slightly as transporter opens, then enter brain
-            if (p < 0.35) {
-              const e = p / 0.35;
-              x = startX - (startX - 560) * e;
-            } else if (p < 0.65) {
-              const e = (p - 0.35) / 0.30;
-              x = 560 - (560 - 498) * e;
-              if (bbbTransTop) bbbTransTop.style.transform = 'translateY(-7px)';
-              if (bbbTransBot) bbbTransBot.style.transform = 'translateY(7px)';
+            // Glide straight along arrow into glucose transporter jaws, pass through center, then arc up cleanly into brain tissue
+            if (p < 0.32) {
+              const e = p / 0.32;
+              x = startX - (startX - 570) * e;
+              y = startY;
+            } else if (p < 0.66) {
+              const e = (p - 0.32) / 0.34;
+              x = 570 - (570 - 466) * e;
+              y = startY;
+              if (bbbTransTop) bbbTransTop.style.transform = 'translateY(-8px)';
+              if (bbbTransBot) bbbTransBot.style.transform = 'translateY(8px)';
             } else {
-              const e = (p - 0.65) / 0.35;
-              x = 498 - (498 - 142) * e;
-              y = startY - 172 * e;
+              const e = (p - 0.66) / 0.34;
+              const ease = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
+              x = 466 - (466 - 142) * ease;
+              y = startY - 172 * ease;
               if (bbbTransTop) bbbTransTop.style.transform = 'translateY(0px)';
               if (bbbTransBot) bbbTransBot.style.transform = 'translateY(0px)';
             }
@@ -9619,11 +9697,18 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         return u * u * (3 - 2 * u);
       }
 
+      let inhibitLevel = 0; // 0 = normal excitatory path, 1 or 2 = inhibitory dip below resting!
+
       function apVoltageY(t) {
         if (t <= 12) return Y_REST;
         if (t <= 30) {
-          // Subthreshold stimulus that rises partway then fizzles out back to resting
           const u = (t - 12) / 18;
+          if (inhibitLevel > 0) {
+            // Inhibitory stimulus visibly pulls voltage BELOW resting (IPSP dip)
+            const depth = inhibitLevel >= 2 ? 28 : 17;
+            return Y_REST + Math.sin(u * Math.PI) * depth;
+          }
+          // Subthreshold excitatory stimulus that rises partway then fizzles out back to resting
           return Y_REST - Math.sin(u * Math.PI) * 23; // Peak ~199 (clearly below 186 threshold!)
         }
         if (t <= 36) return Y_REST;
@@ -9671,12 +9756,31 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const apCursorLine = document.getElementById('ap-cursor-line');
       const apCursorDot = document.getElementById('ap-cursor-dot');
       const apAnnSub = document.getElementById('ap-ann-sub');
+      const apAnnInhibit = document.getElementById('ap-ann-inhibit');
       const apAnnPeak = document.getElementById('ap-ann-peak');
       const apAnnRepol = document.getElementById('ap-ann-repol');
       const apThresholdRing = document.getElementById('ap-threshold-ring');
       const apTimeSlider = document.getElementById('ap-time-slider');
       const btnApPlay = document.getElementById('btn-ap-play');
+      const btnApSlower = document.getElementById('btn-ap-slower');
+      const btnApFaster = document.getElementById('btn-ap-faster');
+      const apSpeedLabel = document.getElementById('ap-speed-label');
       const apStageButtons = document.querySelectorAll('.btn-ap-stage');
+
+      // Live Speed Control (+/-) matching Slide 3 (takes effect immediately mid-animation without resetting!)
+      const apSpeedSteps = [0.5, 0.75, 1, 1.25, 1.5, 2];
+      let apSpeedIdx = 2; // Default 1× (exact current pace)
+      function getApSpeed() {
+        return apSpeedSteps[apSpeedIdx] || 1;
+      }
+      function updateApSpeed(delta) {
+        const nextIdx = Math.max(0, Math.min(apSpeedSteps.length - 1, apSpeedIdx + delta));
+        if (nextIdx === apSpeedIdx) return;
+        apSpeedIdx = nextIdx;
+        if (apSpeedLabel) apSpeedLabel.textContent = getApSpeed() + '×';
+      }
+      if (btnApSlower) btnApSlower.addEventListener('click', () => updateApSpeed(-1));
+      if (btnApFaster) btnApFaster.addEventListener('click', () => updateApSpeed(1));
 
       // Summation / Vote-weighing elements (synced bidirectionally with slider & stage buttons!)
       const btnVoteExcite = document.getElementById('btn-vote-excite');
@@ -9689,9 +9793,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       // Ion membrane elements
       const apNaLeft = document.getElementById('ap-na-left');
       const apNaRight = document.getElementById('ap-na-right');
+      const apNaOpenLumen = document.getElementById('ap-na-open-lumen');
+      const apNaClosedBar = document.getElementById('ap-na-closed-bar');
       const apNaArrow = document.getElementById('ap-na-arrow');
       const apKLeft = document.getElementById('ap-k-left');
       const apKRight = document.getElementById('ap-k-right');
+      const apKOpenLumen = document.getElementById('ap-k-open-lumen');
+      const apKClosedBar = document.getElementById('ap-k-closed-bar');
       const apKArrow = document.getElementById('ap-k-arrow');
       const apNa1 = document.getElementById('ap-na-1');
       const apNa2 = document.getElementById('ap-na-2');
@@ -9724,6 +9832,19 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           };
         }
         if (t < 35) {
+          if (inhibitLevel > 0) {
+            return {
+              badge: 'מסר מעכב',
+              title: 'המתח יורד מתחת למנוחה',
+              desc: 'הגיע מסר מעכב שהפך את פנים הנוירון לשלילי עוד יותר ומרחיק אותו מקו הסף. לכן קשה יותר ליצור דחף חשמלי, והמתח חוזר בהדרגה למנוחה.',
+              naState: '⁦Na⁺⁩: סגורה',
+              kState: '⁦K⁺⁩: סגורה',
+              polarity: 'פנים התא: שלילי יותר מהמנוחה',
+              bg: '#fff0f6',
+              border: '#f472b6',
+              color: '#9d174d'
+            };
+          }
           return {
             badge: 'גירוי מתחת לסף',
             title: 'גירוי חלש — נכבה לפני הסף',
@@ -9819,9 +9940,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function getActiveStageKey(t) {
         if (t < 13 || t > 94) return '6';
-        if (t < 35) return '21';
+        if (t < 35) return inhibitLevel > 0 ? '' : '21';
         if (t < 49.5) return '48';
-        if (t < 62) return '61';
+        if (t < 62) return '60';
         if (t < 76.5) return '69';
         return '83';
       }
@@ -9856,22 +9977,30 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           apCursorDot.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
         }
 
+        // If user scrubs/plays/jumps beyond inhibitory window, clear inhibit dip back to standard curve
+        if (source !== 'vote' && (t > 32 || t < 13)) {
+          inhibitLevel = 0;
+        }
+
         // Reveal graph annotations & threshold marker progressively ONLY after the signal reaches them!
-        if (apAnnSub) apAnnSub.setAttribute('opacity', t >= 17 ? '1' : '0');
+        if (apAnnSub) apAnnSub.setAttribute('opacity', (t >= 17 && inhibitLevel === 0) ? '1' : '0');
+        if (apAnnInhibit) apAnnInhibit.setAttribute('opacity', (t >= 15 && t <= 34 && inhibitLevel > 0) ? '1' : '0');
         if (apThresholdRing) apThresholdRing.setAttribute('opacity', t >= 47.5 ? '1' : '0');
         if (apAnnPeak) apAnnPeak.setAttribute('opacity', t >= 56 ? '1' : '0');
         if (apAnnRepol) apAnnRepol.setAttribute('opacity', t >= 66 ? '1' : '0');
 
-        // Sync Na+ channel opening & ALL 3 Na+ ions moving INWARD cleanly with ZERO overlap or hiding behind channel!
-        const naOpen = (t >= 47 && t <= 62) ? Math.sin(((t - 47) / 15) * Math.PI) : 0;
-        if (apNaLeft) apNaLeft.setAttribute('x', (-26 - naOpen * 10).toFixed(1));
-        if (apNaRight) apNaRight.setAttribute('x', (4 + naOpen * 10).toFixed(1));
-        if (apNaArrow) apNaArrow.setAttribute('opacity', naOpen > 0.15 ? '0.95' : '0');
+        // Sync Na+ channel: WIDE OPEN plateau across depolarization right through peak (t=48..61.5) with bold ↓ entry arrow, SEALED SHUT with latch bar otherwise!
+        const naOpen = smoothstep(46.5, 49.5, t) * (1 - smoothstep(61.5, 64.5, t));
+        if (apNaLeft) apNaLeft.setAttribute('x', (-22 - naOpen * 14).toFixed(1));
+        if (apNaRight) apNaRight.setAttribute('x', (0 + naOpen * 14).toFixed(1));
+        if (apNaOpenLumen) apNaOpenLumen.setAttribute('opacity', naOpen.toFixed(2));
+        if (apNaClosedBar) apNaClosedBar.setAttribute('opacity', naOpen > 0.15 ? '0' : '1');
+        if (apNaArrow) apNaArrow.setAttribute('opacity', naOpen > 0.15 ? '1' : '0');
 
         const naReturn = 1 - smoothstep(82, 95, t);
-        const naP1 = smoothstep(48, 59, t) * naReturn;
-        const naP2 = smoothstep(50, 61, t) * naReturn;
-        const naP3 = smoothstep(52, 62, t) * naReturn;
+        const naP1 = smoothstep(48, 57.5, t) * naReturn;
+        const naP2 = smoothstep(49.5, 59, t) * naReturn;
+        const naP3 = smoothstep(51, 60, t) * naReturn;
         const pNa1 = ionLanePos(naP1, 214, 260, 36, 148);
         const pNa2 = ionLanePos(naP2, 260, 260, 34, 148);
         const pNa3 = ionLanePos(naP3, 306, 260, 36, 148);
@@ -9879,11 +10008,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (apNa2) apNa2.setAttribute('transform', `translate(${pNa2.x.toFixed(1)} ${pNa2.y.toFixed(1)})`);
         if (apNa3) apNa3.setAttribute('transform', `translate(${pNa3.x.toFixed(1)} ${pNa3.y.toFixed(1)})`);
 
-        // Sync K+ channel opening & ALL 3 K+ ions moving OUTWARD cleanly with ZERO overlap!
-        const kOpen = (t >= 61 && t <= 86) ? Math.sin(((t - 61) / 25) * Math.PI) : 0;
-        if (apKLeft) apKLeft.setAttribute('x', (-26 - kOpen * 10).toFixed(1));
-        if (apKRight) apKRight.setAttribute('x', (4 + kOpen * 10).toFixed(1));
-        if (apKArrow) apKArrow.setAttribute('opacity', kOpen > 0.15 ? '0.95' : '0');
+        // Sync K+ channel: WIDE OPEN plateau across repolarization (t=62..84) with bold ↑ exit arrow, SEALED SHUT with latch bar during peak & rest!
+        const kOpen = smoothstep(62, 65, t) * (1 - smoothstep(82, 87, t));
+        if (apKLeft) apKLeft.setAttribute('x', (-22 - kOpen * 14).toFixed(1));
+        if (apKRight) apKRight.setAttribute('x', (0 + kOpen * 14).toFixed(1));
+        if (apKOpenLumen) apKOpenLumen.setAttribute('opacity', kOpen.toFixed(2));
+        if (apKClosedBar) apKClosedBar.setAttribute('opacity', kOpen > 0.15 ? '0' : '1');
+        if (apKArrow) apKArrow.setAttribute('opacity', kOpen > 0.15 ? '1' : '0');
 
         const kReturn = 1 - smoothstep(90, 99, t);
         const kP1 = smoothstep(61, 76, t) * kReturn;
@@ -9948,6 +10079,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       function startApPlay(fromT) {
+        inhibitLevel = 0;
         if (typeof fromT === 'number') {
           updateActionPotential(fromT);
         } else if (Number(apTimeSlider.value) >= 99) {
@@ -9961,7 +10093,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (!apPlaying) return;
           const dt = Math.min(0.06, (now - apLastTs) / 1000);
           apLastTs = now;
-          const nextT = Number(apTimeSlider.value) + dt * 15; // ~6.7s full smooth sweep
+          // Live speed multiplier: clicking + or − changes speed immediately mid-animation without resetting!
+          const nextT = Number(apTimeSlider.value) + dt * 15 * getApSpeed();
           if (nextT >= 100) {
             updateActionPotential(100);
             stopApPlay();
@@ -9990,27 +10123,32 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       apStageButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           stopApPlay();
+          inhibitLevel = 0;
           updateActionPotential(Number(btn.getAttribute('data-ap-t')));
         });
       });
 
-      // Pre-Threshold Vote-Weighing Render (synced with graph & timeline!)
+      // Pre-Threshold Vote-Weighing Render (synced with graph & timeline — inhibitory visibly dips graph below resting!)
       function renderVoteMeter(triggerSpikeIfHit) {
         const pctMap = { '-2': 12, '-1': 26, '0': 40, '1': 56, '2': 72, '3': 88 };
         const pct = pctMap[String(voteScore)] || 40;
         if (voteScore === 0) {
+          inhibitLevel = 0;
           setVoteVisual(pct, '#8b5cf6', 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.');
           stopApPlay();
           updateActionPotential(6, 'vote');
         } else if (voteScore < 0) {
-          setVoteVisual(pct, '#be185d', 'מסרים מעכבים מרחיקים את המתח מקו הסף ומקשים על הנוירון לירות דחף.');
+          inhibitLevel = Math.abs(voteScore);
+          setVoteVisual(pct, '#be185d', `מסר מעכב הוריד את המתח מתחת למנוחה (${voteScore}) והרחיק אותו מקו הסף — קשה יותר לנוירון לירות דחף.`);
           stopApPlay();
-          updateActionPotential(6, 'vote');
+          updateActionPotential(21, 'vote');
         } else if (voteScore === 1 || voteScore === 2) {
+          inhibitLevel = 0;
           setVoteVisual(pct, '#10b981', `מסר מעורר קירב את המתח אל הסף (${voteScore}/3), אך זה עדיין מתחת לסף — גירוי כזה נכבה ולא יוצר דחף מלא.`);
           stopApPlay();
           updateActionPotential(21, 'vote');
         } else {
+          inhibitLevel = 0;
           setVoteVisual(pct, '#ec4899', 'הסף נחצה! שקלול הקולות הפעיל את חוק "הכול או כלום" — נוצר פוטנציאל פעולה מלא!');
           if (triggerSpikeIfHit) {
             startApPlay(45);
