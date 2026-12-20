@@ -837,10 +837,226 @@
     #view-nervous button:focus-visible,
     #view-nervous a:focus-visible,
     #view-nervous [tabindex]:focus-visible,
+    #view-helpers button:focus-visible,
+    #view-helpers a:focus-visible,
+    #view-helpers [tabindex]:focus-visible,
+    #view-helpers input[type="range"]:focus-visible,
     #floating-fairy-btn:focus-visible,
     #signature-toggle:focus-visible {
       outline: 3px solid #a63a66 !important;
       outline-offset: 2px !important;
+    }
+
+    /* =========================================================================
+       SLIDE 4: NEURON SUPPORT TEAM (צוות התמיכה של הנוירון)
+       ========================================================================= */
+    #view-helpers p,
+    #view-helpers li,
+    #view-helpers button,
+    #view-helpers a,
+    #view-helpers div,
+    #view-helpers span,
+    #view-helpers svg,
+    #view-helpers svg text {
+      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+    }
+    #view-helpers h1,
+    #view-helpers h2,
+    #view-helpers .hofont-title,
+    #view-helpers .fairy-pill-badge,
+    #view-helpers .fairy-pill-badge span {
+      font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-weight: 400 !important;
+      font-synthesis: none !important;
+    }
+    #view-helpers .fairy-brand-cursive {
+      font-family: 'Great Vibes', 'Sacramento', cursive !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+    #view-helpers h3,
+    #view-helpers h4,
+    #view-helpers h5,
+    #view-helpers strong,
+    #view-helpers .nh-bold {
+      font-weight: 700 !important;
+    }
+    #view-helpers button,
+    #view-helpers a {
+      font-weight: 600 !important;
+    }
+
+    /* Crisp legible SVG text sizes in Slide 4 (never rotated) */
+    #view-helpers svg text {
+      font-weight: 700 !important;
+      font-synthesis: none !important;
+    }
+    #view-helpers svg text.nh-svg-xs  { font-size: 14px !important; }
+    #view-helpers svg text.nh-svg-sm  { font-size: 15.5px !important; }
+    #view-helpers svg text.nh-svg-md  { font-size: 17px !important; }
+    #view-helpers svg text.nh-svg-lg  { font-size: 18px !important; }
+    #view-helpers svg text.nh-svg-xl  { font-size: 20px !important; }
+    #view-helpers svg text.nh-svg-sub { font-weight: 600 !important; }
+
+    /* Interactive Glia Helper Nodes */
+    .glia-node {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+    }
+    .glia-node:hover {
+      transform: scale(1.045);
+      filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.45));
+    }
+    .glia-node.glia-dimmed {
+      opacity: 0.48;
+    }
+    .glia-node.glia-active-astro {
+      opacity: 1;
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 14px rgba(249, 217, 118, 0.95)) drop-shadow(0 0 22px rgba(244, 114, 182, 0.55));
+    }
+    .glia-node.glia-active-oligo {
+      opacity: 1;
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 14px rgba(165, 216, 255, 0.95)) drop-shadow(0 0 22px rgba(196, 181, 253, 0.65));
+    }
+    .glia-node.glia-active-micro {
+      opacity: 1;
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 14px rgba(249, 168, 212, 0.95)) drop-shadow(0 0 22px rgba(244, 114, 182, 0.55));
+    }
+    .glia-node.glia-active-schwann {
+      opacity: 1;
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 14px rgba(255, 214, 128, 0.95)) drop-shadow(0 0 22px rgba(255, 192, 120, 0.65));
+    }
+
+    @keyframes nh-float-soft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .nh-fairy-float {
+      animation: nh-float-soft 3.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes astro-sparkle-pop {
+      0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.22) rotate(22deg); }
+    }
+    .astro-sparkle-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: astro-sparkle-pop 1.5s ease-in-out infinite;
+    }
+
+    @keyframes astro-nutrient-flow {
+      0% { stroke-dashoffset: 60; opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.4; }
+    }
+    .astro-flow-line {
+      stroke-dasharray: 8 10;
+      animation: astro-nutrient-flow 1.4s linear infinite;
+    }
+
+    @keyframes oligo-hug-pulse {
+      0%, 100% { stroke-width: 6; filter: drop-shadow(0 0 3px rgba(149, 213, 178, 0.5)); }
+      50% { stroke-width: 7.5; filter: drop-shadow(0 0 10px rgba(149, 213, 178, 0.95)); }
+    }
+    .oligo-hug-active {
+      animation: oligo-hug-pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes micro-patrol {
+      0%, 100% { transform: translate(0px, 0px); }
+      35% { transform: translate(18px, 12px); }
+      70% { transform: translate(28px, 4px); }
+    }
+    .micro-patrol-active {
+      animation: micro-patrol 2.4s ease-in-out infinite;
+    }
+
+    @keyframes micro-debris-clear {
+      0%, 20% { opacity: 0.95; transform: scale(1); }
+      65%, 85% { opacity: 0.12; transform: scale(0.25); }
+      100% { opacity: 0.95; transform: scale(1); }
+    }
+    .micro-debris-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: micro-debris-clear 2.4s ease-in-out infinite;
+    }
+
+    @keyframes schwann-wrap-glow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(246, 190, 96, 0.5)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(246, 190, 96, 0.95)); }
+    }
+    .schwann-wrap-active {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: schwann-wrap-glow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes nh-pulse-zip {
+      0% { stroke-dashoffset: 260; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .nh-axon-zip {
+      stroke-dasharray: 28 240;
+      animation: nh-pulse-zip 1.4s linear infinite;
+    }
+
+    /* BBB Animations */
+    @keyframes bbb-rbc-drift {
+      0% { transform: translateY(-16px); }
+      100% { transform: translateY(16px); }
+    }
+    .bbb-rbc-float {
+      animation: bbb-rbc-drift 3.8s ease-in-out infinite alternate;
+    }
+
+    /* Pastel Action Potential Range Slider */
+    .nh-range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ede7ff 0%, #fbcfe8 48%, #fde68a 65%, #d1fae5 100%);
+      border: 1.5px solid #e9c2da;
+      outline: none;
+      cursor: pointer;
+    }
+    .nh-range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f472b6, #c084fc);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(219, 39, 119, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .nh-range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .nh-range-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f472b6, #c084fc);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(219, 39, 119, 0.45);
+      cursor: pointer;
     }
 
     /* Respect prefers-reduced-motion while keeping toggleable sparkles working */
@@ -858,6 +1074,15 @@
       .pain-shimmer-active,
       .electric-current-anim,
       .nt-dot-1, .nt-dot-2, .nt-dot-3, .nt-dot-4, .nt-dot-5,
+      .nh-fairy-float,
+      .astro-sparkle-anim,
+      .astro-flow-line,
+      .oligo-hug-active,
+      .micro-patrol-active,
+      .micro-debris-anim,
+      .schwann-wrap-active,
+      .nh-axon-zip,
+      .bbb-rbc-float,
       .fairy-sparkle,
       .animate-pulse,
       .animate-ping {
@@ -865,7 +1090,10 @@
       }
       #view-nervous *,
       #view-nervous *::before,
-      #view-nervous *::after {
+      #view-nervous *::after,
+      #view-helpers *,
+      #view-helpers *::before,
+      #view-helpers *::after {
         transition-duration: 0.05s !important;
       }
     }
@@ -947,21 +1175,26 @@
   </div>
 
   <!-- Top Navigation Tabs (Only Titles, No "Tab 1 / Tab 2" prefix — Baby Pink Princess Style) -->
-  <nav class="w-full max-w-5xl mb-3 bg-white/95 border border-pink-200/90 rounded-2xl p-1.5 sm:p-2 shadow-md shadow-pink-100/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-1.5 sm:gap-2 relative z-10">
-    <button id="tab-btn-lobes" type="button" class="flex-1 py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#ffe4ef] via-[#fbcfe8] to-[#ffe4ef] text-pink-950 border border-pink-300 shadow-sm">
-      <span class="text-pink-500 text-xs sm:text-sm">✦</span>
+  <nav class="w-full max-w-5xl mb-3 bg-white/95 border border-pink-200/90 rounded-2xl p-1.5 sm:p-2 shadow-md shadow-pink-100/60 grid grid-cols-2 md:grid-cols-4 items-stretch gap-1.5 sm:gap-2 relative z-10">
+    <button id="tab-btn-lobes" type="button" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-r from-[#ffe4ef] via-[#fbcfe8] to-[#ffe4ef] text-pink-950 border border-pink-300 shadow-sm">
+      <span class="text-pink-500 text-xs sm:text-sm shrink-0">✦</span>
       <span>המיספרות ואונות המוח</span>
-      <span class="text-pink-400 text-xs sm:text-sm">✧</span>
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
     </button>
-    <button id="tab-btn-split" type="button" class="flex-1 py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1.5 bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
-      <span class="text-pink-400 text-xs sm:text-sm">✧</span>
+    <button id="tab-btn-split" type="button" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
       <span>הדמיית מוח חצוי</span>
-      <span class="text-pink-400 text-xs sm:text-sm">✦</span>
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
     </button>
-    <button id="tab-btn-nervous" type="button" class="flex-1 py-2 px-2.5 sm:py-2.5 sm:px-4 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1.5 bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
-      <span class="text-pink-400 text-xs sm:text-sm">✧</span>
+    <button id="tab-btn-nervous" type="button" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
       <span>מערכת העצבים</span>
-      <span class="text-pink-400 text-xs sm:text-sm">✦</span>
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
+    </button>
+    <button id="tab-btn-helpers" type="button" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
+      <span>צוות התמיכה של הנוירון</span>
+      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
     </button>
   </nav>
 
@@ -5604,13 +5837,16 @@
     </section>
 
     <!-- Bottom Navigation Bar between slides -->
-    <div class="w-full mt-4 mb-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
+    <div class="w-full mt-4 mb-8 sm:mb-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
       <div class="flex items-center gap-2">
         <button id="btn-back-to-lobes-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <span>⏮ המיספרות ואונות המוח</span>
         </button>
         <button id="btn-back-to-split-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <span>◀ מוח חצוי</span>
+        </button>
+        <button id="btn-goto-helpers-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-pink-950 border border-pink-300 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>צוות התמיכה של הנוירון ▶</span>
         </button>
       </div>
       <button id="btn-scroll-top-nervous" type="button" class="px-4 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-950 font-extrabold text-xs sm:text-sm border border-pink-300 transition flex items-center gap-1.5 cursor-pointer">
@@ -5625,6 +5861,1207 @@
 
   </div>
 
+
+  <!-- ========================================================================= -->
+  <!-- VIEW 4: NEURON SUPPORT TEAM (צוות התמיכה של הנוירון)                      -->
+  <!-- ========================================================================= -->
+  <div id="view-helpers" class="w-full max-w-5xl hidden flex-col items-center relative z-10">
+
+    <!-- ======================================================================= -->
+    <!-- PART 1: COVER / HEADER (שער: צוות התמיכה של הנוירון + פיה + חתימה)      -->
+    <!-- ======================================================================= -->
+    <header id="section-helpers-cover" class="w-full mb-3.5 fairy-header-card rounded-2xl px-4 py-4 sm:px-6 sm:py-5 relative overflow-hidden">
+      <!-- Subtle Corner Fairy Sparkle Clusters -->
+      <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute top-1 right-2 pointer-events-none opacity-80" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path class="twinkle-star-1" d="M22 8 L24.5 16.5 L33 19 L24.5 21.5 L22 30 L19.5 21.5 L11 19 L19.5 16.5 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.6"/>
+        <path class="twinkle-star-2" d="M46 22 L47.5 27 L52.5 28.5 L47.5 30 L46 35 L44.5 30 L39.5 28.5 L44.5 27 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="0.5"/>
+        <circle class="twinkle-star-3" cx="16" cy="40" r="2.2" fill="#c4b5fd"/>
+      </svg>
+      <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute top-1 left-2 pointer-events-none opacity-80" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path class="twinkle-star-2" d="M42 8 L44.5 16.5 L53 19 L44.5 21.5 L42 30 L39.5 21.5 L31 19 L39.5 16.5 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.6"/>
+        <path class="twinkle-star-1" d="M18 22 L19.5 27 L24.5 28.5 L19.5 30 L18 35 L16.5 30 L11.5 28.5 L16.5 27 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="0.5"/>
+        <circle class="twinkle-star-3" cx="48" cy="40" r="2.2" fill="#95d5b2"/>
+      </svg>
+
+      <!-- Cover Hero Row: Title + Signature + Storybook Fairy -->
+      <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 max-w-3xl mx-auto">
+        <!-- Title & Cursive Signature -->
+        <div class="text-center sm:text-right flex-1">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-0.5 fairy-pill-badge rounded-full text-xs text-[#6e1f43] mb-2">
+            <span class="text-[#d96b94]">✦</span>
+            <span>העוזרים של הנוירון · מחסום דם־מוח · פוטנציאל פעולה</span>
+            <span class="text-[#d96b94]">✧</span>
+          </div>
+
+          <div class="flex items-center justify-center sm:justify-start gap-2">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-1" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
+              <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
+            </svg>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight fairy-baby-pink-title py-0.5">
+              צוות התמיכה של הנוירון
+            </h1>
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-2" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
+              <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
+            </svg>
+          </div>
+
+          <!-- Handwritten Signature: Learn Like a Fairy -->
+          <div dir="ltr" class="mt-1 flex items-center justify-center sm:justify-end gap-1.5 select-none">
+            <span class="fairy-brand-cursive text-3xl sm:text-4xl text-[#c24d82] drop-shadow-xs">
+              Learn Like a Fairy
+            </span>
+          </div>
+
+          <p class="text-sm text-[#6b3d50] mt-2 max-w-xl mx-auto sm:mx-0 leading-relaxed">
+            מסע קצר אל תוך המוח, בעזרת החברים שעובדים מאחורי הקלעים — תאי גלייה, מחסום דם־מוח והדחף החשמלי.
+          </p>
+        </div>
+
+        <!-- Storybook Pastel Fairy Illustration Card (Inspired by Vision Board Slide 1) -->
+        <div class="w-36 h-40 sm:w-44 sm:h-48 rounded-3xl bg-white/95 border-2 border-[#eadbf9] shadow-md shadow-pink-100/80 p-2 flex items-center justify-center shrink-0 relative overflow-hidden">
+          <svg class="w-full h-full" viewBox="0 0 180 200" fill="none" role="img" aria-label="איור פיה פסטלית עם שרביט קסמים ונצנצים">
+            <defs>
+              <radialGradient id="nh-fairy-bg-glow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fdf4ff"/>
+                <stop offset="65%" stop-color="#fff7fb"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+              </radialGradient>
+              <linearGradient id="nh-wing-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3e8ff" stop-opacity="0.95"/>
+                <stop offset="60%" stop-color="#ddd6fe" stop-opacity="0.82"/>
+                <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.72"/>
+              </linearGradient>
+              <linearGradient id="nh-wand-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="4" y="4" width="172" height="192" rx="22" fill="url(#nh-fairy-bg-glow)"/>
+
+            <!-- Soft swirling sparkle trail -->
+            <path d="M 32 140 C 18 110, 32 82, 54 74" stroke="#f9a8d4" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.65"/>
+            <path d="M 136 146 C 154 128, 158 102, 148 82" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="3 6" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="28" cy="126" r="2.2" fill="#f9a8d4" class="twinkle-star-2"/>
+            <circle cx="152" cy="116" r="2.4" fill="#c4b5fd" class="twinkle-star-1"/>
+            <path class="twinkle-star-3" d="M 36 164 L 38 169 L 43 171 L 38 173 L 36 178 L 34 173 L 29 171 L 34 169 Z" fill="#fde68a"/>
+            <path class="twinkle-star-2" d="M 148 156 L 150 160 L 154 162 L 150 164 L 148 168 L 146 164 L 142 162 L 146 160 Z" fill="#f9a8d4"/>
+
+            <g class="nh-fairy-float">
+              <!-- Translucent Lavender Fairy Wings -->
+              <path d="M 86 96 C 54 62, 16 56, 22 86 C 26 104, 58 110, 84 106 Z" fill="url(#nh-wing-grad)" stroke="#c4b5fd" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M 84 106 C 56 108, 38 122, 46 135 C 54 146, 76 132, 86 116 Z" fill="#f3e8ff" fill-opacity="0.85" stroke="#c4b5fd" stroke-width="1.4"/>
+              <path d="M 102 96 C 128 66, 158 62, 154 88 C 150 104, 124 108, 102 105 Z" fill="url(#nh-wing-grad)" stroke="#c4b5fd" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M 102 105 C 124 108, 138 122, 130 133 C 122 142, 108 130, 100 116 Z" fill="#f3e8ff" fill-opacity="0.82" stroke="#c4b5fd" stroke-width="1.4"/>
+
+              <!-- Delicate legs & lavender ballet slippers -->
+              <path d="M 84 144 C 78 160, 70 170, 62 178" stroke="#f7d3ba" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M 98 144 C 96 160, 90 172, 84 182" stroke="#f7d3ba" stroke-width="6.5" stroke-linecap="round"/>
+              <!-- Slippers -->
+              <ellipse cx="60" cy="180" rx="7" ry="4" transform="rotate(-24 60 180)" fill="#d8b4fe" stroke="#9333ea" stroke-width="1"/>
+              <ellipse cx="83" cy="184" rx="7" ry="4" transform="rotate(-18 83 184)" fill="#d8b4fe" stroke="#9333ea" stroke-width="1"/>
+
+              <!-- Layered Pastel Petal Dress (Mint, Lavender, Pink) -->
+              <path d="M 74 114 C 60 132, 54 146, 62 152 C 70 156, 80 144, 88 126 Z" fill="#d1fae5" stroke="#86c9a8" stroke-width="1.2"/>
+              <path d="M 110 114 C 122 132, 128 146, 118 152 C 110 156, 100 144, 94 126 Z" fill="#d1fae5" stroke="#86c9a8" stroke-width="1.2"/>
+              <path d="M 80 112 C 66 136, 66 156, 78 158 C 88 160, 92 142, 92 122 Z" fill="#ddd6fe" stroke="#a78bfa" stroke-width="1.2"/>
+              <path d="M 102 112 C 116 136, 116 156, 104 158 C 94 160, 92 142, 92 122 Z" fill="#ddd6fe" stroke="#a78bfa" stroke-width="1.2"/>
+              <path d="M 92 112 C 80 134, 78 158, 92 162 C 106 158, 104 134, 92 112 Z" fill="#fbcfe8" stroke="#ec8ab9" stroke-width="1.3"/>
+              <!-- Bodice -->
+              <path d="M 82 94 C 82 88, 102 88, 102 94 L 105 114 C 98 118, 86 118, 79 114 Z" fill="#e9d5ff" stroke="#b794f4" stroke-width="1.3"/>
+              <!-- Tiny waist flower -->
+              <circle cx="92" cy="113" r="3.2" fill="#f9a8d4"/>
+              <circle cx="92" cy="113" r="1.4" fill="#fde047"/>
+
+              <!-- Arms -->
+              <path d="M 81 98 C 68 104, 58 108, 48 106" stroke="#f7d3ba" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 103 98 C 116 102, 126 96, 134 86" stroke="#f7d3ba" stroke-width="5.5" stroke-linecap="round"/>
+
+              <!-- Magic Wand & Twinkling Star -->
+              <line x1="132" y1="88" x2="152" y2="54" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="152" cy="52" r="13" fill="#fef08a" opacity="0.38" class="twinkle-star-1"/>
+              <path class="twinkle-star-1" d="M 152 38 L 155.3 47.4 L 165 48.2 L 157.5 54.4 L 159.8 64 L 152 58.6 L 144.2 64 L 146.5 54.4 L 139 48.2 L 148.7 47.4 Z" fill="url(#nh-wand-glow)" stroke="#d97706" stroke-width="1"/>
+
+              <!-- Hair Back & Cozy Top Bun -->
+              <circle cx="76" cy="34" r="15" fill="#c6956c" stroke="#9b6e4a" stroke-width="1.2"/>
+              <ellipse cx="92" cy="64" rx="24" ry="23" fill="#c6956c" stroke="#9b6e4a" stroke-width="1.2"/>
+
+              <!-- Sweet Face -->
+              <ellipse cx="94" cy="67" rx="19" ry="18" fill="#ffe2cc" stroke="#d8a888" stroke-width="1.1"/>
+              <!-- Soft bangs -->
+              <path d="M 75 61 C 78 46, 108 44, 113 61 C 106 54, 96 53, 89 58 C 84 53, 79 55, 75 61 Z" fill="#c6956c"/>
+              <!-- Eyes -->
+              <circle cx="88" cy="68" r="2.9" fill="#4e2737"/>
+              <circle cx="87.2" cy="67" r="1" fill="#ffffff"/>
+              <circle cx="102" cy="68" r="2.9" fill="#4e2737"/>
+              <circle cx="101.2" cy="67" r="1" fill="#ffffff"/>
+              <!-- Rosy Cheeks & Gentle Smile -->
+              <ellipse cx="82.5" cy="73" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
+              <ellipse cx="106.5" cy="73" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
+              <path d="M 91 74 Q 95 78.5 99 74" stroke="#9d4b6a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+              <!-- Pastel Flower Crown on Bun -->
+              <circle cx="72" cy="45" r="4.5" fill="#fbcfe8" stroke="#ec8ab9" stroke-width="0.9"/>
+              <circle cx="72" cy="45" r="1.6" fill="#fde047"/>
+              <circle cx="82" cy="41" r="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+              <circle cx="82" cy="41" r="1.8" fill="#f472b6"/>
+              <circle cx="92" cy="43" r="4.4" fill="#ddd6fe" stroke="#a78bfa" stroke-width="0.9"/>
+              <circle cx="92" cy="43" r="1.5" fill="#fde047"/>
+              <ellipse cx="66" cy="49" rx="3.5" ry="1.8" transform="rotate(-30 66 49)" fill="#95d5b2"/>
+              <ellipse cx="98" cy="47" rx="3.5" ry="1.8" transform="rotate(24 98 47)" fill="#95d5b2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Internal Quick-Nav Buttons in Hofont (Same layout & style as Nervous System slide) -->
+      <nav aria-label="ניווט פנימי בצוות התמיכה של הנוירון" class="mt-4 max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 relative z-10">
+        <a href="#section-glia-team" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
+          תאי גלייה
+        </a>
+        <a href="#section-glia-compare" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
+          מרכזית מול היקפית
+        </a>
+        <a href="#section-bbb" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
+          מחסום דם־מוח
+        </a>
+        <a href="#section-action-potential" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
+          פוטנציאל פעולה
+        </a>
+      </nav>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- PART 2: GLIAL CELLS (תאי גלייה — נוירון במרכז וארבעה עוזרים סביבו)       -->
+    <!-- ======================================================================= -->
+    <section id="section-glia-team" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
+      <div class="mb-4 text-center">
+        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
+          <span class="text-[#d96b94]">✦</span>
+          <span>תאי גלייה — צוות התמיכה</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl text-[#5c2438]">
+          כל הצוות עובד בשביל הנוירון
+        </h2>
+        <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
+          לחצו על אחד מארבעת העוזרים סביב הנוירון כדי להפעיל את עבודתו באנימציה ולקרוא על תפקידו
+        </p>
+      </div>
+
+      <!-- 4 Synced Helper Selector Buttons (Easy Tap Targets on Mobile & Desktop) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-3xl mx-auto mb-3.5" role="group" aria-label="בחירת תא גלייה">
+        <button type="button" data-glia="astro" aria-pressed="true" class="btn-glia-select min-h-[44px] px-3 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center gap-1.5 border-2">
+          <span>✦</span>
+          <span>אסטרוציט</span>
+        </button>
+        <button type="button" data-glia="oligo" aria-pressed="false" class="btn-glia-select min-h-[44px] px-3 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center gap-1.5 border-2">
+          <span>✦</span>
+          <span>אוליגודנדרוציט</span>
+        </button>
+        <button type="button" data-glia="micro" aria-pressed="false" class="btn-glia-select min-h-[44px] px-3 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center gap-1.5 border-2">
+          <span>✦</span>
+          <span>מיקרוגלייה</span>
+        </button>
+        <button type="button" data-glia="schwann" aria-pressed="false" class="btn-glia-select min-h-[44px] px-3 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center gap-1.5 border-2">
+          <span>✦</span>
+          <span>תא שוואן</span>
+        </button>
+      </div>
+
+      <!-- Large Interactive Glial Stage SVG -->
+      <div class="w-full rounded-2xl bg-[#fffbf3] border border-[#f3dfcf] p-2 sm:p-3 overflow-hidden">
+        <svg id="glia-stage-svg" class="w-full h-auto block select-none" viewBox="0 0 840 480" fill="none" role="img" aria-label="תרשים אינטראקטיבי של נוירון במרכז וסביבו ארבעה תאי גלייה: אסטרוציט, אוליגודנדרוציט, מיקרוגלייה ותא שוואן">
+          <defs>
+            <radialGradient id="nh-soma-grad" cx="45%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ede7ff"/>
+              <stop offset="65%" stop-color="#c4b5fd"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </radialGradient>
+            <radialGradient id="nh-astro-star-grad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fff8d6"/>
+              <stop offset="55%" stop-color="#f9d976"/>
+              <stop offset="100%" stop-color="#eab308"/>
+            </radialGradient>
+            <linearGradient id="nh-blood-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe4ef"/>
+              <stop offset="100%" stop-color="#fecdd3"/>
+            </linearGradient>
+            <linearGradient id="nh-bun-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef3c7"/>
+              <stop offset="100%" stop-color="#f7c873"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Subtle decorative corner hollow diamond sparkles (Vision Board Slide 2 motif) -->
+          <g opacity="0.55" pointer-events="none">
+            <path d="M 28 24 Q 36 32 44 24 Q 36 32 44 40 Q 36 32 28 40 Q 36 32 28 24 Z" stroke="#95d5b2" stroke-width="2" fill="none"/>
+            <path d="M 52 50 Q 59 57 66 50 Q 59 57 66 64 Q 59 57 52 64 Q 59 57 52 50 Z" stroke="#f9a8d4" stroke-width="2" fill="none"/>
+            <path d="M 22 68 Q 27 73 32 68 Q 27 73 32 78 Q 27 73 22 78 Q 27 73 22 68 Z" stroke="#c4b5fd" stroke-width="1.8" fill="none"/>
+            <path d="M 792 434 Q 800 442 808 434 Q 800 442 808 450 Q 800 442 792 450 Q 800 442 792 434 Z" stroke="#c4b5fd" stroke-width="2" fill="none"/>
+            <path d="M 766 450 Q 772 456 778 450 Q 772 456 778 462 Q 772 456 766 462 Q 772 456 766 450 Z" stroke="#f9a8d4" stroke-width="1.8" fill="none"/>
+          </g>
+
+          <!-- Soft quadrant connecting aura lines (very light, keeps focus on center neuron) -->
+          <g stroke="#ead9e4" stroke-width="1.6" stroke-dasharray="5 6" opacity="0.7" pointer-events="none">
+            <line x1="472" y1="186" x2="598" y2="144"/>
+            <line x1="470" y1="262" x2="592" y2="338"/>
+            <line x1="366" y1="186" x2="236" y2="146"/>
+            <line x1="368" y1="262" x2="246" y2="338"/>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- CENTRAL NEURON (Matching Canva Slide 2 & Slide 5 Organelle Key) -->
+          <!-- =============================================================== -->
+          <g id="glia-center-neuron">
+            <!-- Branching Lavender Dendrites -->
+            <g stroke="#a78bfa" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M 418 164 C 414 134, 408 112, 396 96 M 412 126 L 430 100 M 404 114 L 382 106"/>
+              <path d="M 454 176 C 478 158, 496 146, 514 140 M 486 156 L 504 126 M 492 152 L 520 158"/>
+              <path d="M 380 180 C 356 164, 338 156, 320 152 M 354 166 L 336 138 M 344 162 L 318 172"/>
+              <path d="M 368 224 C 344 228, 326 238, 310 248 M 340 232 L 322 218"/>
+              <path d="M 468 218 C 492 224, 510 234, 526 244 M 498 228 L 518 216"/>
+            </g>
+            <!-- Soft inner dendrite highlight -->
+            <g stroke="#ddd6fe" stroke-width="2.4" stroke-linecap="round" fill="none">
+              <path d="M 418 164 C 414 134, 408 112, 396 96"/>
+              <path d="M 454 176 C 478 158, 496 146, 514 140"/>
+              <path d="M 380 180 C 356 164, 338 156, 320 152"/>
+            </g>
+
+            <!-- Central Axon extending downward with Mint Myelin Segments -->
+            <path d="M 420 264 C 420 302, 420 342, 420 398" stroke="#a78bfa" stroke-width="7" stroke-linecap="round"/>
+            <rect x="408" y="280" width="24" height="32" rx="11" fill="#d1fae5" stroke="#6ec49e" stroke-width="2"/>
+            <rect x="408" y="320" width="24" height="32" rx="11" fill="#d1fae5" stroke="#6ec49e" stroke-width="2"/>
+            <rect x="408" y="360" width="24" height="30" rx="11" fill="#d1fae5" stroke="#6ec49e" stroke-width="2"/>
+            <!-- Axon Terminals (Pink boutons) -->
+            <path d="M 420 396 L 398 420 M 420 396 L 420 426 M 420 396 L 442 420" stroke="#a78bfa" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="396" cy="422" r="5" fill="#f9a8d4" stroke="#db2777" stroke-width="1.4"/>
+            <circle cx="420" cy="428" r="5" fill="#f9a8d4" stroke="#db2777" stroke-width="1.4"/>
+            <circle cx="444" cy="422" r="5" fill="#f9a8d4" stroke="#db2777" stroke-width="1.4"/>
+
+            <!-- Soma Body -->
+            <path d="M 420 158 C 454 158, 476 184, 474 218 C 472 250, 448 270, 420 270 C 390 270, 366 250, 366 218 C 364 184, 386 158, 420 158 Z" fill="url(#nh-soma-grad)" stroke="#8b6bbf" stroke-width="2.5"/>
+
+            <!-- Organelles inside Soma (Canva Slide 5 Exact Palette) -->
+            <!-- Nucleus (#A5D8FF) & Nucleolus (#F472B6) -->
+            <circle cx="420" cy="214" r="24" fill="#a5d8ff" stroke="#5b9bd5" stroke-width="2"/>
+            <circle cx="424" cy="212" r="9.5" fill="#f472b6" stroke="#be185d" stroke-width="1.4"/>
+            <circle cx="421" cy="209" r="2.6" fill="#fff1f7" opacity="0.85"/>
+            <!-- Mitochondria (#FFC078) -->
+            <g transform="translate(388 192) rotate(-28)">
+              <ellipse cx="0" cy="0" rx="11" ry="6" fill="#ffc078" stroke="#d97706" stroke-width="1.3"/>
+              <path d="M -7 0 Q -4 -3 0 0 Q 4 3 7 0" stroke="#b45309" stroke-width="1.1" fill="none"/>
+            </g>
+            <g transform="translate(451 236) rotate(24)">
+              <ellipse cx="0" cy="0" rx="11" ry="6" fill="#ffc078" stroke="#d97706" stroke-width="1.3"/>
+              <path d="M -7 0 Q -4 -3 0 0 Q 4 3 7 0" stroke="#b45309" stroke-width="1.1" fill="none"/>
+            </g>
+            <!-- Ribosomes (#95D5B2) -->
+            <circle cx="389" cy="236" r="3.4" fill="#95d5b2" stroke="#2d7a56" stroke-width="1"/>
+            <circle cx="399" cy="244" r="3" fill="#95d5b2" stroke="#2d7a56" stroke-width="1"/>
+            <circle cx="448" cy="188" r="3.2" fill="#95d5b2" stroke="#2d7a56" stroke-width="1"/>
+            <circle cx="456" cy="202" r="2.8" fill="#95d5b2" stroke="#2d7a56" stroke-width="1"/>
+
+            <!-- Central Neuron Label Pill -->
+            <rect x="378" y="440" width="84" height="28" rx="14" fill="#f3eeff" stroke="#c4b5fd" stroke-width="1.8"/>
+            <text x="420" y="459" text-anchor="middle" class="nh-svg-md" fill="#4c2e7a">נוירון</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- HELPER 1 (TOP-RIGHT): ASTROCYTE (כוכב צהוב-זהבהב + ניצוצות ורודים) -->
+          <!-- =============================================================== -->
+          <g id="glia-node-astro" class="glia-node glia-active-astro" data-glia="astro" tabindex="0" role="button" aria-label="אסטרוציט — מזין, תומך, מנקה סינפסות ושותף במחסום דם-מוח">
+            <!-- Soft pastel mint backing halo -->
+            <rect x="546" y="18" width="276" height="202" rx="24" fill="#ecfdf5" fill-opacity="0.72" stroke="#a7e3c5" stroke-width="1.8"/>
+
+            <!-- Blood Capillary (נים דם) along top-right corner -->
+            <path d="M 736 28 C 764 48, 788 78, 804 118" stroke="#f472b6" stroke-width="26" stroke-linecap="round" opacity="0.32"/>
+            <path d="M 736 28 C 764 48, 788 78, 804 118" stroke="url(#nh-blood-grad)" stroke-width="21" stroke-linecap="round"/>
+            <path d="M 736 28 C 764 48, 788 78, 804 118" stroke="#e879a8" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.5"/>
+            <!-- Mini RBCs in capillary -->
+            <ellipse cx="752" cy="44" rx="6" ry="3.8" transform="rotate(36 752 44)" fill="#f87171"/>
+            <ellipse cx="776" cy="70" rx="6" ry="3.8" transform="rotate(46 776 70)" fill="#f87171"/>
+            <ellipse cx="794" cy="100" rx="5.5" ry="3.6" transform="rotate(58 794 100)" fill="#fb7185"/>
+            <!-- Capillary Label -->
+            <rect x="652" y="26" width="76" height="24" rx="12" fill="#fff0f6" stroke="#f9a8d4" stroke-width="1.4"/>
+            <text x="690" y="42.5" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">נים דם</text>
+
+            <!-- Active Job Animation Layer: Bridge from capillary to neuron + glowing nutrients + synapse cleanup -->
+            <g id="astro-job-anim">
+              <!-- End-foot hugging capillary -->
+              <path d="M 702 104 C 724 92, 742 82, 760 72" stroke="#f6c453" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+              <ellipse cx="762" cy="71" rx="9" ry="5" transform="rotate(-35 762 71)" fill="#fde68a" stroke="#d97706" stroke-width="1.4"/>
+              <!-- Bridge feeding central neuron -->
+              <path d="M 624 140 C 578 158, 536 168, 496 176" stroke="#f6c453" stroke-width="7.5" stroke-linecap="round" opacity="0.82"/>
+              <path class="astro-flow-line" d="M 758 74 C 710 100, 650 132, 500 175" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <!-- Glowing nutrient sparkles flowing to neuron -->
+              <circle cx="556" cy="161" r="5" fill="#fde047" stroke="#f472b6" stroke-width="1.4" class="astro-sparkle-anim"/>
+              <circle cx="520" cy="171" r="4.4" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" class="astro-sparkle-anim"/>
+              <!-- Mini status tag inside box -->
+              <rect x="556" y="64" width="84" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+              <text x="598" y="80.5" text-anchor="middle" class="nh-svg-xs" fill="#92400e">הזנה וניקוי</text>
+            </g>
+
+            <!-- Golden-Yellow 5-Pointed Star Astrocyte with Pink Sparkles & Highlights Inside & Around -->
+            <g transform="translate(668 122)">
+              <!-- Surrounding Pink & Lavender Rays (Vision Board Slide 2 motif!) -->
+              <line x1="0" y1="-54" x2="0" y2="-44" stroke="#f472b6" stroke-width="4" stroke-linecap="round" class="astro-sparkle-anim"/>
+              <line x1="48" y1="-22" x2="39" y2="-17" stroke="#c084fc" stroke-width="4" stroke-linecap="round" class="astro-sparkle-anim"/>
+              <line x1="-48" y1="-22" x2="-39" y2="-17" stroke="#f472b6" stroke-width="4" stroke-linecap="round" class="astro-sparkle-anim"/>
+              <line x1="36" y1="42" x2="29" y2="34" stroke="#f9a8d4" stroke-width="4" stroke-linecap="round" class="astro-sparkle-anim"/>
+              <line x1="-36" y1="42" x2="-29" y2="34" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" class="astro-sparkle-anim"/>
+
+              <!-- Soft pink outer shimmer halo -->
+              <circle cx="0" cy="0" r="38" fill="#fbcfe8" opacity="0.28"/>
+
+              <!-- Plump Rounded Golden-Yellow Star -->
+              <path d="M 0 -40 C 5 -40, 10 -20, 13 -15 C 19 -14, 39 -12, 40 -7 C 41 -2, 24 8, 21 13 C 21 19, 27 37, 22 40 C 18 43, 5 29, 0 28 C -5 29, -18 43, -22 40 C -27 37, -21 19, -21 13 C -24 8, -41 -2, -40 -7 C -39 -12, -19 -14, -13 -15 C -10 -20, -5 -40, 0 -40 Z" fill="url(#nh-astro-star-grad)" stroke="#d49b1a" stroke-width="2.2" stroke-linejoin="round"/>
+
+              <!-- Pink inner gleams & sparkles inside the golden star -->
+              <path class="astro-sparkle-anim" d="M -11 -13 L -9.5 -8.5 L -5 -7 L -9.5 -5.5 L -11 -1 L -12.5 -5.5 L -17 -7 L -12.5 -8.5 Z" fill="#f472b6"/>
+              <path class="astro-sparkle-anim" d="M 14 4 L 15.2 7.5 L 18.8 8.7 L 15.2 9.9 L 14 13.4 L 12.8 9.9 L 9.2 8.7 L 12.8 7.5 Z" fill="#f472b6"/>
+              <circle cx="-13" cy="14" r="2.6" fill="#f9a8d4"/>
+              <circle cx="13" cy="-14" r="2.4" fill="#fbcfe8"/>
+              <ellipse cx="-6" cy="-22" rx="4.5" ry="2.2" transform="rotate(-24 -6 -22)" fill="#fff5fa" opacity="0.9"/>
+              <!-- Sweet tiny smile -->
+              <circle cx="-6" cy="2" r="2.2" fill="#6b3d50"/>
+              <circle cx="6" cy="2" r="2.2" fill="#6b3d50"/>
+              <path d="M -4 8 Q 0 11.5 4 8" stroke="#9d174d" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Astrocyte Pill Label -->
+            <rect x="614" y="182" width="114" height="28" rx="14" fill="#ffffff" stroke="#86c9a8" stroke-width="1.8"/>
+            <text x="671" y="201" text-anchor="middle" class="nh-svg-md" fill="#164e3a">אסטרוציט</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- HELPER 2 (BOTTOM-RIGHT): OLIGODENDROCYTE (תמנון חמוד, כמה אקסונים) -->
+          <!-- =============================================================== -->
+          <g id="glia-node-oligo" class="glia-node glia-dimmed" data-glia="oligo" tabindex="0" role="button" aria-label="אוליגודנדרוציט — תמנון חמוד העוטף כמה אקסונים במיאלין במערכת המרכזית">
+            <rect x="546" y="248" width="276" height="214" rx="24" fill="#f3eeff" fill-opacity="0.78" stroke="#c4b5fd" stroke-width="1.8"/>
+
+            <!-- Multiple Parallel Axons (showing 1 octopus hugging SEVERAL axons!) -->
+            <g stroke="#b794f4" stroke-width="5" stroke-linecap="round" fill="none">
+              <path id="oligo-axon-1" d="M 564 282 C 625 274, 710 274, 804 282"/>
+              <path id="oligo-axon-2" d="M 564 334 C 625 326, 710 326, 804 334"/>
+              <path id="oligo-axon-3" d="M 564 410 C 625 404, 710 404, 804 410"/>
+            </g>
+
+            <!-- Myelin sleeves wrapped on multiple axons -->
+            <g id="oligo-myelin-sleeves">
+              <rect x="594" y="270" width="44" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+              <rect x="726" y="270" width="46" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+              <rect x="588" y="322" width="44" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+              <rect x="734" y="322" width="44" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+              <rect x="610" y="398" width="46" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+              <rect x="712" y="398" width="46" height="18" rx="9" fill="#d1fae5" stroke="#4fa883" stroke-width="1.8"/>
+            </g>
+
+            <!-- Active Job Animation Layer: Fast electrical zip across myelinated axons + badge -->
+            <g id="oligo-job-anim" opacity="0">
+              <path class="nh-axon-zip" d="M 564 282 C 625 274, 710 274, 804 282" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path class="nh-axon-zip" d="M 564 334 C 625 326, 710 326, 804 334" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <rect x="698" y="253" width="112" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.3"/>
+              <text x="754" y="268.5" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">עד ~50 מקטעים</text>
+            </g>
+
+            <!-- Cute Smiling Pastel-Blue Octopus stretching tentacles to hug all 3 axons -->
+            <g id="oligo-octopus">
+              <!-- Tentacles reaching up, sideways & down to the 3 axons -->
+              <g id="oligo-tentacles" stroke="#85c1f5" stroke-width="6.5" stroke-linecap="round" fill="none">
+                <path d="M 672 346 C 654 320, 636 300, 616 284"/>
+                <path d="M 696 346 C 714 320, 732 300, 748 284"/>
+                <path d="M 664 358 C 646 350, 628 342, 612 332"/>
+                <path d="M 704 358 C 722 350, 738 342, 756 332"/>
+                <path d="M 672 372 C 660 388, 646 398, 632 406"/>
+                <path d="M 696 372 C 708 388, 720 398, 736 406"/>
+              </g>
+              <!-- Subtle blue outline on tentacles -->
+              <g stroke="#4b83c3" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.65">
+                <path d="M 672 346 C 654 320, 636 300, 616 284"/>
+                <path d="M 696 346 C 714 320, 732 300, 748 284"/>
+                <path d="M 664 358 C 646 350, 628 342, 612 332"/>
+                <path d="M 704 358 C 722 350, 738 342, 756 332"/>
+                <path d="M 672 372 C 660 388, 646 398, 632 406"/>
+                <path d="M 696 372 C 708 388, 720 398, 736 406"/>
+              </g>
+              <!-- Octopus Head -->
+              <ellipse cx="684" cy="352" rx="25" ry="22" fill="#a5d8ff" stroke="#4b83c3" stroke-width="2.2"/>
+              <ellipse cx="675" cy="342" rx="6" ry="3.2" transform="rotate(-22 675 342)" fill="#ffffff" opacity="0.65"/>
+              <!-- Cute Eyes, Cheeks & Smile -->
+              <circle cx="676" cy="354" r="3" fill="#2c3e50"/>
+              <circle cx="675" cy="353" r="1" fill="#ffffff"/>
+              <circle cx="692" cy="354" r="3" fill="#2c3e50"/>
+              <circle cx="691" cy="353" r="1" fill="#ffffff"/>
+              <ellipse cx="670" cy="359" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
+              <ellipse cx="698" cy="359" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
+              <path d="M 680 360 Q 684 364 688 360" stroke="#2c3e50" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Oligodendrocyte Pill Label -->
+            <rect x="602" y="425" width="164" height="28" rx="14" fill="#ffffff" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="684" y="444" text-anchor="middle" class="nh-svg-md" fill="#4c2e7a">אוליגודנדרוציט (CNS)</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- HELPER 3 (TOP-LEFT): MICROGLIA (איש-קו קטנטן עם זכוכית מגדלת)     -->
+          <!-- =============================================================== -->
+          <g id="glia-node-micro" class="glia-node glia-dimmed" data-glia="micro" tabindex="0" role="button" aria-label="מיקרוגלייה — תא הגלייה הקטן ביותר, סורק ומנקה פסולת ופולשים">
+            <rect x="18" y="18" width="276" height="202" rx="24" fill="#fff0f6" fill-opacity="0.82" stroke="#f9a8d4" stroke-width="1.8"/>
+
+            <!-- Debris & Invader Specks to be scanned & cleaned -->
+            <g id="micro-debris-group">
+              <g class="micro-debris-target" transform="translate(226 102)">
+                <circle cx="0" cy="0" r="8" fill="#fca5a5" stroke="#dc2626" stroke-width="1.4"/>
+                <line x1="0" y1="-11" x2="0" y2="-8" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="0" y1="8" x2="0" y2="11" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="-11" y1="0" x2="-8" y2="0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="8" y1="0" x2="11" y2="0" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="-2.5" cy="-1.5" r="1.2" fill="#7f1d1d"/>
+                <circle cx="2.5" cy="-1.5" r="1.2" fill="#7f1d1d"/>
+              </g>
+              <circle class="micro-debris-target" cx="250" cy="134" r="5.5" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.2"/>
+              <circle class="micro-debris-target" cx="214" cy="146" r="4.5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.2"/>
+              <rect x="200" y="34" width="80" height="24" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
+              <text x="240" y="50.5" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">פסולת ופולש</text>
+            </g>
+
+            <!-- Cute Minimal Stick-Figure with Magnifying Glass (Vision Board Slide 2 motif!) -->
+            <g id="micro-walker" transform="translate(104 72)">
+              <!-- Soft pink scan ring around lens (visible when active) -->
+              <circle id="micro-scan-ring" cx="56" cy="24" r="24" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 4"/>
+              <!-- Stick-figure head -->
+              <circle cx="14" cy="18" r="13" fill="#ffffff" stroke="#5c3344" stroke-width="2.4"/>
+              <circle cx="10.5" cy="16.5" r="1.7" fill="#5c3344"/>
+              <circle cx="18" cy="16.5" r="1.7" fill="#5c3344"/>
+              <path d="M 11 22 Q 14.5 25 18 22" stroke="#5c3344" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <!-- Stick-figure body & legs (petite & agile!) -->
+              <line x1="14" y1="31" x2="14" y2="68" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="14" y1="68" x2="4" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="14" y1="68" x2="25" y2="94" stroke="#5c3344" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Arms: left relaxed, right holding magnifying glass -->
+              <line x1="14" y1="42" x2="-2" y2="56" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="14" y1="42" x2="36" y2="42" stroke="#5c3344" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Magnifying Glass -->
+              <line x1="36" y1="42" x2="46" y2="33" stroke="#9d174d" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="56" cy="24" r="15" fill="#e0f2fe" fill-opacity="0.88" stroke="#db2777" stroke-width="3"/>
+              <path d="M 49 18 A 9 9 0 0 1 59 14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Active Job Tag -->
+            <g id="micro-job-anim" opacity="0">
+              <rect x="30" y="34" width="88" height="24" rx="12" fill="#ffffff" stroke="#ec4899" stroke-width="1.4"/>
+              <text x="74" y="50.5" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">סריקה וניקוי</text>
+            </g>
+
+            <!-- Microglia Pill Label -->
+            <rect x="92" y="182" width="128" height="28" rx="14" fill="#ffffff" stroke="#f472b6" stroke-width="1.8"/>
+            <text x="156" y="201" text-anchor="middle" class="nh-svg-md" fill="#831843">מיקרוגלייה</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- HELPER 4 (BOTTOM-LEFT): SCHWANN CELL (נקניקייה בלחמנייה, מקטע אחד) -->
+          <!-- =============================================================== -->
+          <g id="glia-node-schwann" class="glia-node glia-dimmed" data-glia="schwann" tabindex="0" role="button" aria-label="תא שוואן — עוטף מקטע אקסון אחד במערכת העצבים ההיקפית">
+            <rect x="18" y="248" width="276" height="214" rx="24" fill="#fffbeb" fill-opacity="0.85" stroke="#f7d78c" stroke-width="1.8"/>
+
+            <!-- Single Peripheral Axon running cleanly across -->
+            <path d="M 36 346 C 102 346, 206 346, 276 346" stroke="#b794f4" stroke-width="7.5" stroke-linecap="round"/>
+
+            <!-- Neighboring muted myelin segments (to show 1 cell = 1 segment) -->
+            <rect x="46" y="335" width="44" height="22" rx="11" fill="#fef3c7" stroke="#e5c06b" stroke-width="1.6" opacity="0.68"/>
+            <rect x="220" y="335" width="44" height="22" rx="11" fill="#fef3c7" stroke="#e5c06b" stroke-width="1.6" opacity="0.68"/>
+
+            <!-- Featured Schwann Cell: Cute Hot Dog in a Pastel Bun wrapping ONE single segment -->
+            <g id="schwann-bun-group" transform="translate(155 346)">
+              <!-- Back Bun Half -->
+              <rect x="-50" y="-26" width="100" height="32" rx="16" fill="url(#nh-bun-grad)" stroke="#d99b38" stroke-width="2"/>
+              <!-- Cozy Sausage (wrapped right around the axon segment!) -->
+              <rect x="-56" y="-11" width="112" height="22" rx="11" fill="#f39a7e" stroke="#c25e42" stroke-width="2"/>
+              <!-- Wavy Golden Mustard Line (Vision Board Slide 2 motif!) -->
+              <path d="M -42 0 Q -32 -7 -22 0 T -2 0 T 18 0 T 38 0" stroke="#facc15" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+              <!-- Front Bun Lip hugging from below -->
+              <path d="M -48 8 C -48 24, 48 24, 48 8 C 30 14, -30 14, -48 8 Z" fill="#fde68a" stroke="#d99b38" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Cute tiny kawaii eyes on the bun -->
+              <circle cx="-10" cy="-16" r="2.2" fill="#5c3344"/>
+              <circle cx="10" cy="-16" r="2.2" fill="#5c3344"/>
+              <path d="M -3 -13 Q 0 -10 3 -13" stroke="#7c4a1d" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Active Job Animation Layer -->
+            <g id="schwann-job-anim" opacity="0">
+              <path class="nh-axon-zip" d="M 36 346 C 102 346, 206 346, 276 346" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <rect x="82" y="268" width="148" height="24" rx="12" fill="#ffffff" stroke="#eab308" stroke-width="1.5"/>
+              <text x="156" y="284.5" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">תא אחד ← מקטע אחד</text>
+            </g>
+
+            <!-- Schwann Pill Label -->
+            <rect x="86" y="425" width="140" height="28" rx="14" fill="#ffffff" stroke="#eab308" stroke-width="1.8"/>
+            <text x="156" y="444" text-anchor="middle" class="nh-svg-md" fill="#78420c">תא שוואן (PNS)</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Dynamic Explanation Card DIRECTLY BELOW the Animation -->
+      <div id="glia-info-panel" class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#f0fdf7] border-2 border-[#95d5b2] transition-colors duration-200 text-right">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2.5">
+            <span id="glia-info-swatch" class="w-4 h-4 rounded-full bg-[#f9d976] border-2 border-[#d49b1a] shrink-0" aria-hidden="true"></span>
+            <h3 id="glia-info-title" class="text-lg sm:text-xl text-[#164e3a] nh-bold">
+              אסטרוציט (Astrocyte)
+            </h3>
+          </div>
+          <span id="glia-info-tag" class="px-3 py-0.5 rounded-full text-xs nh-bold bg-white/90 text-[#164e3a] border border-[#95d5b2]">
+            הזנה · תמיכה · ניקוי סינפסות · מחסום דם־מוח
+          </span>
+        </div>
+        <p id="glia-info-desc" class="text-sm sm:text-base text-[#5c3344] leading-relaxed">
+          מחבר בין נים הדם לבין הנוירון ומעביר אליו חומרי הזנה (כמו גלוקוז). בנוסף, האסטרוציט מעניק תמיכה מבנית לרקמת המוח, מנקה עודפי נוירוטרנסמיטרים מהסינפסות כדי לשמור על איזון, ועוטף את כלי הדם ברגליות שמשתתפות במחסום דם־מוח.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- COMPARISON CARD: CNS vs PNS & MS vs GUILLAIN-BARRE                      -->
+    <!-- ======================================================================= -->
+    <section id="section-glia-compare" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
+      <div class="mb-4 text-center">
+        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
+          <span class="text-[#d96b94]">✦</span>
+          <span>השוואה מרוכזת — יוצרי המיאלין</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl text-[#5c2438]">
+          מערכת מרכזית מול היקפית: טרשת נפוצה מול גיליאן־ברה
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- CNS Card -->
+        <div class="rounded-2xl bg-[#f4f0ff] border-2 border-[#c4b5fd] p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs nh-bold bg-white text-[#4c2e7a] border border-[#c4b5fd] mb-1">
+                  מערכת העצבים המרכזית (CNS)
+                </span>
+                <h3 class="text-lg sm:text-xl text-[#4c2e7a] nh-bold">אוליגודנדרוציט</h3>
+              </div>
+              <!-- Mini Cute Octopus Badge -->
+              <svg class="w-14 h-14 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.8"/>
+                <path d="M 22 38 C 16 44, 12 48, 10 50 M 26 40 C 22 46, 20 50, 19 53 M 38 40 C 42 46, 44 50, 45 53 M 42 38 C 48 44, 52 48, 54 50" stroke="#7db9f0" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="32" cy="28" rx="15" ry="13" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.8"/>
+                <circle cx="27" cy="29" r="2" fill="#2c3e50"/>
+                <circle cx="37" cy="29" r="2" fill="#2c3e50"/>
+                <path d="M 29.5 33 Q 32 35.5 34.5 33" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+
+            <ul class="space-y-2 text-sm text-[#5c3344]">
+              <li class="flex items-start gap-2">
+                <span class="text-[#7c3aed] nh-bold shrink-0">•</span>
+                <span><strong class="text-[#4c2e7a]">מיקום:</strong> מוח וחוט השדרה.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-[#7c3aed] nh-bold shrink-0">•</span>
+                <span><strong class="text-[#4c2e7a]">עבודה:</strong> תא אחד שולח זרועות ועוטף כמה אקסונים במקביל — עד כ-50 מקטעי מיאלין.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-[#d8ccfc] rounded-xl bg-white/85 p-3">
+            <div class="text-xs nh-bold text-[#6d28d9] mb-1">פגיעה במיאלין במרכזית:</div>
+            <div class="text-base nh-bold text-[#4c2e7a]">טרשת נפוצה (Multiple Sclerosis / MS)</div>
+            <p class="text-sm text-[#6b3d50] mt-0.5 leading-relaxed">
+              פגיעה אוטואימונית במעטפת המיאלין במוח ובחוט השדרה, שמאטה או משבשת את העברת הדחפים העצביים.
+            </p>
+          </div>
+        </div>
+
+        <!-- PNS Card -->
+        <div class="rounded-2xl bg-[#fffbeb] border-2 border-[#f7d78c] p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs nh-bold bg-white text-[#854d0e] border border-[#f7d78c] mb-1">
+                  מערכת העצבים ההיקפית (PNS)
+                </span>
+                <h3 class="text-lg sm:text-xl text-[#78420c] nh-bold">תא שוואן</h3>
+              </div>
+              <!-- Mini Cute Hot Dog Bun Badge -->
+              <svg class="w-14 h-14 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#f7d78c" stroke-width="1.8"/>
+                <rect x="13" y="21" width="38" height="22" rx="11" fill="#fde68a" stroke="#d99b38" stroke-width="1.8"/>
+                <rect x="10" y="27" width="44" height="11" rx="5.5" fill="#f39a7e" stroke="#c25e42" stroke-width="1.6"/>
+                <path d="M 16 32.5 Q 21 28.5 26 32.5 T 36 32.5 T 46 32.5" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+
+            <ul class="space-y-2 text-sm text-[#5c3344]">
+              <li class="flex items-start gap-2">
+                <span class="text-[#d97706] nh-bold shrink-0">•</span>
+                <span><strong class="text-[#78420c]">מיקום:</strong> העצבים ההיקפיים (מחוץ למוח ולחוט השדרה).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-[#d97706] nh-bold shrink-0">•</span>
+                <span><strong class="text-[#78420c]">עבודה:</strong> כל תא שוואן עוטף מקטע אקסון אחד בלבד — מקטע אחר מקטע.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-[#f5dfa5] rounded-xl bg-white/85 p-3">
+            <div class="text-xs nh-bold text-[#b45309] mb-1">פגיעה במיאלין בהיקפית:</div>
+            <div class="text-base nh-bold text-[#78420c]">תסמונת גיליאן־ברה (Guillain-Barré)</div>
+            <p class="text-sm text-[#6b3d50] mt-0.5 leading-relaxed">
+              פגיעה אוטואימונית במעטפת המיאלין של העצבים ההיקפיים, שפוגעת בהולכת אותות לשרירים וגורמת לחולשה.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- PART 3: BLOOD-BRAIN BARRIER (מחסום דם־מוח — שני מנגנונים וסימולציית חומרים) -->
+    <!-- ======================================================================= -->
+    <section id="section-bbb" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
+      <div class="mb-4 text-center">
+        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
+          <span class="text-[#d96b94]">✦</span>
+          <span>מחסום דם־מוח (BBB)</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl text-[#5c2438]">
+          מחסום דם־מוח: מי עובר ומי נעצר?
+        </h2>
+        <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
+          בחרו חומר מזרם הדם וראו איך תאי האנדותל המהודקים ורגליות האסטרוציט מחליטים מי נכנס למוח
+        </p>
+      </div>
+
+      <!-- 6 Substance Selector Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-w-3xl mx-auto mb-3.5" role="group" aria-label="בחירת חומר לבדיקה במחסום דם־מוח">
+        <button type="button" data-bbb="o2water" aria-pressed="true" class="btn-bbb-select min-h-[44px] px-2.5 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center text-center border-2">
+          חמצן ומים (O₂ / H₂O)
+        </button>
+        <button type="button" data-bbb="lipid" aria-pressed="false" class="btn-bbb-select min-h-[44px] px-2.5 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center text-center border-2">
+          מולקולות קטנות מסיסות בשומן
+        </button>
+        <button type="button" data-bbb="glucose" aria-pressed="false" class="btn-bbb-select min-h-[44px] px-2.5 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center text-center border-2">
+          גלוקוז (דלק למוח)
+        </button>
+        <button type="button" data-bbb="bacteria" aria-pressed="false" class="btn-bbb-select min-h-[44px] px-2.5 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center text-center border-2">
+          חיידק / פולש
+        </button>
+        <button type="button" data-bbb="protein" aria-pressed="false" class="btn-bbb-select min-h-[44px] px-2.5 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center text-center border-2">
+          חלבון גדול / רעלן
+        </button>
+        <button type="button" data-bbb="drug" aria-pressed="false" class="btn-bbb-select min-h-[44px] px-2.5 py-2 rounded-xl text-sm nh-bold transition cursor-pointer flex items-center justify-center text-center border-2">
+          רוב התרופות
+        </button>
+      </div>
+
+      <!-- Large Interactive BBB SVG Stage (Pale Mint Vision Board Backdrop) -->
+      <div class="w-full rounded-2xl bg-[#f1fcf7] border border-[#bfead4] p-2 sm:p-3 overflow-hidden">
+        <svg id="bbb-stage-svg" class="w-full h-auto block select-none" viewBox="0 0 840 390" fill="none" role="img" aria-label="תרשים אינטראקטיבי של מחסום דם־מוח המציג נים דם, תאי אנדותל מהודקים בלי סדקים, רגליות אסטרוציט כביקורת גבולות ורקמת המוח">
+          <defs>
+            <linearGradient id="bbb-vessel-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffdce9"/>
+              <stop offset="50%" stop-color="#ffeaf2"/>
+              <stop offset="100%" stop-color="#ffdce9"/>
+            </linearGradient>
+            <linearGradient id="bbb-endo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5dcff"/>
+              <stop offset="100%" stop-color="#c4b5fd"/>
+            </linearGradient>
+            <pattern id="bbb-gate-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="14" fill="#fde047"/>
+              <rect x="7" width="7" height="14" fill="#f472b6"/>
+            </pattern>
+          </defs>
+
+          <!-- Top Horizontal Zone Titles (Clear, Never Rotated) -->
+          <g>
+            <rect x="642" y="14" width="166" height="28" rx="14" fill="#fff0f6" stroke="#f9a8d4" stroke-width="1.6"/>
+            <text x="725" y="33" text-anchor="middle" class="nh-svg-sm" fill="#831843">נים דם (זרם הדם)</text>
+
+            <rect x="444" y="14" width="184" height="28" rx="14" fill="#f3eeff" stroke="#a78bfa" stroke-width="1.6"/>
+            <text x="536" y="33" text-anchor="middle" class="nh-svg-sm" fill="#4c2e7a">1. תאי אנדותל מהודקים</text>
+
+            <rect x="252" y="14" width="178" height="28" rx="14" fill="#fffbeb" stroke="#eab308" stroke-width="1.6"/>
+            <text x="341" y="33" text-anchor="middle" class="nh-svg-sm" fill="#854d0e">2. רגליות אסטרוציט</text>
+
+            <rect x="46" y="14" width="172" height="28" rx="14" fill="#f4f0ff" stroke="#c4b5fd" stroke-width="1.6"/>
+            <text x="132" y="33" text-anchor="middle" class="nh-svg-sm" fill="#4c2e7a">רקמת המוח</text>
+          </g>
+
+          <!-- ZONE 1 (RIGHT): BLOOD CAPILLARY (נים דם) -->
+          <rect x="616" y="54" width="204" height="314" rx="26" fill="url(#bbb-vessel-grad)" stroke="#f472b6" stroke-width="2.2"/>
+          <!-- Drifting Red Blood Cells -->
+          <g class="bbb-rbc-float" opacity="0.72">
+            <ellipse cx="774" cy="108" rx="16" ry="9" transform="rotate(-18 774 108)" fill="#fb7185" stroke="#e11d48" stroke-width="1.2"/>
+            <ellipse cx="774" cy="108" rx="7" ry="3.5" transform="rotate(-18 774 108)" fill="#fda4af"/>
+            <ellipse cx="754" cy="212" rx="17" ry="9.5" transform="rotate(14 754 212)" fill="#fb7185" stroke="#e11d48" stroke-width="1.2"/>
+            <ellipse cx="754" cy="212" rx="7.5" ry="3.5" transform="rotate(14 754 212)" fill="#fda4af"/>
+            <ellipse cx="776" cy="306" rx="16" ry="9" transform="rotate(-12 776 306)" fill="#fb7185" stroke="#e11d48" stroke-width="1.2"/>
+            <ellipse cx="776" cy="306" rx="7" ry="3.5" transform="rotate(-12 776 306)" fill="#fda4af"/>
+            <ellipse cx="662" cy="322" rx="13" ry="7.5" transform="rotate(22 662 322)" fill="#fb7185" stroke="#e11d48" stroke-width="1.1"/>
+          </g>
+          <!-- Direction hint arrow inside capillary -->
+          <path d="M 730 156 L 634 156" stroke="#db2777" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.55"/>
+          <path d="M 642 150 L 632 156 L 642 162" stroke="#db2777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+
+          <!-- ZONE 4 (LEFT): BRAIN TISSUE (רקמת המוח) -->
+          <rect x="20" y="54" width="222" height="314" rx="26" fill="#f5f1ff" stroke="#c4b5fd" stroke-width="2.2"/>
+          <!-- Cute Pastel Brain Illustration (Vision Board Slide 3 motif) -->
+          <g transform="translate(128 214)">
+            <!-- Brain Stem -->
+            <path d="M -8 48 C -10 66, -4 80, 6 86 C 14 82, 16 66, 14 48 Z" fill="#f2a7be" stroke="#c95b7a" stroke-width="2"/>
+            <!-- Soft Cerebellum -->
+            <ellipse cx="26" cy="46" rx="20" ry="14" fill="#f7bfd0" stroke="#c95b7a" stroke-width="1.8"/>
+            <!-- Main Pink Brain Cloud -->
+            <path d="M -54 14 C -62 -10, -48 -40, -18 -46 C 2 -52, 32 -44, 46 -24 C 60 -6, 58 24, 40 38 C 24 50, -14 52, -38 40 C -52 34, -52 24, -54 14 Z" fill="#fbcfe8" stroke="#db6b95" stroke-width="2.4"/>
+            <!-- Gentle Brain Folds (Sulci) -->
+            <path d="M -36 -10 C -22 -24, 0 -22, 8 -8 M -16 -34 C 0 -28, 16 -32, 28 -18 M -34 14 C -16 4, 8 10, 22 2 M -14 28 C 2 22, 18 26, 32 16" stroke="#db6b95" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <!-- Soft sparkle beside brain -->
+            <path d="M -62 -44 L -59.5 -37.5 L -53 -35 L -59.5 -32.5 L -62 -26 L -64.5 -32.5 L -71 -35 L -64.5 -37.5 Z" fill="#fde68a" stroke="#eab308" stroke-width="0.8"/>
+          </g>
+          <rect x="52" y="330" width="158" height="24" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4"/>
+          <text x="131" y="346.5" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">סביבה מוגנת למוח</text>
+
+          <!-- =============================================================== -->
+          <!-- MECHANISM 1 (CENTER-RIGHT): TIGHT ENDOTHELIAL CELLS + GATE      -->
+          <!-- =============================================================== -->
+          <g id="bbb-endothelial-wall">
+            <!-- 4 Tightly Sealed Endothelial Cells with ZERO gaps -->
+            <rect x="486" y="56" width="114" height="62" rx="14" fill="url(#bbb-endo-grad)" stroke="#7c3aed" stroke-width="2.2"/>
+            <ellipse cx="542" cy="87" rx="20" ry="11" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.5"/>
+
+            <!-- Cell 2 (holds the striped border gate for small crossing molecules) -->
+            <rect x="486" y="118" width="114" height="72" rx="14" fill="url(#bbb-endo-grad)" stroke="#7c3aed" stroke-width="2.2"/>
+
+            <!-- Cell 3 (holds tight junction seal display) -->
+            <rect x="486" y="190" width="114" height="58" rx="14" fill="url(#bbb-endo-grad)" stroke="#7c3aed" stroke-width="2.2"/>
+            <ellipse cx="542" cy="219" rx="20" ry="10" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.5"/>
+
+            <!-- Cell 4 (holds dedicated Glucose Transporter channel!) -->
+            <rect x="486" y="248" width="114" height="74" rx="14" fill="url(#bbb-endo-grad)" stroke="#7c3aed" stroke-width="2.2"/>
+
+            <!-- Tight Junction Locks (צמתים הדוקים — בלי סדקים!) -->
+            <g stroke="#5b21b6" stroke-width="3" stroke-linecap="round">
+              <line x1="504" y1="115" x2="504" y2="122"/>
+              <line x1="528" y1="115" x2="528" y2="122"/>
+              <line x1="552" y1="115" x2="552" y2="122"/>
+              <line x1="576" y1="115" x2="576" y2="122"/>
+
+              <line x1="504" y1="187" x2="504" y2="194"/>
+              <line x1="528" y1="187" x2="528" y2="194"/>
+              <line x1="552" y1="187" x2="552" y2="194"/>
+              <line x1="576" y1="187" x2="576" y2="194"/>
+
+              <line x1="504" y1="245" x2="504" y2="252"/>
+              <line x1="528" y1="245" x2="528" y2="252"/>
+              <line x1="552" y1="245" x2="552" y2="252"/>
+              <line x1="576" y1="245" x2="576" y2="252"/>
+            </g>
+
+            <!-- "No Gaps" Pill -->
+            <rect x="492" y="330" width="102" height="24" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
+            <text x="543" y="346.5" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">בלי סדקים!</text>
+
+            <!-- Cute Striped Boom Barrier Gate (Vision Board Slide 3!) -->
+            <g id="bbb-gate-group" transform="translate(543 154)">
+              <!-- Gate Pass Archway -->
+              <rect x="-56" y="-20" width="112" height="40" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Gate Post Base -->
+              <rect x="-26" y="16" width="18" height="10" rx="3" fill="#475569"/>
+              <rect x="-22" y="-12" width="10" height="30" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+              <!-- Pivoting Striped Barrier Bar (rotates open when small molecules pass) -->
+              <g id="bbb-gate-arm" style="transform-origin: -17px -6px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);">
+                <rect x="-20" y="-11" width="66" height="11" rx="5.5" fill="url(#bbb-gate-stripes)" stroke="#9d174d" stroke-width="1.4"/>
+                <circle cx="-17" cy="-5.5" r="3.2" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+              </g>
+            </g>
+
+            <!-- Dedicated Glucose Transporter Channel (נשא גלוקוז ייעודי) -->
+            <g id="bbb-glucose-transporter" transform="translate(543 285)">
+              <rect x="-58" y="-22" width="116" height="44" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+              <!-- Top & Bottom Protein Channel Gates (slide slightly apart when active) -->
+              <path id="bbb-trans-top" d="M -46 -18 C -20 -6, 20 -6, 46 -18 L 46 -6 C 20 2, -20 2, -46 -6 Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.6" style="transition: transform 0.35s ease;"/>
+              <path id="bbb-trans-bot" d="M -46 18 C -20 6, 20 6, 46 18 L 46 6 C 20 -2, -20 -2, -46 6 Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.6" style="transition: transform 0.35s ease;"/>
+              <text x="0" y="34" text-anchor="middle" class="nh-svg-xs" fill="#065f46">נשא גלוקוז</text>
+            </g>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- MECHANISM 2 (CENTER-LEFT): ASTROCYTE END-FEET (ביקורת גבולות)   -->
+          <!-- =============================================================== -->
+          <g id="bbb-astro-layer">
+            <!-- Astrocyte End-Feet wrapping outer wall of the capillary like border control! -->
+            <g id="bbb-astro-feet" style="transition: filter 0.3s ease;">
+              <!-- Curved arms reaching from star to outer endothelial wall -->
+              <path d="M 358 176 C 402 146, 434 114, 472 90" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 366 196 C 408 188, 440 184, 472 184" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 358 216 C 402 246, 434 274, 472 296" stroke="#f6c453" stroke-width="11" stroke-linecap="round"/>
+              <!-- End-foot pads hugging outer surface of capillary -->
+              <rect x="466" y="64" width="18" height="60" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
+              <rect x="466" y="160" width="18" height="58" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
+              <rect x="466" y="258" width="18" height="60" rx="9" fill="#fde68a" stroke="#d49b1a" stroke-width="2"/>
+            </g>
+
+            <!-- Golden-Yellow Star Astrocyte with Pink Sparkles (consistent with Part 2!) -->
+            <g transform="translate(332 196)">
+              <circle cx="0" cy="0" r="44" fill="#fef9c3" opacity="0.55"/>
+              <line x1="0" y1="-50" x2="0" y2="-40" stroke="#f472b6" stroke-width="3.6" stroke-linecap="round"/>
+              <line x1="-44" y1="-20" x2="-35" y2="-15" stroke="#c084fc" stroke-width="3.6" stroke-linecap="round"/>
+              <line x1="-32" y1="40" x2="-25" y2="32" stroke="#f472b6" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M 0 -36 C 5 -36, 9 -18, 12 -14 C 17 -13, 35 -11, 36 -6 C 37 -2, 22 7, 19 12 C 19 17, 24 33, 20 36 C 16 39, 5 26, 0 25 C -5 26, -16 39, -20 36 C -24 33, -19 17, -19 12 C -22 7, -37 -2, -36 -6 C -35 -11, -17 -13, -12 -14 C -9 -18, -5 -36, 0 -36 Z" fill="url(#nh-astro-star-grad)" stroke="#d49b1a" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M -10 -12 L -8.6 -8 L -4.6 -6.6 L -8.6 -5.2 L -10 -1.2 L -11.4 -5.2 L -15.4 -6.6 L -11.4 -8 Z" fill="#f472b6"/>
+              <circle cx="12" cy="9" r="2.8" fill="#f472b6"/>
+              <circle cx="-5.5" cy="1.5" r="2.1" fill="#5c3344"/>
+              <circle cx="5.5" cy="1.5" r="2.1" fill="#5c3344"/>
+              <path d="M -3.5 7 Q 0 10.2 3.5 7" stroke="#9d174d" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <rect x="274" y="330" width="150" height="24" rx="12" fill="#fffbeb" stroke="#eab308" stroke-width="1.5"/>
+            <text x="349" y="346.5" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">ביקורת גבולות מבחוץ</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- ANIMATED SUBSTANCE TOKEN LAYER (Moved smoothly by JS)           -->
+          <!-- =============================================================== -->
+          <g id="bbb-token-layer" transform="translate(715 154)">
+            <!-- Populated dynamically per selected substance -->
+          </g>
+
+          <!-- Result Stamp Pill (Shown clearly upon pass/block) -->
+          <g id="bbb-result-stamp" opacity="0" style="transition: opacity 0.3s ease;">
+            <rect id="bbb-stamp-bg" x="282" y="64" width="184" height="34" rx="17" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+            <text id="bbb-stamp-text" x="374" y="86" text-anchor="middle" class="nh-svg-md" fill="#065f46">✓ עבר למוח!</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Dynamic Substance Explanation DIRECTLY BELOW the Animation -->
+      <div id="bbb-info-panel" class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#f0fdf7] border-2 border-[#95d5b2] transition-colors duration-200 text-right">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="bbb-info-badge" class="px-3 py-0.5 rounded-full text-xs nh-bold bg-[#d1fae5] text-[#065f46] border border-[#6ee7b7]">
+              ✓ עובר בקלות
+            </span>
+            <h3 id="bbb-info-title" class="text-lg sm:text-xl text-[#164e3a] nh-bold">
+              חמצן ומים (O₂ / H₂O)
+            </h3>
+          </div>
+          <button id="btn-bbb-replay" type="button" class="px-3 py-1 rounded-xl bg-white hover:bg-pink-50 text-[#6e1f43] border border-[#f2c6d8] text-xs nh-bold cursor-pointer transition shadow-2xs">
+            ↻ הפעלה מחדש
+          </button>
+        </div>
+        <p id="bbb-info-desc" class="text-sm sm:text-base text-[#5c3344] leading-relaxed">
+          מולקולות זעירות וחיוניות להישרדות הנוירונים. הן עוברות ישירות ובחופשיות דרך קרומי תאי האנדותל אל רקמת המוח.
+        </p>
+      </div>
+
+      <!-- Concise Two-Sided Takeaway Strip: Protection vs Drug Delivery Challenge -->
+      <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-[#f2fbf6] border border-[#b7e4cc] p-3.5 text-right">
+          <div class="text-sm nh-bold text-[#165b41] mb-1">למה זה מגן על המוח?</div>
+          <p class="text-sm text-[#5c3344] leading-relaxed">
+            שתי השכבות — תאי אנדותל מהודקים ורגליות האסטרוציט — עוצרות חיידקים, רעלים וחומרים זרים מזרם הדם ושומרות על סביבה כימית יציבה לנוירונים.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-[#fff4f8] border border-[#f5c2d7] p-3.5 text-right">
+          <div class="text-sm nh-bold text-[#831843] mb-1">למה קשה להעביר תרופות למוח?</div>
+          <p class="text-sm text-[#5c3344] leading-relaxed">
+            אותה ביקורת גבולות קפדנית חוסמת גם את רוב התרופות, ולכן פיתוח תרופות למחלות מוח דורש מולקולות קטנות במיוחד או כאלה שיודעות להשתמש בנשאים ייעודיים.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- PART 4: ACTION POTENTIAL (פוטנציאל פעולה — שקלול קולות, גרף ויונים)      -->
+    <!-- ======================================================================= -->
+    <section id="section-action-potential" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
+      <div class="mb-4 text-center">
+        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
+          <span class="text-[#d96b94]">✦</span>
+          <span>פוטנציאל פעולה — הדחף החשמלי</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl text-[#5c2438]">
+          פוטנציאל פעולה: משקלול קולות ועד תנועת היונים
+        </h2>
+        <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
+          שקללו מסרים מעוררים ומעכבים לפני הסף, או הזיזו את הסליידר כדי לראות את גרף המתח ואת תנועת היונים יחד
+        </p>
+      </div>
+
+      <!-- STEP A: PRE-THRESHOLD VOTE WEIGHING (שקלול קולות לפני הסף) -->
+      <div class="rounded-2xl bg-[#f8f5ff] border-2 border-[#ddd6fe] p-3.5 sm:p-4 mb-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-3">
+          <div class="text-center sm:text-right">
+            <h3 class="text-base sm:text-lg text-[#4c2e7a] nh-bold">לפני הסף: שקלול קולות בנוירון</h3>
+            <p class="text-sm text-[#6b3d50]">מסרים מעוררים מקרבים לסף, ומסרים מעכבים מרחיקים ממנו</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="btn-vote-excite" type="button" class="min-h-[42px] px-3.5 py-1.5 rounded-xl bg-[#d1fae5] hover:bg-[#a7f3d0] text-[#065f46] border-2 border-[#6ee7b7] text-sm nh-bold cursor-pointer transition shadow-2xs">
+              + מסר מעורר
+            </button>
+            <button id="btn-vote-inhibit" type="button" class="min-h-[42px] px-3.5 py-1.5 rounded-xl bg-[#ffe4ef] hover:bg-[#fbcfe8] text-[#831843] border-2 border-[#f9a8d4] text-sm nh-bold cursor-pointer transition shadow-2xs">
+              − מסר מעכב
+            </button>
+            <button id="btn-vote-reset" type="button" class="min-h-[42px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#f3eeff] text-[#5c3344] border border-[#d8b4fe] text-sm nh-bold cursor-pointer transition">
+              איפוס
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Vote-Weighing Balance Meter -->
+        <div class="bg-white/95 rounded-xl border border-[#e5dcff] p-3">
+          <div class="flex items-center justify-between text-xs nh-bold text-[#6b3d50] mb-1.5" dir="ltr">
+            <span class="text-[#9d174d]">עיכוב (מתרחק מהסף)</span>
+            <span class="text-[#4c2e7a]">מנוחה</span>
+            <span class="text-[#be185d]">קו הסף ✦</span>
+          </div>
+          <div class="relative h-5 rounded-full bg-gradient-to-r from-[#ffe4ef] via-[#f3eeff] to-[#d1fae5] border border-[#d8b4fe] overflow-hidden" dir="ltr">
+            <!-- Resting tick at 40% -->
+            <div class="absolute top-0 bottom-0 left-[40%] w-0.5 bg-[#a78bfa]/80"></div>
+            <!-- Threshold line at 88% -->
+            <div class="absolute top-0 bottom-0 left-[88%] w-1 bg-[#ec4899]"></div>
+            <!-- Moving Voltage Level Indicator -->
+            <div id="ap-vote-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#8b5cf6] border-2 border-white shadow-md transition-all duration-300" style="left: 40%;"></div>
+          </div>
+          <p id="ap-vote-status" class="mt-2 text-sm text-[#5c3344] text-center sm:text-right leading-relaxed">
+            במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP B: TIME SLIDER + PLAY/PAUSE + STAGE JUMP PILLS -->
+      <div class="rounded-2xl bg-[#fff8fb] border border-[#f2c6d8] p-3.5 mb-3.5">
+        <div class="flex flex-col sm:flex-row items-center gap-3 mb-3">
+          <button id="btn-ap-play" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-[#6e1f43] border-2 border-[#f472b6] text-sm nh-bold cursor-pointer transition shadow-2xs shrink-0">
+            ▶ הפעלת הגרף
+          </button>
+          <div class="w-full flex-1 flex items-center gap-3">
+            <span class="text-xs nh-bold text-[#7a495d] shrink-0">ציר הזמן:</span>
+            <input id="ap-time-slider" type="range" min="0" max="100" step="0.5" value="0" dir="ltr" aria-label="סליידר לאורך הזמן בגרף פוטנציאל הפעולה" class="nh-range-slider flex-1"/>
+          </div>
+        </div>
+
+        <!-- 6 Quick Phase Jump Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" role="group" aria-label="קפיצה לשלבי פוטנציאל הפעולה">
+          <button type="button" data-ap-t="6" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מנוחה</button>
+          <button type="button" data-ap-t="21" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מתחת לסף</button>
+          <button type="button" data-ap-t="48" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#fff0f6] text-[#9d174d] border border-[#f9a8d4] cursor-pointer transition">סף</button>
+          <button type="button" data-ap-t="61" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] cursor-pointer transition">קפיצה</button>
+          <button type="button" data-ap-t="69" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] cursor-pointer transition">חזרה</button>
+          <button type="button" data-ap-t="83" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs nh-bold bg-white hover:bg-[#f0fdf7] text-[#164e3a] border border-[#95d5b2] cursor-pointer transition">היפרפולריזציה</button>
+        </div>
+      </div>
+
+      <!-- LARGE VOLTAGE GRAPH SVG (Qualitative Y-axis — NO guessed mV numbers!) -->
+      <div class="w-full rounded-2xl bg-[#fbf9ff] border border-[#e3d5fb] p-2 sm:p-3 overflow-hidden mb-3">
+        <svg id="ap-graph-svg" class="w-full h-auto block select-none" viewBox="0 0 840 310" fill="none" role="img" aria-label="גרף מתח פוטנציאל פעולה לאורך הזמן המציג מנוחה, גירוי מתחת לסף שנכבה, הגעה לסף, קפיצה, חזרה והיפרפולריזציה">
+          <defs>
+            <linearGradient id="ap-curve-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.06"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Clean horizontal axis header (never rotated!) -->
+          <rect x="8" y="8" width="126" height="26" rx="13" fill="#f3eeff" stroke="#c4b5fd" stroke-width="1.4"/>
+          <text x="71" y="26" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">מתח קרום התא</text>
+
+          <!-- Horizontal Qualitative Reference Gridlines (Centered pills outside axis, ZERO overlap, NO guessed mV!) -->
+          <!-- Peak (+) -->
+          <line x1="142" y1="48" x2="812" y2="48" stroke="#e9e1f8" stroke-width="1.3"/>
+          <rect x="10" y="36" width="122" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+          <text x="71" y="53" text-anchor="middle" class="nh-svg-xs" fill="#92400e">שיא (חיובי +)</text>
+
+          <!-- Zero line -->
+          <line x1="142" y1="122" x2="812" y2="122" stroke="#dfd5f4" stroke-width="1.5"/>
+          <rect x="26" y="110" width="90" height="24" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.2"/>
+          <text x="71" y="127" text-anchor="middle" class="nh-svg-xs" fill="#6b3d50">0 (אפס)</text>
+
+          <!-- Threshold Line (Pink Dashed) -->
+          <line x1="142" y1="186" x2="812" y2="186" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="8 6"/>
+          <rect x="14" y="173" width="114" height="26" rx="13" fill="#fff0f6" stroke="#f472b6" stroke-width="1.5"/>
+          <text x="71" y="191" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">סף הפעלה</text>
+
+          <!-- Resting Line (Lavender Dashed) -->
+          <line x1="142" y1="222" x2="812" y2="222" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5 5"/>
+          <rect x="16" y="210" width="110" height="24" rx="12" fill="#f4f0ff" stroke="#c4b5fd" stroke-width="1.3"/>
+          <text x="71" y="227" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">מנוחה (−)</text>
+
+          <!-- Hyperpolarization guide -->
+          <line x1="142" y1="258" x2="812" y2="258" stroke="#e9e1f8" stroke-width="1.3"/>
+          <rect x="8" y="246" width="126" height="24" rx="12" fill="#f0fdf7" stroke="#95d5b2" stroke-width="1.3"/>
+          <text x="71" y="263" text-anchor="middle" class="nh-svg-xs" fill="#164e3a">היפרפולריזציה</text>
+
+          <!-- Axes frame -->
+          <line x1="142" y1="38" x2="142" y2="274" stroke="#b794f4" stroke-width="2"/>
+          <line x1="142" y1="274" x2="812" y2="274" stroke="#b794f4" stroke-width="2"/>
+          <text x="478" y="298" text-anchor="middle" class="nh-svg-sm" fill="#5c3344">התקדמות הזמן →</text>
+
+          <!-- Soft Background Guide Curve (Full path) -->
+          <path id="ap-curve-bg" d="" stroke="#dcd2f7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+          <!-- Highlighted Subthreshold Annotation -->
+          <rect x="192" y="138" width="182" height="26" rx="13" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4"/>
+          <text x="283" y="156" text-anchor="middle" class="nh-svg-xs" fill="#6d28d9">גירוי מתחת לסף (נכבה)</text>
+          <line x1="283" y1="164" x2="283" y2="195" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+          <!-- Peak & Phase Crisp Non-Rotated Annotations -->
+          <rect x="490" y="10" width="128" height="26" rx="13" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+          <text x="554" y="28" text-anchor="middle" class="nh-svg-xs" fill="#92400e">קפיצה (שיא)</text>
+
+          <rect x="638" y="90" width="152" height="26" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+          <text x="714" y="108" text-anchor="middle" class="nh-svg-xs" fill="#1e40af">חזרה (רה-פולריזציה)</text>
+
+          <!-- Threshold Crossing Point Marker -->
+          <circle cx="464" cy="186" r="6" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+
+          <!-- Active Filled Area & Vibrant Active Curve up to slider t -->
+          <path id="ap-curve-area" d="" fill="url(#ap-curve-fill)"/>
+          <path id="ap-curve-active" d="" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+          <!-- Vertical Scrub Guide Line -->
+          <line id="ap-cursor-line" x1="142" y1="40" x2="142" y2="274" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 4"/>
+
+          <!-- Glowing Riding Cursor Marker -->
+          <g id="ap-cursor-dot" transform="translate(142 222)">
+            <circle cx="0" cy="0" r="13" fill="#f9a8d4" opacity="0.4"/>
+            <circle cx="0" cy="0" r="7.5" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- SYNCED ION MOVEMENT ACROSS MEMBRANE SVG (Moves in sync with slider!) -->
+      <div class="w-full rounded-2xl bg-[#fffbf5] border border-[#f2decb] p-2 sm:p-3 overflow-hidden">
+        <svg id="ap-ions-svg" class="w-full h-auto block select-none" viewBox="0 0 840 185" fill="none" role="img" aria-label="תרשים ממברנת הנוירון המציג תנועת יוני נתרן (Na+) פנימה ואשלגן (K+) החוצה בסנכרון עם גרף המתח">
+          <!-- Extracellular band (Top) -->
+          <rect x="12" y="8" width="816" height="58" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.4"/>
+          <rect x="698" y="16" width="118" height="24" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+          <text x="757" y="32.5" text-anchor="middle" class="nh-svg-xs" fill="#1e40af">חוץ התא</text>
+
+          <!-- Membrane lipid bilayer band (Middle) -->
+          <rect x="12" y="70" width="816" height="44" rx="12" fill="#e9dfff" stroke="#c4b5fd" stroke-width="2"/>
+          <text x="757" y="97" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">קרום הנוירון</text>
+
+          <!-- Intracellular band (Bottom) -->
+          <rect x="12" y="118" width="816" height="58" rx="14" fill="#fff5f9" stroke="#fbcfe8" stroke-width="1.4"/>
+          <rect x="640" y="142" width="176" height="26" rx="13" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
+          <text id="ap-inside-polarity" x="728" y="159.5" text-anchor="middle" class="nh-svg-xs" fill="#831843">פנים התא: שלילי (−)</text>
+
+          <!-- VOLTAGE-GATED Na+ CHANNEL (Left-Center, x=260) -->
+          <g id="ap-na-channel" transform="translate(260 92)">
+            <!-- Left & Right channel walls that visibly slide open/closed -->
+            <rect id="ap-na-left" x="-26" y="-26" width="22" height="52" rx="8" fill="#ffc078" stroke="#c25e00" stroke-width="2"/>
+            <rect id="ap-na-right" x="4" y="-26" width="22" height="52" rx="8" fill="#ffc078" stroke="#c25e00" stroke-width="2"/>
+            <!-- Label pill -->
+            <rect x="-162" y="-15" width="124" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="-100" y="5" text-anchor="middle" class="nh-svg-sm" fill="#92400e">תעלת <tspan direction="ltr" unicode-bidi="isolate">Na⁺</tspan></text>
+            <!-- Flow arrow (visible when Na+ rushes IN) -->
+            <g id="ap-na-arrow" opacity="0">
+              <line x1="0" y1="-44" x2="0" y2="42" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M -8 33 L 0 44 L 8 33" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </g>
+
+          <!-- VOLTAGE-GATED K+ CHANNEL (Center-Right, x=510) -->
+          <g id="ap-k-channel" transform="translate(510 92)">
+            <rect id="ap-k-left" x="-26" y="-26" width="22" height="52" rx="8" fill="#a5d8ff" stroke="#2563eb" stroke-width="2"/>
+            <rect id="ap-k-right" x="4" y="-26" width="22" height="52" rx="8" fill="#a5d8ff" stroke="#2563eb" stroke-width="2"/>
+            <!-- Label pill -->
+            <rect x="-162" y="-15" width="124" height="30" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+            <text x="-100" y="5" text-anchor="middle" class="nh-svg-sm" fill="#1e40af">תעלת <tspan direction="ltr" unicode-bidi="isolate">K⁺</tspan></text>
+            <!-- Flow arrow (visible when K+ rushes OUT) -->
+            <g id="ap-k-arrow" opacity="0">
+              <line x1="0" y1="42" x2="0" y2="-44" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M -8 -35 L 0 -46 L 8 -35" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </g>
+          </g>
+
+          <!-- Moving Na+ Ions (Warm Peach-Gold Spheres — move INWARD during spike) -->
+          <g id="ap-na-ions" dir="ltr">
+            <g id="ap-na-1" transform="translate(242 36)">
+              <circle cx="0" cy="0" r="16" fill="#ffd8a8" stroke="#d97706" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#7c2d12">Na⁺</text>
+            </g>
+            <g id="ap-na-2" transform="translate(278 34)">
+              <circle cx="0" cy="0" r="16" fill="#ffd8a8" stroke="#d97706" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#7c2d12">Na⁺</text>
+            </g>
+            <g id="ap-na-3" transform="translate(204 36)">
+              <circle cx="0" cy="0" r="16" fill="#ffd8a8" stroke="#d97706" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#7c2d12">Na⁺</text>
+            </g>
+          </g>
+
+          <!-- Moving K+ Ions (Soft Sky-Blue Spheres — move OUTWARD during repolarization) -->
+          <g id="ap-k-ions" dir="ltr">
+            <g id="ap-k-1" transform="translate(494 148)">
+              <circle cx="0" cy="0" r="16" fill="#bae6fd" stroke="#2563eb" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#1e3a8a">K⁺</text>
+            </g>
+            <g id="ap-k-2" transform="translate(530 148)">
+              <circle cx="0" cy="0" r="16" fill="#bae6fd" stroke="#2563eb" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#1e3a8a">K⁺</text>
+            </g>
+            <g id="ap-k-3" transform="translate(458 148)">
+              <circle cx="0" cy="0" r="16" fill="#bae6fd" stroke="#2563eb" stroke-width="2"/>
+              <text x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#1e3a8a">K⁺</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Dynamic Phase Explanation DIRECTLY BELOW the Graph & Ions -->
+      <div id="ap-info-panel" class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#f4f0ff] border-2 border-[#c4b5fd] transition-colors duration-200 text-right">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="ap-phase-badge" class="px-3 py-0.5 rounded-full text-xs nh-bold bg-white text-[#4c2e7a] border border-[#c4b5fd]">
+              שלב 1 · מנוחה
+            </span>
+            <h3 id="ap-phase-title" class="text-lg sm:text-xl text-[#4c2e7a] nh-bold">
+              מתח מנוחה יציב
+            </h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs nh-bold">
+            <span id="ap-na-state" class="px-2.5 py-0.5 rounded-full bg-[#fffbeb] text-[#92400e] border border-[#fcd34d]">Na⁺: סגורה</span>
+            <span id="ap-k-state" class="px-2.5 py-0.5 rounded-full bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd]">K⁺: סגורה</span>
+          </div>
+        </div>
+        <p id="ap-phase-desc" class="text-sm sm:text-base text-[#5c3344] leading-relaxed">
+          פנים הנוירון שלילי יותר ביחס לחוץ התא. תעלות הנתרן (⁦Na⁺⁩) והאשלגן (⁦K⁺⁩) התלויות במתח סגורות, והתא ממתין למסרים.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar between slides (Same pattern as Slide 3; extra bottom clearance on mobile for corner fairy) -->
+    <div class="w-full mt-4 mb-8 sm:mb-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="btn-back-to-lobes-from-helpers" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>⏮ המיספרות ואונות המוח</span>
+        </button>
+        <button id="btn-back-to-split-from-helpers" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>◀ מוח חצוי</span>
+        </button>
+        <button id="btn-back-to-nervous-from-helpers" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>◀ מערכת העצבים</span>
+        </button>
+      </div>
+      <button id="btn-scroll-top-helpers" type="button" class="px-4 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-950 font-extrabold text-xs sm:text-sm border border-pink-300 transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4 text-[#db2777] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"/>
+          <path d="M6 11l6-6 6 6"/>
+          <circle cx="19" cy="6" r="1.4" fill="#f472b6" stroke="none"/>
+        </svg>
+        <span>לראש העמוד</span>
+      </button>
+    </div>
+
+  </div>
 
   <!-- Footer with user signature (Click signature to stop/resume background sparkles) -->
   <footer class="mt-4 mb-2 text-center flex flex-col items-center justify-center gap-2 relative z-10">
@@ -6126,9 +7563,11 @@
     const tabBtnLobes = document.getElementById('tab-btn-lobes');
     const tabBtnSplit = document.getElementById('tab-btn-split');
     const tabBtnNervous = document.getElementById('tab-btn-nervous');
+    const tabBtnHelpers = document.getElementById('tab-btn-helpers');
     const viewLobes = document.getElementById('view-lobes');
     const viewSplitBrain = document.getElementById('view-split-brain');
     const viewNervous = document.getElementById('view-nervous');
+    const viewHelpers = document.getElementById('view-helpers');
     const btnGotoSplitBrain = document.getElementById('btn-goto-split-brain');
     const btnGotoNervous = document.getElementById('btn-goto-nervous');
     const btnBackToLobes = document.getElementById('btn-back-to-lobes');
@@ -6146,6 +7585,10 @@
         viewNervous.classList.add('hidden');
         viewNervous.classList.remove('flex');
       }
+      if (viewHelpers) {
+        viewHelpers.classList.add('hidden');
+        viewHelpers.classList.remove('flex');
+      }
 
       // Reset all tab button styles
       tabBtnLobes.classList.remove(...activeClasses);
@@ -6155,6 +7598,10 @@
       if (tabBtnNervous) {
         tabBtnNervous.classList.remove(...activeClasses);
         tabBtnNervous.classList.add(...inactiveClasses);
+      }
+      if (tabBtnHelpers) {
+        tabBtnHelpers.classList.remove(...activeClasses);
+        tabBtnHelpers.classList.add(...inactiveClasses);
       }
 
       if (tabName === 'split-brain') {
@@ -6173,6 +7620,16 @@
           tabBtnNervous.classList.add(...activeClasses);
         }
         document.title = 'מערכת העצבים — מבנה, מסלולים ותקשורת | Learn Like a Fairy';
+      } else if (tabName === 'helpers') {
+        if (viewHelpers) {
+          viewHelpers.classList.remove('hidden');
+          viewHelpers.classList.add('flex');
+        }
+        if (tabBtnHelpers) {
+          tabBtnHelpers.classList.remove(...inactiveClasses);
+          tabBtnHelpers.classList.add(...activeClasses);
+        }
+        document.title = 'צוות התמיכה של הנוירון | Learn Like a Fairy';
       } else {
         viewLobes.classList.remove('hidden');
         viewLobes.classList.add('flex');
@@ -6203,6 +7660,13 @@
       });
     }
 
+    if (tabBtnHelpers) {
+      tabBtnHelpers.addEventListener('click', () => {
+        history.replaceState(null, '', '#neuron-helpers');
+        switchTab('helpers');
+      });
+    }
+
     btnGotoSplitBrain.addEventListener('click', () => {
       history.replaceState(null, '', '#split-brain');
       switchTab('split-brain', true);
@@ -6226,6 +7690,8 @@
       switchTab('split-brain');
     } else if (window.location.hash === '#nervous' || window.location.hash === '#nervous-system') {
       switchTab('nervous');
+    } else if (window.location.hash === '#neuron-helpers' || window.location.hash === '#helpers') {
+      switchTab('helpers');
     } else {
       switchTab('lobes');
     }
@@ -7635,6 +9101,869 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
     // Initialize initial state for Protein Synthesis on page load
     setPsStep(1);
+
+    // =========================================================================
+    // SLIDE 4: NEURON SUPPORT TEAM (צוות התמיכה של הנוירון) INTERACTIVE LOGIC
+    // =========================================================================
+    (function initNeuronHelpersSlide() {
+      const viewEl = document.getElementById('view-helpers');
+      if (!viewEl) return;
+
+      // -----------------------------------------------------------------------
+      // 1. GLIAL CELLS INTERACTIVE STAGE (תאי גלייה)
+      // -----------------------------------------------------------------------
+      const gliaData = {
+        astro: {
+          title: 'אסטרוציט (Astrocyte)',
+          tag: 'הזנה · תמיכה · ניקוי סינפסות · מחסום דם־מוח',
+          desc: 'מחבר בין נים הדם לבין הנוירון ומעביר אליו חומרי הזנה (כמו גלוקוז). בנוסף, האסטרוציט מעניק תמיכה מבנית לרקמת המוח, מנקה עודפי נוירוטרנסמיטרים מהסינפסות כדי לשמור על איזון, ועוטף את כלי הדם ברגליות שמשתתפות במחסום דם־מוח.',
+          panelBg: '#f0fdf7',
+          panelBorder: '#95d5b2',
+          titleColor: '#164e3a',
+          swatchBg: '#f9d976',
+          swatchBorder: '#d49b1a',
+          btnActive: ['bg-[#ecfdf5]', 'border-[#6ec49e]', 'text-[#164e3a]', 'shadow-sm'],
+          btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
+        },
+        oligo: {
+          title: 'אוליגודנדרוציט (Oligodendrocyte)',
+          tag: 'מיאלין במערכת המרכזית (CNS) · עד ~50 מקטעים',
+          desc: 'מייצר את מעטפת המיאלין במערכת העצבים המרכזית (המוח וחוט השדרה). כמו תמנון, תא אחד שולח שלוחות רבות ועוטף כמה אקסונים במקביל — עד כ-50 מקטעי מיאלין לתא אחד — כדי לבודד ולהאיץ את הולכת הדחף החשמלי.',
+          panelBg: '#f4f0ff',
+          panelBorder: '#c4b5fd',
+          titleColor: '#4c2e7a',
+          swatchBg: '#a5d8ff',
+          swatchBorder: '#4b83c3',
+          btnActive: ['bg-[#f3eeff]', 'border-[#a78bfa]', 'text-[#4c2e7a]', 'shadow-sm'],
+          btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
+        },
+        micro: {
+          title: 'מיקרוגלייה (Microglia)',
+          tag: 'הכי קטנה · צוות סריקה, ניקיון והגנה חיסונית',
+          desc: 'תא הגלייה הקטן ביותר והמערכת החיסונית המקומית של המוח. סורק כל הזמן את סביבת הנוירונים, מזהה פסולת תאית, תאים פגומים ופולשים — ומפנה אותם כדי לשמור על סביבה נקייה ובטוחה.',
+          panelBg: '#fff0f6',
+          panelBorder: '#f9a8d4',
+          titleColor: '#831843',
+          swatchBg: '#fbcfe8',
+          swatchBorder: '#db2777',
+          btnActive: ['bg-[#fff0f6]', 'border-[#f472b6]', 'text-[#831843]', 'shadow-sm'],
+          btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
+        },
+        schwann: {
+          title: 'תא שוואן (Schwann Cell)',
+          tag: 'מיאלין במערכת ההיקפית (PNS) · מקטע אחד לתא',
+          desc: 'מייצר את מעטפת המיאלין במערכת העצבים ההיקפית (העצבים שמחוץ למוח ולחוט השדרה). בניגוד לאוליגודנדרוציט, כל תא שוואן עוטף מקטע אקסון אחד בלבד — מקטע אחר מקטע לאורך העצב.',
+          panelBg: '#fffbeb',
+          panelBorder: '#f7d78c',
+          titleColor: '#78420c',
+          swatchBg: '#fde68a',
+          swatchBorder: '#d99b38',
+          btnActive: ['bg-[#fffbeb]', 'border-[#eab308]', 'text-[#78420c]', 'shadow-sm'],
+          btnIdle: ['bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]']
+        }
+      };
+
+      const gliaKeys = ['astro', 'oligo', 'micro', 'schwann'];
+      const gliaButtons = document.querySelectorAll('.btn-glia-select');
+      const gliaNodes = {
+        astro: document.getElementById('glia-node-astro'),
+        oligo: document.getElementById('glia-node-oligo'),
+        micro: document.getElementById('glia-node-micro'),
+        schwann: document.getElementById('glia-node-schwann')
+      };
+      const astroJobAnim = document.getElementById('astro-job-anim');
+      const oligoJobAnim = document.getElementById('oligo-job-anim');
+      const oligoTentacles = document.getElementById('oligo-tentacles');
+      const microJobAnim = document.getElementById('micro-job-anim');
+      const microWalker = document.getElementById('micro-walker');
+      const microScanRing = document.getElementById('micro-scan-ring');
+      const microDebrisTargets = document.querySelectorAll('.micro-debris-target');
+      const schwannJobAnim = document.getElementById('schwann-job-anim');
+      const schwannBunGroup = document.getElementById('schwann-bun-group');
+
+      const gliaInfoPanel = document.getElementById('glia-info-panel');
+      const gliaInfoSwatch = document.getElementById('glia-info-swatch');
+      const gliaInfoTitle = document.getElementById('glia-info-title');
+      const gliaInfoTag = document.getElementById('glia-info-tag');
+      const gliaInfoDesc = document.getElementById('glia-info-desc');
+
+      function selectGlia(key) {
+        const info = gliaData[key];
+        if (!info) return;
+
+        // Update buttons
+        gliaButtons.forEach(btn => {
+          const k = btn.getAttribute('data-glia');
+          const d = gliaData[k];
+          btn.classList.remove(...d.btnActive, ...d.btnIdle);
+          if (k === key) {
+            btn.classList.add(...d.btnActive);
+            btn.setAttribute('aria-pressed', 'true');
+          } else {
+            btn.classList.add(...d.btnIdle);
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        });
+
+        // Update SVG nodes highlight/dim & job animations
+        gliaKeys.forEach(k => {
+          const node = gliaNodes[k];
+          if (!node) return;
+          node.classList.remove('glia-dimmed', 'glia-active-astro', 'glia-active-oligo', 'glia-active-micro', 'glia-active-schwann');
+          if (k === key) {
+            node.classList.add('glia-active-' + k);
+          } else {
+            node.classList.add('glia-dimmed');
+          }
+        });
+
+        // Toggle active animations cleanly per helper
+        if (astroJobAnim) astroJobAnim.setAttribute('opacity', key === 'astro' ? '1' : '0.15');
+        if (oligoJobAnim) oligoJobAnim.setAttribute('opacity', key === 'oligo' ? '1' : '0');
+        if (oligoTentacles) oligoTentacles.classList.toggle('oligo-hug-active', key === 'oligo');
+        if (microJobAnim) microJobAnim.setAttribute('opacity', key === 'micro' ? '1' : '0');
+        if (microWalker) microWalker.classList.toggle('micro-patrol-active', key === 'micro');
+        if (microScanRing) microScanRing.setAttribute('opacity', key === 'micro' ? '0.65' : '0');
+        microDebrisTargets.forEach(el => el.classList.toggle('micro-debris-anim', key === 'micro'));
+        if (schwannJobAnim) schwannJobAnim.setAttribute('opacity', key === 'schwann' ? '1' : '0');
+        if (schwannBunGroup) schwannBunGroup.classList.toggle('schwann-wrap-active', key === 'schwann');
+
+        // Update explanation card below animation
+        if (gliaInfoPanel) {
+          gliaInfoPanel.style.backgroundColor = info.panelBg;
+          gliaInfoPanel.style.borderColor = info.panelBorder;
+        }
+        if (gliaInfoSwatch) {
+          gliaInfoSwatch.style.backgroundColor = info.swatchBg;
+          gliaInfoSwatch.style.borderColor = info.swatchBorder;
+        }
+        if (gliaInfoTitle) {
+          gliaInfoTitle.textContent = info.title;
+          gliaInfoTitle.style.color = info.titleColor;
+        }
+        if (gliaInfoTag) {
+          gliaInfoTag.textContent = info.tag;
+          gliaInfoTag.style.color = info.titleColor;
+          gliaInfoTag.style.borderColor = info.panelBorder;
+        }
+        if (gliaInfoDesc) {
+          gliaInfoDesc.textContent = info.desc;
+        }
+      }
+
+      gliaButtons.forEach(btn => {
+        btn.addEventListener('click', () => selectGlia(btn.getAttribute('data-glia')));
+      });
+      gliaKeys.forEach(k => {
+        const node = gliaNodes[k];
+        if (!node) return;
+        node.addEventListener('click', () => selectGlia(k));
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectGlia(k);
+          }
+        });
+      });
+      selectGlia('astro');
+
+      // -----------------------------------------------------------------------
+      // 2. BLOOD-BRAIN BARRIER INTERACTIVE SIMULATION (מחסום דם־מוח)
+      // -----------------------------------------------------------------------
+      const bbbSubstances = {
+        o2water: {
+          title: 'חמצן ומים (O₂ / H₂O)',
+          badge: '✓ עובר בקלות',
+          stampText: '✓ עבר ישירות למוח!',
+          outcome: 'pass-gate',
+          yLane: 154,
+          desc: 'מולקולות זעירות וחיוניות שהמוח חייב בכל שנייה. הן עוברות בקלות ובחופשיות דרך תאי האנדותל אל רקמת המוח.',
+          panelBg: '#f0fdf7',
+          panelBorder: '#95d5b2',
+          badgeBg: '#d1fae5',
+          badgeText: '#065f46',
+          tokenSvg: `
+            <circle cx="-12" cy="-7" r="11" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="-12" y="-3" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#0c4a6e">O₂</text>
+            <circle cx="13" cy="9" r="11" fill="#a7f3d0" stroke="#059669" stroke-width="1.8"/>
+            <text x="13" y="13" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-xs" fill="#064e3b">H₂O</text>
+          `
+        },
+        lipid: {
+          title: 'מולקולות קטנות מסיסות בשומן',
+          badge: '✓ עובר בקלות',
+          stampText: '✓ עבר דרך הקרום השומני!',
+          outcome: 'pass-gate',
+          yLane: 154,
+          desc: 'מכיוון שקרום תאי האנדותל הוא שומני, מולקולות קטנות שמסיסות בשומן מסוגלות לחצות אותו ישירות ולהיכנס אל המוח.',
+          panelBg: '#f0fdf7',
+          panelBorder: '#95d5b2',
+          badgeBg: '#d1fae5',
+          badgeText: '#065f46',
+          tokenSvg: `
+            <circle cx="0" cy="0" r="15" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <circle cx="-4" cy="-4" r="4" fill="#fffbeb" opacity="0.8"/>
+            <text x="0" y="29" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">מסיס בשומן</text>
+          `
+        },
+        glucose: {
+          title: 'גלוקוז (דלק למוח)',
+          badge: '✓ עובר בנשא ייעודי',
+          stampText: '✓ עבר דרך נשא הגלוקוז!',
+          outcome: 'pass-transporter',
+          yLane: 285,
+          desc: 'גלוקוז הוא מקור האנרגיה העיקרי של המוח, אך אינו עובר סתם דרך הקרום. לכן יש במחסום נשאים ייעודיים שמזהים את הגלוקוז ומעבירים אותו פנימה בבטחה.',
+          panelBg: '#fffbeb',
+          panelBorder: '#f7d78c',
+          badgeBg: '#fef3c7',
+          badgeText: '#854d0e',
+          tokenSvg: `
+            <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <text x="0" y="4" text-anchor="middle" class="nh-svg-xs" fill="#78350f">G</text>
+            <text x="0" y="30" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">גלוקוז</text>
+          `
+        },
+        bacteria: {
+          title: 'חיידק / פולש',
+          badge: '✕ נחסם במחסום',
+          stampText: '✕ נחסם! אין מעבר',
+          outcome: 'block',
+          yLane: 154,
+          desc: 'תאי האנדותל המהודקים (ללא סדקים) יחד עם רגליות האסטרוציט חוסמים חיידקים ופולשים בזרם הדם ומונעים זיהום מסוכן ברקמת המוח.',
+          panelBg: '#fff1f5',
+          panelBorder: '#f9a8d4',
+          badgeBg: '#ffe4e6',
+          badgeText: '#9f1239',
+          tokenSvg: `
+            <circle cx="0" cy="0" r="15" fill="#fca5a5" stroke="#be123c" stroke-width="2"/>
+            <line x1="0" y1="-21" x2="0" y2="-15" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="0" y1="15" x2="0" y2="21" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="-21" y1="0" x2="-15" y2="0" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="15" y1="0" x2="21" y2="0" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="-5" cy="-3" r="2.2" fill="#881337"/>
+            <circle cx="5" cy="-3" r="2.2" fill="#881337"/>
+            <path d="M -5 5 Q 0 1 5 5" stroke="#881337" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <text x="0" y="34" text-anchor="middle" class="nh-svg-xs" fill="#9f1239">חיידק</text>
+          `
+        },
+        protein: {
+          title: 'חלבון גדול / רעלן',
+          badge: '✕ נחסם במחסום',
+          stampText: '✕ גדול מדי — נחסם!',
+          outcome: 'block',
+          yLane: 215,
+          desc: 'חלבונים גדולים ורעלים אינם יכולים להידחק בין תאי האנדותל הצמודים, וגם רגליות האסטרוציט מבחוץ מחזקות את ביקורת הגבולות.',
+          panelBg: '#fff1f5',
+          panelBorder: '#f9a8d4',
+          badgeBg: '#ffe4e6',
+          badgeText: '#9f1239',
+          tokenSvg: `
+            <path d="M -18 -8 C -22 -18, -4 -24, 6 -16 C 18 -20, 26 -6, 18 6 C 22 18, 6 24, -6 16 C -18 20, -24 6, -18 -8 Z" fill="#d8b4fe" stroke="#7e22ce" stroke-width="2"/>
+            <text x="0" y="4" text-anchor="middle" class="nh-svg-xs" fill="#4c1d95">חלבון</text>
+          `
+        },
+        drug: {
+          title: 'רוב התרופות',
+          badge: '✕ נחסם בדרך כלל',
+          stampText: '✕ התרופה נעצרה בשער!',
+          outcome: 'block',
+          yLane: 154,
+          desc: 'אותה הגנה יעילה מקשה גם על הרפואה: רוב התרופות הרגילות נחסמות במחסום ולא מגיעות למוח, אלא אם תוכננו במיוחד לחדור דרכו.',
+          panelBg: '#fff1f5',
+          panelBorder: '#f9a8d4',
+          badgeBg: '#ffe4e6',
+          badgeText: '#9f1239',
+          tokenSvg: `
+            <g transform="rotate(-18)">
+              <rect x="-20" y="-10" width="20" height="20" rx="10" fill="#f9a8d4" stroke="#be185d" stroke-width="1.8"/>
+              <rect x="0" y="-10" width="20" height="20" rx="10" fill="#ffffff" stroke="#be185d" stroke-width="1.8"/>
+              <line x1="0" y1="-10" x2="0" y2="10" stroke="#be185d" stroke-width="1.6"/>
+            </g>
+            <text x="0" y="29" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">תרופה</text>
+          `
+        }
+      };
+
+      const bbbButtons = document.querySelectorAll('.btn-bbb-select');
+      const bbbTokenLayer = document.getElementById('bbb-token-layer');
+      const bbbGateArm = document.getElementById('bbb-gate-arm');
+      const bbbTransTop = document.getElementById('bbb-trans-top');
+      const bbbTransBot = document.getElementById('bbb-trans-bot');
+      const bbbAstroFeet = document.getElementById('bbb-astro-feet');
+      const bbbResultStamp = document.getElementById('bbb-result-stamp');
+      const bbbStampBg = document.getElementById('bbb-stamp-bg');
+      const bbbStampText = document.getElementById('bbb-stamp-text');
+      const bbbInfoPanel = document.getElementById('bbb-info-panel');
+      const bbbInfoBadge = document.getElementById('bbb-info-badge');
+      const bbbInfoTitle = document.getElementById('bbb-info-title');
+      const bbbInfoDesc = document.getElementById('bbb-info-desc');
+      const btnBbbReplay = document.getElementById('btn-bbb-replay');
+
+      let bbbCurrentKey = 'o2water';
+      let bbbAnimRaf = null;
+
+      function runBbbAnimation(key) {
+        const sub = bbbSubstances[key];
+        if (!sub || !bbbTokenLayer) return;
+        bbbCurrentKey = key;
+
+        if (bbbAnimRaf) {
+          cancelAnimationFrame(bbbAnimRaf);
+          bbbAnimRaf = null;
+        }
+
+        // Update buttons
+        bbbButtons.forEach(btn => {
+          const k = btn.getAttribute('data-bbb');
+          const s = bbbSubstances[k];
+          const isPass = s.outcome !== 'block';
+          btn.classList.remove(
+            'bg-[#ecfdf5]', 'border-[#34d399]', 'text-[#065f46]',
+            'bg-[#fff0f6]', 'border-[#f472b6]', 'text-[#831843]',
+            'bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]', 'shadow-sm'
+          );
+          if (k === key) {
+            btn.setAttribute('aria-pressed', 'true');
+            if (isPass) {
+              btn.classList.add('bg-[#ecfdf5]', 'border-[#34d399]', 'text-[#065f46]', 'shadow-sm');
+            } else {
+              btn.classList.add('bg-[#fff0f6]', 'border-[#f472b6]', 'text-[#831843]', 'shadow-sm');
+            }
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.add('bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]');
+          }
+        });
+
+        // Update explanation card below animation
+        if (bbbInfoPanel) {
+          bbbInfoPanel.style.backgroundColor = sub.panelBg;
+          bbbInfoPanel.style.borderColor = sub.panelBorder;
+        }
+        if (bbbInfoBadge) {
+          bbbInfoBadge.textContent = sub.badge;
+          bbbInfoBadge.style.backgroundColor = sub.badgeBg;
+          bbbInfoBadge.style.color = sub.badgeText;
+          bbbInfoBadge.style.borderColor = sub.panelBorder;
+        }
+        if (bbbInfoTitle) {
+          bbbInfoTitle.textContent = sub.title;
+          bbbInfoTitle.style.color = sub.badgeText;
+        }
+        if (bbbInfoDesc) {
+          bbbInfoDesc.textContent = sub.desc;
+        }
+
+        // Reset gate, transporter, astrocyte glow & stamp
+        bbbTokenLayer.innerHTML = sub.tokenSvg;
+        if (bbbGateArm) bbbGateArm.style.transform = 'rotate(0deg)';
+        if (bbbTransTop) bbbTransTop.style.transform = 'translateY(0px)';
+        if (bbbTransBot) bbbTransBot.style.transform = 'translateY(0px)';
+        if (bbbAstroFeet) bbbAstroFeet.style.filter = 'none';
+        if (bbbResultStamp) bbbResultStamp.setAttribute('opacity', '0');
+
+        const startX = 716;
+        const startY = sub.yLane;
+        const duration = 1750;
+        const t0 = performance.now();
+
+        function step(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          let x = startX;
+          let y = startY;
+
+          if (sub.outcome === 'pass-gate') {
+            // Smooth glide from capillary right through open gate into brain tissue
+            const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            x = startX - (startX - 188) * ease;
+            y = startY + Math.sin(p * Math.PI * 2) * 5;
+            if (p > 0.14 && p < 0.72 && bbbGateArm) {
+              bbbGateArm.style.transform = 'rotate(-58deg)';
+            } else if (bbbGateArm) {
+              bbbGateArm.style.transform = 'rotate(0deg)';
+            }
+          } else if (sub.outcome === 'pass-transporter') {
+            // Glide into glucose transporter, pause slightly as transporter opens, then enter brain
+            if (p < 0.35) {
+              const e = p / 0.35;
+              x = startX - (startX - 560) * e;
+            } else if (p < 0.65) {
+              const e = (p - 0.35) / 0.30;
+              x = 560 - (560 - 498) * e;
+              if (bbbTransTop) bbbTransTop.style.transform = 'translateY(-7px)';
+              if (bbbTransBot) bbbTransBot.style.transform = 'translateY(7px)';
+            } else {
+              const e = (p - 0.65) / 0.35;
+              x = 498 - (498 - 142) * e;
+              y = startY - 172 * e;
+              if (bbbTransTop) bbbTransTop.style.transform = 'translateY(0px)';
+              if (bbbTransBot) bbbTransBot.style.transform = 'translateY(0px)';
+            }
+          } else {
+            // Blocked: approach endothelial wall -> hit -> bounce back into capillary!
+            if (p < 0.42) {
+              const e = p / 0.42;
+              x = startX - (startX - 620) * (1 - Math.pow(1 - e, 2));
+            } else if (p < 0.56) {
+              // Gentle bump & shake against sealed barrier + astrocyte border glow
+              const e = (p - 0.42) / 0.14;
+              x = 620 + Math.sin(e * Math.PI * 3) * 5;
+              if (bbbAstroFeet) {
+                bbbAstroFeet.style.filter = 'drop-shadow(0 0 10px rgba(234, 179, 8, 0.95))';
+              }
+            } else {
+              const e = (p - 0.56) / 0.44;
+              x = 620 + (692 - 620) * (1 - Math.pow(1 - e, 2));
+              y = startY + Math.sin(e * Math.PI) * 14;
+            }
+          }
+
+          bbbTokenLayer.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+
+          if (p >= 0.72 && bbbResultStamp && bbbStampBg && bbbStampText) {
+            const isPass = sub.outcome !== 'block';
+            bbbStampBg.setAttribute('fill', isPass ? '#d1fae5' : '#ffe4e6');
+            bbbStampBg.setAttribute('stroke', isPass ? '#10b981' : '#e11d48');
+            bbbStampText.setAttribute('fill', isPass ? '#065f46' : '#9f1239');
+            bbbStampText.textContent = sub.stampText;
+            bbbResultStamp.setAttribute('opacity', '1');
+          }
+
+          if (p < 1) {
+            bbbAnimRaf = requestAnimationFrame(step);
+          } else {
+            bbbAnimRaf = null;
+          }
+        }
+
+        bbbAnimRaf = requestAnimationFrame(step);
+      }
+
+      bbbButtons.forEach(btn => {
+        btn.addEventListener('click', () => runBbbAnimation(btn.getAttribute('data-bbb')));
+      });
+      if (btnBbbReplay) {
+        btnBbbReplay.addEventListener('click', () => runBbbAnimation(bbbCurrentKey));
+      }
+      runBbbAnimation('o2water');
+
+      // -----------------------------------------------------------------------
+      // 3. ACTION POTENTIAL GRAPH + VOTE WEIGHING + SYNCED ION MOVEMENT
+      //    (Zero guessed mV numbers — qualitative physiological markers only!)
+      // -----------------------------------------------------------------------
+      const X_MIN = 142;
+      const X_MAX = 810;
+      const Y_PEAK = 48;
+      const Y_THRESH = 186;
+      const Y_REST = 222;
+      const Y_HYPER = 256;
+
+      function smoothstep(a, b, x) {
+        const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return u * u * (3 - 2 * u);
+      }
+
+      function apVoltageY(t) {
+        if (t <= 12) return Y_REST;
+        if (t <= 30) {
+          // Subthreshold stimulus that rises partway then fizzles out back to resting
+          const u = (t - 12) / 18;
+          return Y_REST - Math.sin(u * Math.PI) * 23; // Peak ~199 (clearly below 186 threshold!)
+        }
+        if (t <= 36) return Y_REST;
+        if (t <= 48) {
+          // Excitatory summation pushing voltage up to threshold
+          return Y_REST + (Y_THRESH - Y_REST) * smoothstep(36, 48, t);
+        }
+        if (t <= 61) {
+          // Rapid Depolarization Spike (Na+ rushing in)
+          return Y_THRESH + (Y_PEAK - Y_THRESH) * smoothstep(48, 61, t);
+        }
+        if (t <= 76) {
+          // Repolarization (K+ rushing out)
+          return Y_PEAK + (Y_REST - Y_PEAK) * smoothstep(61, 76, t);
+        }
+        if (t <= 83) {
+          // Hyperpolarization undershoot below resting
+          return Y_REST + (Y_HYPER - Y_REST) * smoothstep(76, 83, t);
+        }
+        if (t <= 94) {
+          // Recovery back to resting
+          return Y_HYPER + (Y_REST - Y_HYPER) * smoothstep(83, 94, t);
+        }
+        return Y_REST;
+      }
+
+      function apX(t) {
+        return X_MIN + (t / 100) * (X_MAX - X_MIN);
+      }
+
+      function buildCurvePath(tEnd) {
+        const steps = Math.max(2, Math.round(tEnd * 2));
+        let d = '';
+        for (let i = 0; i <= steps; i++) {
+          const ti = (i / steps) * tEnd;
+          const x = apX(ti).toFixed(1);
+          const y = apVoltageY(ti).toFixed(1);
+          d += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        }
+        return d;
+      }
+
+      const apCurveBg = document.getElementById('ap-curve-bg');
+      const apCurveActive = document.getElementById('ap-curve-active');
+      const apCurveArea = document.getElementById('ap-curve-area');
+      const apCursorLine = document.getElementById('ap-cursor-line');
+      const apCursorDot = document.getElementById('ap-cursor-dot');
+      const apTimeSlider = document.getElementById('ap-time-slider');
+      const btnApPlay = document.getElementById('btn-ap-play');
+      const apStageButtons = document.querySelectorAll('.btn-ap-stage');
+
+      // Ion membrane elements
+      const apNaLeft = document.getElementById('ap-na-left');
+      const apNaRight = document.getElementById('ap-na-right');
+      const apNaArrow = document.getElementById('ap-na-arrow');
+      const apKLeft = document.getElementById('ap-k-left');
+      const apKRight = document.getElementById('ap-k-right');
+      const apKArrow = document.getElementById('ap-k-arrow');
+      const apNa1 = document.getElementById('ap-na-1');
+      const apNa2 = document.getElementById('ap-na-2');
+      const apNa3 = document.getElementById('ap-na-3');
+      const apK1 = document.getElementById('ap-k-1');
+      const apK2 = document.getElementById('ap-k-2');
+      const apK3 = document.getElementById('ap-k-3');
+      const apInsidePolarity = document.getElementById('ap-inside-polarity');
+
+      // Explanation panel elements
+      const apInfoPanel = document.getElementById('ap-info-panel');
+      const apPhaseBadge = document.getElementById('ap-phase-badge');
+      const apPhaseTitle = document.getElementById('ap-phase-title');
+      const apPhaseDesc = document.getElementById('ap-phase-desc');
+      const apNaState = document.getElementById('ap-na-state');
+      const apKState = document.getElementById('ap-k-state');
+
+      // Draw full background curve once
+      if (apCurveBg) {
+        apCurveBg.setAttribute('d', buildCurvePath(100));
+      }
+
+      function getPhaseInfo(t) {
+        if (t < 13 || t > 94) {
+          return {
+            badge: 'מנוחה',
+            title: 'מתח מנוחה יציב',
+            desc: 'פנים הנוירון שלילי יותר ביחס לחוץ התא. תעלות הנתרן (⁦Na⁺⁩) והאשלגן (⁦K⁺⁩) התלויות במתח סגורות, והתא מוכן לקלוט מסרים.',
+            naState: '⁦Na⁺⁩: סגורה',
+            kState: '⁦K⁺⁩: סגורה',
+            polarity: 'פנים התא: שלילי (−)',
+            bg: '#f4f0ff',
+            border: '#c4b5fd',
+            color: '#4c2e7a'
+          };
+        }
+        if (t < 35) {
+          return {
+            badge: 'גירוי מתחת לסף',
+            title: 'גירוי חלש — נכבה לפני הסף',
+            desc: 'הגיע מסר מעורר קטן שהעלה מעט את המתח, אך לא הספיק כדי לחצות את קו הסף. לפי חוק "הכול או כלום", הדחף נכבה והמתח חוזר למנוחה.',
+            naState: '⁦Na⁺⁩: סגורה',
+            kState: '⁦K⁺⁩: סגורה',
+            polarity: 'פנים התא: מעט פחות שלילי',
+            bg: '#f8f5ff',
+            border: '#d8b4fe',
+            color: '#6d28d9'
+          };
+        }
+        if (t < 49.5) {
+          return {
+            badge: 'הגעה לסף',
+            title: 'שקלול הקולות חצה את הסף!',
+            desc: 'סכום המסרים המעוררים גבר על המעכבים והביא את המתח בדיוק אל קו הסף. ברגע זה תעלות הנתרן (⁦Na⁺⁩) נפתחות ומתחילה תגובת שרשרת.',
+            naState: '⁦Na⁺⁩: מתחילה להיפתח',
+            kState: '⁦K⁺⁩: סגורה',
+            polarity: 'פנים התא: מגיע לסף',
+            bg: '#fff0f6',
+            border: '#f472b6',
+            color: '#9d174d'
+          };
+        }
+        if (t < 62) {
+          return {
+            badge: 'קפיצה (דפולריזציה)',
+            title: 'יוני נתרן (⁦Na⁺⁩) שוטפים פנימה',
+            desc: 'תעלות הנתרן (⁦Na⁺⁩) נפתחות לרווחה ויונים חיוביים זורמים במהירות לתוך התא. המתח מזנק בחדות כלפי מעלה והופך לחיובי עד לשיא.',
+            naState: '⁦Na⁺⁩: פתוחה לרווחה!',
+            kState: '⁦K⁺⁩: סגורה',
+            polarity: 'פנים התא: חיובי (+)',
+            bg: '#fffbeb',
+            border: '#f59e0b',
+            color: '#92400e'
+          };
+        }
+        if (t < 76.5) {
+          return {
+            badge: 'חזרה (רה-פולריזציה)',
+            title: 'יוני אשלגן (⁦K⁺⁩) יוצאים החוצה',
+            desc: 'בשיא הקפיצה תעלות הנתרן (⁦Na⁺⁩) נסגרות, ותעלות האשלגן (⁦K⁺⁩) נפתחות. יוני אשלגן חיוביים יוצאים החוצה מהתא והמתח צונח חזרה לכיוון השלילי.',
+            naState: '⁦Na⁺⁩: נסגרת',
+            kState: '⁦K⁺⁩: פתוחה לרווחה!',
+            polarity: 'פנים התא: חוזר לשלילי (−)',
+            bg: '#eff6ff',
+            border: '#60a5fa',
+            color: '#1e40af'
+          };
+        }
+        return {
+          badge: 'היפרפולריזציה',
+          title: 'ירידה זמנית מתחת למנוחה',
+          desc: 'תעלות האשלגן (⁦K⁺⁩) נסגרות באיטיות, ולכן יוצאים מעט יותר יוני ⁦K⁺⁩ והמתח יורד רגע מתחת למנוחה. מיד לאחר מכן המתח מתאזן וחוזר למנוחה.',
+          naState: '⁦Na⁺⁩: סגורה',
+          kState: '⁦K⁺⁩: נסגרת באיטיות',
+          polarity: 'פנים התא: שלילי יותר מהמנוחה',
+          bg: '#f0fdf7',
+          border: '#95d5b2',
+          color: '#164e3a'
+        };
+      }
+
+      function updateActionPotential(tVal) {
+        const t = Math.max(0, Math.min(100, Number(tVal)));
+        if (apTimeSlider && Math.abs(Number(apTimeSlider.value) - t) > 0.01) {
+          apTimeSlider.value = t;
+        }
+
+        const cx = apX(t);
+        const cy = apVoltageY(t);
+        const activeD = buildCurvePath(t);
+
+        if (apCurveActive) apCurveActive.setAttribute('d', activeD);
+        if (apCurveArea) {
+          apCurveArea.setAttribute('d', t > 0.2 ? `${activeD} L ${cx.toFixed(1)} 274 L ${X_MIN} 274 Z` : '');
+        }
+        if (apCursorLine) {
+          apCursorLine.setAttribute('x1', cx.toFixed(1));
+          apCursorLine.setAttribute('x2', cx.toFixed(1));
+        }
+        if (apCursorDot) {
+          apCursorDot.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
+        }
+
+        // Sync Na+ channel opening & Na+ ion inward motion (active t = 47..62)
+        const naOpen = (t >= 47 && t <= 62) ? Math.sin(((t - 47) / 15) * Math.PI) : 0;
+        if (apNaLeft) apNaLeft.setAttribute('x', (-26 - naOpen * 10).toFixed(1));
+        if (apNaRight) apNaRight.setAttribute('x', (4 + naOpen * 10).toFixed(1));
+        if (apNaArrow) apNaArrow.setAttribute('opacity', naOpen > 0.15 ? '0.95' : '0');
+
+        const naProg = smoothstep(48, 62, t) * (1 - smoothstep(82, 95, t));
+        if (apNa1) apNa1.setAttribute('transform', `translate(${(242 + naProg * 18).toFixed(1)} ${(36 + naProg * 112).toFixed(1)})`);
+        if (apNa2) apNa2.setAttribute('transform', `translate(${(274 - naProg * 14).toFixed(1)} ${(32 + naProg * 118).toFixed(1)})`);
+        if (apNa3) apNa3.setAttribute('transform', `translate(${(210 + naProg * 16).toFixed(1)} ${(38 + naProg * 96).toFixed(1)})`);
+
+        // Sync K+ channel opening & K+ ion outward motion (active t = 61..86)
+        const kOpen = (t >= 61 && t <= 86) ? Math.sin(((t - 61) / 25) * Math.PI) : 0;
+        if (apKLeft) apKLeft.setAttribute('x', (-26 - kOpen * 10).toFixed(1));
+        if (apKRight) apKRight.setAttribute('x', (4 + kOpen * 10).toFixed(1));
+        if (apKArrow) apKArrow.setAttribute('opacity', kOpen > 0.15 ? '0.95' : '0');
+
+        const kProg = smoothstep(61, 84, t) * (1 - smoothstep(90, 99, t));
+        if (apK1) apK1.setAttribute('transform', `translate(${(494 + kProg * 16).toFixed(1)} ${(148 - kProg * 112).toFixed(1)})`);
+        if (apK2) apK2.setAttribute('transform', `translate(${(526 - kProg * 16).toFixed(1)} ${(146 - kProg * 112).toFixed(1)})`);
+        if (apK3) apK3.setAttribute('transform', `translate(${(462 + kProg * 18).toFixed(1)} ${(148 - kProg * 98).toFixed(1)})`);
+
+        // Sync explanation box
+        const info = getPhaseInfo(t);
+        if (apInfoPanel) {
+          apInfoPanel.style.backgroundColor = info.bg;
+          apInfoPanel.style.borderColor = info.border;
+        }
+        if (apPhaseBadge) {
+          apPhaseBadge.textContent = info.badge;
+          apPhaseBadge.style.color = info.color;
+          apPhaseBadge.style.borderColor = info.border;
+        }
+        if (apPhaseTitle) {
+          apPhaseTitle.textContent = info.title;
+          apPhaseTitle.style.color = info.color;
+        }
+        if (apPhaseDesc) apPhaseDesc.textContent = info.desc;
+        if (apNaState) apNaState.textContent = info.naState;
+        if (apKState) apKState.textContent = info.kState;
+        if (apInsidePolarity) apInsidePolarity.textContent = info.polarity;
+      }
+
+      // Play / Pause loop for Action Potential slider
+      let apPlaying = false;
+      let apPlayRaf = null;
+      let apLastTs = 0;
+
+      function stopApPlay() {
+        apPlaying = false;
+        if (apPlayRaf) {
+          cancelAnimationFrame(apPlayRaf);
+          apPlayRaf = null;
+        }
+        if (btnApPlay) btnApPlay.textContent = '▶ הפעלת הגרף';
+      }
+
+      function startApPlay(fromT) {
+        if (typeof fromT === 'number') {
+          updateActionPotential(fromT);
+        } else if (Number(apTimeSlider.value) >= 99) {
+          updateActionPotential(0);
+        }
+        apPlaying = true;
+        if (btnApPlay) btnApPlay.textContent = '⏸ עצירה';
+        apLastTs = performance.now();
+
+        function tick(now) {
+          if (!apPlaying) return;
+          const dt = Math.min(0.06, (now - apLastTs) / 1000);
+          apLastTs = now;
+          const nextT = Number(apTimeSlider.value) + dt * 15; // ~6.7s full smooth sweep
+          if (nextT >= 100) {
+            updateActionPotential(100);
+            stopApPlay();
+            return;
+          }
+          updateActionPotential(nextT);
+          apPlayRaf = requestAnimationFrame(tick);
+        }
+        apPlayRaf = requestAnimationFrame(tick);
+      }
+
+      if (btnApPlay) {
+        btnApPlay.addEventListener('click', () => {
+          if (apPlaying) stopApPlay();
+          else startApPlay();
+        });
+      }
+
+      if (apTimeSlider) {
+        apTimeSlider.addEventListener('input', () => {
+          stopApPlay();
+          updateActionPotential(apTimeSlider.value);
+        });
+      }
+
+      apStageButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopApPlay();
+          updateActionPotential(Number(btn.getAttribute('data-ap-t')));
+        });
+      });
+
+      // Pre-Threshold Vote-Weighing Controls (שקלול קולות)
+      const btnVoteExcite = document.getElementById('btn-vote-excite');
+      const btnVoteInhibit = document.getElementById('btn-vote-inhibit');
+      const btnVoteReset = document.getElementById('btn-vote-reset');
+      const apVoteMarker = document.getElementById('ap-vote-marker');
+      const apVoteStatus = document.getElementById('ap-vote-status');
+
+      let voteScore = 0; // range -2 .. +3 (threshold at +3)
+
+      function renderVoteMeter(triggerSpikeIfHit) {
+        // Map -2..+3 to 12%..88% (0 = 40%, +3 = 88%)
+        const pctMap = { '-2': 12, '-1': 26, '0': 40, '1': 56, '2': 72, '3': 88 };
+        const pct = pctMap[String(voteScore)] || 40;
+        if (apVoteMarker) {
+          apVoteMarker.style.left = pct + '%';
+          if (voteScore >= 3) {
+            apVoteMarker.style.backgroundColor = '#ec4899';
+          } else if (voteScore > 0) {
+            apVoteMarker.style.backgroundColor = '#10b981';
+          } else if (voteScore < 0) {
+            apVoteMarker.style.backgroundColor = '#be185d';
+          } else {
+            apVoteMarker.style.backgroundColor = '#8b5cf6';
+          }
+        }
+        if (apVoteStatus) {
+          if (voteScore === 0) {
+            apVoteStatus.textContent = 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.';
+            stopApPlay();
+            updateActionPotential(6);
+          } else if (voteScore < 0) {
+            apVoteStatus.textContent = 'מסרים מעכבים מרחיקים את המתח מקו הסף ומקשים על הנוירון לירות דחף.';
+            stopApPlay();
+            updateActionPotential(6);
+          } else if (voteScore === 1 || voteScore === 2) {
+            apVoteStatus.textContent = `מסר מעורר קירב את המתח אל הסף (${voteScore}/3), אך זה עדיין מתחת לסף — גירוי כזה נכבה ולא יוצר דחף מלא.`;
+            stopApPlay();
+            updateActionPotential(21);
+          } else {
+            apVoteStatus.textContent = 'הסף נחצה! שקלול הקולות הפעיל את חוק "הכול או כלום" — נוצר פוטנציאל פעולה מלא!';
+            if (triggerSpikeIfHit) {
+              startApPlay(45);
+            }
+          }
+        }
+      }
+
+      if (btnVoteExcite) {
+        btnVoteExcite.addEventListener('click', () => {
+          voteScore = Math.min(3, voteScore + 1);
+          renderVoteMeter(true);
+        });
+      }
+      if (btnVoteInhibit) {
+        btnVoteInhibit.addEventListener('click', () => {
+          voteScore = Math.max(-2, voteScore - 1);
+          renderVoteMeter(false);
+        });
+      }
+      if (btnVoteReset) {
+        btnVoteReset.addEventListener('click', () => {
+          voteScore = 0;
+          renderVoteMeter(false);
+        });
+      }
+
+      // Initialize Action Potential at resting state
+      updateActionPotential(6);
+
+      // -----------------------------------------------------------------------
+      // 4. SLIDE 4 BOTTOM NAVIGATION BUTTONS
+      // -----------------------------------------------------------------------
+      const btnGotoHelpersFromNervous = document.getElementById('btn-goto-helpers-from-nervous');
+      if (btnGotoHelpersFromNervous) {
+        btnGotoHelpersFromNervous.addEventListener('click', () => {
+          history.replaceState(null, '', '#neuron-helpers');
+          switchTab('helpers', true);
+        });
+      }
+
+      const btnBackToLobesFromHelpers = document.getElementById('btn-back-to-lobes-from-helpers');
+      if (btnBackToLobesFromHelpers) {
+        btnBackToLobesFromHelpers.addEventListener('click', () => {
+          history.replaceState(null, '', '#lobes');
+          switchTab('lobes', true);
+        });
+      }
+
+      const btnBackToSplitFromHelpers = document.getElementById('btn-back-to-split-from-helpers');
+      if (btnBackToSplitFromHelpers) {
+        btnBackToSplitFromHelpers.addEventListener('click', () => {
+          history.replaceState(null, '', '#split-brain');
+          switchTab('split-brain', true);
+        });
+      }
+
+      const btnBackToNervousFromHelpers = document.getElementById('btn-back-to-nervous-from-helpers');
+      if (btnBackToNervousFromHelpers) {
+        btnBackToNervousFromHelpers.addEventListener('click', () => {
+          history.replaceState(null, '', '#nervous');
+          switchTab('nervous', true);
+        });
+      }
+
+      const btnScrollTopHelpers = document.getElementById('btn-scroll-top-helpers');
+      if (btnScrollTopHelpers) {
+        btnScrollTopHelpers.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+
 
   </script>
 </body>
