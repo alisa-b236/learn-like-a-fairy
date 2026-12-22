@@ -6309,75 +6309,86 @@
           </g>
 
           <!-- =============================================================== -->
-          <!-- HELPER 3 (TOP-LEFT): MICROGLIA (איש-קו צבעוני וחמוד שסורק ומנקה)  -->
+          <!-- HELPER 3 (TOP-LEFT): MICROGLIA (סייירת פסטלית צבעונית וחמודה!)   -->
           <!-- =============================================================== -->
           <g id="glia-node-micro" class="glia-node glia-dimmed" data-glia="micro" tabindex="0" role="button" aria-label="מיקרוגלייה — תא הגלייה הקטן ביותר, סורק ומנקה פסולת ופולשים">
-            <rect x="18" y="18" width="276" height="202" rx="24" fill="#fff0f6" fill-opacity="0.82" stroke="#f9a8d4" stroke-width="1.8"/>
+            <rect x="18" y="18" width="276" height="202" rx="24" fill="#fff0f6" fill-opacity="0.86" stroke="#f9a8d4" stroke-width="1.8"/>
 
-            <!-- Debris & Invader Specks positioned right along Microglia's patrol reach! -->
+            <!-- Soft patrol floor trail line -->
+            <path d="M 64 166 Q 140 162 232 152" stroke="#f9a8d4" stroke-width="2" stroke-dasharray="5 5" opacity="0.55" fill="none"/>
+
+            <!-- Debris & Invader Specks (animated causally by JS ONLY once Microglia arrives over them!) -->
             <g id="micro-debris-group">
-              <g class="micro-debris-target" transform="translate(202 106)">
-                <circle cx="0" cy="0" r="9" fill="#fca5a5" stroke="#dc2626" stroke-width="1.6"/>
-                <line x1="0" y1="-12" x2="0" y2="-9" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="0" y1="9" x2="0" y2="12" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="-12" y1="0" x2="-9" y2="0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="9" y1="0" x2="12" y2="0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="-2.8" cy="-1.5" r="1.3" fill="#7f1d1d"/>
-                <circle cx="2.8" cy="-1.5" r="1.3" fill="#7f1d1d"/>
+              <g id="micro-debris-cluster" transform="translate(212 114)">
+                <g transform="translate(-8 -6)">
+                  <circle cx="0" cy="0" r="10" fill="#fca5a5" stroke="#dc2626" stroke-width="1.7"/>
+                  <line x1="0" y1="-13" x2="0" y2="-10" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/>
+                  <line x1="0" y1="10" x2="0" y2="13" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/>
+                  <line x1="-13" y1="0" x2="-10" y2="0" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/>
+                  <line x1="10" y1="0" x2="13" y2="0" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="-3" cy="-1.5" r="1.4" fill="#7f1d1d"/>
+                  <circle cx="3" cy="-1.5" r="1.4" fill="#7f1d1d"/>
+                  <path d="M -3 3.5 Q 0 1 3 3.5" stroke="#7f1d1d" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                </g>
+                <circle cx="18" cy="14" r="6.5" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.5"/>
+                <circle cx="-12" cy="18" r="5.5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.4"/>
               </g>
-              <circle class="micro-debris-target" cx="226" cy="130" r="6" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.4"/>
-              <circle class="micro-debris-target" cx="192" cy="136" r="5" fill="#f9a8d4" stroke="#be185d" stroke-width="1.3"/>
-              <!-- Clean sparkle bursts appearing right when Microglia cleans the debris! -->
-              <g id="micro-clean-sparks" opacity="0">
-                <path class="micro-clean-spark-anim" d="M 204 94 L 206.5 101 L 213.5 103.5 L 206.5 106 L 204 113 L 201.5 106 L 194.5 103.5 L 201.5 101 Z" fill="#fde047" stroke="#eab308" stroke-width="0.9"/>
-                <path class="micro-clean-spark-anim" d="M 224 120 L 225.8 125 L 230.8 126.8 L 225.8 128.6 L 224 133.6 L 222.2 128.6 L 217.2 126.8 L 222.2 125 Z" fill="#95d5b2" stroke="#059669" stroke-width="0.8"/>
+              <!-- Twinkling Clean Sparkles (pop right where debris was cleaned!) -->
+              <g id="micro-clean-sparks" transform="translate(212 114)" opacity="0">
+                <path d="M -6 -16 L -3.5 -8.5 L 4 -6 L -3.5 -3.5 L -6 4 L -8.5 -3.5 L -16 -6 L -8.5 -8.5 Z" fill="#fde047" stroke="#eab308" stroke-width="1"/>
+                <path d="M 16 4 L 18 9.5 L 23.5 11.5 L 18 13.5 L 16 19 L 14 13.5 L 8.5 11.5 L 14 9.5 Z" fill="#95d5b2" stroke="#059669" stroke-width="0.9"/>
+                <circle cx="-16" cy="14" r="3" fill="#f472b6"/>
               </g>
               <rect x="190" y="28" width="92" height="24" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
               <text x="236" y="45" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">פסולת ופולש</text>
             </g>
 
-            <!-- Active Job Tag (Top-left, completely clear of stick-figure & magnifying glass!) -->
+            <!-- Active Job Tag (Top-left, completely clear of character & magnifying glass!) -->
             <g id="micro-job-anim" opacity="0">
               <rect x="28" y="28" width="96" height="24" rx="12" fill="#ffffff" stroke="#ec4899" stroke-width="1.4"/>
               <text x="76" y="45" text-anchor="middle" class="nh-svg-xs" fill="#9d174d">סריקה וניקוי</text>
             </g>
 
-            <!-- Colorful Cute Petite Stick-Figure Microglia patrolling right up to the debris & cleaning it! -->
-            <g transform="translate(68 74)">
-              <g id="micro-walker">
-                <!-- Soft glowing pink-mint scan aura around lens (visible when active) -->
-                <circle id="micro-scan-ring" cx="62" cy="28" r="24" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 4"/>
-                <!-- Petite Cute Stick-Figure Body with Soft Pastel Pink/Lavender Tunic & Mint Cape -->
-                <path d="M 16 34 C 6 42, 4 56, 8 62 L 16 58 Z" fill="#d1fae5" stroke="#4fa883" stroke-width="1.4" stroke-linejoin="round"/>
-                <!-- Arms & nimble legs (warm plum-rose strokes + cute pink boots) -->
-                <line x1="16" y1="44" x2="2" y2="56" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
-                <line x1="16" y1="44" x2="39" y2="44" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
-                <line x1="16" y1="68" x2="6" y2="92" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
-                <line x1="16" y1="68" x2="26" y2="92" stroke="#831843" stroke-width="2.6" stroke-linecap="round"/>
-                <ellipse cx="5" cy="94" rx="4.5" ry="2.6" fill="#f472b6" stroke="#9d174d" stroke-width="1"/>
-                <ellipse cx="27" cy="94" rx="4.5" ry="2.6" fill="#f472b6" stroke="#9d174d" stroke-width="1"/>
-                <!-- Cute pastel tunic over stick torso -->
-                <path d="M 16 33 L 8 66 C 12 69, 20 69, 24 66 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.7" stroke-linejoin="round"/>
-                <circle cx="16" cy="50" r="2.2" fill="#fde047"/>
-                <!-- Sweet Blush Head + Mini Lavender Bow -->
-                <circle cx="16" cy="20" r="13.5" fill="#fff0f6" stroke="#db2777" stroke-width="2.2"/>
-                <!-- Cute tiny lavender bow on top -->
-                <path d="M 16 6 L 10 2 L 11 9 Z M 16 6 L 22 2 L 21 9 Z" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round"/>
-                <circle cx="16" cy="6.2" r="2" fill="#fde047"/>
-                <!-- Rosy cheeks, sparkling eyes & happy smile -->
-                <circle cx="12" cy="18.5" r="2" fill="#5c3344"/>
-                <circle cx="11.4" cy="17.8" r="0.7" fill="#ffffff"/>
-                <circle cx="20" cy="18.5" r="2" fill="#5c3344"/>
-                <circle cx="19.4" cy="17.8" r="0.7" fill="#ffffff"/>
-                <ellipse cx="8.8" cy="22.5" rx="2.6" ry="1.5" fill="#f9a8d4" opacity="0.75"/>
-                <ellipse cx="23.2" cy="22.5" rx="2.6" ry="1.5" fill="#f9a8d4" opacity="0.75"/>
-                <path d="M 12.5 24 Q 16 27.5 19.5 24" stroke="#9d174d" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                <!-- Bright Colorful Magnifying Glass -->
-                <line x1="39" y1="44" x2="50" y2="35" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
-                <circle cx="62" cy="28" r="15.5" fill="#bae6fd" fill-opacity="0.88" stroke="#ec4899" stroke-width="3.2"/>
-                <circle cx="62" cy="28" r="11.5" fill="#e0f2fe" fill-opacity="0.7"/>
-                <path d="M 55 21 A 9 9 0 0 1 65 18" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-              </g>
+            <!-- Colorful Cute Petite Microglia Helper (Moved smoothly by JS RAF straight onto debris!) -->
+            <g id="micro-walker" transform="translate(56 76)">
+              <!-- Soft glowing pink-gold scan beam & ring around magnifying glass (pulses when scanning!) -->
+              <circle id="micro-scan-ring" cx="68" cy="34" r="24" fill="#fbcfe8" opacity="0" stroke="#ec4899" stroke-width="2.2" stroke-dasharray="5 4"/>
+
+              <!-- Cute Mint Flutter Cape behind body -->
+              <path d="M 22 40 C 6 48, 2 64, 9 71 C 15 73, 22 66, 26 56 Z" fill="#a7f3d0" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
+              <!-- Cute Pastel Legs & Rosy Boots -->
+              <path d="M 20 71 L 14 88" stroke="#f7c8b6" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M 29 71 L 34 88" stroke="#f7c8b6" stroke-width="4.5" stroke-linecap="round"/>
+              <ellipse cx="13" cy="90" rx="5.5" ry="3.2" fill="#ec4899" stroke="#9d174d" stroke-width="1.2"/>
+              <ellipse cx="35" cy="90" rx="5.5" ry="3.2" fill="#ec4899" stroke="#9d174d" stroke-width="1.2"/>
+              <!-- Colorful Layered Lavender-Pink Tunic Body -->
+              <path d="M 16 41 C 16 36, 33 36, 33 41 L 38 68 C 31 74, 18 74, 11 68 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M 14 59 C 20 63, 29 63, 35 59 L 37 68 C 30 73, 19 73, 12 68 Z" fill="#ddd6fe" stroke="#8b5cf6" stroke-width="1.4"/>
+              <circle cx="24.5" cy="49" r="3" fill="#fde047" stroke="#eab308" stroke-width="0.9"/>
+              <!-- Cute Pastel Arms -->
+              <path d="M 16 46 C 9 50, 6 56, 8 60" stroke="#f7c8b6" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M 33 46 C 41 47, 46 46, 51 44" stroke="#f7c8b6" stroke-width="4.2" stroke-linecap="round"/>
+
+              <!-- Petite Cute Head with Lavender Hair Tuft & Golden Star Bow -->
+              <circle cx="24.5" cy="24" r="14.5" fill="#ffece0" stroke="#db6b95" stroke-width="1.8"/>
+              <path d="M 10 22 C 11 10, 38 10, 39 22 C 33 17, 28 16, 24.5 19 C 20 16, 15 17, 10 22 Z" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.3"/>
+              <!-- Cute pastel ribbon bow -->
+              <path d="M 24.5 9 L 17 4 L 18.5 12 Z M 24.5 9 L 32 4 L 30.5 12 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.1" stroke-linejoin="round"/>
+              <circle cx="24.5" cy="9.2" r="2.5" fill="#fde047" stroke="#d97706" stroke-width="0.8"/>
+              <!-- Sparkling Eyes, Rosy Cheeks & Happy Smile -->
+              <circle cx="20" cy="24.5" r="2.3" fill="#4e2737"/>
+              <circle cx="19.3" cy="23.7" r="0.85" fill="#ffffff"/>
+              <circle cx="29" cy="24.5" r="2.3" fill="#4e2737"/>
+              <circle cx="28.3" cy="23.7" r="0.85" fill="#ffffff"/>
+              <ellipse cx="16.2" cy="28.5" rx="2.8" ry="1.6" fill="#f9a8d4" opacity="0.75"/>
+              <ellipse cx="32.8" cy="28.5" rx="2.8" ry="1.6" fill="#f9a8d4" opacity="0.75"/>
+              <path d="M 21 30.5 Q 24.5 34 28 30.5" stroke="#9d174d" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+
+              <!-- Sparkling Colorful Magnifying Glass held forward -->
+              <line x1="48" y1="45" x2="57" y2="39" stroke="#d97706" stroke-width="4.6" stroke-linecap="round"/>
+              <circle cx="68" cy="34" r="15.5" fill="#bae6fd" fill-opacity="0.86" stroke="#ec4899" stroke-width="3.4"/>
+              <circle cx="68" cy="34" r="11.2" fill="#e0f2fe" fill-opacity="0.72"/>
+              <path d="M 60.5 27 A 9 9 0 0 1 71.5 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
             </g>
 
             <!-- Microglia Pill Label -->
@@ -6752,24 +6763,24 @@
               </g>
             </g>
 
-            <!-- Normal sealed nucleus for Cell 4 (shown when non-glucose substance is selected) -->
-            <g id="bbb-cell4-normal" style="transition: opacity 0.25s ease;">
-              <ellipse cx="542" cy="285" rx="20" ry="11" fill="#a5d8ff" stroke="#4b83c3" stroke-width="1.5"/>
-            </g>
-
-            <!-- Dedicated Specialized Glucose Transporter Protein (distinct lock-and-key carrier jaws + route!) -->
-            <g id="bbb-glucose-transporter" transform="translate(543 285)" opacity="0" style="transition: opacity 0.25s ease;">
-              <!-- Open golden-mint tunnel backing across full width of Cell 4 -->
-              <rect x="-60" y="-24" width="120" height="48" rx="14" fill="#fefce8" stroke="#10b981" stroke-width="2.2"/>
-              <!-- Guided route line right through the transporter -->
-              <line x1="56" y1="0" x2="-56" y2="0" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 4" opacity="0.8"/>
-              <!-- Upper Carrier Jaw with hexagonal glucose-binding pocket -->
-              <path id="bbb-trans-top" d="M -52 -21 L 52 -21 C 52 -9, 30 -7, 14 -6 L 8 -14 L -8 -14 L -14 -6 C -30 -7, -52 -9, -52 -21 Z" fill="#34d399" stroke="#047857" stroke-width="1.8" stroke-linejoin="round" style="transition: transform 0.35s ease;"/>
-              <!-- Lower Carrier Jaw with hexagonal glucose-binding pocket -->
-              <path id="bbb-trans-bot" d="M -52 21 L 52 21 C 52 9, 30 7, 14 6 L 8 14 L -8 14 L -14 6 C -30 7, -52 9, -52 21 Z" fill="#34d399" stroke="#047857" stroke-width="1.8" stroke-linejoin="round" style="transition: transform 0.35s ease;"/>
-              <!-- Crisp label directly below Cell 4 -->
-              <rect x="-58" y="25" width="116" height="22" rx="11" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
-              <text x="0" y="41" text-anchor="middle" class="nh-svg-xs" fill="#065f46">נשא גלוקוז ייעודי</text>
+            <!-- Dedicated Specialized Glucose Transporter Protein: ALWAYS visible & permanently embedded in membrane (CLOSED by default, OPENS ONLY for Glucose!) -->
+            <g id="bbb-glucose-transporter" transform="translate(543 285)">
+              <!-- Transporter housing across full width of Cell 4 -->
+              <rect id="bbb-trans-bg" x="-60" y="-24" width="120" height="48" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2" style="transition: fill 0.3s ease, stroke 0.3s ease;"/>
+              <!-- Guided route line (glows ONLY when glucose activates transporter) -->
+              <line id="bbb-trans-route" x1="56" y1="0" x2="-56" y2="0" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 4" opacity="0" style="transition: opacity 0.25s ease;"/>
+              <!-- Upper Carrier Jaw (pressed SHUT at y=0 by default; slides UP when glucose passes!) -->
+              <path id="bbb-trans-top" d="M -52 -21 L 52 -21 L 52 -1 C 30 -1, 18 -1, 12 -1 L 7 -8 L -7 -8 L -12 -1 C -18 -1, -30 -1, -52 -1 Z" fill="#94d3b8" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round" style="transition: transform 0.35s ease, fill 0.3s ease;"/>
+              <!-- Lower Carrier Jaw (pressed SHUT at y=0 by default; slides DOWN when glucose passes!) -->
+              <path id="bbb-trans-bot" d="M -52 21 L 52 21 L 52 1 C 30 1, 18 1, 12 1 L 7 8 L -7 8 L -12 1 C -18 1, -30 1, -52 1 Z" fill="#94d3b8" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round" style="transition: transform 0.35s ease, fill 0.3s ease;"/>
+              <!-- Closed seam lock indicator (visible when CLOSED, hidden when OPEN for glucose) -->
+              <g id="bbb-trans-closed-seal" opacity="1" style="transition: opacity 0.25s ease;">
+                <rect x="-18" y="-5" width="36" height="10" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+                <line x1="-8" y1="0" x2="8" y2="0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Permanent Crisp Label below Cell 4 (updates Closed/Open status live!) -->
+              <rect id="bbb-trans-label-bg" x="-64" y="25" width="128" height="22" rx="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+              <text id="bbb-trans-label-text" x="0" y="41" text-anchor="middle" class="nh-svg-xs" fill="#475569">נשא גלוקוז (סגור)</text>
             </g>
           </g>
 
@@ -6934,7 +6945,7 @@
           </div>
           <div class="w-full flex-1 flex items-center gap-3">
             <span class="text-xs nh-bold text-[#7a495d] shrink-0">ציר הזמן:</span>
-            <input id="ap-time-slider" type="range" min="0" max="100" step="0.5" value="0" dir="ltr" aria-label="סליידר לאורך הזמן בגרף פוטנציאל הפעולה" class="nh-range-slider flex-1"/>
+            <input id="ap-time-slider" type="range" min="0" max="100" step="0.1" value="6" dir="ltr" aria-label="סליידר לאורך הזמן בגרף פוטנציאל הפעולה" class="nh-range-slider flex-1"/>
           </div>
         </div>
 
@@ -9283,9 +9294,89 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const microJobAnim = document.getElementById('micro-job-anim');
       const microWalker = document.getElementById('micro-walker');
       const microScanRing = document.getElementById('micro-scan-ring');
-      const microDebrisTargets = document.querySelectorAll('.micro-debris-target');
+      const microDebrisCluster = document.getElementById('micro-debris-cluster');
       const microCleanSparks = document.getElementById('micro-clean-sparks');
       const schwannJobAnim = document.getElementById('schwann-job-anim');
+
+      let microRaf = null;
+      let microStartTs = 0;
+
+      function stopMicroPatrol() {
+        if (microRaf) {
+          cancelAnimationFrame(microRaf);
+          microRaf = null;
+        }
+        if (microWalker) microWalker.setAttribute('transform', 'translate(56 76)');
+        if (microScanRing) microScanRing.setAttribute('opacity', '0');
+        if (microDebrisCluster) {
+          microDebrisCluster.setAttribute('transform', 'translate(212 114) scale(1)');
+          microDebrisCluster.setAttribute('opacity', '1');
+        }
+        if (microCleanSparks) microCleanSparks.setAttribute('opacity', '0');
+      }
+
+      function startMicroPatrol() {
+        stopMicroPatrol();
+        microStartTs = performance.now();
+        const cycleMs = 3400;
+
+        function microTick(now) {
+          const phase = ((now - microStartTs) % cycleMs) / cycleMs; // 0..1
+          // Microglia walks from x=56 -> x=138 (lens center 68+138=206 lands RIGHT OVER debris at x=212!)
+          let wx = 56;
+          let wy = 76;
+          let scanOp = 0;
+          let debrisScale = 1;
+          let debrisOp = 1;
+          let sparkOp = 0;
+
+          if (phase < 0.36) {
+            // Walk briskly RIGHT TO the debris (debris stays 100% intact until she arrives!)
+            const u = phase / 0.36;
+            const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            wx = 56 + 84 * ease;
+            wy = 76 - Math.abs(Math.sin(u * Math.PI * 4)) * 4;
+            scanOp = 0.25 + 0.35 * u;
+          } else if (phase < 0.64) {
+            // Arrived right over debris! Magnifying glass scans & cleans debris into sparkles!
+            const u = (phase - 0.36) / 0.28;
+            wx = 140 + Math.sin(u * Math.PI * 2) * 5;
+            wy = 74 + Math.cos(u * Math.PI * 2) * 3;
+            scanOp = 0.78 + 0.2 * Math.sin(u * Math.PI * 4);
+            debrisScale = Math.max(0.08, 1 - u * 1.15);
+            debrisOp = Math.max(0, 1 - u * 1.25);
+            sparkOp = u > 0.35 ? Math.sin(((u - 0.35) / 0.65) * Math.PI) : 0;
+          } else if (phase < 0.88) {
+            // Area cleaned! Patrol back to lookout while sparkles gently fade
+            const u = (phase - 0.64) / 0.24;
+            const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            wx = 140 - 84 * ease;
+            wy = 76 - Math.abs(Math.sin(u * Math.PI * 3)) * 3;
+            scanOp = 0.35 * (1 - u);
+            debrisScale = 0.08;
+            debrisOp = 0;
+            sparkOp = Math.max(0, 0.7 * (1 - u * 1.6));
+          } else {
+            // Fresh debris reappears at right edge for next patrol cycle
+            const u = (phase - 0.88) / 0.12;
+            wx = 56;
+            wy = 76;
+            debrisScale = 0.3 + 0.7 * u;
+            debrisOp = u;
+          }
+
+          if (microWalker) microWalker.setAttribute('transform', `translate(${wx.toFixed(1)} ${wy.toFixed(1)})`);
+          if (microScanRing) microScanRing.setAttribute('opacity', scanOp.toFixed(2));
+          if (microDebrisCluster) {
+            microDebrisCluster.setAttribute('transform', `translate(212 114) scale(${debrisScale.toFixed(2)})`);
+            microDebrisCluster.setAttribute('opacity', debrisOp.toFixed(2));
+          }
+          if (microCleanSparks) microCleanSparks.setAttribute('opacity', sparkOp.toFixed(2));
+
+          microRaf = requestAnimationFrame(microTick);
+        }
+        microRaf = requestAnimationFrame(microTick);
+      }
       const schwannBunGroup = document.getElementById('schwann-bun-group');
 
       const gliaInfoPanel = document.getElementById('glia-info-panel');
@@ -9329,10 +9420,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (oligoJobAnim) oligoJobAnim.setAttribute('opacity', key === 'oligo' ? '1' : '0');
         if (oligoTentacles) oligoTentacles.classList.toggle('oligo-hug-active', key === 'oligo');
         if (microJobAnim) microJobAnim.setAttribute('opacity', key === 'micro' ? '1' : '0');
-        if (microWalker) microWalker.classList.toggle('micro-patrol-active', key === 'micro');
-        if (microScanRing) microScanRing.setAttribute('opacity', key === 'micro' ? '0.65' : '0');
-        microDebrisTargets.forEach(el => el.classList.toggle('micro-debris-anim', key === 'micro'));
-        if (microCleanSparks) microCleanSparks.setAttribute('opacity', key === 'micro' ? '1' : '0');
+        if (key === 'micro') startMicroPatrol();
+        else stopMicroPatrol();
         if (schwannJobAnim) schwannJobAnim.setAttribute('opacity', key === 'schwann' ? '1' : '0');
         if (schwannBunGroup) schwannBunGroup.classList.toggle('schwann-wrap-active', key === 'schwann');
 
@@ -9505,10 +9594,14 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const bbbTokenLayer = document.getElementById('bbb-token-layer');
       const bbbGateArm = document.getElementById('bbb-gate-arm');
       const bbbDirArrow = document.getElementById('bbb-dir-arrow');
-      const bbbCell4Normal = document.getElementById('bbb-cell4-normal');
       const bbbGlucoseTransporter = document.getElementById('bbb-glucose-transporter');
+      const bbbTransBg = document.getElementById('bbb-trans-bg');
+      const bbbTransRoute = document.getElementById('bbb-trans-route');
       const bbbTransTop = document.getElementById('bbb-trans-top');
       const bbbTransBot = document.getElementById('bbb-trans-bot');
+      const bbbTransClosedSeal = document.getElementById('bbb-trans-closed-seal');
+      const bbbTransLabelBg = document.getElementById('bbb-trans-label-bg');
+      const bbbTransLabelText = document.getElementById('bbb-trans-label-text');
       const bbbAstroFeet = document.getElementById('bbb-astro-feet');
       const bbbResultStamp = document.getElementById('bbb-result-stamp');
       const bbbStampBg = document.getElementById('bbb-stamp-bg');
@@ -9574,17 +9667,39 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           bbbInfoDesc.textContent = sub.desc;
         }
 
-        // Toggle Glucose Transporter visibility: shown ONLY when glucose is selected!
+        // Glucose Transporter stays PERMANENTLY visible in membrane: CLOSED & inactive for other substances, ACTIVATES & OPENS for glucose!
         const isGlucose = (key === 'glucose');
         if (bbbDirArrow) bbbDirArrow.setAttribute('transform', `translate(0 ${sub.yLane})`);
-        if (bbbGlucoseTransporter) bbbGlucoseTransporter.setAttribute('opacity', isGlucose ? '1' : '0');
-        if (bbbCell4Normal) bbbCell4Normal.setAttribute('opacity', isGlucose ? '0' : '1');
 
-        // Reset gate, transporter, astrocyte glow & immediately clear verdict stamp (ZERO stale text flash!)
+        function setTransporterVisual(openNow) {
+          if (bbbTransBg) {
+            bbbTransBg.setAttribute('fill', openNow ? '#fefce8' : '#f1f5f9');
+            bbbTransBg.setAttribute('stroke', openNow ? '#10b981' : '#64748b');
+          }
+          if (bbbTransRoute) bbbTransRoute.setAttribute('opacity', openNow ? '0.85' : '0');
+          if (bbbTransTop) {
+            bbbTransTop.setAttribute('fill', openNow ? '#34d399' : '#94d3b8');
+            bbbTransTop.style.transform = openNow ? 'translateY(-10px)' : 'translateY(0px)';
+          }
+          if (bbbTransBot) {
+            bbbTransBot.setAttribute('fill', openNow ? '#34d399' : '#94d3b8');
+            bbbTransBot.style.transform = openNow ? 'translateY(10px)' : 'translateY(0px)';
+          }
+          if (bbbTransClosedSeal) bbbTransClosedSeal.setAttribute('opacity', openNow ? '0' : '1');
+          if (bbbTransLabelBg) {
+            bbbTransLabelBg.setAttribute('fill', openNow ? '#ecfdf5' : '#f8fafc');
+            bbbTransLabelBg.setAttribute('stroke', openNow ? '#10b981' : '#94a3b8');
+          }
+          if (bbbTransLabelText) {
+            bbbTransLabelText.setAttribute('fill', openNow ? '#065f46' : '#475569');
+            bbbTransLabelText.textContent = openNow ? 'נשא גלוקוז (פתוח!)' : 'נשא גלוקוז (סגור)';
+          }
+        }
+
+        // Reset gate, transporter (starts closed until glucose reaches it!), astrocyte glow & immediately clear verdict stamp
         bbbTokenLayer.innerHTML = sub.tokenSvg;
         if (bbbGateArm) bbbGateArm.style.transform = 'rotate(0deg)';
-        if (bbbTransTop) bbbTransTop.style.transform = 'translateY(0px)';
-        if (bbbTransBot) bbbTransBot.style.transform = 'translateY(0px)';
+        setTransporterVisual(false);
         if (bbbAstroFeet) bbbAstroFeet.style.filter = 'none';
         if (bbbResultStamp) {
           bbbResultStamp.style.transition = 'none';
@@ -9613,24 +9728,23 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               bbbGateArm.style.transform = 'rotate(0deg)';
             }
           } else if (sub.outcome === 'pass-transporter') {
-            // Glide straight along arrow into glucose transporter jaws, pass through center, then arc up cleanly into brain tissue
-            if (p < 0.32) {
-              const e = p / 0.32;
-              x = startX - (startX - 570) * e;
+            // Glide straight along arrow into glucose transporter -> transporter visibly unlocks & opens -> escorts glucose cleanly into brain!
+            if (p < 0.30) {
+              const e = p / 0.30;
+              x = startX - (startX - 572) * e;
               y = startY;
+              setTransporterVisual(p > 0.22);
             } else if (p < 0.66) {
-              const e = (p - 0.32) / 0.34;
-              x = 570 - (570 - 466) * e;
+              const e = (p - 0.30) / 0.36;
+              x = 572 - (572 - 466) * e;
               y = startY;
-              if (bbbTransTop) bbbTransTop.style.transform = 'translateY(-8px)';
-              if (bbbTransBot) bbbTransBot.style.transform = 'translateY(8px)';
+              setTransporterVisual(true);
             } else {
               const e = (p - 0.66) / 0.34;
               const ease = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
               x = 466 - (466 - 142) * ease;
               y = startY - 172 * ease;
-              if (bbbTransTop) bbbTransTop.style.transform = 'translateY(0px)';
-              if (bbbTransBot) bbbTransBot.style.transform = 'translateY(0px)';
+              setTransporterVisual(p < 0.78);
             }
           } else {
             // Blocked: approach endothelial wall -> hit -> bounce back into capillary!
@@ -9955,10 +10069,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         return { x, y };
       }
 
+      let apCurrentT = 6; // Continuous floating-point timeline cursor (never quantized by range step!)
+
       function updateActionPotential(tVal, source = 'timeline') {
         const t = Math.max(0, Math.min(100, Number(tVal)));
-        if (apTimeSlider && Math.abs(Number(apTimeSlider.value) - t) > 0.01) {
-          apTimeSlider.value = t;
+        apCurrentT = t;
+        if (apTimeSlider) {
+          apTimeSlider.value = t.toFixed(1);
         }
 
         const cx = apX(t);
@@ -10082,7 +10199,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         inhibitLevel = 0;
         if (typeof fromT === 'number') {
           updateActionPotential(fromT);
-        } else if (Number(apTimeSlider.value) >= 99) {
+        } else if (apCurrentT >= 99) {
           updateActionPotential(0);
         }
         apPlaying = true;
@@ -10091,10 +10208,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
         function tick(now) {
           if (!apPlaying) return;
-          const dt = Math.min(0.06, (now - apLastTs) / 1000);
+          const dt = Math.min(0.06, Math.max(0, (now - apLastTs) / 1000));
           apLastTs = now;
-          // Live speed multiplier: clicking + or − changes speed immediately mid-animation without resetting!
-          const nextT = Number(apTimeSlider.value) + dt * 15 * getApSpeed();
+          // Advance true float apCurrentT (never read back quantized slider.value -> 0.5x / 0.75x run 100% smoothly without stalling!)
+          const nextT = apCurrentT + dt * 15 * getApSpeed();
           if (nextT >= 100) {
             updateActionPotential(100);
             stopApPlay();
