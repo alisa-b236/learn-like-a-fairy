@@ -931,8 +931,7 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
     }
     .glia-node:hover {
-      transform: scale(1.025);
-      filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.4));
+      filter: drop-shadow(0 0 11px rgba(244, 114, 182, 0.52));
     }
     .glia-node.glia-dimmed {
       opacity: 0.56;
@@ -1553,6 +1552,7 @@
                          C 406,86 346,82 284,92 Z"
                       fill="#fef08a" stroke="#ec6ead" stroke-width="4.5" stroke-linejoin="round"/>
                 <path d="M 192,66 Q 214,76 236,68 M 372,66 Q 350,76 328,68" fill="none" stroke="#ec6ead" stroke-width="3.8" stroke-linecap="round"/>
+                <rect x="198" y="60" width="168" height="24" rx="7" fill="#fef08a" fill-opacity="0.92" pointer-events="none"/>
                 <text x="282" y="77" fill="#713f12" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית (כתר המוח)</text>
               </g>
 
@@ -1578,7 +1578,9 @@
                   <path d="M 472,262 C 446,274 420,292 392,306"/>
                   <path d="M 458,304 C 432,316 406,324 378,326"/>
                 </g>
+                <rect x="103" y="295" width="78" height="24" rx="7" fill="#bbf7d0" fill-opacity="0.90" pointer-events="none"/>
                 <text x="142" y="312" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">טמפורלית</text>
+                <rect x="383" y="295" width="78" height="24" rx="7" fill="#bbf7d0" fill-opacity="0.90" pointer-events="none"/>
                 <text x="422" y="312" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">טמפורלית</text>
               </g>
 
@@ -1617,7 +1619,9 @@
                   <path d="M 412,246 C 382,254 358,272 322,270"/>
                   <path d="M 346,104 C 342,126 352,144 338,158"/>
                 </g>
+                <rect x="147" y="177" width="90" height="26" rx="7" fill="#cfe2f8" fill-opacity="0.90" pointer-events="none"/>
                 <text x="192" y="196" fill="#0c4a6e" font-size="18" font-weight="800" text-anchor="middle" pointer-events="none">פרונטלית</text>
+                <rect x="327" y="177" width="90" height="26" rx="7" fill="#cfe2f8" fill-opacity="0.90" pointer-events="none"/>
                 <text x="372" y="196" fill="#0c4a6e" font-size="18" font-weight="800" text-anchor="middle" pointer-events="none">פרונטלית</text>
               </g>
             </g>
@@ -1680,7 +1684,9 @@
                   <path d="M 442,142 C 408,154 372,140 330,154"/>
                   <path d="M 350,70 C 354,92 342,112 356,128"/>
                 </g>
+                <rect x="148" y="118" width="88" height="25" rx="7" fill="#fef08a" fill-opacity="0.90" pointer-events="none"/>
                 <text x="192" y="136" fill="#713f12" font-size="17" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
+                <rect x="328" y="118" width="88" height="25" rx="7" fill="#fef08a" fill-opacity="0.90" pointer-events="none"/>
                 <text x="372" y="136" fill="#713f12" font-size="17" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
               </g>
 
@@ -1697,7 +1703,9 @@
                          C 412,298 428,256 456,220 Z"
                       fill="#bbf7d0" stroke="#ec6ead" stroke-width="4.5" stroke-linejoin="round"/>
                 <path d="M 96,268 Q 118,282 140,292 M 468,268 Q 446,282 424,292" fill="none" stroke="#ec6ead" stroke-width="3.8" stroke-linecap="round"/>
+                <rect x="78" y="277" width="76" height="24" rx="7" fill="#bbf7d0" fill-opacity="0.90" pointer-events="none"/>
                 <text x="116" y="294" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">טמפורלית</text>
+                <rect x="410" y="277" width="76" height="24" rx="7" fill="#bbf7d0" fill-opacity="0.90" pointer-events="none"/>
                 <text x="448" y="294" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">טמפורלית</text>
               </g>
 
@@ -1724,7 +1732,9 @@
                   <path d="M 396,274 C 366,286 336,276 306,292"/>
                   <path d="M 350,202 C 346,226 356,248 342,266"/>
                 </g>
+                <rect x="157" y="246" width="102" height="25" rx="7" fill="#fbcfe8" fill-opacity="0.90" pointer-events="none"/>
                 <text x="208" y="264" fill="#831843" font-size="16.5" font-weight="800" text-anchor="middle" pointer-events="none">אוקסיפיטלית</text>
+                <rect x="305" y="246" width="102" height="25" rx="7" fill="#fbcfe8" fill-opacity="0.90" pointer-events="none"/>
                 <text x="356" y="264" fill="#831843" font-size="16.5" font-weight="800" text-anchor="middle" pointer-events="none">אוקסיפיטלית</text>
               </g>
             </g>
@@ -2069,21 +2079,27 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-vp-blue" type="button" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-extrabold transition shadow-sm">
+            <button id="btn-vp-blue" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-extrabold transition shadow-sm">
               🔵 שדה ראייה ימני ← המיספרה שמאל
             </button>
-            <button id="btn-vp-red" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold transition shadow-sm">
+            <button id="btn-vp-red" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold transition shadow-sm">
               🔴 שדה ראייה שמאלי ← המיספרה ימין
             </button>
-            <button id="btn-vp-both" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-pink-100 text-pink-900 border border-pink-300 text-xs font-bold transition shadow-sm">
+            <button id="btn-vp-both" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-xl bg-pink-100 text-pink-950 border-2 border-pink-400 ring-2 ring-pink-300/80 text-xs font-extrabold transition shadow-sm">
               ✨ הצג את שני המסלולים יחד
             </button>
           </div>
         </div>
 
+        <!-- Subtle mobile-only scroll hint so wide Visual Pathways SVG stays 100% legible at 390px -->
+        <div class="sm:hidden text-center text-xs text-pink-800/90 font-semibold mb-1.5 flex items-center justify-center gap-1">
+          <span>↔</span>
+          <span>גללו לצד לצפייה מוגדלת וקריאה במסלולי הראייה</span>
+        </div>
+
         <!-- High-Detail SVG Recreation of Britannica "Visual pathways" (1024x540) with ZERO black lines (Warm rose-brown outlines) -->
-        <div class="w-full bg-[#fffafa] border border-pink-200 rounded-xl p-2 sm:p-3 overflow-hidden shadow-inner">
-          <svg id="visual-pathways-svg" viewBox="0 0 1024 540" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+        <div class="w-full bg-[#fffafa] border border-pink-200 rounded-xl p-2 sm:p-3 overflow-x-auto shadow-inner">
+          <svg id="visual-pathways-svg" viewBox="0 0 1024 540" class="w-full min-w-[620px] sm:min-w-0 h-auto select-none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <filter id="vpGlowBlue" x="-15%" y="-15%" width="130%" height="130%">
                 <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#3b82f6" flood-opacity="0.85"/>
@@ -2575,7 +2591,7 @@
               </div>
               <h4 class="text-sm sm:text-base font-extrabold text-pink-950">ראייה עיוורת (Blindsight)</h4>
               <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
-                פגיעה באונה האוקסיפיטלית הגורמת לאובדן ה<mark class="bg-[#fef08a] text-pink-950 font-bold px-1 rounded">מודעות</mark> הראייתית
+                פגיעה באונה האוקסיפיטלית הגורמת לאובדן <mark class="bg-[#fef08a] text-pink-950 font-bold px-1 rounded">המודעות</mark> הראייתית.
               </p>
             </div>
             <button id="btn-mini-blindsight" type="button" class="mt-3 w-full py-1.5 px-3 rounded-lg bg-white hover:bg-pink-100 text-pink-900 border border-pink-300 text-xs font-bold transition">
@@ -2583,13 +2599,13 @@
             </button>
             <div id="mini-blindsight-output" class="hidden mt-2.5 p-3 rounded-lg bg-white border border-pink-200 text-xs text-slate-700 leading-relaxed space-y-2">
               <p>
-                ראייה עיוורת זהו מצב בו עיוור מגיב לגירויים ויזואליים בלי מודעות לכך. אדם הסובל מראייה עיוורת לא מצליח לראות דבר. אך אם נבקש ממנו לנחש מהו אובייקט מסוים, 80% מהמקרים ידווח נכון, מה שמעיד על כך שזהו אינו ניחוש. המוח עדיין מעבד מידע חזותי מסוים, אך העיבוד הזה אינו מגיע לכדי &quot;תמונה&quot; מודעת או חוויה חזותית סובייקטיבית.
+                ראייה עיוורת היא מצב בו אדם עיוור מגיב לגירויים ויזואליים בלי מודעות לכך. אדם הסובל מראייה עיוורת לא מצליח לראות דבר. אך אם נבקש ממנו לנחש מהו אובייקט מסוים, בכ-80% מהמקרים ידווח נכון, מה שמעיד על כך שזה אינו ניחוש מקרי. המוח עדיין מעבד מידע חזותי מסוים, אך העיבוד הזה אינו מגיע לכדי &quot;תמונה&quot; מודעת או חוויה חזותית סובייקטיבית.
               </p>
               <p class="font-bold text-pink-950">
                 כדי להבין איך זה קורה, אפשר לחלק את העיבוד לשתי רמות:
               </p>
               <ul class="space-y-1.5 pr-1">
-                <li>• <strong class="text-pink-950">מה שקורה בפועל (עיבוד לא-מודע):</strong> המידע מהעיניים מגיע למבנים עמוקים וקדומים יותר במוח (כמו ה-Superior Colliculus והתלמוס). המבנים האלה אחראיים על הישרדות, תנועה במרחב, הפניית קשב וזיהוי סכנות. הם מעבדים נתונים כמו מיקום, תנועה, כיוון וצורות גסות.</li>
+                <li>• <strong class="text-pink-950">מה שקורה בפועל (עיבוד לא-מודע):</strong> המידע מהעיניים מגיע למבנים עמוקים וקדומים יותר במוח (כמו ה-Superior Colliculus והתלמוס). המבנים האלה אחראים על הישרדות, תנועה במרחב, הפניית קשב וזיהוי סכנות. הם מעבדים נתונים כמו מיקום, תנועה, כיוון וצורות גסות.</li>
                 <li>• <strong class="text-pink-950">מה שחסר (התמונה המודעת):</strong> בגלל שהקורטקס החזותי הראשוני פגוע, המוח לא מסוגל &quot;להרכיב&quot; את הנתונים האלה לכדי הולוגרמה או תמונה פנימית שאנו קוראים לה &quot;ראייה&quot;. המטופל מרגיש שהוא בחושך מוחלט.</li>
               </ul>
             </div>
@@ -2606,7 +2622,7 @@
               </div>
               <h4 class="text-sm sm:text-base font-extrabold text-emerald-950">אפזיה (Aphasia) — הפרעות שפה</h4>
               <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
-                פגיעה באזורי השפה (לרוב ב<span class="text-[#1d4ed8] font-bold" style="color:#1d4ed8 !important; font-weight:700 !important;">המיספרה שמאל</span>): פגיעה באזור ברוקה <mark class="bg-[#cfe2f8] text-sky-950 px-1.5 py-0.5 rounded font-bold box-decoration-clone" style="background-color:#cfe2f8 !important; color:#082f49 !important;">באונה הפרונטלית</mark> עלולה לפגוע בהפקת הדיבור, בעוד שהבנת הדיבור עשויה להישמר; פגיעה באזור ורניקה <mark class="bg-[#bbf7d0] text-emerald-950 px-1.5 py-0.5 rounded font-bold box-decoration-clone" style="background-color:#bbf7d0 !important; color:#022c22 !important;">באונה הטמפורלית</mark> עלולה לפגוע בהבנת הדיבור, בעוד שהדיבור נשאר שוטף אך לא מובן.
+                פגיעה באזורי השפה (לרוב <span class="text-[#1d4ed8] font-bold" style="color:#1d4ed8 !important; font-weight:700 !important;">בהמיספרה שמאל</span>): פגיעה באזור ברוקה <mark class="bg-[#cfe2f8] text-sky-950 px-1.5 py-0.5 rounded font-bold box-decoration-clone" style="background-color:#cfe2f8 !important; color:#082f49 !important;">באונה הפרונטלית</mark> עלולה לפגוע בהפקת הדיבור, בעוד שהבנת הדיבור עשויה להישמר; פגיעה באזור ורניקה <mark class="bg-[#bbf7d0] text-emerald-950 px-1.5 py-0.5 rounded font-bold box-decoration-clone" style="background-color:#bbf7d0 !important; color:#022c22 !important;">באונה הטמפורלית</mark> עלולה לפגוע בהבנת הדיבור, בעוד שהדיבור נשאר שוטף אך ללא הקשר ומשמעות.
               </p>
             </div>
             <button id="btn-mini-aphasia" type="button" class="mt-3 w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-2xs">
@@ -2691,9 +2707,9 @@
                     <rect x="22" y="12" width="162" height="26" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
                     <text x="103" y="29" fill="#9f1239" font-size="15" font-weight="800" text-anchor="middle">פגיעה באזור ברוקה</text>
 
-                    <!-- Lobe Label Badge -->
-                    <rect x="35" y="118" width="130" height="26" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="100" y="135" fill="#1e40af" font-size="15" font-weight="800" text-anchor="middle">אונה פרונטלית</text>
+                    <!-- Lobe Label Badge (aligned at y=145 matching Wernicke badge, cleanly below brain outline!) -->
+                    <rect x="35" y="145" width="130" height="26" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                    <text x="100" y="162" fill="#1e40af" font-size="15" font-weight="800" text-anchor="middle">אונה פרונטלית</text>
                   </svg>
                 </div>
               </div>
@@ -2723,7 +2739,7 @@
                   </h5>
                 </div>
                 <p class="text-sm sm:text-base text-slate-800 font-bold mb-4 leading-relaxed">
-                  • <strong>פגיעה בהבנת הדיבור:</strong> האדם לא מבין שפה, אך מדבר בשטף מלא צלילים חסרי משמעות.
+                  • <strong>פגיעה בהבנת הדיבור:</strong> האדם אינו מבין שפה, אך מדבר בשטף מלא במשפטים חסרי הקשר ומשמעות.
                 </p>
 
                 <!-- Simplified Brain SVG (Temporal Lobe Green, Neglect-Style Lesion) -->
@@ -2757,17 +2773,17 @@
                 </div>
               </div>
 
-              <!-- Speech Bubble: Fluent Gibberish -->
+              <!-- Speech Bubble: Fluent Hebrew Word Salad (Real words, fluent grammar, no coherent meaning) -->
               <div class="bg-white border-2 border-emerald-300 rounded-xl p-3.5 shadow-2xs">
                 <div class="text-xs sm:text-sm text-emerald-950 font-extrabold mb-1.5 flex items-center gap-1.5">
                   <span>🗣️</span>
                   <span>מה שומעים כשהוא מדבר?</span>
                 </div>
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed shadow-2xs" dir="ltr" style="text-align: right;">
-                  💬 &quot;בְּלָארְג פְלוּפּ #@! klirp שְׁלָאמְפּ טוֹרְקִי %$&amp;*! פְּרֶנְטִיקוֹ... 🎵&quot;
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed shadow-2xs text-right">
+                  💬 &quot;אתמול השולחן הלך לקנות עננים ירוקים כי הכפית שרה מהר בטלפון...&quot;
                 </div>
                 <div class="text-xs sm:text-sm text-slate-500 mt-2 font-semibold">
-                  (דיבור שוטף ומהיר, צלילים וג'יבריש ללא שום מילים אמיתיות או משמעות)
+                  (דיבור שוטף וקולח עם מילים אמיתיות, אך ללא הקשר ומשמעות)
                 </div>
               </div>
             </div>
@@ -2967,7 +2983,7 @@
 
         <!-- BRAIN HEMISPHERES (Realistic illustrative pastel brain with anatomical gyri & sulci) -->
         <!-- LEFT HEMISPHERE (PASTEL BLUE) -->
-        <g id="hemisphere-left" class="transition-all duration-300 origin-center cursor-pointer">
+        <g id="hemisphere-left" class="transition-all duration-300 origin-center">
           <!-- Outer Scalloped Cortical Contour -->
           <path d="M 441,53
                    C 438,44 424,39 412,43
@@ -3023,7 +3039,7 @@
         </g>
 
         <!-- RIGHT HEMISPHERE (PASTEL CORAL / ROSE) -->
-        <g id="hemisphere-right" class="transition-all duration-300 origin-center cursor-pointer">
+        <g id="hemisphere-right" class="transition-all duration-300 origin-center">
           <!-- Outer Scalloped Cortical Contour -->
           <path d="M 459,53
                    C 462,44 476,39 488,43
@@ -3228,51 +3244,51 @@
         <g id="speech-bubble">
           <text id="speech-text" class="hidden"></text>
         </g>
-        <!-- Right Side Speech Bubble (beside person on the right) -->
+        <!-- Right Side Speech Bubble (beside person on the right, clear below side badge & pointing to mouth!) -->
         <g id="speech-bubble-right" opacity="0" class="transition-all duration-300 pointer-events-none" transform="translate(0, 8)">
-          <!-- Speech Balloon pointing left towards character's mouth -->
-          <path d="M 555,242 
-                   L 705,242 
-                   A 12,12 0 0 1 717,254 
-                   L 717,284 
-                   A 12,12 0 0 1 705,296 
-                   L 555,296 
-                   A 12,12 0 0 1 543,284 
-                   L 543,278 
-                   L 518,290 
-                   L 543,264 
-                   L 543,254 
-                   A 12,12 0 0 1 555,242 Z" 
+          <!-- Speech Balloon pointing left towards character's mouth (y≈325) -->
+          <path d="M 558,298 
+                   L 712,298 
+                   A 12,12 0 0 1 724,310 
+                   L 724,340 
+                   A 12,12 0 0 1 712,352 
+                   L 558,352 
+                   A 12,12 0 0 1 546,340 
+                   L 546,333 
+                   L 504,326 
+                   L 546,317 
+                   L 546,310 
+                   A 12,12 0 0 1 558,298 Z" 
                 fill="#ffffff" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
-          <text id="speech-text-right" x="630" y="274" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">
+          <text id="speech-text-right" x="635" y="330" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">
             אני מריח פרח
           </text>
         </g>
 
-        <!-- Left Side Speech Bubble (beside person on the left) -->
+        <!-- Left Side Speech Bubble (beside person on the left, clear below side badge & pointing to mouth!) -->
         <g id="speech-bubble-left" opacity="0" class="transition-all duration-300 pointer-events-none" transform="translate(0, 8)">
-          <!-- Speech Balloon pointing right towards character's mouth -->
-          <path d="M 195,242 
-                   L 345,242 
-                   A 12,12 0 0 1 357,254 
-                   L 357,264 
-                   L 382,290 
-                   L 357,278 
-                   L 357,284 
-                   A 12,12 0 0 1 345,296 
-                   L 195,296 
-                   A 12,12 0 0 1 183,284 
-                   L 183,254 
-                   A 12,12 0 0 1 195,242 Z" 
+          <!-- Speech Balloon pointing right towards character's mouth (y≈325) -->
+          <path d="M 188,298 
+                   L 342,298 
+                   A 12,12 0 0 1 354,310 
+                   L 354,317 
+                   L 396,326 
+                   L 354,333 
+                   L 354,340 
+                   A 12,12 0 0 1 342,352 
+                   L 188,352 
+                   A 12,12 0 0 1 176,340 
+                   L 176,310 
+                   A 12,12 0 0 1 188,298 Z" 
                 fill="#ffffff" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
-          <text id="speech-text-left" x="270" y="274" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">
+          <text id="speech-text-left" x="265" y="330" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">
             אני רואה ספל קפה
           </text>
         </g>
 
         <!-- OBJECTS ON SIDES -->
         <!-- FLOWER (Screen Left) - NO POT, natural stem & leaves, floating aroma petals -->
-        <g id="flower-group" style="transform-origin: 140px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);" class="cursor-pointer">
+        <g id="flower-group" style="transform-origin: 140px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);">
           
           <!-- Floating Aroma Petals (Delicate fragrance rising from the flower) -->
           <g id="flower-aroma" class="aroma-element">
@@ -3309,7 +3325,7 @@
         </g>
 
         <!-- COFFEE CUP (Screen Right) - Scent/heat steam vapors rising from coffee -->
-        <g id="cup-group" style="transform-origin: 765px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);" class="cursor-pointer">
+        <g id="cup-group" style="transform-origin: 765px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);">
           
           <!-- Scent / Heat Aroma Vapors (Curly steam wisps rising directly above the coffee cup) -->
           <g id="cup-aroma" class="aroma-element">
@@ -3844,10 +3860,10 @@
           <div class="space-y-3 order-3" dir="rtl">
             
             <div class="text-right border-b-2 border-[#f6e39c] pb-2">
-              <h4 class="hofont-title text-xl sm:text-2xl text-[#ddb848]" style="text-shadow: 0 1px 0 rgba(145, 112, 22, 0.14);">
+              <h4 class="hofont-title text-xl sm:text-2xl text-[#8f670c]" style="text-shadow: 0 1px 0 rgba(145, 112, 22, 0.12);">
                 מערכת עצבים היקפית
               </h4>
-              <span class="text-xs text-[#b59130] ns-bold">Peripheral Nervous System (PNS)</span>
+              <span class="text-xs text-[#7d5a0a] ns-bold">Peripheral Nervous System (PNS)</span>
             </div>
 
             <div class="bg-[#fffef6] border border-[#f5e4a4] rounded-xl p-3 text-sm text-[#5c3344] leading-relaxed">
@@ -3874,10 +3890,10 @@
               <div class="bg-white border-2 border-[#f5e29b] rounded-2xl p-3.5 shadow-2xs flex flex-col justify-between">
                 <div>
                   <div class="border-b border-[#f8ecc0] pb-1.5 mb-2">
-                    <h5 class="text-base text-[#c29b32] ns-bold">
+                    <h5 class="text-base text-[#8f670c] ns-bold">
                       מערכת סומטית
                     </h5>
-                    <span class="text-xs text-[#b89333]">Somatic System</span>
+                    <span class="text-xs text-[#7d5a0a] ns-bold">Somatic System</span>
                   </div>
                   
                   <p class="text-sm text-[#5c3344] ns-bold mb-1">
@@ -3927,10 +3943,10 @@
               <div class="bg-white border-2 border-[#f5e29b] rounded-2xl p-3.5 shadow-2xs flex flex-col justify-between">
                 <div>
                   <div class="border-b border-[#f8ecc0] pb-1.5 mb-2">
-                    <h5 class="text-base text-[#c29b32] ns-bold">
+                    <h5 class="text-base text-[#8f670c] ns-bold">
                       מערכת אוטונומית
                     </h5>
-                    <span class="text-xs text-[#b89333]">Autonomic System</span>
+                    <span class="text-xs text-[#7d5a0a] ns-bold">Autonomic System</span>
                   </div>
 
                   <p class="text-sm text-[#5c3344] ns-bold mb-1">
@@ -4309,22 +4325,22 @@
               <circle cx="112" cy="81" r="3.8" fill="#8e7ca3"/>
 
               <!-- Clean tiny synaptic relay inside RIGHT gray-matter wing (does NOT obscure butterfly!) -->
-              <!-- Dorsal (Posterior) Sensory Entry Point (Top-Right Horn) -->
+              <!-- Dorsal (Posterior) Sensory Entry Point (Top-Right Horn — Sky Blue matching Afferent) -->
               <circle cx="149" cy="46" r="4.2" fill="#4b89bd" stroke="#ffffff" stroke-width="1.4"/>
-              <!-- Small Interneuron Processing Node in Butterfly Center-Right -->
-              <line x1="149" y1="46" x2="140" y2="82" stroke="#2f8d68" stroke-width="2.4" stroke-linecap="round"/>
-              <line x1="140" y1="82" x2="149" y2="115" stroke="#2f8d68" stroke-width="2.4" stroke-linecap="round"/>
-              <circle id="spinal-interneuron" cx="140" cy="82" r="5" fill="#4eb88b" stroke="#18543d" stroke-width="1.7" style="transition: all 0.35s ease;"/>
-              <!-- Ventral (Anterior) Motor Exit Point (Bottom-Right Horn) -->
-              <circle cx="149" cy="115" r="4.2" fill="#d95b84" stroke="#ffffff" stroke-width="1.4"/>
+              <!-- Small Interneuron Processing Node in Butterfly Center-Right (Blush Pink matching Sections ב1 & ו!) -->
+              <line x1="149" y1="46" x2="140" y2="82" stroke="#c85082" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="140" y1="82" x2="149" y2="115" stroke="#c85082" stroke-width="2.4" stroke-linecap="round"/>
+              <circle id="spinal-interneuron" cx="140" cy="82" r="5" fill="#f48fb1" stroke="#8a2849" stroke-width="1.7" style="transition: all 0.35s ease;"/>
+              <!-- Ventral (Anterior) Motor Exit Point (Bottom-Right Horn — Mint Green matching Efferent!) -->
+              <circle cx="149" cy="115" r="4.2" fill="#2f8d68" stroke="#ffffff" stroke-width="1.4"/>
             </g>
 
             <!-- Tight Label Attached Directly Below Spinal Cord Cross-Section (NO long leader line!) -->
             <rect x="319" y="302" width="156" height="32" rx="9" fill="#ffffff" stroke="#9b8cae" stroke-width="1.5"/>
             <text x="397" y="323" text-anchor="middle" class="ns-svg-sm" fill="#4c3863">חוט השדרה (חתך)</text>
 
-            <rect x="333" y="344" width="128" height="28" rx="8" fill="#eefbf4" stroke="#7ec7a6" stroke-width="1.4"/>
-            <text x="397" y="363" text-anchor="middle" class="ns-svg-xs" fill="#14533c">אינטר-נוירון מקשר</text>
+            <rect x="333" y="344" width="128" height="28" rx="8" fill="#fff0f6" stroke="#e39bb8" stroke-width="1.4"/>
+            <text x="397" y="363" text-anchor="middle" class="ns-svg-xs" fill="#7a1f47">אינטר-נוירון מקשר</text>
 
             <!-- =============================================================== -->
             <!-- ZONE 3 (LEFT): BRAIN + HIDDEN CARTOON IDEA LIGHTBULB (STAGE 5!) -->
@@ -4558,13 +4574,13 @@
               " fill="#dfd4ec" stroke="#85719c" stroke-width="2.2" stroke-linejoin="round" style="transition: all 0.35s ease;"/>
               <circle cx="112" cy="81" r="4" fill="#8e7ca3"/>
               <circle cx="149" cy="46" r="4.5" fill="#4b89bd" stroke="#ffffff" stroke-width="1.5"/>
-              <line x1="149" y1="46" x2="140" y2="82" stroke="#2f8d68" stroke-width="2.6" stroke-linecap="round"/>
-              <line x1="140" y1="82" x2="149" y2="115" stroke="#2f8d68" stroke-width="2.6" stroke-linecap="round"/>
-              <circle id="spinal-interneuron-m" cx="140" cy="82" r="5.5" fill="#4eb88b" stroke="#18543d" stroke-width="1.8" style="transition: all 0.35s ease;"/>
-              <circle cx="149" cy="115" r="4.5" fill="#d95b84" stroke="#ffffff" stroke-width="1.5"/>
+              <line x1="149" y1="46" x2="140" y2="82" stroke="#c85082" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="140" y1="82" x2="149" y2="115" stroke="#c85082" stroke-width="2.6" stroke-linecap="round"/>
+              <circle id="spinal-interneuron-m" cx="140" cy="82" r="5.5" fill="#f48fb1" stroke="#8a2849" stroke-width="1.8" style="transition: all 0.35s ease;"/>
+              <circle cx="149" cy="115" r="4.5" fill="#2f8d68" stroke="#ffffff" stroke-width="1.5"/>
             </g>
-            <rect x="104" y="388" width="152" height="26" rx="8" fill="#eefbf4" stroke="#7ec7a6" stroke-width="1.4"/>
-            <text x="180" y="406" text-anchor="middle" class="ns-svg-sm" fill="#14533c">אינטר-נוירון מקשר</text>
+            <rect x="104" y="388" width="152" height="26" rx="8" fill="#fff0f6" stroke="#e39bb8" stroke-width="1.4"/>
+            <text x="180" y="406" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">אינטר-נוירון מקשר</text>
 
             <!-- SPLIT ARROWS DOWN (RTL: RIGHT = EFFERENT EXIT TO MUSCLE | LEFT = DELAYED TO BRAIN!) -->
             <!-- Right Branch: EFFERENT (EXIT) -->
@@ -4784,8 +4800,8 @@
             </g>
 
             <!-- 1. LEFT BRACKETS: SOMA & AXON (Large, Horizontal, Boxed — Never Small or Rotated!) -->
-            <!-- Bracket 1: Soma (גוף התא) -->
-            <path d="M190 170 L174 170 L174 282 L162 282 L174 282 L174 392 L190 392" stroke="#9e5472" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- Bracket 1: Soma (גוף התא — spans true soma height y=192..400, 100% clear of Tree 4 dendrites!) -->
+            <path d="M190 192 L174 192 L174 282 L162 282 L174 282 L174 400 L190 400" stroke="#9e5472" stroke-width="2.2" fill="none" stroke-linecap="round"/>
             <rect x="88" y="254" width="76" height="54" rx="10" fill="#fff5f9" stroke="#d98aa9" stroke-width="1.5"/>
             <text x="126" y="276" text-anchor="middle" class="ns-svg-md" fill="#6e1f43">סומה</text>
             <text x="126" y="297" text-anchor="middle" class="ns-svg-xs ns-svg-sub" fill="#7a3e54">(גוף התא)</text>
@@ -4822,12 +4838,12 @@
               <path d="M396 134 Q388 100 382 68" stroke-width="3.0"/>
               <path d="M382 68 Q376 46 374 24 M382 68 Q398 50 412 36" stroke-width="2.0"/>
 
-              <!-- Tree 4: Left Lateral Arbor (Root directly on Soma at 236,236) -->
-              <path d="M236 236 Q208 218 182 198" stroke-width="4.2"/>
-              <path d="M182 198 Q158 182 136 164" stroke-width="2.9"/>
-              <path d="M136 164 Q118 154 104 146 M136 164 Q124 142 118 122" stroke-width="2.0"/>
-              <path d="M182 198 Q166 218 148 236" stroke-width="2.8"/>
-              <path d="M148 236 Q138 228 128 218 M148 236 Q158 246 168 252" stroke-width="1.9"/>
+              <!-- Tree 4: Left Lateral Arbor (Root directly on Soma at 236,232 — arches upward cleanly above Soma bracket!) -->
+              <path d="M236 232 Q212 204 196 176" stroke-width="4.2"/>
+              <path d="M196 176 Q174 156 152 138" stroke-width="2.9"/>
+              <path d="M152 138 Q134 128 118 118 M152 138 Q142 118 138 98" stroke-width="2.0"/>
+              <path d="M196 176 Q172 174 148 168" stroke-width="2.8"/>
+              <path d="M148 168 Q130 162 116 154 M148 168 Q134 176 122 182" stroke-width="1.9"/>
 
               <!-- Tree 5: Right Lateral Arbor (Root directly on Soma at 396,236) -->
               <path d="M396 236 Q426 218 454 198" stroke-width="4.2"/>
@@ -5264,15 +5280,22 @@
         <!-- Top Controls Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3 pb-3 border-b border-[#6e4261]">
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-play-synapse" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#c9f2dd] hover:bg-[#b2ebd0] text-[#14533c] ns-bold text-sm shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+            <button id="btn-play-synapse" type="button" aria-pressed="true" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#c9f2dd] hover:bg-[#b2ebd0] text-[#14533c] ring-2 ring-white shadow-md ns-bold text-sm transition flex items-center gap-1.5 cursor-pointer">
               <span>▶ זרימה רציפה</span>
             </button>
-            <button id="btn-step-synapse" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#f5b3cb] hover:bg-[#ee9ab9] text-[#5c1a36] ns-bold text-sm shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+            <button id="btn-step-synapse" type="button" aria-pressed="false" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#f5b3cb] hover:bg-[#ee9ab9] text-[#5c1a36] ns-bold text-sm shadow-xs transition flex items-center gap-1.5 cursor-pointer">
               <span>⚡ דחף בודד</span>
             </button>
-            <button id="btn-pause-synapse" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#663e5a] hover:bg-[#784b6b] text-[#fff2f7] border border-[#8e5f80] ns-bold text-sm transition cursor-pointer">
+            <button id="btn-pause-synapse" type="button" aria-pressed="false" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#663e5a] hover:bg-[#784b6b] text-[#fff2f7] border border-[#8e5f80] ns-bold text-sm transition cursor-pointer">
               <span>⏸ השהה</span>
             </button>
+            <!-- Compact Unified Speed Control (responds immediately mid-animation!) -->
+            <div class="inline-flex items-center gap-1 bg-[#5d3652] border border-[#8e5f80] rounded-xl px-2 py-1" role="group" aria-label="מהירות סימולציית הסינפסה">
+              <span class="text-xs text-[#f9d5e5] ns-bold px-1">מהירות:</span>
+              <button id="btn-syn-slower" type="button" class="w-7 h-7 rounded-lg bg-[#764869] hover:bg-[#8a577b] text-[#fff2f7] ns-bold text-sm flex items-center justify-center transition cursor-pointer" title="האטת הסימולציה">−</button>
+              <span id="syn-speed-label" dir="ltr" class="min-w-[38px] text-center text-xs ns-bold text-[#fef08a]">1×</span>
+              <button id="btn-syn-faster" type="button" class="w-7 h-7 rounded-lg bg-[#764869] hover:bg-[#8a577b] text-[#fff2f7] ns-bold text-sm flex items-center justify-center transition cursor-pointer" title="האצת הסימולציה">+</button>
+            </div>
           </div>
 
           <div class="synapse-green-mark px-3.5 py-1.5 rounded-xl flex items-center gap-2">
@@ -5283,9 +5306,15 @@
           </div>
         </div>
 
-        <!-- Enlarged 2-Neuron + Synapse Stage Filling the Whole Box (viewBox 860x285, zero empty dead space) -->
-        <div class="w-full flex items-center justify-center">
-          <svg id="synapse-simulation-svg" viewBox="0 0 860 295" class="w-full h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="סימולציה סיבתית של שני נוירונים: דחף חשמלי זוהר בנוירון 1, שחרור נוירוטרנסמיטורים בסינפסה וקליטתם בדנדריטים של נוירון 2, והצתת דחף חשמלי בנוירון 2">
+        <!-- Subtle mobile-only scroll hint so Synapse labels stay crisp & readable at 390px -->
+        <div class="sm:hidden text-center text-xs text-[#f9d5e5] font-semibold mb-1.5 flex items-center justify-center gap-1">
+          <span>↔</span>
+          <span>גללו לצד לצפייה מוגדלת בסינפסה</span>
+        </div>
+
+        <!-- Enlarged 2-Neuron + Synapse Stage Filling the Whole Box (viewBox 860x295, horizontally scrollable on narrow phones) -->
+        <div class="w-full overflow-x-auto pb-1">
+          <svg id="synapse-simulation-svg" viewBox="0 0 860 295" class="w-full min-w-[560px] sm:min-w-0 h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="סימולציה סיבתית של שני נוירונים: דחף חשמלי זוהר בנוירון 1, שחרור נוירוטרנסמיטורים בסינפסה וקליטתם בדנדריטים של נוירון 2, והצתת דחף חשמלי בנוירון 2">
             <defs>
               <!-- Luminous Electric Yellow Aura Filter -->
               <filter id="synElectricGlow" x="-60%" y="-60%" width="220%" height="220%">
@@ -5894,14 +5923,14 @@
 
     <!-- Bottom Navigation Bar between slides -->
     <div class="w-full mt-4 mb-8 sm:mb-2 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white/95 rounded-2xl border border-pink-200/90 shadow-sm">
-      <div class="flex items-center gap-2">
-        <button id="btn-back-to-lobes-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="btn-back-to-lobes-from-nervous" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <span>⏭ המיספרות ואונות המוח</span>
         </button>
-        <button id="btn-back-to-split-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+        <button id="btn-back-to-split-from-nervous" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border border-pink-200 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <span>▶ מוח חצוי</span>
         </button>
-        <button id="btn-goto-helpers-from-nervous" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-pink-950 border border-pink-300 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+        <button id="btn-goto-helpers-from-nervous" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-pink-950 border border-pink-300 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
           <span>צוות התמיכה של הנוירון ◀</span>
         </button>
       </div>
@@ -6804,8 +6833,8 @@
                     <ellipse cx="78" cy="0" rx="2.4" ry="7" fill="#5eead4" stroke="#0f766e" stroke-width="1.3"/>
                   </g>
 
-                  <!-- Outer Cytoplasmic Nucleus Bulge — visibly pushed outward as each myelin layer builds! -->
-                  <g id="schwann-nucleus-outer" transform="translate(0 0)">
+                  <!-- Outer Cytoplasmic Nucleus Bulge — fades in smoothly with Layer 1 & visibly pushed outward as myelin builds! -->
+                  <g id="schwann-nucleus-outer" transform="translate(0 0)" opacity="0">
                     <path d="M -36 -10 C -32 -29, 32 -29, 36 -10 Z" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
                     <ellipse cx="0" cy="-17" rx="16.5" ry="7" fill="#a5d8ff" stroke="#2563eb" stroke-width="1.8"/>
                     <ellipse cx="-5" cy="-19" rx="4.5" ry="1.8" fill="#ffffff" opacity="0.82"/>
@@ -7631,7 +7660,7 @@
   </div>
 
   <!-- Footer with user signature (Click signature to stop/resume background sparkles) -->
-  <footer class="mt-4 mb-2 text-center flex flex-col items-center justify-center gap-2 relative z-10">
+  <footer class="mt-4 pb-20 sm:pb-14 text-center flex flex-col items-center justify-center gap-2 relative z-10">
     <!-- User Signature & "learn like a fairy by Alisa" Directly on Background (Clickable to stop/resume sparkles) -->
     <button id="signature-toggle" dir="ltr" type="button" title="לחצו לעצירה או הפעלה של הנצנצים ברקע" class="inline-flex items-center justify-center gap-2 px-1 opacity-95 hover:opacity-100 transition-all cursor-pointer focus:outline-none">
       <!-- Small Delicate Fairy Icon -->
@@ -7833,17 +7862,38 @@
       if (sbDot1) sbDot1.setAttribute('opacity', '0');
       if (sbDot2) sbDot2.setAttribute('opacity', '0');
 
-      // Reset status box to default message in pastel theme
+      // Clear active scenario highlight on all 6 buttons
+      setActiveSplitBtn(null);
+
+      // Reset status box to clean initial neutral message in pastel theme
       statusPanel.className = 'w-full bg-pink-50/80 border border-pink-200 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-      statusTitle.textContent = 'מצב רגיל: בחרו באחת הבקשות למטה כדי לצפות בתגובת הדמות';
+      statusTitle.textContent = 'מצב ניטרלי: לפניכם אדם שמוחו חצוי, משמאלו פרח ומימינו ספל קפה';
       statusTitle.className = 'text-sm sm:text-lg font-bold text-slate-800 leading-snug';
-      statusSubtitle.textContent = 'האדם נמצא במרכז עם חולצה ירוקה פסטל עדינה, מעליו מוח חצוי, משמאלו פרח ומימינו ספל קפה';
+      statusSubtitle.textContent = 'בקשו מהאדם לבצע פעולות בעזרת הכפתורים למטה כדי לצפות בתגובתו';
       statusSubtitle.className = 'text-xs sm:text-sm text-slate-600 mt-0.5 font-medium leading-snug';
     }
 
+    const splitActionButtons = ['btn-act-1', 'btn-act-2', 'btn-act-3', 'btn-act-4', 'btn-act-5', 'btn-act-6']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    function setActiveSplitBtn(activeId) {
+      splitActionButtons.forEach(btn => {
+        const isAct = btn.id === activeId;
+        btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        btn.classList.toggle('ring-2', isAct);
+        btn.classList.toggle('ring-pink-400', isAct);
+        btn.classList.toggle('bg-pink-50', isAct);
+        btn.classList.toggle('border-pink-400', isAct);
+        btn.classList.toggle('shadow-md', isAct);
+        btn.classList.toggle('bg-white', !isAct);
+      });
+    }
+
     // Execute scenario with mandatory preceding return-to-default-state
-    function triggerScenario(scenarioAction) {
+    function triggerScenario(scenarioAction, activeBtnId) {
       resetToDefaultState();
+      if (activeBtnId) setActiveSplitBtn(activeBtnId);
       scheduleSplitTimer(160, () => {
         scenarioAction();
       });
@@ -8039,13 +8089,13 @@
       });
     }
 
-    // Button Click Listeners with guaranteed initial reset
-    document.getElementById('btn-act-1').addEventListener('click', () => triggerScenario(runScenario1));
-    document.getElementById('btn-act-2').addEventListener('click', () => triggerScenario(runScenario2));
-    document.getElementById('btn-act-3').addEventListener('click', () => triggerScenario(runScenario3));
-    document.getElementById('btn-act-4').addEventListener('click', () => triggerScenario(runScenario4));
-    document.getElementById('btn-act-5').addEventListener('click', () => triggerScenario(runScenario5));
-    document.getElementById('btn-act-6').addEventListener('click', () => triggerScenario(runScenario6));
+    // Button Click Listeners with guaranteed initial reset & persistent active highlight
+    document.getElementById('btn-act-1').addEventListener('click', () => triggerScenario(runScenario1, 'btn-act-1'));
+    document.getElementById('btn-act-2').addEventListener('click', () => triggerScenario(runScenario2, 'btn-act-2'));
+    document.getElementById('btn-act-3').addEventListener('click', () => triggerScenario(runScenario3, 'btn-act-3'));
+    document.getElementById('btn-act-4').addEventListener('click', () => triggerScenario(runScenario4, 'btn-act-4'));
+    document.getElementById('btn-act-5').addEventListener('click', () => triggerScenario(runScenario5, 'btn-act-5'));
+    document.getElementById('btn-act-6').addEventListener('click', () => triggerScenario(runScenario6, 'btn-act-6'));
 
     // =========================================================================
     // 1. FLOATING BACKGROUND SPARKLES & FOOTER SIGNATURE TOGGLE
@@ -8361,15 +8411,52 @@
       });
     }
 
-    if (window.location.hash === '#split-brain') {
-      switchTab('split-brain');
-    } else if (window.location.hash === '#nervous' || window.location.hash === '#nervous-system') {
-      switchTab('nervous');
-    } else if (window.location.hash === '#neuron-helpers' || window.location.hash === '#helpers') {
-      switchTab('helpers');
-    } else {
-      switchTab('lobes');
+    // Deep-link / refresh hash routing for all slide tabs AND internal section anchors!
+    const nervousSectionHashes = new Set([
+      '#section-cns-pns',
+      '#section-pathways',
+      '#section-reflex',
+      '#section-neuron-structure',
+      '#section-soma-organelles',
+      '#section-synapse-sim',
+      '#section-protein-synthesis',
+      '#section-neuron-types'
+    ]);
+    const helpersSectionHashes = new Set([
+      '#section-helpers-cover',
+      '#section-glia-team',
+      '#section-glia-compare',
+      '#section-bbb',
+      '#section-action-potential'
+    ]);
+
+    function applyHashRoute(hashStr) {
+      const h = hashStr || '';
+      if (h === '#split-brain') {
+        switchTab('split-brain');
+      } else if (h === '#nervous' || h === '#nervous-system' || nervousSectionHashes.has(h)) {
+        switchTab('nervous');
+        if (nervousSectionHashes.has(h)) {
+          const targetEl = document.getElementById(h.slice(1));
+          if (targetEl) {
+            requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
+          }
+        }
+      } else if (h === '#neuron-helpers' || h === '#helpers' || helpersSectionHashes.has(h)) {
+        switchTab('helpers');
+        if (helpersSectionHashes.has(h)) {
+          const targetEl = document.getElementById(h.slice(1));
+          if (targetEl) {
+            requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
+          }
+        }
+      } else {
+        switchTab('lobes');
+      }
     }
+
+    applyHashRoute(window.location.hash);
+    window.addEventListener('hashchange', () => applyHashRoute(window.location.hash));
 
     // =========================================================================
     // 3. INTERACTIVE 4 LOBES OF THE BRAIN & 3D VIEW ROTATION (SIDE / FRONT / BACK)
@@ -8629,10 +8716,38 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     const vpFlowBlue2 = document.getElementById('vp-flow-anim-blue-2');
     const vpFlowRed1 = document.getElementById('vp-flow-anim-red-1');
     const vpFlowRed2 = document.getElementById('vp-flow-anim-red-2');
+    const btnVpBlue = document.getElementById('btn-vp-blue');
+    const btnVpRed = document.getElementById('btn-vp-red');
+    const btnVpBoth = document.getElementById('btn-vp-both');
     let vpTimer = null;
+
+    function updateVpButtons(mode) {
+      if (btnVpBlue) {
+        const active = mode === 'blue';
+        btnVpBlue.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btnVpBlue.className = active
+          ? 'px-3 py-1.5 rounded-xl bg-blue-600 text-white border-2 border-blue-700 ring-2 ring-blue-300 text-xs font-extrabold transition shadow-md'
+          : 'px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-extrabold transition shadow-sm';
+      }
+      if (btnVpRed) {
+        const active = mode === 'red';
+        btnVpRed.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btnVpRed.className = active
+          ? 'px-3 py-1.5 rounded-xl bg-rose-600 text-white border-2 border-rose-700 ring-2 ring-rose-300 text-xs font-extrabold transition shadow-md'
+          : 'px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold transition shadow-sm';
+      }
+      if (btnVpBoth) {
+        const active = mode === 'both';
+        btnVpBoth.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btnVpBoth.className = active
+          ? 'px-3 py-1.5 rounded-xl bg-pink-100 text-pink-950 border-2 border-pink-400 ring-2 ring-pink-300/80 text-xs font-extrabold transition shadow-sm'
+          : 'px-3 py-1.5 rounded-xl bg-white hover:bg-pink-100 text-pink-900 border border-pink-300 text-xs font-bold transition shadow-sm';
+      }
+    }
 
     function resetVisualPathways() {
       if (vpTimer) clearTimeout(vpTimer);
+      updateVpButtons('both');
       vpSvg.classList.remove('vp-uniform', 'vp-focus-blue', 'vp-focus-red');
       vpFlowBlue1.classList.add('hidden');
       vpFlowBlue2.classList.add('hidden');
@@ -8643,6 +8758,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
     function activateVisualPathway(colorMode) {
       if (vpTimer) clearTimeout(vpTimer);
+      updateVpButtons(colorMode);
 
       // Step 1: Turn entire model into uniform warm rose-brown / strong soft pink (no black)
       vpSvg.classList.remove('vp-focus-blue', 'vp-focus-red');
@@ -8661,12 +8777,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           vpSvg.classList.add('vp-focus-blue');
           vpFlowBlue1.classList.remove('hidden');
           vpFlowBlue2.classList.remove('hidden');
-          vpStatusBar.innerHTML = '🔵 <strong>שדה הראייה הימני ← המיספרה שמאל:</strong> האור משדה הראייה הימני נקלט גם בעין ימין וגם בעין שמאל, מצטלב בתצלובת העצבים וזורם בזוהר כחול אל האונה האוקסיפיטלית בהמיספרה שמאל!';
+          vpStatusBar.innerHTML = '🔵 <strong>שדה הראייה הימני ← המיספרה שמאל:</strong> האור משדה הראייה הימני נקלט גם בעין ימין וגם בעין שמאל, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר כחול אל האונה האוקסיפיטלית בהמיספרה שמאל!';
         } else {
           vpSvg.classList.add('vp-focus-red');
           vpFlowRed1.classList.remove('hidden');
           vpFlowRed2.classList.remove('hidden');
-          vpStatusBar.innerHTML = '🔴 <strong>שדה הראייה השמאלי ← המיספרה ימין:</strong> האור משדה הראייה השמאלי נקלט גם בעין שמאל וגם בעין ימין, מצטלב בתצלובת העצבים וזורם בזוהר אדום אל האונה האוקסיפיטלית בהמיספרה ימין!';
+          vpStatusBar.innerHTML = '🔴 <strong>שדה הראייה השמאלי ← המיספרה ימין:</strong> האור משדה הראייה השמאלי נקלט גם בעין שמאל וגם בעין ימין, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר אדום אל האונה האוקסיפיטלית בהמיספרה ימין!';
         }
       }, 380);
     }
@@ -8834,9 +8950,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       [spinalButterfly, spinalButterflyM].forEach(b => {
         if (!b) return;
         if (active) {
-          b.style.fill = '#b7f0d2';
-          b.style.stroke = '#207a55';
-          b.style.filter = 'drop-shadow(0 0 8px rgba(47, 141, 104, 0.7))';
+          b.style.fill = '#fce7f3';
+          b.style.stroke = '#c85082';
+          b.style.filter = 'drop-shadow(0 0 8px rgba(200, 80, 130, 0.55))';
         } else {
           b.style.fill = '#dfd4ec';
           b.style.stroke = '#85719c';
@@ -8847,11 +8963,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (!n) return;
         if (active) {
           n.style.fill = '#fde047';
-          n.style.stroke = '#15803d';
+          n.style.stroke = '#a83c69';
           n.style.filter = 'drop-shadow(0 0 7px rgba(234, 179, 8, 0.9))';
         } else {
-          n.style.fill = '#4eb88b';
-          n.style.stroke = '#18543d';
+          n.style.fill = '#f48fb1';
+          n.style.stroke = '#8a2849';
           n.style.filter = '';
         }
       });
@@ -8964,13 +9080,67 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       });
     }
 
+    const pathAfferent = document.getElementById('path-afferent');
+    const pathEfferent = document.getElementById('path-efferent');
+    const pathToBrain = document.getElementById('path-to-brain');
+    let reflexPulseRafs = [];
+
+    function cancelReflexPulses() {
+      reflexPulseRafs.forEach(id => cancelAnimationFrame(id));
+      reflexPulseRafs = [];
+    }
+
+    function placePulseOnPath(dotEl, pathEl, frac) {
+      if (!dotEl || !pathEl || typeof pathEl.getTotalLength !== 'function') return;
+      const len = pathEl.getTotalLength();
+      const pt = pathEl.getPointAtLength(len * Math.max(0, Math.min(1, frac)));
+      dotEl.style.transition = 'none';
+      dotEl.style.transform = '';
+      dotEl.setAttribute('cx', pt.x.toFixed(1));
+      dotEl.setAttribute('cy', pt.y.toFixed(1));
+    }
+
+    // Animate a desktop reflex pulse strictly ALONG its curved SVG path (scaled live by getReflexSpeed()!)
+    function animateReflexPulseAlongPath(dotEl, pathEl, baseDurationMs) {
+      if (!dotEl || !pathEl || typeof pathEl.getTotalLength !== 'function') return;
+      const len = pathEl.getTotalLength();
+      let progress = 0;
+      let lastTs = null;
+      dotEl.style.transition = 'none';
+      dotEl.style.transform = '';
+      dotEl.style.opacity = '1';
+      placePulseOnPath(dotEl, pathEl, 0);
+
+      function step(ts) {
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(60, ts - lastTs);
+        lastTs = ts;
+        progress = Math.min(1, progress + (dt * getReflexSpeed()) / baseDurationMs);
+        // Smooth ease-out along the curve
+        const eased = 1 - Math.pow(1 - progress, 2);
+        const pt = pathEl.getPointAtLength(len * eased);
+        dotEl.setAttribute('cx', pt.x.toFixed(1));
+        dotEl.setAttribute('cy', pt.y.toFixed(1));
+        if (progress < 1) {
+          const id = requestAnimationFrame(step);
+          reflexPulseRafs.push(id);
+        }
+      }
+      const id = requestAnimationFrame(step);
+      reflexPulseRafs.push(id);
+    }
+
     function resetReflexVisuals() {
+      cancelReflexPulses();
       [pulseAfferent, pulseEfferent, pulseBrain, pulseAfferentM, pulseEfferentM, pulseBrainM].forEach(p => {
         if (!p) return;
         p.style.transition = 'none';
         p.style.opacity = '0';
         p.style.transform = 'translate(0px, 0px)';
       });
+      placePulseOnPath(pulseAfferent, pathAfferent, 0);
+      placePulseOnPath(pulseEfferent, pathEfferent, 0);
+      placePulseOnPath(pulseBrain, pathToBrain, 0);
       setSpinalGlow(false);
       setBrainBulb(false);
       setPainShimmer(false);
@@ -8994,7 +9164,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const badgeStyles = {
         1: `${badgeBase} bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb]`,
         2: `${badgeBase} bg-[#eef6ff] text-[#1c4266] border border-[#7fb3e0]`,
-        3: `${badgeBase} bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6]`,
+        3: `${badgeBase} bg-[#fff0f6] text-[#7a1f47] border border-[#e39bb8]`,
         4: `${badgeBase} bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6]`,
         5: `${badgeBase} bg-[#a83c69] text-white shadow-xs`
       };
@@ -9010,8 +9180,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         setPainShimmer(true);
       } else if (stepNum === 2) {
         if (pulseAfferent) {
+          placePulseOnPath(pulseAfferent, pathAfferent, 0.52);
           pulseAfferent.style.opacity = '1';
-          pulseAfferent.style.transform = 'translate(-96px, 8px)';
         }
         if (pulseAfferentM) {
           pulseAfferentM.style.opacity = '1';
@@ -9070,16 +9240,15 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         setReflexStepState(1);
 
         scheduleReflexStage(850, () => {
-          // Stage 2: Afferent nerve pulse RIGHT -> LEFT into spinal cord dorsal horn
+          // Stage 2: Afferent nerve pulse RIGHT -> LEFT strictly along curved #path-afferent!
           setReflexStepState(2);
           setPainShimmer(false);
           const dur = (0.62 / getReflexSpeed()).toFixed(2);
-          if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'אות נכנס לחוט השדרה';
-          if (pulseAfferent) {
-            pulseAfferent.style.opacity = '1';
-            pulseAfferent.style.transition = `all ${dur}s ease-out`;
-            pulseAfferent.style.transform = 'translate(-174px, 18px)';
+          if (reflexBadgeTimer) {
+            reflexBadgeTimer.textContent = 'אות נכנס לחוט השדרה';
+            reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eef6ff] text-[#1c4266] border border-[#7fb3e0] ns-bold text-xs';
           }
+          animateReflexPulseAlongPath(pulseAfferent, pathAfferent, 620);
           if (pulseAfferentM) {
             pulseAfferentM.style.opacity = '1';
             pulseAfferentM.style.transition = `all ${dur}s ease-out`;
@@ -9087,27 +9256,26 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           }
 
           scheduleReflexStage(1050, () => {
-            // Stage 3: Spinal cord butterfly & interneuron glow processing BEFORE EXIT fires!
+            // Stage 3: Spinal cord butterfly & pink interneuron glow processing BEFORE EXIT fires!
             setReflexStepState(3);
             setSpinalGlow(true);
             if (pulseAfferent) pulseAfferent.style.opacity = '0';
             if (pulseAfferentM) pulseAfferentM.style.opacity = '0';
             if (reflexBadgeTimer) {
               reflexBadgeTimer.textContent = 'עיבוד ומעקף בחוט השדרה';
-              reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6] ns-bold text-xs';
+              reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#e39bb8] ns-bold text-xs';
             }
 
             scheduleReflexStage(1150, () => {
-              // Stage 4A: Efferent (EXIT) signal travels LEFT -> RIGHT from spinal cord to arm muscle FIRST!
+              // Stage 4A: Efferent (EXIT) signal travels LEFT -> RIGHT strictly along curved #path-efferent FIRST!
               setReflexStepState(4);
               setSpinalGlow(false);
               const dur4 = (0.62 / getReflexSpeed()).toFixed(2);
-              if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'פקודה יוצאת אל השריר';
-              if (pulseEfferent) {
-                pulseEfferent.style.opacity = '1';
-                pulseEfferent.style.transition = `all ${dur4}s ease-out`;
-                pulseEfferent.style.transform = 'translate(178px, 74px)';
+              if (reflexBadgeTimer) {
+                reflexBadgeTimer.textContent = 'פקודה יוצאת אל השריר';
+                reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6] ns-bold text-xs';
               }
+              animateReflexPulseAlongPath(pulseEfferent, pathEfferent, 620);
               if (pulseEfferentM) {
                 pulseEfferentM.style.opacity = '1';
                 pulseEfferentM.style.transition = `all ${dur4}s ease-out`;
@@ -9134,14 +9302,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
                 }
 
                 scheduleReflexStage(560, () => {
-                  // Stage 5: Delayed signal ascends RIGHT -> LEFT to Brain, then Cartoon Idea Bulb pops in!
+                  // Stage 5: Delayed signal ascends RIGHT -> LEFT strictly along curved #path-to-brain, then Idea Bulb pops in!
                   setReflexStepState(5);
                   const dur5 = (0.72 / getReflexSpeed()).toFixed(2);
-                  if (pulseBrain) {
-                    pulseBrain.style.opacity = '1';
-                    pulseBrain.style.transition = `all ${dur5}s ease-out`;
-                    pulseBrain.style.transform = 'translate(-186px, 12px)';
-                  }
+                  animateReflexPulseAlongPath(pulseBrain, pathToBrain, 700);
                   if (pulseBrainM) {
                     pulseBrainM.style.opacity = '1';
                     pulseBrainM.style.transition = `all ${dur5}s ease-out`;
@@ -9383,10 +9547,44 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     ].map(s => ({ ...s, el: document.getElementById(s.id) }));
 
     const SYN_CYCLE_MS = 4500;
+    const btnSynSlower = document.getElementById('btn-syn-slower');
+    const btnSynFaster = document.getElementById('btn-syn-faster');
+    const synSpeedLabel = document.getElementById('syn-speed-label');
+    const synSpeedSteps = [0.5, 0.75, 1, 1.5, 2];
+    let synSpeedIdx = 2; // Default 1x
+    function getSynSpeed() {
+      return synSpeedSteps[synSpeedIdx] || 1;
+    }
+    function updateSynSpeed(delta) {
+      const nextIdx = Math.max(0, Math.min(synSpeedSteps.length - 1, synSpeedIdx + delta));
+      if (nextIdx === synSpeedIdx) return;
+      synSpeedIdx = nextIdx;
+      if (synSpeedLabel) synSpeedLabel.textContent = getSynSpeed() + '×';
+    }
+    if (btnSynSlower) btnSynSlower.addEventListener('click', () => updateSynSpeed(-1));
+    if (btnSynFaster) btnSynFaster.addEventListener('click', () => updateSynSpeed(1));
+
     let synMode = 'continuous'; // 'continuous' | 'single' | 'paused'
     let synProgress = 0;
     let synLastTs = null;
     let synRafId = null;
+
+    function updateSynModeButtons(mode) {
+      const configs = [
+        { btn: btnPlaySynapse, key: 'continuous', ring: 'ring-white' },
+        { btn: btnStepSynapse, key: 'single', ring: 'ring-white' },
+        { btn: btnPauseSynapse, key: 'paused', ring: 'ring-[#f9a8d4]' }
+      ];
+      configs.forEach(({ btn, key, ring }) => {
+        if (!btn) return;
+        const active = mode === key;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle(ring, active);
+        btn.classList.toggle('shadow-md', active);
+        btn.classList.toggle('opacity-80', !active);
+      });
+    }
 
     function renderSynapseFrame(p) {
       // Phase 1: 0.00 -> 0.36  (Glowing Electric Impulse inside Neuron 1; Cleft 100% EMPTY!)
@@ -9511,12 +9709,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (synLastTs === null) synLastTs = ts;
       const dt = Math.min(60, ts - synLastTs);
       synLastTs = ts;
-      synProgress += dt / SYN_CYCLE_MS;
+      synProgress += (dt * getSynSpeed()) / SYN_CYCLE_MS;
 
       if (synProgress >= 1) {
         if (synMode === 'single') {
           synProgress = 0;
           synMode = 'paused';
+          updateSynModeButtons('paused');
           renderSynapseFrame(0);
           synLastTs = null;
           return;
@@ -9530,6 +9729,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     function startSynapseLoop(mode) {
       cancelAnimationFrame(synRafId);
       synMode = mode;
+      updateSynModeButtons(mode);
       synLastTs = null;
       if (mode === 'single') {
         synProgress = 0;
@@ -9593,6 +9793,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
     // Only run 60fps synapse loop when Slide 3 is active AND #section-synapse-sim is in viewport!
     const synapseSectionEl = document.getElementById('section-synapse-sim');
+    updateSynModeButtons(prefersReducedMotion ? 'paused' : 'continuous');
     renderSynapseFrame(prefersReducedMotion ? 0.50 : 0);
     if (synapseSectionEl && typeof IntersectionObserver !== 'undefined') {
       const synObserver = new IntersectionObserver((entries) => {
@@ -9927,6 +10128,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       cancelAnimationFrame(synRafId);
       synRafId = null;
       synLastTs = null;
+      cancelReflexPulses();
       clearTimeout(reflexStageTimer);
       reflexStageTimer = null;
       reflexPendingFn = null;
@@ -10143,7 +10345,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (schwannLayer1) schwannLayer1.setAttribute('opacity', '0');
         if (schwannLayer2) schwannLayer2.setAttribute('opacity', '0');
         if (schwannLayer3) schwannLayer3.setAttribute('opacity', '0');
-        if (schwannNucleusOuter) schwannNucleusOuter.setAttribute('transform', 'translate(0 0)');
+        if (schwannNucleusOuter) {
+          schwannNucleusOuter.setAttribute('opacity', '0');
+          schwannNucleusOuter.setAttribute('transform', 'translate(0 0)');
+        }
         if (schwannNucleusCallout) schwannNucleusCallout.setAttribute('opacity', '0');
         if (schwannNodesGuide) schwannNodesGuide.setAttribute('opacity', '0');
         if (schwannZipLayer) schwannZipLayer.setAttribute('opacity', '0');
@@ -10182,6 +10387,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             schwannLayer3.setAttribute('transform', `scale(1 ${(0.72 + 0.28 * l3).toFixed(2)})`);
           }
           if (schwannNucleusOuter) {
+            schwannNucleusOuter.setAttribute('opacity', l1.toFixed(2));
             schwannNucleusOuter.setAttribute('transform', `translate(0 ${nucShiftY.toFixed(1)})`);
           }
 
@@ -10206,8 +10412,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       let microRaf = null;
       let microStartTs = 0;
+      let lastMicroPillKey = '';
 
       function setMicroStagePill(text, bg, stroke, color, caption) {
+        const key = `${text}|${bg}|${caption || ''}`;
+        if (key === lastMicroPillKey) return;
+        lastMicroPillKey = key;
         if (microStageText) {
           microStageText.textContent = text;
           microStageText.setAttribute('fill', color);
@@ -10234,6 +10444,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           microPathogensGroup.setAttribute('opacity', '1');
         }
         if (microCleanSparks) microCleanSparks.setAttribute('opacity', '0');
+        lastMicroPillKey = '';
         setMicroStagePill('הכי קטנה · סריקה ואז ניקוי', '#ffffff', '#f472b6', '#831843', 'תא מסועף');
       }
 
@@ -10248,17 +10459,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           let cy = 256;
           let armScale = 1;
           let scanOp = 0;
+          let pathX = 192;
+          let pathY = 248;
           let pathScale = 1;
           let pathOp = 1;
           let sparkOp = 0;
 
           if (phase < 0.44) {
-            // PHASE 1: SCANNING ONLY — Pathogens stay 100% intact & clearly visible inside magnifying glass!
+            // PHASE 1: SCANNING ONLY — Seamless patrol starting & ending at exact (114, 256) so ZERO jump into Phase 2!
             const u = phase / 0.44;
-            cx = 112 + Math.sin(u * Math.PI * 2) * 5;
-            cy = 256 + Math.cos(u * Math.PI * 2) * 4;
+            cx = 114 + Math.sin(u * Math.PI * 2) * 5;
+            cy = 256 + Math.sin(u * Math.PI * 4) * 3;
             armScale = 1 + 0.08 * Math.sin(u * Math.PI * 4);
             scanOp = 0.48 + 0.42 * Math.sin(u * Math.PI * 3);
+            pathX = 192;
+            pathY = 248;
             pathScale = 1;
             pathOp = 1;
             sparkOp = 0;
@@ -10272,37 +10487,44 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             armScale = 1.05 + 0.14 * Math.sin(u * Math.PI);
             scanOp = Math.max(0, 0.45 * (1 - u * 2.5));
             const cleanU = Math.max(0, (u - 0.25) / 0.75);
+            pathX = 192;
+            pathY = 248;
             pathScale = Math.max(0.06, 1 - cleanU * 1.15);
             pathOp = Math.max(0, 1 - cleanU * 1.25);
             sparkOp = 0;
             setMicroStagePill('שלב 2: ניקוי — בולעת ומפנה', '#fff0f6', '#ec4899', '#9d174d', 'מנקה!');
-          } else if (phase < 0.92) {
+          } else if (phase < 0.90) {
             // PHASE 3: CLEAN SPARKLE AFTER CLEANING — Twinkling stars pop right where pathogens were!
-            const u = (phase - 0.76) / 0.16;
+            const u = (phase - 0.76) / 0.14;
             const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
             cx = 168 - 54 * ease;
             cy = 249 + 7 * ease;
             scanOp = 0;
-            pathScale = 0.06;
+            pathX = 264;
+            pathY = 248;
+            pathScale = 0.82;
             pathOp = 0;
             sparkOp = Math.sin(u * Math.PI);
             setMicroStagePill('✓ נקי! הסביבה בטוחה', '#ecfdf5', '#10b981', '#065f46', '✓ נקי!');
           } else {
-            // PHASE 4: Gentle reset for next cycle
-            const u = (phase - 0.92) / 0.08;
+            // PHASE 4: New pathogens slide smoothly in from magnifying-glass edge (no popping from thin air!)
+            const u = (phase - 0.90) / 0.10;
+            const easeIn = 1 - Math.pow(1 - u, 2);
             cx = 114;
             cy = 256;
-            pathScale = 0.35 + 0.65 * u;
-            pathOp = u;
+            pathX = 264 - (264 - 192) * easeIn;
+            pathY = 248;
+            pathScale = 0.82 + 0.18 * easeIn;
+            pathOp = Math.min(1, u * 1.6);
             sparkOp = 0;
-            setMicroStagePill('שלב 1: סריקה — מזהה מזיקים', '#fffbeb', '#f59e0b', '#92400e', 'תא מסועף');
+            setMicroStagePill('מתכונן לסריקה הבאה...', '#f8fafc', '#cbd5e1', '#475569', 'מתכונן...');
           }
 
           if (microCellZoom) microCellZoom.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
           if (microFrontArms) microFrontArms.setAttribute('transform', `scale(${armScale.toFixed(2)} 1)`);
           if (microScanBeam) microScanBeam.setAttribute('opacity', scanOp.toFixed(2));
           if (microPathogensGroup) {
-            microPathogensGroup.setAttribute('transform', `translate(192 248) scale(${pathScale.toFixed(2)})`);
+            microPathogensGroup.setAttribute('transform', `translate(${pathX.toFixed(1)} ${pathY.toFixed(1)}) scale(${pathScale.toFixed(2)})`);
             microPathogensGroup.setAttribute('opacity', pathOp.toFixed(2));
           }
           if (microCleanSparks) microCleanSparks.setAttribute('opacity', sparkOp.toFixed(2));
@@ -10928,6 +11150,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       let inhibitLevel = 0; // 0 = normal excitatory path, >0 = inhibitory dip below resting
+      let voteFromClicks = false; // Tracks whether voteLevel came from vote buttons vs timeline/stage jump
+      let keepVoteFireMsg = false; // Preserves the "all-or-none" vote message when firing via vote clicks
 
       function apVoltageY(t) {
         if (t <= 12) return Y_REST;
@@ -10937,7 +11161,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             const depth = Math.min(30, 12 + inhibitLevel * 10);
             return Y_REST + Math.sin(u * Math.PI) * depth;
           }
-          return Y_REST - Math.sin(u * Math.PI) * 23; // Peak ~199 (clearly below 186 threshold!)
+          // Scale sub-threshold excitatory bump height smoothly with voteLevel (and temporal decay!)
+          let bumpHeight = 23;
+          if (voteFromClicks && voteLevel > 0 && voteLevel < VOTE_THRESH) {
+            bumpHeight = Math.min(31, (voteLevel / VOTE_THRESH) * 32);
+          }
+          return Y_REST - Math.sin(u * Math.PI) * bumpHeight;
         }
         if (t <= 36) return Y_REST;
         if (t <= 48) {
@@ -11173,18 +11402,25 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function syncVoteWidgetFromT(t) {
         if (t < 13 || t >= 95) {
+          keepVoteFireMsg = false;
           voteLevel = 0;
           setVoteVisual(40, '#8b5cf6', 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול (מסרים ישנים דועכים בהדרגה).');
         } else if (t < 35) {
+          keepVoteFireMsg = false;
           voteLevel = 1;
           setVoteVisual(55, '#8b5cf6', 'גירוי מתחת לסף: מסר מעורר קירב את המתח אל הסף, אך לא חצה אותו — ולכן הגירוי נכבה וחוזר למנוחה.');
         } else if (t < 47.5) {
+          keepVoteFireMsg = false;
           voteLevel = 2;
           setVoteVisual(70, '#7c3aed', 'מסרים מעוררים מצטברים ומקרבים את המתח אל קו הסף (עדיין מתחת לסף).');
         } else if (t < 76.5) {
           voteLevel = 3;
-          setVoteVisual(89, '#10b981', 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — פוטנציאל הפעולה הופעל!');
+          const msg = keepVoteFireMsg
+            ? 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — חוק "הכול או כלום" הופעל ונוצר פוטנציאל פעולה מלא!'
+            : 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — פוטנציאל הפעולה הופעל!';
+          setVoteVisual(89, '#10b981', msg);
         } else {
+          keepVoteFireMsg = false;
           voteLevel = -1;
           setVoteVisual(26, '#be185d', 'היפרפולריזציה: המתח ירד זמנית מתחת למנוחה (רחוק יותר מהסף) ומתאזן בהדרגה חזרה למנוחה.');
         }
@@ -11207,7 +11443,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       let apCurrentT = 6; // Continuous floating-point timeline cursor
-      let voteFromClicks = false; // Tracks whether voteLevel came from vote buttons vs timeline/stage jump
 
       function updateActionPotential(tVal, source = 'timeline') {
         const t = Math.max(0, Math.min(100, Number(tVal)));
@@ -11373,9 +11608,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (btnApPlay) btnApPlay.textContent = '▶ הפעלת הגרף';
       }
 
-      function startApPlay(fromT) {
+      function startApPlay(fromT, preserveVoteMsg = false) {
         stopVoteDecay();
         inhibitLevel = 0;
+        if (!preserveVoteMsg) keepVoteFireMsg = false;
         if (typeof fromT === 'number') {
           updateActionPotential(fromT);
         } else if (apCurrentT >= 98) {
@@ -11412,6 +11648,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         apTimeSlider.addEventListener('input', () => {
           stopApPlay();
           stopVoteDecay();
+          inhibitLevel = 0;
+          keepVoteFireMsg = false;
           updateActionPotential(apTimeSlider.value);
         });
       }
@@ -11421,6 +11659,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           stopApPlay();
           stopVoteDecay();
           inhibitLevel = 0;
+          keepVoteFireMsg = false;
           updateActionPotential(Number(btn.getAttribute('data-ap-t')));
         });
       });
@@ -11430,12 +11669,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (voteDecayRaf) return;
         voteLastTickTs = performance.now();
         function decayTick(now) {
-          if (apPlaying || voteLevel >= VOTE_THRESH || Math.abs(voteLevel) < 0.03) {
+          if (apPlaying || voteLevel >= VOTE_THRESH || voteLevel === 0) {
             voteDecayRaf = null;
-            if (!apPlaying && Math.abs(voteLevel) < 0.03 && voteLevel !== 0) {
-              voteLevel = 0;
-              renderVoteMeter(false, false);
-            }
             return;
           }
           const dt = Math.min(0.06, Math.max(0, (now - voteLastTickTs) / 1000));
@@ -11448,20 +11683,24 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             } else {
               voteLevel = Math.min(0, voteLevel + decayRate * dt);
             }
-            const pct = voteLevelToPct(voteLevel);
-            if (voteLevel === 0) {
+            if (Math.abs(voteLevel) < 0.03) {
+              voteLevel = 0;
               inhibitLevel = 0;
+              voteFromClicks = false;
               setVoteVisual(40, '#8b5cf6', 'המסרים דעכו והנוירון חזר למנוחה. צרפו כמה מסרים מעוררים ברצף כדי לחצות את הסף!');
               updateActionPotential(6, 'vote');
               voteDecayRaf = null;
               return;
-            } else if (voteLevel < 0) {
+            }
+            const pct = voteLevelToPct(voteLevel);
+            if (voteLevel < 0) {
               inhibitLevel = Math.abs(voteLevel);
               setVoteVisual(pct, '#be185d');
               updateActionPotential(21, 'vote');
             } else {
               inhibitLevel = 0;
               setVoteVisual(pct, '#7c3aed');
+              updateActionPotential(21, 'vote');
             }
           }
           voteDecayRaf = requestAnimationFrame(decayTick);
@@ -11474,29 +11713,33 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (Math.abs(voteLevel) < 0.03) {
           voteLevel = 0;
           inhibitLevel = 0;
+          keepVoteFireMsg = false;
           stopVoteDecay();
           setVoteVisual(40, '#8b5cf6', 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול (מסרים ישנים דועכים בהדרגה).');
           stopApPlay();
           updateActionPotential(6, 'vote');
         } else if (voteLevel < 0) {
           inhibitLevel = Math.abs(voteLevel);
+          keepVoteFireMsg = false;
           setVoteVisual(pct, '#be185d', 'מסר מעכב הוריד את המתח מתחת למנוחה והרחיק אותו מקו הסף — מסרים ישנים דועכים בהדרגה חזרה למנוחה.');
           stopApPlay();
           updateActionPotential(21, 'vote');
           if (enableDecay) startVoteDecay();
         } else if (voteLevel < VOTE_THRESH) {
           inhibitLevel = 0;
+          keepVoteFireMsg = false;
           setVoteVisual(pct, '#7c3aed', 'מסר מעורר קירב את המתח אל הסף, אך עדיין מתחת לקו הסף — אם לא מגיעים מסרים נוספים בזמן, המתח דועך חזרה למנוחה.');
           stopApPlay();
           updateActionPotential(21, 'vote');
           if (enableDecay) startVoteDecay();
         } else {
           inhibitLevel = 0;
+          keepVoteFireMsg = true;
           stopVoteDecay();
           setVoteVisual(89, '#10b981', 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — חוק "הכול או כלום" הופעל ונוצר פוטנציאל פעולה מלא!');
           if (triggerSpikeIfHit) {
-            // Start AT t=48 (threshold crossed!) so marker stays past threshold in green zone!
-            startApPlay(48);
+            // Start AT t=48 (threshold crossed!) & preserve the "all-or-none" vote message!
+            startApPlay(48, true);
           } else {
             updateActionPotential(48, 'vote');
           }
