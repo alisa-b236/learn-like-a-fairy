@@ -316,8 +316,8 @@
       animation: pulse-wave 1.5s ease-in-out infinite;
     }
     @keyframes float-badge {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      0%, 100% { translate: 0px 0px; }
+      50% { translate: 0px -4px; }
     }
     .floating-icon-badge {
       animation: float-badge 2.6s ease-in-out infinite;
@@ -657,7 +657,7 @@
     html, body {
       font-size: 16px;
     }
-    body, p, li, button, a, span, div, label, mark, strong, td, th,
+    /* Readable 15px floor strictly for small utility classes (never overriding text-base/lg/xl or sparkles!) */
     .text-xs,
     .text-sm,
     .text-\[10px\],
@@ -671,25 +671,34 @@
     .sm\:text-\[14px\],
     .sm\:text-xs,
     .sm\:text-sm {
-      font-size: max(15px, 0.9375rem) !important; /* 15px minimum everywhere */
+      font-size: max(15px, 0.9375rem) !important;
       line-height: 1.5 !important;
-      font-weight: 400 !important;
-      font-synthesis: none !important;
     }
     svg text {
       font-size: max(15px, 0.9375rem);
     }
 
-    /* Remove synthetic bold on smaller text, paragraphs, buttons, pills, captions, and SVG labels */
-    p, li, button, mark, strong, span:not(.fairy-brand-cursive),
+    /* Keep Hofont headings & regular body clean without smudged synthetic bold, while restoring real bold emphasis on strong & bold titles in Slides 1-2! */
+    p, li, mark,
     .lobe-card, .fairy-pill-badge, #status-subtitle, #vp-status-bar,
     #neglect-title-a, #neglect-title-b, #neglect-explanation-box,
     svg text {
-      font-weight: 400 !important;
-      font-synthesis: none !important;
+      font-weight: 400;
+      font-synthesis: none;
+    }
+    #view-lobes strong,
+    #view-lobes b,
+    #view-lobes .font-bold,
+    #view-lobes .font-extrabold,
+    #view-split-brain strong,
+    #view-split-brain b,
+    #view-split-brain .font-bold,
+    #view-split-brain .font-extrabold {
+      font-weight: 700 !important;
+      font-synthesis: weight !important;
     }
 
-    /* Preserve larger responsive font sizes on >=640px when paired with text-xs/text-sm */
+    /* Preserve larger responsive font sizes on >=640px & >=768px when paired with text-xs/text-sm */
     @media (min-width: 640px) {
       .sm\:text-base {
         font-size: 1rem !important; /* 16px */
@@ -710,6 +719,12 @@
       .sm\:text-4xl {
         font-size: 2.25rem !important; /* 36px */
         line-height: 2.5rem !important;
+      }
+    }
+    @media (min-width: 768px) {
+      .md\:text-base {
+        font-size: 1rem !important;
+        line-height: 1.5rem !important;
       }
     }
 
@@ -1440,8 +1455,8 @@
                   <path d="M 294,178 C 310,174 322,178 336,184"/>
                   <path d="M 348,188 C 362,174 374,176 388,180"/>
                 </g>
-                <rect x="294" y="112" width="108" height="32" rx="10" fill="#fef08a" fill-opacity="0.84" pointer-events="none"/>
-                <text x="348" y="135" fill="#713f<text x="348" y="135" fill="#713f12" font-size="22" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>12" font-size="22" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
+                <rect x="294" y="112" width="108" height="32" rx="10" fill="#fef08a" fill-opacity="0.88" pointer-events="none"/>
+                <text x="348" y="135" fill="#713f12" font-size="22" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
               </g>
 
               <!-- 3. TEMPORAL LOBE (Pastel Mint Green #bbf7d0, Middle/Lower) -->
@@ -1717,8 +1732,8 @@
             <!-- =============================================================== -->
             <!-- DYNAMIC POPUP CALLOUT OVERLAY FOR EACH LOBE (Unified Vector Style) -->
             <!-- =============================================================== -->
-            <!-- Occipital Icons Callout: Eye + Spinning Cogwheel -->
-            <g id="popup-occipital" class="hidden floating-icon-badge" transform="translate(365, 365)">
+            <!-- Occipital Icons Callout: Eye + Spinning Cogwheel (Docked cleanly below brain — zero overlap on any angle/width!) -->
+            <g id="popup-occipital" class="hidden floating-icon-badge" transform="translate(187, 536)">
               <rect x="0" y="0" width="190" height="84" rx="16" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" filter="url(#lobeSoftShadow)"/>
               <!-- Spinning Gear SVG + Eye SVG -->
               <g transform="translate(46, 38)">
@@ -1744,8 +1759,8 @@
               <text x="95" y="72" fill="#9d174d" font-size="15" font-weight="800" text-anchor="middle">עיבוד ראייה</text>
             </g>
 
-            <!-- Temporal Icons Callout: Ear + Speaking Person -->
-            <g id="popup-temporal" class="hidden floating-icon-badge" transform="translate(155, 365)">
+            <!-- Temporal Icons Callout: Ear + Speaking Person (Docked cleanly below brain — zero overlap on any angle/width!) -->
+            <g id="popup-temporal" class="hidden floating-icon-badge" transform="translate(174.5, 536)">
               <rect x="0" y="0" width="215" height="84" rx="16" fill="#ffffff" stroke="#4ade80" stroke-width="2.5" filter="url(#lobeSoftShadow)"/>
               <!-- Ear + Sound waves -->
               <g transform="translate(55, 36)">
@@ -1762,8 +1777,8 @@
               <text x="107" y="72" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle">שמיעה ועיבוד שפתי</text>
             </g>
 
-            <!-- Frontal Icons Callout: Custom Vector Executive Manager + Checklist + Lightbulb (Same style as Occipital & Temporal!) -->
-            <g id="popup-frontal" class="hidden floating-icon-badge" transform="translate(8, 275)">
+            <!-- Frontal Icons Callout: Custom Vector Executive Manager + Checklist + Lightbulb (Docked cleanly below brain!) -->
+            <g id="popup-frontal" class="hidden floating-icon-badge" transform="translate(161, 536)">
               <rect x="0" y="0" width="242" height="84" rx="16" fill="#ffffff" stroke="#60a5fa" stroke-width="2.5" filter="url(#lobeSoftShadow)"/>
               <!-- Icon 1: Executive Manager (Head + Blazer Collar) -->
               <g transform="translate(50, 36)">
@@ -1791,8 +1806,8 @@
               <text x="121" y="72" fill="#0c4a6e" font-size="15" font-weight="800" text-anchor="middle">תפקודים ניהוליים: תכנון וחשיבה</text>
             </g>
 
-            <!-- Parietal Icons Callout: Custom Vector Folded Map + Location Pin + Compass (Same style as Occipital & Temporal!) -->
-            <g id="popup-parietal" class="hidden floating-icon-badge" transform="translate(268, 4)">
+            <!-- Parietal Icons Callout: Custom Vector Folded Map + Location Pin + Compass (Docked cleanly below brain!) -->
+            <g id="popup-parietal" class="hidden floating-icon-badge" transform="translate(166, 536)">
               <rect x="0" y="0" width="232" height="84" rx="16" fill="#ffffff" stroke="#facc15" stroke-width="2.5" filter="url(#lobeSoftShadow)"/>
               <!-- Icon 1: Folded Spatial Map + Location Pin -->
               <g transform="translate(68, 36)">
@@ -2391,11 +2406,9 @@
                 <ellipse cx="171" cy="78" rx="9" ry="16" fill="#ffedd5" stroke="#f472b6" stroke-width="1.8"/>
                 <!-- Head/Face -->
                 <ellipse cx="115" cy="74" rx="54" ry="64" fill="#ffedd5" stroke="#f472b6" stroke-width="2.2"/>
-                <!-- Hair -->
-                <!-- -->
                 <!-- Eyes & Eyebrows -->
-                <path d="M 80,60 Q 92,56 104,58" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/> fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
-                <path d="M 126,58 Q 138,56 150,60" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/> fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 80,60 Q 92,56 104,58" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 126,58 Q 138,56 150,60" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
                 <circle cx="92" cy="70" r="4" fill="#334155"/>
                 <circle cx="138" cy="70" r="4" fill="#334155"/>
                 <!-- Nose -->
@@ -2468,8 +2481,8 @@
                   <circle cx="250" cy="78" r="9" fill="#1e293b" opacity="0.85"/>
                   <circle cx="246" cy="74" r="18" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="3,2"/>
                   <line x1="264" y1="74" x2="294" y2="64" stroke="#b45309" stroke-width="1.6" stroke-dasharray="2,2"/>
-                  <rect x="256" y="40" width="180" height="26" rx="7" fill="#fef08a" stroke="#eab308" stroke-width="1.4"/>
-                  <text x="346" y="58" fill="#713f12" font-size="15" font-weight="800" text-anchor="middle">פגיעה באונה הפריאטלית בימין</text>
+                  <rect x="242" y="38" width="190" height="26" rx="7" fill="#fef08a" stroke="#eab308" stroke-width="1.4"/>
+                  <text x="337" y="56" fill="#713f12" font-size="15" font-weight="800" text-anchor="middle">פגיעה בפריאטלית הימנית</text>
                 </g>
 
                 <!-- Curved Blue Arrow from Left Hemisphere (x=202, y=114) to Right Objects -->
@@ -3841,21 +3854,21 @@
               כל העצבים והנוירונים היוצאים מחוליות עמוד השדרה והגולגולת אל שאר הגוף. אחראית על <strong>קלט וביצוע</strong> (נתיבי Afferent ו-Efferent).
             </div>
 
-            <!-- Two Sub-branches Emerging Directly from PNS (Desktop: arrows | Mobile: clear text) -->
-            <div class="w-full hidden sm:flex justify-center">
+            <!-- Two Sub-branches Emerging Directly from PNS (Tablet 2-col: arrows | Mobile & Desktop stacked: clear pill) -->
+            <div class="w-full hidden sm:flex lg:hidden justify-center">
               <svg viewBox="0 0 280 28" class="w-full h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <line x1="140" y1="2" x2="68" y2="26" stroke="#e5c45c" stroke-width="2" stroke-linecap="round"/>
                 <line x1="140" y1="2" x2="212" y2="26" stroke="#e5c45c" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
-            <div class="flex sm:hidden items-center justify-center py-0.5">
+            <div class="flex sm:hidden lg:flex items-center justify-center py-0.5">
               <span class="text-sm ns-bold text-[#8f7120] bg-[#fffdf2] border border-[#f5e39e] px-3.5 py-1 rounded-full">
                 מורכבת מ: מערכת סומטית ואוטונומית
               </span>
             </div>
 
-            <!-- Side-by-side Branches: Somatic & Autonomic (Symmetrical Matching Icon Grids!) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right">
+            <!-- Branches: Stacked on mobile, 2-col on tablet (sm), stacked full-width inside desktop 3-col PNS column (lg) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-right">
               
               <!-- 1. SOMATIC SYSTEM + MATCHING VOLUNTARY MOVEMENT ICONS -->
               <div class="bg-white border-2 border-[#f5e29b] rounded-2xl p-3.5 shadow-2xs flex flex-col justify-between">
@@ -4337,15 +4350,30 @@
               </g>
             </g>
 
-            <!-- Cute Pastel Anatomical Brain (Left Zone) -->
-            <g transform="translate(36, 126)">
-              <path d="M 78 106 C 78 122 82 134 86 144 L 100 144 C 98 132 96 120 98 108 Z" fill="#f7bfd6" stroke="#c8628b" stroke-width="1.6"/>
-              <path d="M 96 98 C 118 96 134 106 130 120 C 126 132 104 134 94 122 Z" fill="#f5b0cd" stroke="#c8628b" stroke-width="1.6"/>
-              <path d="M 102 110 Q 114 108 124 114 M 101 118 Q 112 117 122 122" stroke="#fff3f8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-              <path d="M 32 92 C 16 84 14 60 26 42 C 38 22 64 12 92 14 C 120 16 144 30 150 52 C 156 72 146 92 128 99 C 112 105 94 104 80 108 C 62 112 46 106 32 92 Z" fill="#fbd2e4" stroke="#c85685" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M 38 56 C 48 42 66 42 74 52 C 82 40 102 38 114 48 C 124 42 136 50 136 62" stroke="#d96b94" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-              <path d="M 34 74 C 48 66 64 70 76 78 C 88 68 108 66 122 76 C 130 74 138 78 136 86" stroke="#d96b94" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-              <path d="M 56 32 C 66 24 84 24 94 34" stroke="#fff5f9" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Cute Pastel Anatomical Brain (Left Zone — Unified with Slide 4 BBB Brain style, exact same size & position!) -->
+            <g transform="translate(117, 206) scale(1.06)">
+              <path d="M 10 34 C 14 50, 36 52, 46 38 C 52 28, 44 18, 30 22 Z" fill="#f4b3c8" stroke="#c95b7a" stroke-width="2"/>
+              <path d="M 20 35 Q 32 33 41 36 M 24 41 Q 33 40 40 42" stroke="#c95b7a" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+              <path d="M -56 10
+                       C -64 -2, -62 -20, -48 -30
+                       C -44 -44, -26 -54, -8 -50
+                       C 4 -58, 28 -54, 38 -40
+                       C 56 -36, 64 -16, 56 2
+                       C 62 16, 52 34, 34 34
+                       C 20 38, 2 34, -8 28
+                       C -18 38, -40 36, -50 24
+                       C -56 20, -58 14, -56 10 Z"
+                    fill="#fbcfe8" stroke="#d4608c" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M -42 -26 C -30 -40, -12 -44, 4 -40" fill="none" stroke="#fff5fa" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+              <g stroke="#d4608c" stroke-width="2" stroke-linecap="round" fill="none">
+                <path d="M -44 -4 C -32 -14, -20 -8, -14 2 C -10 10, -20 18, -32 14"/>
+                <path d="M -30 -32 C -22 -22, -8 -24, -2 -34"/>
+                <path d="M -4 -44 C 2 -30, 0 -14, -6 -2"/>
+                <path d="M 10 -38 C 18 -26, 32 -28, 40 -18"/>
+                <path d="M 6 -12 C 18 -16, 34 -12, 44 -2"/>
+                <path d="M 4 6 C 18 2, 30 8, 38 18"/>
+                <path d="M -36 22 C -24 26, -10 22, 0 14"/>
+              </g>
             </g>
 
             <!-- Brain Delay Callout -->
@@ -4579,12 +4607,30 @@
               </g>
             </g>
 
-            <g transform="translate(36, 562) scale(0.68)">
-              <path d="M 78 106 C 78 120 82 130 86 138 L 98 138 C 96 128 96 118 98 108 Z" fill="#f7bfd6" stroke="#c8628b" stroke-width="1.8"/>
-              <path d="M 96 98 C 118 96 134 106 130 120 C 126 132 104 134 94 122 Z" fill="#f5b0cd" stroke="#c8628b" stroke-width="1.8"/>
-              <path d="M 32 92 C 16 84 14 60 26 42 C 38 22 64 12 92 14 C 120 16 144 30 150 52 C 156 72 146 92 128 99 C 112 105 94 104 80 108 C 62 112 46 106 32 92 Z" fill="#fbd2e4" stroke="#c85685" stroke-width="2.4"/>
-              <path d="M 38 56 C 48 42 66 42 74 52 C 82 40 102 38 114 48 C 124 42 136 50 136 62" stroke="#d96b94" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <path d="M 34 74 C 48 66 64 70 76 78 C 88 68 108 66 122 76" stroke="#d96b94" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Mobile Cute Pastel Anatomical Brain (Unified with Slide 4 BBB Brain style, exact same size & position!) -->
+            <g transform="translate(91, 615) scale(0.76)">
+              <path d="M 10 34 C 14 50, 36 52, 46 38 C 52 28, 44 18, 30 22 Z" fill="#f4b3c8" stroke="#c95b7a" stroke-width="2"/>
+              <path d="M 20 35 Q 32 33 41 36 M 24 41 Q 33 40 40 42" stroke="#c95b7a" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+              <path d="M -56 10
+                       C -64 -2, -62 -20, -48 -30
+                       C -44 -44, -26 -54, -8 -50
+                       C 4 -58, 28 -54, 38 -40
+                       C 56 -36, 64 -16, 56 2
+                       C 62 16, 52 34, 34 34
+                       C 20 38, 2 34, -8 28
+                       C -18 38, -40 36, -50 24
+                       C -56 20, -58 14, -56 10 Z"
+                    fill="#fbcfe8" stroke="#d4608c" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M -42 -26 C -30 -40, -12 -44, 4 -40" fill="none" stroke="#fff5fa" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+              <g stroke="#d4608c" stroke-width="2" stroke-linecap="round" fill="none">
+                <path d="M -44 -4 C -32 -14, -20 -8, -14 2 C -10 10, -20 18, -32 14"/>
+                <path d="M -30 -32 C -22 -22, -8 -24, -2 -34"/>
+                <path d="M -4 -44 C 2 -30, 0 -14, -6 -2"/>
+                <path d="M 10 -38 C 18 -26, 32 -28, 40 -18"/>
+                <path d="M 6 -12 C 18 -16, 34 -12, 44 -2"/>
+                <path d="M 4 6 C 18 2, 30 8, 38 18"/>
+                <path d="M -36 22 C -24 26, -10 22, 0 14"/>
+              </g>
             </g>
             <text x="91" y="672" text-anchor="middle" class="ns-svg-md" fill="#b53d6e">״איי! זה רותח!״</text>
 
@@ -7436,8 +7482,8 @@
 
           <!-- Intracellular band (Bottom) -->
           <rect x="12" y="118" width="816" height="58" rx="14" fill="#fff5f9" stroke="#fbcfe8" stroke-width="1.4"/>
-          <rect x="640" y="142" width="176" height="26" rx="13" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
-          <text id="ap-inside-polarity" x="728" y="159.5" text-anchor="middle" class="nh-svg-xs" fill="#831843">פנים התא: שלילי (−)</text>
+          <rect x="584" y="142" width="234" height="26" rx="13" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
+          <text id="ap-inside-polarity" x="701" y="159.5" text-anchor="middle" class="nh-svg-xs" fill="#831843">פנים התא: שלילי (−)</text>
 
           <!-- VOLTAGE-GATED Na+ CHANNEL (Left-Center, x=260): Two sculpted protein subunits with a clear central pore that opens & closes! -->
           <g id="ap-na-channel" transform="translate(260 92)">
@@ -8182,7 +8228,22 @@
     const btnGotoNervous = document.getElementById('btn-goto-nervous');
     const btnBackToLobes = document.getElementById('btn-back-to-lobes');
 
+    // Per-slide lifecycle hooks so animations & timers ALWAYS stop when switching away from a slide!
+    window.__slideLifecycle = { onEnter: {}, onLeave: {} };
+    let currentActiveTab = null;
+
+    // Register Slide 2 cleanup hook
+    window.__slideLifecycle.onLeave['split-brain'] = () => {
+      clearAllTimers();
+    };
+
     function switchTab(tabName, scrollUp = false) {
+      const normalizedTab = (tabName === 'split-brain' || tabName === 'nervous' || tabName === 'helpers') ? tabName : 'lobes';
+      if (currentActiveTab && currentActiveTab !== normalizedTab && typeof window.__slideLifecycle.onLeave[currentActiveTab] === 'function') {
+        window.__slideLifecycle.onLeave[currentActiveTab]();
+      }
+      currentActiveTab = normalizedTab;
+
       const activeClasses = ['bg-gradient-to-r', 'from-[#ffe4ef]', 'via-[#fbcfe8]', 'to-[#ffe4ef]', 'text-pink-950', 'border-pink-300', 'shadow-sm'];
       const inactiveClasses = ['bg-white', 'hover:bg-pink-50/70', 'text-slate-600', 'hover:text-pink-900', 'border-transparent', 'hover:border-pink-200'];
 
@@ -8214,13 +8275,13 @@
         tabBtnHelpers.classList.add(...inactiveClasses);
       }
 
-      if (tabName === 'split-brain') {
+      if (normalizedTab === 'split-brain') {
         viewSplitBrain.classList.remove('hidden');
         viewSplitBrain.classList.add('flex');
         tabBtnSplit.classList.remove(...inactiveClasses);
         tabBtnSplit.classList.add(...activeClasses);
         document.title = 'הדמיית מוח חצוי (Split-Brain Simulation)';
-      } else if (tabName === 'nervous') {
+      } else if (normalizedTab === 'nervous') {
         if (viewNervous) {
           viewNervous.classList.remove('hidden');
           viewNervous.classList.add('flex');
@@ -8230,7 +8291,7 @@
           tabBtnNervous.classList.add(...activeClasses);
         }
         document.title = 'מערכת העצבים — מבנה, מסלולים ותקשורת | Learn Like a Fairy';
-      } else if (tabName === 'helpers') {
+      } else if (normalizedTab === 'helpers') {
         if (viewHelpers) {
           viewHelpers.classList.remove('hidden');
           viewHelpers.classList.add('flex');
@@ -8246,6 +8307,10 @@
         tabBtnLobes.classList.remove(...inactiveClasses);
         tabBtnLobes.classList.add(...activeClasses);
         document.title = 'המיספרות ואונות המוח — מבנה ותפקוד';
+      }
+
+      if (typeof window.__slideLifecycle.onEnter[normalizedTab] === 'function') {
+        window.__slideLifecycle.onEnter[normalizedTab]();
       }
 
       if (scrollUp) {
@@ -8321,6 +8386,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
     let currentActiveLobe = null;
     let currentBrainAngle = 'side'; // 'side' | 'front' | 'back'
+    let brainAngleTimer = null;
+    const visibleLobesByAngle = {
+      side: ['occipital', 'temporal', 'frontal', 'parietal'],
+      front: ['frontal', 'parietal', 'temporal'],
+      back: ['occipital', 'parietal', 'temporal']
+    };
 
     const lobeDescriptions = {
       occipital: '🌸 האונה האוקסיפיטלית פעילה: קליטה ועיבוד של מידע ראייתי',
@@ -8344,21 +8415,29 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       btnBrainViewFront.className = angle === 'front' ? activeFront : inactiveFront;
     }
 
-    function setBrainAngle(targetAngle) {
+    function setBrainAngle(targetAngle, fromSelectLobe = false) {
       // If clicking the already active front/back button, rotate back to side view
       const nextAngle = (targetAngle === currentBrainAngle && targetAngle !== 'side') ? 'side' : targetAngle;
       if (nextAngle === currentBrainAngle) return;
+
+      // Close active lobe popup if that lobe is NOT visible in the newly chosen angle!
+      if (!fromSelectLobe && currentActiveLobe && !visibleLobesByAngle[nextAngle].includes(currentActiveLobe)) {
+        selectLobe(null);
+      }
 
       const turnClass = nextAngle === 'front' ? 'brain-turning-left' : 'brain-turning-right';
       currentBrainAngle = nextAngle;
       updateBrainViewButtons(nextAngle);
 
+      clearTimeout(brainAngleTimer);
+      lobesBrainSvg.classList.remove('brain-turning-left', 'brain-turning-right');
       lobesBrainSvg.classList.add(turnClass);
-      setTimeout(() => {
+      brainAngleTimer = setTimeout(() => {
         brainAngleSide.classList.toggle('hidden', nextAngle !== 'side');
         brainAngleFront.classList.toggle('hidden', nextAngle !== 'front');
         brainAngleBack.classList.toggle('hidden', nextAngle !== 'back');
         lobesBrainSvg.classList.remove('brain-turning-left', 'brain-turning-right');
+        brainAngleTimer = null;
       }, 210);
     }
 
@@ -8371,9 +8450,14 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       // If user selects occipital while in front view, or frontal while in back view, rotate so they can see the lobe
       if (selected === 'occipital' && currentBrainAngle === 'front') {
-        setBrainAngle('back');
+        setBrainAngle('back', true);
       } else if (selected === 'frontal' && currentBrainAngle === 'back') {
-        setBrainAngle('front');
+        setBrainAngle('front', true);
+      }
+
+      // Expand viewBox neatly when a popup is docked below the brain so it NEVER overlaps headers or lobes!
+      if (lobesBrainSvg) {
+        lobesBrainSvg.setAttribute('viewBox', selected ? '0 0 564 628' : '0 0 564 545');
       }
 
       lobeNames.forEach(name => {
@@ -8627,7 +8711,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         neglectRightArrowsA.style.opacity = '0';
         neglectSpaceRightLabel.textContent = 'מרחב ימין';
         neglectPizzaLeft.style.opacity = '1';
-        neglectPlateCaption.textContent = '🍽️ האדם לא אכל מצד שמאל של הצלחת כי הוא לא מודע אליו';
+        neglectPlateCaption.textContent = '🍽️ לא אכל מצד שמאל — אינו מודע אליו';
         neglectLesionSpot.classList.remove('hidden');
         neglectRightArrowsB.style.opacity = '0';
         neglectObjectsLeft.style.opacity = '0.16';
@@ -8880,11 +8964,40 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       });
     }
 
+    function resetReflexVisuals() {
+      [pulseAfferent, pulseEfferent, pulseBrain, pulseAfferentM, pulseEfferentM, pulseBrainM].forEach(p => {
+        if (!p) return;
+        p.style.transition = 'none';
+        p.style.opacity = '0';
+        p.style.transform = 'translate(0px, 0px)';
+      });
+      setSpinalGlow(false);
+      setBrainBulb(false);
+      setPainShimmer(false);
+      [reflexHandGroup, reflexHandGroupM].forEach(h => {
+        if (!h) return;
+        h.style.transition = 'transform 0.2s ease';
+        h.style.transform = 'translate(0px, 0px)';
+      });
+      [reflexMuscle, reflexMuscleM].forEach(m => {
+        if (!m) return;
+        m.style.fill = '#f3a6b8';
+        m.style.transform = 'scale(1)';
+      });
+    }
+
     function previewReflexStep(stepNum) {
+      resetReflexVisuals();
       setReflexStepState(stepNum);
-      setPainShimmer(stepNum === 1);
-      setSpinalGlow(stepNum === 3);
-      setBrainBulb(stepNum === 5);
+
+      const badgeBase = 'px-3 py-1 rounded-xl ns-bold text-xs';
+      const badgeStyles = {
+        1: `${badgeBase} bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb]`,
+        2: `${badgeBase} bg-[#eef6ff] text-[#1c4266] border border-[#7fb3e0]`,
+        3: `${badgeBase} bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6]`,
+        4: `${badgeBase} bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6]`,
+        5: `${badgeBase} bg-[#a83c69] text-white shadow-xs`
+      };
       const statusMap = {
         1: 'קליטת גירוי בעור',
         2: 'אות נכנס לחוט השדרה',
@@ -8892,8 +9005,40 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         4: 'תגובה מהירה בשריר',
         5: 'דיווח מאוחר למוח'
       };
+
+      if (stepNum === 1) {
+        setPainShimmer(true);
+      } else if (stepNum === 2) {
+        if (pulseAfferent) {
+          pulseAfferent.style.opacity = '1';
+          pulseAfferent.style.transform = 'translate(-96px, 8px)';
+        }
+        if (pulseAfferentM) {
+          pulseAfferentM.style.opacity = '1';
+          pulseAfferentM.style.transform = 'translate(0px, 32px)';
+        }
+      } else if (stepNum === 3) {
+        setSpinalGlow(true);
+      } else if (stepNum === 4 || stepNum === 5) {
+        [reflexMuscle, reflexMuscleM].forEach(m => {
+          if (!m) return;
+          m.style.fill = '#d95b84';
+          m.style.transform = 'scale(1.14)';
+        });
+        if (reflexHandGroup) {
+          reflexHandGroup.style.transform = 'translate(-18px, -8px) rotate(-6deg)';
+        }
+        if (reflexHandGroupM) {
+          reflexHandGroupM.style.transform = 'translate(-16px, -6px) rotate(-4deg)';
+        }
+        if (stepNum === 5) {
+          setBrainBulb(true);
+        }
+      }
+
       if (reflexBadgeTimer && statusMap[stepNum]) {
         reflexBadgeTimer.textContent = statusMap[stepNum];
+        reflexBadgeTimer.className = badgeStyles[stepNum] || badgeStyles[1];
       }
     }
 
@@ -8912,26 +9057,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         btnTriggerReflex.disabled = true;
         btnTriggerReflex.classList.add('opacity-60', 'cursor-not-allowed');
 
-        // Reset Desktop & Mobile visual states
-        [pulseAfferent, pulseEfferent, pulseBrain, pulseAfferentM, pulseEfferentM, pulseBrainM].forEach(p => {
-          if (!p) return;
-          p.style.transition = 'none';
-          p.style.opacity = '0';
-          p.style.transform = 'translate(0px, 0px)';
-        });
-        setSpinalGlow(false);
-        setBrainBulb(false);
+        // Reset Desktop & Mobile visual states cleanly
+        resetReflexVisuals();
         setPainShimmer(true);
-        [reflexHandGroup, reflexHandGroupM].forEach(h => {
-          if (!h) return;
-          h.style.transition = 'transform 0.2s ease';
-          h.style.transform = 'translate(0px, 0px)';
-        });
-        [reflexMuscle, reflexMuscleM].forEach(m => {
-          if (!m) return;
-          m.style.fill = '#f3a6b8';
-          m.style.transform = 'scale(1)';
-        });
 
         if (reflexBadgeTimer) {
           reflexBadgeTimer.textContent = 'קליטת גירוי בעור';
@@ -9420,21 +9548,61 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       renderSynapseFrame(p);
     };
 
-    if (btnPlaySynapse) {
-      btnPlaySynapse.addEventListener('click', () => startSynapseLoop('continuous'));
-    }
-    if (btnPauseSynapse) {
-      btnPauseSynapse.addEventListener('click', () => startSynapseLoop('paused'));
-    }
-    if (btnStepSynapse) {
-      btnStepSynapse.addEventListener('click', () => startSynapseLoop('single'));
+    let synUserPaused = false;
+    let synInView = false;
+
+    function syncSynapsePlayback() {
+      if (prefersReducedMotion) {
+        renderSynapseFrame(0.50);
+        return;
+      }
+      const shouldRun = (currentActiveTab === 'nervous') && synInView && !synUserPaused;
+      if (shouldRun) {
+        if (synMode === 'paused') {
+          startSynapseLoop('continuous');
+        } else if (!synRafId) {
+          synLastTs = null;
+          synRafId = requestAnimationFrame(synapseTick);
+        }
+      } else {
+        cancelAnimationFrame(synRafId);
+        synRafId = null;
+        synLastTs = null;
+      }
     }
 
-    // Start clean continuous causal simulation (respecting prefers-reduced-motion)
-    if (prefersReducedMotion) {
-      renderSynapseFrame(0.50);
+    if (btnPlaySynapse) {
+      btnPlaySynapse.addEventListener('click', () => {
+        synUserPaused = false;
+        startSynapseLoop('continuous');
+      });
+    }
+    if (btnPauseSynapse) {
+      btnPauseSynapse.addEventListener('click', () => {
+        synUserPaused = true;
+        startSynapseLoop('paused');
+        synRafId = null;
+      });
+    }
+    if (btnStepSynapse) {
+      btnStepSynapse.addEventListener('click', () => {
+        synUserPaused = true;
+        startSynapseLoop('single');
+      });
+    }
+
+    // Only run 60fps synapse loop when Slide 3 is active AND #section-synapse-sim is in viewport!
+    const synapseSectionEl = document.getElementById('section-synapse-sim');
+    renderSynapseFrame(prefersReducedMotion ? 0.50 : 0);
+    if (synapseSectionEl && typeof IntersectionObserver !== 'undefined') {
+      const synObserver = new IntersectionObserver((entries) => {
+        synInView = entries.some(e => e.isIntersecting);
+        syncSynapsePlayback();
+      }, { threshold: 0.08 });
+      synObserver.observe(synapseSectionEl);
     } else {
-      startSynapseLoop('continuous');
+      synInView = true;
+      syncSynapsePlayback();
     }
 
     // =========================================================================
@@ -9463,42 +9631,83 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     const psSpeedSteps = [0.5, 0.75, 1, 1.25, 1.5, 2];
     let psSpeedIdx = 2; // Default 1x (snappy, responsive default pace)
     let psCurrentStep = 1;
-    let psAutoTimeout = null;
-    let psSubTimeout = null;
-    let psSubTimeout2 = null;
-    let psSubTimeout3 = null;
+
+    // Dynamic speed-aware timer slots so changing speed (+/-) takes effect IMMEDIATELY mid-animation!
+    const psTimerSlots = { auto: null, sub1: null, sub2: null, sub3: null };
 
     function getPsSpeed() {
       return psSpeedSteps[psSpeedIdx] || 1;
+    }
+
+    function clearPsSlot(slotName) {
+      const entry = psTimerSlots[slotName];
+      if (entry && entry.timer) clearTimeout(entry.timer);
+      psTimerSlots[slotName] = null;
+    }
+
+    function clearAllPsSubTimers() {
+      clearPsSlot('sub1');
+      clearPsSlot('sub2');
+      clearPsSlot('sub3');
+    }
+
+    function clearAllPsTimers() {
+      clearPsSlot('auto');
+      clearAllPsSubTimers();
+    }
+
+    function schedulePsTimer(slotName, baseDelayMs, fn) {
+      clearPsSlot(slotName);
+      const startReal = performance.now();
+      const delayReal = Math.max(30, Math.round(baseDelayMs / getPsSpeed()));
+      const entry = {
+        startReal,
+        remainingBase: baseDelayMs,
+        fn,
+        timer: setTimeout(() => {
+          psTimerSlots[slotName] = null;
+          fn();
+        }, delayReal)
+      };
+      psTimerSlots[slotName] = entry;
     }
 
     function updatePsSpeedDisplay() {
       if (psSpeedLabel) psSpeedLabel.textContent = getPsSpeed() + '×';
     }
 
-    if (btnPsSlower) {
-      btnPsSlower.addEventListener('click', () => {
-        if (psSpeedIdx > 0) {
-          psSpeedIdx--;
-          updatePsSpeedDisplay();
-        }
+    function changePsSpeed(delta) {
+      const prevSpeed = getPsSpeed();
+      const nextIdx = Math.max(0, Math.min(psSpeedSteps.length - 1, psSpeedIdx + delta));
+      if (nextIdx === psSpeedIdx) return;
+      psSpeedIdx = nextIdx;
+      const newSpeed = getPsSpeed();
+      updatePsSpeedDisplay();
+
+      // Immediately reschedule ALL active Protein Synthesis timers (auto + sub-steps) to the new speed!
+      const now = performance.now();
+      Object.keys(psTimerSlots).forEach(slotName => {
+        const entry = psTimerSlots[slotName];
+        if (!entry || !entry.timer || !entry.fn) return;
+        const elapsedReal = now - entry.startReal;
+        const consumedBase = elapsedReal * prevSpeed;
+        const remainingBase = Math.max(40, entry.remainingBase - consumedBase);
+        const fnToRun = entry.fn;
+        schedulePsTimer(slotName, remainingBase, fnToRun);
       });
     }
+
+    if (btnPsSlower) {
+      btnPsSlower.addEventListener('click', () => changePsSpeed(-1));
+    }
     if (btnPsFaster) {
-      btnPsFaster.addEventListener('click', () => {
-        if (psSpeedIdx < psSpeedSteps.length - 1) {
-          psSpeedIdx++;
-          updatePsSpeedDisplay();
-        }
-      });
+      btnPsFaster.addEventListener('click', () => changePsSpeed(1));
     }
 
     const psCardsList = [psCard1, psCard2, psCard3, psCard4];
 
     function setPsStep(stepIndex) {
-      clearTimeout(psSubTimeout);
-      clearTimeout(psSubTimeout2);
-      clearTimeout(psSubTimeout3);
+      clearAllPsSubTimers();
       psCurrentStep = stepIndex;
       const spd = getPsSpeed();
 
@@ -9583,30 +9792,32 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           animRiboSubunits.style.transform = 'translate(432px, 184px)';
           animRiboSubunits.style.opacity = '1';
           void animRiboSubunits.getBoundingClientRect();
-          animRiboSubunits.style.transition = `transform ${(0.65 / spd).toFixed(2)}s ease-in-out, opacity ${(0.25 / spd).toFixed(2)}s ease`;
+          animRiboSubunits.style.transition = `transform ${(0.65 / getPsSpeed()).toFixed(2)}s ease-in-out, opacity ${(0.25 / getPsSpeed()).toFixed(2)}s ease`;
           animRiboSubunits.style.transform = 'translate(362px, 238px)';
         }
         // Phase B: Glide from nuclear pore into cytoplasm assembly spot (274, 240)
-        psSubTimeout = setTimeout(() => {
+        schedulePsTimer('sub1', 620, () => {
+          const s = getPsSpeed();
           if (animRiboSubunits) {
-            animRiboSubunits.style.transition = `transform ${(0.62 / spd).toFixed(2)}s ease-out, opacity ${(0.3 / spd).toFixed(2)}s ease`;
+            animRiboSubunits.style.transition = `transform ${(0.62 / s).toFixed(2)}s ease-out, opacity ${(0.3 / s).toFixed(2)}s ease`;
             animRiboSubunits.style.transform = 'translate(274px, 240px)';
           }
           // Phase C: Assemble full ribosome strictly IN PLACE at (264, 240) inside cytoplasm!
-          psSubTimeout2 = setTimeout(() => {
+          schedulePsTimer('sub2', 560, () => {
+            const s2 = getPsSpeed();
             if (animRiboSubunits) {
-              animRiboSubunits.style.transition = `opacity ${(0.35 / spd).toFixed(2)}s ease`;
+              animRiboSubunits.style.transition = `opacity ${(0.35 / s2).toFixed(2)}s ease`;
               animRiboSubunits.style.opacity = '0';
             }
             if (animFullRibosome) {
               void animFullRibosome.getBoundingClientRect();
-              animFullRibosome.style.transition = `opacity ${(0.45 / spd).toFixed(2)}s ease, transform ${(0.48 / spd).toFixed(2)}s cubic-bezier(0.34, 1.56, 0.64, 1)`;
+              animFullRibosome.style.transition = `opacity ${(0.45 / s2).toFixed(2)}s ease, transform ${(0.48 / s2).toFixed(2)}s cubic-bezier(0.34, 1.56, 0.64, 1)`;
               animFullRibosome.style.opacity = '1';
               animFullRibosome.style.transform = 'scale(1)';
             }
             if (psLblRibosome) psLblRibosome.style.opacity = '1';
-          }, Math.round(560 / spd));
-        }, Math.round(620 / spd));
+          });
+        });
       } else if (stepIndex === 3) {
         if (animRiboSubunits) {
           animRiboSubunits.style.transition = 'none';
@@ -9635,19 +9846,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           animMrnaStrand.style.opacity = '1';
           void animMrnaStrand.getBoundingClientRect();
           // Phase A: Glide from DNA inside nucleus to exact Nuclear Pore center (370, 246)
-          psSubTimeout = setTimeout(() => {
-            animMrnaStrand.style.transition = `transform ${(0.58 / spd).toFixed(2)}s ease-in-out, opacity ${(0.25 / spd).toFixed(2)}s ease`;
+          schedulePsTimer('sub1', 50, () => {
+            const s = getPsSpeed();
+            animMrnaStrand.style.transition = `transform ${(0.58 / s).toFixed(2)}s ease-in-out, opacity ${(0.25 / s).toFixed(2)}s ease`;
             animMrnaStrand.style.transform = 'translate(370px, 246px)';
             // Phase B: Exit THROUGH the Nuclear Pore into Cytoplasm onto the Ribosome (238, 260)
-            psSubTimeout2 = setTimeout(() => {
-              animMrnaStrand.style.transition = `transform ${(0.76 / spd).toFixed(2)}s cubic-bezier(0.22, 1, 0.36, 1)`;
+            schedulePsTimer('sub2', 540, () => {
+              const s2 = getPsSpeed();
+              animMrnaStrand.style.transition = `transform ${(0.76 / s2).toFixed(2)}s cubic-bezier(0.22, 1, 0.36, 1)`;
               animMrnaStrand.style.transform = 'translate(238px, 260px)';
               // Phase C: Reveal 'גדיל mRNA' pointer ONLY AFTER mRNA has arrived in Cytoplasm!
-              psSubTimeout3 = setTimeout(() => {
+              schedulePsTimer('sub3', 720, () => {
                 if (psLblMrna) psLblMrna.style.opacity = '1';
-              }, Math.round(720 / spd));
-            }, Math.round(540 / spd));
-          }, 50);
+              });
+            });
+          });
         }
       } else if (stepIndex === 4) {
         if (animRiboSubunits) {
@@ -9676,7 +9889,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           animProteinChain.style.opacity = '0';
           animProteinChain.style.transform = 'scale(0.15)';
           void animProteinChain.getBoundingClientRect();
-          animProteinChain.style.transition = `opacity ${(0.55 / spd).toFixed(2)}s ease, transform ${(1.0 / spd).toFixed(2)}s cubic-bezier(0.22, 1, 0.36, 1)`;
+          const s = getPsSpeed();
+          animProteinChain.style.transition = `opacity ${(0.55 / s).toFixed(2)}s ease, transform ${(1.0 / s).toFixed(2)}s cubic-bezier(0.22, 1, 0.36, 1)`;
           animProteinChain.style.opacity = '1';
           animProteinChain.style.transform = 'scale(1)';
         }
@@ -9684,29 +9898,50 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
     }
 
-    if (psCard1) psCard1.addEventListener('click', () => { clearTimeout(psAutoTimeout); setPsStep(1); });
-    if (psCard2) psCard2.addEventListener('click', () => { clearTimeout(psAutoTimeout); setPsStep(2); });
-    if (psCard3) psCard3.addEventListener('click', () => { clearTimeout(psAutoTimeout); setPsStep(3); });
-    if (psCard4) psCard4.addEventListener('click', () => { clearTimeout(psAutoTimeout); setPsStep(4); });
+    if (psCard1) psCard1.addEventListener('click', () => { clearAllPsTimers(); setPsStep(1); });
+    if (psCard2) psCard2.addEventListener('click', () => { clearAllPsTimers(); setPsStep(2); });
+    if (psCard3) psCard3.addEventListener('click', () => { clearAllPsTimers(); setPsStep(3); });
+    if (psCard4) psCard4.addEventListener('click', () => { clearAllPsTimers(); setPsStep(4); });
 
     if (btnPlayPsAll) {
       btnPlayPsAll.addEventListener('click', () => {
-        clearTimeout(psAutoTimeout);
+        clearAllPsTimers();
         const alreadyOnStep1 = (psCurrentStep === 1);
         setPsStep(1);
-        // Immediate motion on click (no multi-second dead delay!) + brisker default pace scaled by speed control
-        const firstBeat = alreadyOnStep1 ? Math.round(280 / getPsSpeed()) : Math.round(900 / getPsSpeed());
-        psAutoTimeout = setTimeout(() => {
+        // Immediate motion on click + live speed rescheduling mid-animation!
+        const firstBase = alreadyOnStep1 ? 280 : 900;
+        schedulePsTimer('auto', firstBase, () => {
           setPsStep(2);
-          psAutoTimeout = setTimeout(() => {
+          schedulePsTimer('auto', 2400, () => {
             setPsStep(3);
-            psAutoTimeout = setTimeout(() => {
+            schedulePsTimer('auto', 2400, () => {
               setPsStep(4);
-            }, Math.round(2400 / getPsSpeed()));
-          }, Math.round(2400 / getPsSpeed()));
-        }, firstBeat);
+            });
+          });
+        });
       });
     }
+
+    // Slide 3 lifecycle hooks: stop ALL Slide 3 timers & 60fps loops when leaving Slide 3!
+    window.__slideLifecycle.onLeave['nervous'] = () => {
+      cancelAnimationFrame(synRafId);
+      synRafId = null;
+      synLastTs = null;
+      clearTimeout(reflexStageTimer);
+      reflexStageTimer = null;
+      reflexPendingFn = null;
+      if (isReflexAnimating) {
+        isReflexAnimating = false;
+        if (btnTriggerReflex) {
+          btnTriggerReflex.disabled = false;
+          btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+      }
+      clearAllPsTimers();
+    };
+    window.__slideLifecycle.onEnter['nervous'] = () => {
+      syncSynapsePlayback();
+    };
 
     // Navigation connections from Slide 3
     if (btnBackToLobesFromNervous) {
@@ -10083,9 +10318,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const gliaInfoTag = document.getElementById('glia-info-tag');
       const gliaInfoDesc = document.getElementById('glia-info-desc');
 
+      let activeGliaKey = 'astro';
       function selectGlia(key) {
         const info = gliaData[key];
         if (!info) return;
+        activeGliaKey = key;
         const isPns = (key === 'schwann');
 
         // Highlight CNS stage vs PNS stage clearly
@@ -10594,10 +10831,84 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         bbbAnimRaf = requestAnimationFrame(step);
       }
 
+      let bbbHasAutoPlayed = false;
+
+      function prepareBbbIdle(key) {
+        const sub = bbbSubstances[key];
+        if (!sub || !bbbTokenLayer) return;
+        bbbCurrentKey = key;
+        if (bbbAnimRaf) {
+          cancelAnimationFrame(bbbAnimRaf);
+          bbbAnimRaf = null;
+        }
+        bbbButtons.forEach(btn => {
+          const k = btn.getAttribute('data-bbb');
+          const s = bbbSubstances[k];
+          const isPass = s.outcome !== 'block';
+          btn.classList.remove(
+            'bg-[#ecfdf5]', 'border-[#34d399]', 'text-[#065f46]',
+            'bg-[#fff0f6]', 'border-[#f472b6]', 'text-[#831843]',
+            'bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]', 'shadow-sm'
+          );
+          if (k === key) {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.add(isPass ? 'bg-[#ecfdf5]' : 'bg-[#fff0f6]', isPass ? 'border-[#34d399]' : 'border-[#f472b6]', isPass ? 'text-[#065f46]' : 'text-[#831843]', 'shadow-sm');
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.add('bg-white', 'border-[#e6d5e0]', 'text-[#6b3d50]', 'hover:bg-[#fff6fa]');
+          }
+        });
+        if (bbbInfoPanel) {
+          bbbInfoPanel.style.backgroundColor = sub.panelBg;
+          bbbInfoPanel.style.borderColor = sub.panelBorder;
+        }
+        if (bbbInfoBadge) {
+          bbbInfoBadge.textContent = sub.badge;
+          bbbInfoBadge.style.backgroundColor = sub.badgeBg;
+          bbbInfoBadge.style.color = sub.badgeText;
+          bbbInfoBadge.style.borderColor = sub.panelBorder;
+        }
+        if (bbbInfoTitle) {
+          bbbInfoTitle.textContent = sub.title;
+          bbbInfoTitle.style.color = sub.badgeText;
+        }
+        if (bbbInfoDesc) bbbInfoDesc.textContent = sub.desc;
+
+        bbbTokenLayer.innerHTML = sub.tokenSvg;
+        bbbTokenLayer.setAttribute('transform', `translate(724 ${sub.yLane})`);
+        setCarrierState('idle', -14);
+        if (bbbGateArm) bbbGateArm.style.transform = 'rotate(0deg)';
+        if (bbbAstroFeet) bbbAstroFeet.style.filter = 'none';
+        if (bbbTjFlash) bbbTjFlash.setAttribute('opacity', '0');
+        if (bbbBrainArrival) bbbBrainArrival.setAttribute('opacity', '0');
+        if (bbbRouteTrack) bbbRouteTrack.setAttribute('opacity', '0');
+        if (bbbResultStamp) {
+          bbbResultStamp.style.transition = 'none';
+          bbbResultStamp.setAttribute('opacity', '0');
+        }
+        if (bbbStampText) bbbStampText.textContent = '';
+      }
+
       bbbButtons.forEach(btn => {
-        btn.addEventListener('click', () => runBbbAnimation(btn.getAttribute('data-bbb')));
+        btn.addEventListener('click', () => {
+          bbbHasAutoPlayed = true;
+          runBbbAnimation(btn.getAttribute('data-bbb'));
+        });
       });
-      runBbbAnimation('o2water');
+
+      // Do NOT pre-run BBB animation at page load while Slide 4 is hidden!
+      // Start cleanly in bloodstream and auto-play the first o2water crossing ONLY once #section-bbb enters view on Slide 4.
+      prepareBbbIdle('o2water');
+      const bbbSectionEl = document.getElementById('section-bbb');
+      if (bbbSectionEl && typeof IntersectionObserver !== 'undefined') {
+        const bbbObserver = new IntersectionObserver((entries) => {
+          if (!bbbHasAutoPlayed && currentActiveTab === 'helpers' && entries.some(e => e.isIntersecting)) {
+            bbbHasAutoPlayed = true;
+            runBbbAnimation('o2water');
+          }
+        }, { threshold: 0.25 });
+        bbbObserver.observe(bbbSectionEl);
+      }
 
       // -----------------------------------------------------------------------
       // 3. ACTION POTENTIAL GRAPH + VOTE WEIGHING (WITH DECAY) + SYNCED ION MOVEMENT
@@ -11267,6 +11578,24 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       }
 
+
+      // Slide 4 lifecycle hooks: stop ALL Slide 4 rAF loops & timers when switching away from Slide 4!
+      window.__slideLifecycle.onLeave['helpers'] = () => {
+        stopMicroPatrol();
+        stopOligoBuild();
+        stopSchwannBuild();
+        if (bbbAnimRaf) {
+          cancelAnimationFrame(bbbAnimRaf);
+          bbbAnimRaf = null;
+        }
+        stopApPlay();
+        stopVoteDecay();
+      };
+      window.__slideLifecycle.onEnter['helpers'] = () => {
+        if (activeGliaKey === 'micro' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          startMicroPatrol();
+        }
+      };
 
     })();
 
