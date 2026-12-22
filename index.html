@@ -3160,22 +3160,22 @@
           <!-- Head Contour (Smooth oval head) -->
           <ellipse cx="450" cy="270" rx="72" ry="78" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2.5" filter="url(#shadow)"/>
 
-          <!-- EYES -->
-          <!-- Left Eye (Screen Left, red iris - connects to right hemisphere) -->
+          <!-- EYES (Neutral natural irises — both eyes receive each visual field via optic chiasm!) -->
+          <!-- Left Eye -->
           <g id="eye-left">
             <ellipse cx="420" cy="260" rx="14" ry="9" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
-            <circle cx="420" cy="260" r="5.5" fill="#f43f5e"/>
-            <circle cx="420" cy="260" r="2.5" fill="#0f172a"/>
+            <circle cx="420" cy="260" r="5.5" fill="#7c5b4b"/>
+            <circle cx="420" cy="260" r="2.5" fill="#1e1b18"/>
             <circle cx="422" cy="258" r="1.5" fill="#ffffff"/>
             <!-- Eyebrow -->
             <path d="M 405,242 Q 420,238 435,240" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
           </g>
 
-          <!-- Right Eye (Screen Right, blue iris - connects to left hemisphere) -->
+          <!-- Right Eye -->
           <g id="eye-right">
             <ellipse cx="480" cy="260" rx="14" ry="9" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
-            <circle cx="480" cy="260" r="5.5" fill="#3b82f6"/>
-            <circle cx="480" cy="260" r="2.5" fill="#0f172a"/>
+            <circle cx="480" cy="260" r="5.5" fill="#7c5b4b"/>
+            <circle cx="480" cy="260" r="2.5" fill="#1e1b18"/>
             <circle cx="482" cy="258" r="1.5" fill="#ffffff"/>
             <!-- Eyebrow -->
             <path d="M 465,240 Q 480,238 495,242" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
@@ -3259,7 +3259,7 @@
 
         <!-- OBJECTS ON SIDES -->
         <!-- FLOWER (Screen Left) - NO POT, natural stem & leaves, floating aroma petals -->
-        <g id="flower-group" style="transform-origin: 140px 480px; transition: transform 0.9s cubic-bezier(0.34, 1.25, 0.64, 1);" class="cursor-pointer">
+        <g id="flower-group" style="transform-origin: 140px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);" class="cursor-pointer">
           
           <!-- Floating Aroma Petals (Delicate fragrance rising from the flower) -->
           <g id="flower-aroma" class="aroma-element">
@@ -3287,16 +3287,16 @@
           <circle cx="152" cy="465" r="14" fill="#FFB2C9"/>
           <!-- Flower Center -->
           <circle cx="140" cy="452" r="12" fill="#fde047" stroke="#facc15" stroke-width="2"/>
+        </g>
 
-          <!-- Flower Label - Positioned UNDER the flower element -->
-          <g id="flower-label">
-            <rect x="101" y="554" width="78" height="26" rx="6" fill="#ffffff" stroke="#f472b6" stroke-width="1.5" filter="url(#shadow)"/>
-            <text x="140" y="572" fill="#db2777" font-size="15" font-weight="bold" text-anchor="middle">🌸 פרח</text>
-          </g>
+        <!-- Flower Label (Detached from flower-group so it NEVER flies onto the character's chest!) -->
+        <g id="flower-label" style="transition: opacity 0.3s ease;">
+          <rect x="101" y="554" width="78" height="26" rx="6" fill="#ffffff" stroke="#f472b6" stroke-width="1.5" filter="url(#shadow)"/>
+          <text x="140" y="572" fill="#db2777" font-size="15" font-weight="bold" text-anchor="middle">🌸 פרח</text>
         </g>
 
         <!-- COFFEE CUP (Screen Right) - Scent/heat steam vapors rising from coffee -->
-        <g id="cup-group" style="transform-origin: 765px 480px; transition: transform 0.9s cubic-bezier(0.34, 1.25, 0.64, 1);" class="cursor-pointer">
+        <g id="cup-group" style="transform-origin: 765px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);" class="cursor-pointer">
           
           <!-- Scent / Heat Aroma Vapors (Curly steam wisps rising directly above the coffee cup) -->
           <g id="cup-aroma" class="aroma-element">
@@ -3317,59 +3317,67 @@
           <!-- Cup Handle -->
           <path d="M 795,455 C 818,455 818,490 792,495" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
           <path d="M 795,455 C 818,455 818,490 792,495" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-
-          <!-- Coffee Cup Label - Positioned UNDER the coffee cup element -->
-          <g id="cup-label">
-            <rect x="716" y="534" width="98" height="26" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadow)"/>
-            <text x="765" y="552" fill="#d97706" font-size="15" font-weight="bold" text-anchor="middle">☕ ספל קפה</text>
-          </g>
         </g>
 
-        <!-- DYNAMIC ARROWS LAYER -->
+        <!-- Coffee Cup Label (Detached from cup-group so it NEVER flies onto the character's collar!) -->
+        <g id="cup-label" style="transition: opacity 0.3s ease;">
+          <rect x="716" y="534" width="98" height="26" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadow)"/>
+          <text x="765" y="552" fill="#d97706" font-size="15" font-weight="bold" text-anchor="middle">☕ ספל קפה</text>
+        </g>
+
+        <!-- DYNAMIC ARROWS LAYER (All pathways routed clear of callosum label & hemisphere badges; animated causally in JS!) -->
         <g id="arrows-layer">
-          <!-- 1. Coffee to Right Hand (Dashed Blue) -->
-          <path id="arrow-cup-to-rhand" d="M 735,480 Q 675,525 618,555" 
-                fill="none" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#marker-blue)" class="animated-arrow-dashed hidden"/>
+          <!-- Left Visual Field (Flower) -> BOTH Eyes (Scenarios 1, 4, 6) -->
+          <path id="arrow-flower-to-leye" d="M 172,440 Q 285,335 408,266"
+                fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
+          <path id="arrow-flower-to-reye" d="M 172,440 Q 332,350 468,267"
+                fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
 
-          <!-- 2. Right Hand to Left Hemisphere (Dashed Blue - Contralateral Crossing) -->
-          <path id="arrow-rhand-to-lhem" d="M 595,545 C 555,440 430,300 405,150" 
-                fill="none" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#marker-blue)" class="animated-arrow-dashed hidden"/>
+          <!-- BOTH Eyes -> Right Hemisphere via Optic Chiasm (clear of callosum text & spatial badge!) -->
+          <path id="arrow-leye-to-rhem" d="M 424,250 Q 465,204 556,161"
+                fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
+          <path id="arrow-reye-to-rhem" d="M 484,250 Q 536,210 572,158"
+                fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
 
-          <!-- 3. Flower to Left Nostril (Solid Blue) -->
-          <path id="arrow-flower-to-lnostril" d="M 180,445 Q 320,380 430,308" 
-                fill="none" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#marker-blue)" class="animated-arrow-solid hidden"/>
+          <!-- Right Visual Field (Cup) -> BOTH Eyes (Scenario 3) -->
+          <path id="arrow-cup-to-reye" d="M 732,442 Q 618,335 492,266"
+                fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-blue)" class="hidden"/>
+          <path id="arrow-cup-to-leye" d="M 732,442 Q 568,350 432,267"
+                fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-blue)" class="hidden"/>
 
-          <!-- 4. Left Nostril to Left Hemisphere (Solid Blue - Ipsilateral) -->
-          <path id="arrow-lnostril-to-lhem" d="M 438,295 Q 430,210 405,145" 
-                fill="none" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#marker-blue)" class="animated-arrow-solid hidden"/>
+          <!-- BOTH Eyes -> Left Hemisphere via Optic Chiasm (clear of callosum text & speech badge!) -->
+          <path id="arrow-reye-to-lhem" d="M 476,250 Q 435,204 344,161"
+                fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-blue)" class="hidden"/>
+          <path id="arrow-leye-to-lhem" d="M 416,250 Q 364,210 328,158"
+                fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-blue)" class="hidden"/>
 
-          <!-- 5. Coffee to Right Eye (Solid Blue) -->
-          <path id="arrow-cup-to-reye" d="M 735,450 Q 620,330 495,270" 
-                fill="none" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#marker-blue)" class="animated-arrow-solid hidden"/>
+          <!-- Smell: Lifted Flower -> Left Nostril -> Left Hemisphere (Scenario 2, Ipsilateral, clear of labels!) -->
+          <path id="arrow-flower-to-lnostril" d="M 426,338 Q 432,322 440,310"
+                fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-blue)" class="hidden"/>
+          <path id="arrow-lnostril-to-lhem" d="M 438,296 Q 354,242 338,161"
+                fill="none" stroke="#3b82f6" stroke-width="3.4" stroke-linecap="round" data-marker="url(#marker-blue)" class="hidden"/>
 
-          <!-- 6. Right Eye to Left Hemisphere (Solid Blue - Contralateral Crossing) -->
-          <path id="arrow-reye-to-lhem" d="M 475,255 Q 445,200 415,145" 
-                fill="none" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#marker-blue)" class="animated-arrow-solid hidden"/>
+          <!-- Smell: Lifted Coffee Cup -> Right Nostril -> Right Hemisphere (Scenario 5, Ipsilateral, clear of labels!) -->
+          <path id="arrow-cup-to-rnostril" d="M 476,334 Q 468,320 460,310"
+                fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
+          <path id="arrow-rnostril-to-rhem" d="M 462,296 Q 546,242 562,161"
+                fill="none" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
 
-          <!-- 7. Right Hemisphere to Left Hand (Solid Red - Motor Output Crossing) -->
-          <path id="arrow-rhem-to-larm" d="M 525,145 C 500,280 340,380 160,450" 
-                fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#marker-red)" class="animated-arrow-solid hidden"/>
+          <!-- Motor Command: Right Hemisphere -> Left Arm (Scenario 4, Contralateral, clear of callosum text & badge!) -->
+          <path id="arrow-rhem-to-larm" d="M 556,162 C 556,225 462,272 320,425"
+                fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" data-marker="url(#marker-red)" class="hidden"/>
 
-          <!-- 8. Coffee to Right Nostril (Solid Red) -->
-          <path id="arrow-cup-to-rnostril" d="M 735,450 Q 600,380 470,308" 
-                fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#marker-red)" class="animated-arrow-solid hidden"/>
+          <!-- Blocked Cross-Callosum Transfer Attempt (Right Hemisphere -> Severed Corpus Callosum, Scenarios 1, 5, 6) -->
+          <path id="arrow-callosum-block-r2l" d="M 484,96 L 458,96"
+                fill="none" stroke="#9333ea" stroke-width="3.5" stroke-linecap="round" data-dashed="6,4" data-marker="url(#marker-red)" class="hidden"/>
+          <g id="callosum-block-badge" opacity="0" style="transition: opacity 0.25s ease;">
+            <circle cx="450" cy="96" r="13.5" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" filter="url(#shadow)"/>
+            <path d="M 445,91 L 455,101 M 455,91 L 445,101" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
 
-          <!-- 9. Right Nostril to Right Hemisphere (Dashed Red - Ipsilateral) -->
-          <path id="arrow-rnostril-to-rhem" d="M 462,295 Q 470,210 495,145" 
-                fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#marker-red)" class="animated-arrow-dashed hidden"/>
-
-          <!-- 10. Flower to Left Eye (Dashed Red) -->
-          <path id="arrow-flower-to-leye" d="M 180,445 Q 300,330 405,270" 
-                fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#marker-red)" class="animated-arrow-dashed hidden"/>
-
-          <!-- 11. Left Eye to Right Hemisphere (Dashed Red - Contralateral Crossing) -->
-          <path id="arrow-leye-to-rhem" d="M 425,255 Q 455,200 485,145" 
-                fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#marker-red)" class="animated-arrow-dashed hidden"/>
+          <!-- Leading Glowing Signal Beads (ride along the tip of each drawing arrow so nothing jumps to destination!) -->
+          <circle id="sb-dot-1" r="5.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" opacity="0" pointer-events="none"/>
+          <circle id="sb-dot-2" r="5.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" opacity="0" pointer-events="none"/>
         </g>
       </svg>
     </div>
@@ -3409,16 +3417,16 @@
       <!-- 6 Interactive Action Buttons (1 col on mobile phone, 2 cols on iPad/tablet, 3 cols on desktop) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
         <!-- Button 1 -->
-        <button id="btn-act-1" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-blue-50/70 border border-pink-200/90 hover:border-blue-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-blue-200 shadow-inner">
-            ☕
+        <button id="btn-act-1" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-rose-50/70 border border-pink-200/90 hover:border-rose-300 text-right transition-all group shadow-sm">
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-rose-200 shadow-inner">
+            🌸
           </span>
           <div class="min-w-0">
-            <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-blue-700 leading-snug">
-              תרים את הספל ביד ימין
+            <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-rose-700 leading-snug">
+              תרים ביד ימין את מה שראית בשמאל
             </div>
             <div class="text-sm text-slate-500 leading-snug mt-0.5">
-              הרמת הספל בצד ימין עם יד ימין
+              ראייה בשדה השמאלי ← ניסיון הרמה ביד ימין
             </div>
           </div>
         </button>
@@ -5719,7 +5727,7 @@
               נוירונים סנסוריים (תחושתיים)
             </h3>
             <p class="text-sm text-[#5c3344] leading-relaxed">
-              קולטים מידע מהקולטנים ומעבירים אותו אל מערכת העצבים המרכזית (הנתיב האפרנטי – Afferent).
+              קולטים מידע מהקולטנים ומעבירים אותו אל מערכת העצבים המרכזית (הנתיב הנכנס – Afferent).
             </p>
 
             <!-- Enlarged Vector Sketch (320x120, large clear labels, zero collisions) -->
@@ -5737,7 +5745,7 @@
                 <text x="210" y="29" text-anchor="middle" class="ns-svg-xs" fill="#2c5f8a">גוף התא</text>
                 <!-- Terminal into CNS -->
                 <path d="M 262 66 L 288 46 M 262 66 L 292 66 M 262 66 L 288 86" stroke="#4b89bd" stroke-width="3" stroke-linecap="round"/>
-                <text x="234" y="104" text-anchor="middle" class="ns-svg-sm" fill="#1c4266">← למרכזית</text>
+                <text x="234" y="104" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ns-svg-sm" fill="#1c4266">למרכזית →</text>
               </svg>
             </div>
           </div>
@@ -5804,7 +5812,7 @@
               נוירונים מוטוריים
             </h3>
             <p class="text-sm text-[#5c3344] leading-relaxed">
-              מעבירים פקודות ממערכת העצבים המרכזית אל השרירים והאיברים (הנתיב האפרנטי – Efferent), וחלקם מגיעים לאורך של מטר.
+              מעבירים פקודות ממערכת העצבים המרכזית אל השרירים והאיברים (הנתיב היוצא – Efferent), וחלקם מגיעים לאורך של מטר.
             </p>
 
             <!-- Enlarged Vector Sketch (320x120) -->
@@ -5824,7 +5832,7 @@
                 <ellipse cx="276" cy="56" rx="26" ry="34" fill="#f7bfd0" stroke="#c95b7a" stroke-width="2"/>
                 <text x="276" y="61" text-anchor="middle" class="ns-svg-sm" fill="#6e1f43">שריר</text>
                 <!-- Clean bottom label -->
-                <text x="142" y="106" text-anchor="middle" class="ns-svg-sm" fill="#14533c">אקסון ארוך אל השריר ←</text>
+                <text x="150" y="106" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ns-svg-sm" fill="#14533c">אקסון ארוך אל השריר →</text>
               </svg>
             </div>
           </div>
@@ -6128,13 +6136,6 @@
 
               <!-- Layered Myelin Wraps on CNS Neuron Axon (built progressively layer-by-layer ONLY when Oligodendrocyte is active!) -->
               <g id="cns-neuron-myelin-wraps" opacity="0">
-                <!-- Connecting tentacles reaching from Oligodendrocyte to CNS neuron axon -->
-                <g id="cns-oligo-arms" opacity="0">
-                  <path d="M 556 322 C 512 318, 472 304, 434 294" stroke="#4b83c3" stroke-width="7" stroke-linecap="round" fill="none"/>
-                  <path d="M 556 322 C 512 318, 472 304, 434 294" stroke="#a5d8ff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
-                  <path d="M 556 344 C 508 352, 472 358, 434 366" stroke="#4b83c3" stroke-width="7" stroke-linecap="round" fill="none"/>
-                  <path d="M 556 344 C 508 352, 472 358, 434 366" stroke="#a5d8ff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
-                </g>
                 <!-- Wrap 1 (y=268..300) -->
                 <g transform="translate(420 284)">
                   <g class="oligo-v-sleeve">
@@ -6418,6 +6419,20 @@
                 <!-- Multi-segment badge -->
                 <rect x="676" y="242" width="138" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
                 <text id="oligo-build-text" x="745" y="258" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">עד ~50 מקטעים</text>
+              </g>
+
+              <!-- Continuous Connecting Tentacles reaching directly from Octopus Body to ALL 3 CNS Neuron Myelin Wraps (Wrap 1, Wrap 2, Wrap 3)! -->
+              <g id="cns-oligo-arms" opacity="0">
+                <g stroke="#4b83c3" stroke-width="7.2" stroke-linecap="round" fill="none">
+                  <path d="M 664 334 C 596 324, 514 304, 434 286"/>
+                  <path d="M 660 340 C 594 338, 514 334, 434 330"/>
+                  <path d="M 664 348 C 596 358, 514 368, 434 374"/>
+                </g>
+                <g stroke="#a5d8ff" stroke-width="4.6" stroke-linecap="round" fill="none">
+                  <path d="M 664 334 C 596 324, 514 304, 434 286"/>
+                  <path d="M 660 340 C 594 338, 514 334, 434 330"/>
+                  <path d="M 664 348 C 596 358, 514 368, 434 374"/>
+                </g>
               </g>
 
               <!-- Cute Smiling Pastel-Blue Octopus with 8 Distinct Curving Tentacles (PRESERVED!) -->
@@ -7129,12 +7144,12 @@
             <g id="bbb-glucose-transporter" transform="translate(543 318)">
               <!-- Membrane housing slot -->
               <rect id="bbb-trans-bg" x="-60" y="-26" width="120" height="52" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2" style="transition: fill 0.3s ease, stroke 0.3s ease;"/>
-              <!-- Upper Rocking Carrier Subunit -->
-              <g id="bbb-trans-top" transform="rotate(-14 0 -10)" style="transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);">
+              <!-- Upper Rocking Carrier Subunit (rotated smoothly frame-by-frame in rAF!) -->
+              <g id="bbb-trans-top" transform="rotate(-14 0 -10)">
                 <path id="bbb-trans-top-path" d="M -52 -20 L 52 -20 C 54 -12, 46 -5, 22 -5 L 8 -13 L -8 -13 L -22 -5 C -46 -5, -54 -12, -52 -20 Z" fill="#86c9a8" stroke="#0f766e" stroke-width="1.9" stroke-linejoin="round"/>
               </g>
-              <!-- Lower Rocking Carrier Subunit -->
-              <g id="bbb-trans-bot" transform="rotate(14 0 10)" style="transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);">
+              <!-- Lower Rocking Carrier Subunit (rotated smoothly frame-by-frame in rAF!) -->
+              <g id="bbb-trans-bot" transform="rotate(14 0 10)">
                 <path id="bbb-trans-bot-path" d="M -52 20 L 52 20 C 54 12, 46 5, 22 5 L 8 13 L -8 13 L -22 5 C -46 5, -54 12, -52 20 Z" fill="#86c9a8" stroke="#0f766e" stroke-width="1.9" stroke-linejoin="round"/>
               </g>
               <!-- Live Carrier Phase Label directly beneath Cell 4 -->
@@ -7596,8 +7611,9 @@
 
   <!-- Simulation Logic Script -->
   <script>
-    // State management & active timers
+    // State management & active timers / animation frames
     let activeTimers = [];
+    let activeRafs = [];
     let aromaActive = true;
 
     // Cached DOM Elements
@@ -7612,8 +7628,13 @@
     const statusPanel = document.getElementById('status-panel');
     const armLeftGroup = document.getElementById('arm-left-group');
     const flowerGroup = document.getElementById('flower-group');
+    const flowerLabel = document.getElementById('flower-label');
     const cupGroup = document.getElementById('cup-group');
+    const cupLabel = document.getElementById('cup-label');
     const arrowsLayer = document.getElementById('arrows-layer');
+    const callosumBlockBadge = document.getElementById('callosum-block-badge');
+    const sbDot1 = document.getElementById('sb-dot-1');
+    const sbDot2 = document.getElementById('sb-dot-2');
     const theoryToggle = document.getElementById('theory-toggle');
     const theoryContent = document.getElementById('theory-content');
     const toggleText = document.getElementById('toggle-text');
@@ -7656,18 +7677,79 @@
       }
     });
 
-    // Helper: Clear all running timers
+    // Helper: Clear all running timers & rAF arrow animations
     function clearAllTimers() {
       activeTimers.forEach(t => clearTimeout(t));
       activeTimers = [];
+      activeRafs.forEach(id => cancelAnimationFrame(id));
+      activeRafs = [];
     }
 
-    // Helper: Show specific SVG arrow by ID
-    function showArrow(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('hidden');
+    function scheduleSplitTimer(delayMs, fn) {
+      const t = setTimeout(fn, delayMs);
+      activeTimers.push(t);
+      return t;
+    }
+
+    // Helper: Causally animate one or two SVG pathway arrows from start -> tip (marker appears ONLY on arrival!)
+    function animateArrows(ids, durationMs, dotColor, onComplete) {
+      const paths = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const dots = [sbDot1, sbDot2];
+      const lengths = paths.map(p => {
+        p.classList.remove('hidden');
+        p.removeAttribute('marker-end');
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = `${len}`;
+        return len;
+      });
+      dots.forEach((d, idx) => {
+        if (!d) return;
+        if (idx < paths.length) {
+          d.setAttribute('fill', dotColor || '#3b82f6');
+          d.setAttribute('opacity', '1');
+        } else {
+          d.setAttribute('opacity', '0');
+        }
+      });
+
+      const t0 = performance.now();
+      let rafId = null;
+      function frame(now) {
+        const raw = Math.min(1, (now - t0) / durationMs);
+        const ease = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+        paths.forEach((p, idx) => {
+          const len = lengths[idx];
+          p.style.strokeDashoffset = `${(len * (1 - ease)).toFixed(1)}`;
+          if (raw >= 0.88 && p.dataset.marker) {
+            p.setAttribute('marker-end', p.dataset.marker);
+          }
+          const dot = dots[idx];
+          if (dot) {
+            const pt = p.getPointAtLength(len * ease);
+            dot.setAttribute('cx', pt.x.toFixed(1));
+            dot.setAttribute('cy', pt.y.toFixed(1));
+          }
+        });
+        if (raw < 1) {
+          rafId = requestAnimationFrame(frame);
+          activeRafs.push(rafId);
+        } else {
+          paths.forEach(p => {
+            if (p.dataset.dashed) {
+              p.style.strokeDasharray = p.dataset.dashed;
+            } else {
+              p.style.strokeDasharray = '';
+            }
+            p.style.strokeDashoffset = '0';
+            if (p.dataset.marker) p.setAttribute('marker-end', p.dataset.marker);
+          });
+          dots.forEach(d => { if (d) d.setAttribute('opacity', '0'); });
+          if (typeof onComplete === 'function') onComplete();
+        }
       }
+      rafId = requestAnimationFrame(frame);
+      activeRafs.push(rafId);
     }
 
     // Reset simulation to default neutral state
@@ -7687,13 +7769,23 @@
       // Reset Arm position to rested state
       armLeftGroup.style.transform = 'rotate(0deg)';
 
-      // Reset Flower & Cup positions
+      // Reset Flower & Cup positions and detached labels
       flowerGroup.style.transform = 'translate(0px, 0px) scale(1)';
       cupGroup.style.transform = 'translate(0px, 0px) scale(1)';
+      if (flowerLabel) flowerLabel.style.opacity = '1';
+      if (cupLabel) cupLabel.style.opacity = '1';
 
-      // Hide all arrows
+      // Hide all arrows, callosum block badge & signal beads
       const arrows = arrowsLayer.querySelectorAll('path');
-      arrows.forEach(arrow => arrow.classList.add('hidden'));
+      arrows.forEach(arrow => {
+        arrow.classList.add('hidden');
+        arrow.removeAttribute('marker-end');
+        arrow.style.strokeDasharray = '';
+        arrow.style.strokeDashoffset = '';
+      });
+      if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '0');
+      if (sbDot1) sbDot1.setAttribute('opacity', '0');
+      if (sbDot2) sbDot2.setAttribute('opacity', '0');
 
       // Reset status box to default message in pastel theme
       statusPanel.className = 'w-full bg-pink-50/80 border border-pink-200 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
@@ -7705,188 +7797,200 @@
 
     // Execute scenario with mandatory preceding return-to-default-state
     function triggerScenario(scenarioAction) {
-      // Step 1: Immediately revert previous changes and return to normal state
       resetToDefaultState();
-
-      // Step 2: Brief pause (180ms) so the return to normal state is clearly established before changes appear
-      const t = setTimeout(() => {
+      scheduleSplitTimer(160, () => {
         scenarioAction();
-      }, 180);
-      activeTimers.push(t);
+      });
     }
 
     // Reset button listener
     document.getElementById('btn-reset').addEventListener('click', resetToDefaultState);
 
-    // Scenario 1: להרים את הספל שנמצא בצד ימין שלו עם יד ימין
+    // Scenario 1 (Option A): להרים ביד ימין את מה שראה בצד שמאל (פרח) — נחסם בניתוק הקורפוס קולוסום!
     function runScenario1() {
-      // Animation of left hemisphere (blue) glows or flashes
-      hemisphereLeft.classList.add('glow-blue');
+      statusTitle.textContent = 'שלב 1: הפרח בשדה הראייה השמאלי נקלט בשתי העיניים...';
+      statusSubtitle.textContent = 'קרני האור מהשדה השמאלי מגיעות אל שתי העיניים';
 
-      // Dashed blue arrow from cup to right hand
-      showArrow('arrow-cup-to-rhand');
+      // Stage 1: Flower -> BOTH eyes
+      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 540, '#ef4444', () => {
+        statusTitle.textContent = 'שלב 2: המידע עובר משתי העיניים אל המיספרה ימין...';
+        statusSubtitle.textContent = 'דרך תצלובת העצבים, כל שדה הראייה השמאלי מתעבד בהמיספרה ימין';
 
-      // Dashed blue arrow from right hand to left hemisphere
-      showArrow('arrow-rhand-to-lhem');
+        // Stage 2: BOTH eyes -> Right Hemisphere
+        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 560, '#ef4444', () => {
+          hemisphereRight.classList.add('glow-red');
+          statusTitle.textContent = 'שלב 3: ניסיון העברת המידע להמיספרה שמאל (השולטת ביד ימין)...';
+          statusSubtitle.textContent = 'הקורפוס קולוסום מנותק — האות נחסם ולא מגיע להמיספרה שמאל!';
 
-      // Hand does not move
-      statusTitle.textContent = 'הדמות מנסה לתאם פעולה...';
-      statusSubtitle.textContent = 'אות מקווקו משודר בין היד להמיספרה השמאלית';
-
-      // 1 second later: text below appears
-      const t1 = setTimeout(() => {
-        statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-        statusTitle.textContent = 'האדם אינו מצליח לתפוס את החפץ (ספל קפה) ביד ימין';
-        statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
-        statusSubtitle.textContent = 'היד נשארת לצידי הגוף ללא תנועה מוטורית מוצלחת לעבר החפץ';
-        statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-medium leading-snug';
-      }, 1000);
-
-      activeTimers.push(t1);
+          // Stage 3: Blocked transfer attempt at severed Corpus Callosum
+          animateArrows(['arrow-callosum-block-r2l'], 420, '#9333ea', () => {
+            if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
+            scheduleSplitTimer(220, () => {
+              statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+              statusTitle.textContent = 'האדם אינו מצליח להרים ביד ימין את הפרח שראה בצד שמאל';
+              statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
+              statusSubtitle.textContent = '*הפרח נקלט בהמיספרה ימין, אך בשל ניתוק הקורפוס קולוסום המידע אינו עובר להמיספרה שמאל השולטת ביד ימין — ולכן היד נשארת ללא תנועה';
+              statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
+            });
+          });
+        });
+      });
     }
 
-    // Scenario 2: להריח בנחיר שמאל
+    // Scenario 2: להריח בנחיר שמאל (איפסילטרלי -> המיספרה שמאל -> דיבור!)
     function runScenario2() {
-      // Flower in animation moves towards character's left nostril
+      // Stage 1: Flower smoothly lifts to left nostril (detached label fades out so it NEVER sits on chest!)
+      if (flowerLabel) flowerLabel.style.opacity = '0';
       flowerGroup.style.transform = 'translate(285px, -140px) scale(0.85)';
+      statusTitle.textContent = 'שלב 1: הפרח מוגש אל עבר נחיר שמאל...';
+      statusSubtitle.textContent = 'הריח נשאף אל נחיר שמאל';
 
-      // Solid blue arrow from flower to left nostril
-      showArrow('arrow-flower-to-lnostril');
+      // Stage 2: ONLY AFTER flower reaches nostril, scent arrow rises from flower -> nostril -> Left Hemisphere!
+      scheduleSplitTimer(740, () => {
+        statusTitle.textContent = 'שלב 2: גירוי הריח עולה מנחיר שמאל אל המיספרה שמאל...';
+        statusSubtitle.textContent = 'חוש הריח הוא איפסילטרלי — עובר ישירות ללא הצלבה';
 
-      // Solid blue arrow from left nostril to left hemisphere
-      showArrow('arrow-lnostril-to-lhem');
+        animateArrows(['arrow-flower-to-lnostril'], 260, '#3b82f6', () => {
+          animateArrows(['arrow-lnostril-to-lhem'], 560, '#3b82f6', () => {
+            // Stage 3: ONLY AFTER signal arrives, Left Hemisphere glows & character speaks!
+            hemisphereLeft.classList.add('glow-blue');
+            scheduleSplitTimer(220, () => {
+              speechTextRight.textContent = 'אני מריח פרח';
+              speechBubbleRight.style.opacity = '1';
+              speechBubbleRight.style.transform = 'translate(0, 0)';
 
-      // Animation of left hemisphere (blue) glows or flashes
-      hemisphereLeft.classList.add('glow-blue');
-
-      statusTitle.textContent = 'הפרח מוגש אל עבר נחיר שמאל...';
-      statusSubtitle.textContent = 'גירוי הריח עולה ישירות מנחיר שמאל אל המיספרה שמאל (עיבוד איפסילטרלי)';
-
-      // 1 second later: speech bubble beside person (right side) and text below appear
-      const t1 = setTimeout(() => {
-        speechTextRight.textContent = 'אני מריח פרח';
-        speechBubbleRight.style.opacity = '1';
-        speechBubbleRight.style.transform = 'translate(0, 0)';
-
-        statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-        statusTitle.textContent = 'האדם מזהה ומדווח בדיבור: ״אני מריח פרח״';
-        statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
-        statusSubtitle.textContent = '*ההמיספרה השמאלית מקושרת ליכולת הדיבור';
-        statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug';
-      }, 1000);
-
-      activeTimers.push(t1);
+              statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+              statusTitle.textContent = 'האדם מזהה ומדווח בדיבור: ״אני מריח פרח״';
+              statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
+              statusSubtitle.textContent = '*ההמיספרה השמאלית קיבלה את הריח ישירות מנחיר שמאל והיא שולטת ביכולת הדיבור';
+              statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug';
+            });
+          });
+        });
+      });
     }
 
-    // Scenario 3: להגיד מה הוא רואה בצד ימין
+    // Scenario 3: להגיד מה הוא רואה בצד ימין (שדה ראייה ימני -> שתי העיניים -> המיספרה שמאל -> דיבור!)
     function runScenario3() {
-      // Solid blue arrow from coffee cup at right of screen to right eye
-      showArrow('arrow-cup-to-reye');
+      statusTitle.textContent = 'שלב 1: הספל בשדה הראייה הימני נקלט בשתי העיניים...';
+      statusSubtitle.textContent = 'קרני האור מהשדה הימני מגיעות אל שתי העיניים';
 
-      // Solid blue arrow from right eye to left hemisphere
-      showArrow('arrow-reye-to-lhem');
+      // Stage 1: Cup -> BOTH eyes
+      animateArrows(['arrow-cup-to-reye', 'arrow-cup-to-leye'], 540, '#3b82f6', () => {
+        statusTitle.textContent = 'שלב 2: המידע עובר משתי העיניים אל המיספרה שמאל...';
+        statusSubtitle.textContent = 'דרך תצלובת העצבים, כל שדה הראייה הימני מעובד בהמיספרה שמאל';
 
-      // Left hemisphere (blue) glows or flashes
-      hemisphereLeft.classList.add('glow-blue');
+        // Stage 2: BOTH eyes -> Left Hemisphere
+        animateArrows(['arrow-reye-to-lhem', 'arrow-leye-to-lhem'], 560, '#3b82f6', () => {
+          // Stage 3: ONLY AFTER signal arrives, Left Hemisphere glows & character speaks!
+          hemisphereLeft.classList.add('glow-blue');
+          scheduleSplitTimer(220, () => {
+            speechTextLeft.textContent = 'אני רואה ספל קפה';
+            speechBubbleLeft.style.opacity = '1';
+            speechBubbleLeft.style.transform = 'translate(0, 0)';
 
-      statusTitle.textContent = 'הגירוי מוצג בשדה הראייה הימני...';
-      statusSubtitle.textContent = 'מידע משדה ראייה ימני מוצלב ומעובד בהמיספרה שמאל';
-
-      // 1 second later: speech bubble beside person (left side) and text below appear
-      const t1 = setTimeout(() => {
-        speechTextLeft.textContent = 'אני רואה ספל קפה';
-        speechBubbleLeft.style.opacity = '1';
-        speechBubbleLeft.style.transform = 'translate(0, 0)';
-
-        statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-        statusTitle.textContent = 'האדם מזהה ומדווח בדיבור: ״אני רואה ספל קפה״';
-        statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
-        statusSubtitle.textContent = '*ההמיספרה השמאלית מקושרת ליכולת הדיבור';
-        statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug';
-      }, 1000);
-
-      activeTimers.push(t1);
+            statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+            statusTitle.textContent = 'האדם מזהה ומדווח בדיבור: ״אני רואה ספל קפה״';
+            statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
+            statusSubtitle.textContent = '*מידע משדה הראייה הימני מגיע משתי העיניים להמיספרה שמאל, השולטת ביכולת הדיבור';
+            statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug';
+          });
+        });
+      });
     }
 
-    // Scenario 4: להרים את הפרח שנמצא בצד שמאל
+    // Scenario 4: להרים את הפרח שנמצא בצד שמאל ביד שמאל (שדה שמאלי -> שתי עיניים -> המיספרה ימין -> פקודה מוטורית -> יד שמאל!)
     function runScenario4() {
-      // Animation of right hemisphere (red) glows or flashes
-      hemisphereRight.classList.add('glow-red');
+      statusTitle.textContent = 'שלב 1: הפרח בשדה הראייה השמאלי נקלט בשתי העיניים...';
+      statusSubtitle.textContent = 'המידע החזותי מהצד השמאלי מגיע אל המיספרה ימין';
 
-      // Solid red arrow from right hemisphere to left hand
-      showArrow('arrow-rhem-to-larm');
+      // Stage 1: Flower -> BOTH eyes -> Right Hemisphere
+      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 480, '#ef4444', () => {
+        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 480, '#ef4444', () => {
+          // Stage 2: Right Hemisphere glows & sends motor command down to Left Arm!
+          hemisphereRight.classList.add('glow-red');
+          statusTitle.textContent = 'שלב 2: המיספרה ימין שולחת פקודה מוטורית ליד שמאל...';
+          statusSubtitle.textContent = 'אין צורך במעבר בקורפוס קולוסום — המיספרה ימין גם רואה את הפרח וגם שולטת ביד שמאל';
 
-      // Left hand rises and grabs the flower (reaches cleanly to the flower stem)
-      armLeftGroup.style.transform = 'rotate(56deg)';
-
-      statusTitle.textContent = 'פקודה מוטורית נשלחת מהמיספרה ימין...';
-      statusSubtitle.textContent = 'ההמיספרה הימנית שולטת על תנועת יד שמאל במרחב';
-
-      // 1 second later: text below appears
-      const t1 = setTimeout(() => {
-        statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-        statusTitle.textContent = 'האדם הצליח לתפוס את החפץ (פרח) ביד שמאל';
-        statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-        statusSubtitle.textContent = '*ההמיספרה הימנית מקושרת להבנה מרחבית וביצוע פעולות';
-        statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-semibold leading-snug';
-      }, 1000);
-
-      activeTimers.push(t1);
+          animateArrows(['arrow-rhem-to-larm'], 620, '#ef4444', () => {
+            // Stage 3: ONLY AFTER motor command reaches the left arm does the arm lift to grasp the flower!
+            armLeftGroup.style.transform = 'rotate(56deg)';
+            scheduleSplitTimer(380, () => {
+              statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+              statusTitle.textContent = 'האדם הצליח לתפוס את החפץ (פרח) ביד שמאל';
+              statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
+              statusSubtitle.textContent = '*המיספרה ימין קלטה את הפרח בשדה השמאלי ושלחה ישירות פקודה מוטורית ליד שמאל';
+              statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-semibold leading-snug';
+            });
+          });
+        });
+      });
     }
 
-    // Scenario 5: להריח בנחיר ימין את הקפה שנמצא בצד ימין של המסך
+    // Scenario 5: להריח בנחיר ימין את הקפה (איפסילטרלי -> המיספרה ימין -> נחסם בקורפוס קולוסום!)
     function runScenario5() {
-      // Cup in animation moves towards character's right nostril
+      // Stage 1: Coffee cup smoothly lifts to right nostril (detached label fades out so it NEVER sits on collar!)
+      if (cupLabel) cupLabel.style.opacity = '0';
       cupGroup.style.transform = 'translate(-285px, -145px) scale(0.85)';
+      statusTitle.textContent = 'שלב 1: ספל הקפה מוגש אל עבר נחיר ימין...';
+      statusSubtitle.textContent = 'הריח נשאף אל נחיר ימין';
 
-      // Solid red arrow from coffee cup to right nostril
-      showArrow('arrow-cup-to-rnostril');
+      // Stage 2: ONLY AFTER cup arrives under nostril, scent arrow rises from cup -> nostril -> Right Hemisphere!
+      scheduleSplitTimer(740, () => {
+        statusTitle.textContent = 'שלב 2: גירוי הריח עולה מנחיר ימין אל המיספרה ימין...';
+        statusSubtitle.textContent = 'חוש הריח הוא איפסילטרלי — עובר ישירות להמיספרה ימין';
 
-      // Dashed red arrow from right nostril to right hemisphere
-      showArrow('arrow-rnostril-to-rhem');
+        animateArrows(['arrow-cup-to-rnostril'], 260, '#ef4444', () => {
+          animateArrows(['arrow-rnostril-to-rhem'], 560, '#ef4444', () => {
+            // Stage 3: Right Hemisphere glows, transfer to Left Hemisphere speech center is BLOCKED!
+            hemisphereRight.classList.add('glow-red');
+            statusTitle.textContent = 'שלב 3: ניסיון העברת המידע להמיספרה שמאל (הדיבור)...';
+            statusSubtitle.textContent = 'הקורפוס קולוסום מנותק — המידע לא מגיע לאזור הדיבור';
 
-      // Animation of right hemisphere (red) glows or flashes
-      hemisphereRight.classList.add('glow-red');
-
-      statusTitle.textContent = 'ספל הקפה מוגש אל עבר נחיר ימין...';
-      statusSubtitle.textContent = 'המידע מגיע ישירות להמיספרה ימין (עיבוד איפסילטרלי)';
-
-      // 1 second later: text below appears
-      const t1 = setTimeout(() => {
-        statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-        statusTitle.textContent = 'האדם לא מצליח להגיד מה הריח (למרות שיש ריח ברור של קפה)';
-        statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-        statusSubtitle.textContent = '*המידע מגיע להמיספרה שאינה שולטת בדיבור, ולכן אין אפשרות לדווח מילולית';
-        statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
-      }, 1000);
-
-      activeTimers.push(t1);
+            animateArrows(['arrow-callosum-block-r2l'], 400, '#9333ea', () => {
+              if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
+              scheduleSplitTimer(220, () => {
+                statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+                statusTitle.textContent = 'האדם לא מצליח להגיד מה הריח (למרות שיש ריח ברור של קפה)';
+                statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
+                statusSubtitle.textContent = '*הריח נקלט היטב בהמיספרה ימין, אך בשל הנתק בקורפוס קולוסום אינו עובר להמיספרה שמאל השולטת בדיבור';
+                statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
+              });
+            });
+          });
+        });
+      });
     }
 
-    // Scenario 6: להגיד מה הוא רואה בצד שמאל
+    // Scenario 6: להגיד מה הוא רואה בצד שמאל (שדה שמאלי -> שתי עיניים -> המיספרה ימין -> נחסם בקורפוס קולוסום!)
     function runScenario6() {
-      // Dashed red arrow from flower to left eye
-      showArrow('arrow-flower-to-leye');
+      statusTitle.textContent = 'שלב 1: הפרח בשדה הראייה השמאלי נקלט בשתי העיניים...';
+      statusSubtitle.textContent = 'קרני האור מהשדה השמאלי מגיעות אל שתי העיניים';
 
-      // Dashed red arrow from left eye to right hemisphere
-      showArrow('arrow-leye-to-rhem');
+      // Stage 1: Flower -> BOTH eyes
+      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 540, '#ef4444', () => {
+        statusTitle.textContent = 'שלב 2: המידע עובר משתי העיניים אל המיספרה ימין...';
+        statusSubtitle.textContent = 'דרך תצלובת העצבים, כל שדה הראייה השמאלי מעובד בהמיספרה ימין';
 
-      // Animation of right hemisphere (red) glows or flashes
-      hemisphereRight.classList.add('glow-red');
+        // Stage 2: BOTH eyes -> Right Hemisphere
+        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 560, '#ef4444', () => {
+          // Stage 3: Right Hemisphere glows, transfer to Left Hemisphere speech center is BLOCKED!
+          hemisphereRight.classList.add('glow-red');
+          statusTitle.textContent = 'שלב 3: ניסיון העברת המידע להמיספרה שמאל (הדיבור)...';
+          statusSubtitle.textContent = 'הקורפוס קולוסום מנותק — האות נחסם ואינו מגיע לאזור הדיבור';
 
-      statusTitle.textContent = 'הגירוי מוצג בשדה הראייה השמאלי...';
-      statusSubtitle.textContent = 'המידע מגיע להמיספרה ימין, אך הקורפוס קולוסום מנותק';
-
-      // 1 second later: text below appears
-      const t1 = setTimeout(() => {
-        statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-        statusTitle.textContent = 'האדם לא מצליח להגיד מה הוא רואה בצד שמאל (פרח)';
-        statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-        statusSubtitle.textContent = '*הגירוי נקלט בהמיספרה הימנית, אך בשל הנתק לא מגיע להמיספרה השמאלית השולטת בדיבור';
-        statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
-      }, 1000);
-
-      activeTimers.push(t1);
+          animateArrows(['arrow-callosum-block-r2l'], 400, '#9333ea', () => {
+            if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
+            scheduleSplitTimer(220, () => {
+              statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+              statusTitle.textContent = 'האדם לא מצליח להגיד מה הוא רואה בצד שמאל (פרח)';
+              statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
+              statusSubtitle.textContent = '*הגירוי נקלט בהמיספרה הימנית, אך בשל הנתק בקורפוס קולוסום לא מגיע להמיספרה השמאלית השולטת בדיבור';
+              statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
+            });
+          });
+        });
+      });
     }
 
     // Button Click Listeners with guaranteed initial reset
@@ -8866,11 +8970,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             }
 
             scheduleReflexStage(1150, () => {
-              // Stage 4: Efferent (EXIT) signal LEFT -> RIGHT back to muscle + hand pulls away leftward!
+              // Stage 4A: Efferent (EXIT) signal travels LEFT -> RIGHT from spinal cord to arm muscle FIRST!
               setReflexStepState(4);
               setSpinalGlow(false);
               const dur4 = (0.62 / getReflexSpeed()).toFixed(2);
-              if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'תגובה מהירה בשריר';
+              if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'פקודה יוצאת אל השריר';
               if (pulseEfferent) {
                 pulseEfferent.style.opacity = '1';
                 pulseEfferent.style.transition = `all ${dur4}s ease-out`;
@@ -8882,46 +8986,54 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
                 pulseEfferentM.style.transform = 'translate(0px, 76px)';
               }
 
-              [reflexMuscle, reflexMuscleM].forEach(m => {
-                if (!m) return;
-                m.style.fill = '#d95b84';
-                m.style.transform = 'scale(1.14)';
-              });
-              if (reflexHandGroup) {
-                reflexHandGroup.style.transition = 'transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-                reflexHandGroup.style.transform = 'translate(-18px, -8px) rotate(-6deg)';
-              }
-              if (reflexHandGroupM) {
-                reflexHandGroupM.style.transition = 'transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-                reflexHandGroupM.style.transform = 'translate(-16px, -6px) rotate(-4deg)';
-              }
-
-              scheduleReflexStage(1150, () => {
-                // Stage 5: Delayed signal ascends RIGHT -> LEFT to Brain, then Cartoon Idea Bulb pops in!
-                setReflexStepState(5);
-                const dur5 = (0.72 / getReflexSpeed()).toFixed(2);
-                if (pulseBrain) {
-                  pulseBrain.style.opacity = '1';
-                  pulseBrain.style.transition = `all ${dur5}s ease-out`;
-                  pulseBrain.style.transform = 'translate(-186px, 12px)';
+              // Stage 4B: ONLY AFTER the efferent motor pulse reaches the muscle do the muscle contract & hand pull back!
+              scheduleReflexStage(640, () => {
+                if (pulseEfferent) pulseEfferent.style.opacity = '0';
+                if (pulseEfferentM) pulseEfferentM.style.opacity = '0';
+                if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'תגובה מהירה בשריר';
+                [reflexMuscle, reflexMuscleM].forEach(m => {
+                  if (!m) return;
+                  m.style.fill = '#d95b84';
+                  m.style.transform = 'scale(1.14)';
+                });
+                if (reflexHandGroup) {
+                  reflexHandGroup.style.transition = 'transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
+                  reflexHandGroup.style.transform = 'translate(-18px, -8px) rotate(-6deg)';
                 }
-                if (pulseBrainM) {
-                  pulseBrainM.style.opacity = '1';
-                  pulseBrainM.style.transition = `all ${dur5}s ease-out`;
-                  pulseBrainM.style.transform = 'translate(0px, 76px)';
+                if (reflexHandGroupM) {
+                  reflexHandGroupM.style.transition = 'transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
+                  reflexHandGroupM.style.transform = 'translate(-16px, -6px) rotate(-4deg)';
                 }
 
-                scheduleReflexStage(720, () => {
-                  setBrainBulb(true);
-                  if (reflexBadgeTimer) {
-                    reflexBadgeTimer.textContent = 'דיווח מאוחר למוח';
-                    reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
+                scheduleReflexStage(560, () => {
+                  // Stage 5: Delayed signal ascends RIGHT -> LEFT to Brain, then Cartoon Idea Bulb pops in!
+                  setReflexStepState(5);
+                  const dur5 = (0.72 / getReflexSpeed()).toFixed(2);
+                  if (pulseBrain) {
+                    pulseBrain.style.opacity = '1';
+                    pulseBrain.style.transition = `all ${dur5}s ease-out`;
+                    pulseBrain.style.transform = 'translate(-186px, 12px)';
+                  }
+                  if (pulseBrainM) {
+                    pulseBrainM.style.opacity = '1';
+                    pulseBrainM.style.transition = `all ${dur5}s ease-out`;
+                    pulseBrainM.style.transform = 'translate(0px, 76px)';
                   }
 
-                  scheduleReflexStage(900, () => {
-                    isReflexAnimating = false;
-                    btnTriggerReflex.disabled = false;
-                    btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
+                  scheduleReflexStage(720, () => {
+                    if (pulseBrain) pulseBrain.style.opacity = '0';
+                    if (pulseBrainM) pulseBrainM.style.opacity = '0';
+                    setBrainBulb(true);
+                    if (reflexBadgeTimer) {
+                      reflexBadgeTimer.textContent = 'דיווח מאוחר למוח';
+                      reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
+                    }
+
+                    scheduleReflexStage(900, () => {
+                      isReflexAnimating = false;
+                      btnTriggerReflex.disabled = false;
+                      btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
+                    });
                   });
                 });
               });
@@ -9354,6 +9466,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     let psAutoTimeout = null;
     let psSubTimeout = null;
     let psSubTimeout2 = null;
+    let psSubTimeout3 = null;
 
     function getPsSpeed() {
       return psSpeedSteps[psSpeedIdx] || 1;
@@ -9385,6 +9498,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     function setPsStep(stepIndex) {
       clearTimeout(psSubTimeout);
       clearTimeout(psSubTimeout2);
+      clearTimeout(psSubTimeout3);
       psCurrentStep = stepIndex;
       const spd = getPsSpeed();
 
@@ -9513,16 +9627,26 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
         if (psLblRibosome) psLblRibosome.style.opacity = '1';
 
-        // mRNA starts strictly on DNA inside Nucleus, glides smoothly through nuclear pore onto Ribosome!
+        // mRNA starts strictly on DNA inside Nucleus, glides UP-LEFT through the exact nuclear pore (y=246), then out onto Ribosome!
+        if (psLblMrna) psLblMrna.style.opacity = '0';
         if (animMrnaStrand) {
           animMrnaStrand.style.transition = 'none';
           animMrnaStrand.style.transform = 'translate(426px, 296px)';
           animMrnaStrand.style.opacity = '1';
           void animMrnaStrand.getBoundingClientRect();
+          // Phase A: Glide from DNA inside nucleus to exact Nuclear Pore center (370, 246)
           psSubTimeout = setTimeout(() => {
-            animMrnaStrand.style.transition = `transform ${(1.35 / spd).toFixed(2)}s cubic-bezier(0.16, 1, 0.3, 1), opacity ${(0.35 / spd).toFixed(2)}s ease`;
-            animMrnaStrand.style.transform = 'translate(238px, 260px)';
-            if (psLblMrna) psLblMrna.style.opacity = '1';
+            animMrnaStrand.style.transition = `transform ${(0.58 / spd).toFixed(2)}s ease-in-out, opacity ${(0.25 / spd).toFixed(2)}s ease`;
+            animMrnaStrand.style.transform = 'translate(370px, 246px)';
+            // Phase B: Exit THROUGH the Nuclear Pore into Cytoplasm onto the Ribosome (238, 260)
+            psSubTimeout2 = setTimeout(() => {
+              animMrnaStrand.style.transition = `transform ${(0.76 / spd).toFixed(2)}s cubic-bezier(0.22, 1, 0.36, 1)`;
+              animMrnaStrand.style.transform = 'translate(238px, 260px)';
+              // Phase C: Reveal 'גדיל mRNA' pointer ONLY AFTER mRNA has arrived in Cytoplasm!
+              psSubTimeout3 = setTimeout(() => {
+                if (psLblMrna) psLblMrna.style.opacity = '1';
+              }, Math.round(720 / spd));
+            }, Math.round(540 / spd));
           }, 50);
         }
       } else if (stepIndex === 4) {
@@ -10114,9 +10238,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           badgeBg: '#fef3c7',
           badgeText: '#854d0e',
           tokenSvg: `
+            <text x="0" y="-19" text-anchor="middle" class="nh-svg-xs" fill="#854d0e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">גלוקוז</text>
             <polygon points="0,-13 11.5,-6.5 11.5,6.5 0,13 -11.5,6.5 -11.5,-6.5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
             <polygon points="0,-5.5 5,-2.8 5,2.8 0,5.5 -5,2.8 -5,-2.8" fill="#fffbeb" opacity="0.9"/>
-            <text x="0" y="25" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">גלוקוז</text>
           `
         },
         bacteria: {
@@ -10223,10 +10347,28 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       let bbbCurrentKey = 'o2water';
       let bbbAnimRaf = null;
 
-      function setCarrierState(mode) {
+      let bbbCarrierMode = '';
+      function setCarrierState(mode, customAngleDeg) {
         // mode: 'idle' | 'bind' | 'flip' | 'release'
         let topDeg = -14;
-        let botDeg = 14;
+        if (typeof customAngleDeg === 'number') {
+          topDeg = customAngleDeg;
+        } else if (mode === 'bind') {
+          topDeg = -17;
+        } else if (mode === 'flip') {
+          topDeg = 0;
+        } else if (mode === 'release') {
+          topDeg = 17;
+        }
+        const botDeg = -topDeg;
+
+        if (bbbTransTop) bbbTransTop.setAttribute('transform', `rotate(${topDeg.toFixed(2)} 0 -10)`);
+        if (bbbTransBot) bbbTransBot.setAttribute('transform', `rotate(${botDeg.toFixed(2)} 0 10)`);
+
+        // Update colors & label ONLY when stage actually changes (avoids 60fps redundant DOM writes)
+        if (mode === bbbCarrierMode) return;
+        bbbCarrierMode = mode;
+
         let active = false;
         let label = 'נשא גלוקוז (ממתין)';
         let bgFill = '#f8fafc';
@@ -10234,24 +10376,18 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         let jawFill = '#86c9a8';
 
         if (mode === 'bind') {
-          topDeg = -16;
-          botDeg = 16;
           active = true;
           label = '1. קשירה בצד הדם';
           bgFill = '#fefce8';
           bgStroke = '#d97706';
           jawFill = '#34d399';
         } else if (mode === 'flip') {
-          topDeg = 0;
-          botDeg = 0;
           active = true;
           label = '2. היפוך הנשא';
           bgFill = '#fef3c7';
           bgStroke = '#f59e0b';
           jawFill = '#10b981';
         } else if (mode === 'release') {
-          topDeg = 16;
-          botDeg = -16;
           active = true;
           label = '3. שחרור לצד המוח!';
           bgFill = '#ecfdf5';
@@ -10259,8 +10395,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           jawFill = '#34d399';
         }
 
-        if (bbbTransTop) bbbTransTop.setAttribute('transform', `rotate(${topDeg} 0 -10)`);
-        if (bbbTransBot) bbbTransBot.setAttribute('transform', `rotate(${botDeg} 0 10)`);
         if (bbbTransBg) {
           bbbTransBg.setAttribute('fill', bgFill);
           bbbTransBg.setAttribute('stroke', bgStroke);
@@ -10383,28 +10517,39 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             y = startY + Math.sin(p * Math.PI * 2) * 3;
             if (p >= 0.85 && bbbBrainArrival) bbbBrainArrival.setAttribute('opacity', '1');
           } else if (sub.outcome === 'pass-transporter') {
-            // 3 Clear Carrier Stages: 1. Bind (blood side) -> 2. Flip conformation -> 3. Release all the way to Brain Side!
-            if (p < 0.30) {
-              const e = p / 0.30;
+            // Strict Causal Carrier Sequence:
+            // 0.00..0.28: Glucose approaches in bloodstream while carrier stays IDLE ('ממתין')!
+            // 0.28..0.44: Glucose touches & docks into blood-side pocket -> '1. קשירה בצד הדם'
+            // 0.44..0.72: Carrier rotates CONTINUOUSLY (-17° -> +17°) -> '2. היפוך הנשא'
+            // 0.72..1.00: Carrier open to brain side (+17°), glucose released to brain -> '3. שחרור לצד המוח!'
+            if (p < 0.28) {
+              const e = p / 0.28;
               const ease = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
-              x = startX - (startX - 556) * ease;
+              x = startX - (startX - 594) * ease;
               y = startY;
-              setCarrierState('bind');
-            } else if (p < 0.58) {
-              const e = (p - 0.30) / 0.28;
-              x = 556 - 24 * e; // Held inside central carrier pocket as carrier flips!
+              setCarrierState('idle', -14);
+            } else if (p < 0.44) {
+              const e = (p - 0.28) / 0.16;
+              const ease = e * e * (3 - 2 * e);
+              x = 594 - (594 - 552) * ease;
               y = startY;
-              setCarrierState(e < 0.72 ? 'flip' : 'release');
+              setCarrierState('bind', -14 - 3 * ease);
+            } else if (p < 0.72) {
+              const e = (p - 0.44) / 0.28;
+              const ease = e * e * (3 - 2 * e);
+              x = 552 - (552 - 526) * ease;
+              y = startY;
+              const flipAngle = -17 + 34 * ease; // Smooth continuous -17° -> 0° -> +17°
+              setCarrierState('flip', flipAngle);
             } else {
-              const e = (p - 0.58) / 0.42;
+              const e = (p - 0.72) / 0.28;
               const ease = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
-              x = 532 - (532 - 156) * ease;
-              // Follow the exact continuous curve into Brain Tissue!
+              x = 526 - (526 - 156) * ease;
               const curveU = Math.max(0, Math.min(1, (444 - x) / (444 - 156)));
               const curveSmooth = curveU * curveU * (3 - 2 * curveU);
               y = 318 - (318 - 262) * curveSmooth;
-              setCarrierState('release');
-              if (p >= 0.88 && bbbBrainArrival) bbbBrainArrival.setAttribute('opacity', '1');
+              setCarrierState('release', 17);
+              if (p >= 0.90 && bbbBrainArrival) bbbBrainArrival.setAttribute('opacity', '1');
             }
           } else {
             // Blocked: approach Tight Junction -> hit & flash tight junction seal -> bounce back into blood!
@@ -10461,6 +10606,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const X_MIN = 142;
       const X_MAX = 810;
       const Y_PEAK = 48;
+      const Y_ZERO = 122;
       const Y_THRESH = 186;
       const Y_REST = 222;
       const Y_HYPER = 256;
@@ -10664,26 +10810,28 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           };
         }
         if (t < 62) {
+          const isPositive = apVoltageY(t) < Y_ZERO;
           return {
             badge: 'קפיצה (דפולריזציה)',
             title: 'יוני נתרן (⁦Na⁺⁩) שוטפים פנימה',
             desc: 'תעלות הנתרן (⁦Na⁺⁩) נפתחות לרווחה ויונים חיוביים זורמים במהירות לתוך התא. המתח מזנק בחדות כלפי מעלה והופך לחיובי עד לשיא.',
             naState: '⁦Na⁺⁩: פתוחה לרווחה!',
             kState: '⁦K⁺⁩: סגורה',
-            polarity: 'פנים התא: חיובי (+)',
+            polarity: isPositive ? 'פנים התא: חיובי (+)' : 'פנים התא: עולה לכיוון 0',
             bg: '#fffbeb',
             border: '#f59e0b',
             color: '#92400e'
           };
         }
         if (t < 76.5) {
+          const stillPositive = apVoltageY(t) < Y_ZERO;
           return {
             badge: 'חזרה (רה-פולריזציה)',
             title: 'יוני אשלגן (⁦K⁺⁩) יוצאים החוצה',
             desc: 'בשיא הקפיצה תעלות הנתרן (⁦Na⁺⁩) נסגרות, ותעלות האשלגן (⁦K⁺⁩) נפתחות. יוני אשלגן חיוביים יוצאים החוצה מהתא והמתח צונח חזרה לכיוון השלילי.',
             naState: '⁦Na⁺⁩: נסגרת',
             kState: '⁦K⁺⁩: פתוחה לרווחה!',
-            polarity: 'פנים התא: חוזר לשלילי (−)',
+            polarity: stillPositive ? 'פנים התא: חיובי (יורד ל-0)' : 'פנים התא: חוזר לשלילי (−)',
             bg: '#eff6ff',
             border: '#60a5fa',
             color: '#1e40af'
@@ -10748,10 +10896,14 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       let apCurrentT = 6; // Continuous floating-point timeline cursor
+      let voteFromClicks = false; // Tracks whether voteLevel came from vote buttons vs timeline/stage jump
 
       function updateActionPotential(tVal, source = 'timeline') {
         const t = Math.max(0, Math.min(100, Number(tVal)));
         apCurrentT = t;
+        if (source !== 'vote') {
+          voteFromClicks = false;
+        }
         if (apTimeSlider) {
           apTimeSlider.value = t.toFixed(1);
         }
@@ -10795,17 +10947,37 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (apNaClosedBar) apNaClosedBar.setAttribute('opacity', Math.max(0, 0.85 * (1 - naOpen * 3)).toFixed(2));
         if (apNaArrow) apNaArrow.setAttribute('opacity', naOpen > 0.18 ? naOpen.toFixed(2) : '0');
 
-        // Na+ ions: 2 extracellular ions ALWAYS remain outside + 3 staggered ions cross cleanly!
-        const naReturn = 1 - smoothstep(80, 92, t);
-        const naP1 = smoothstep(48, 57.5, t) * naReturn;
-        const naP2 = smoothstep(50.5, 60.5, t) * naReturn;
-        const naP3 = smoothstep(53, 62.5, t) * naReturn;
+        // Gentle ambient fade-reset after BOTH channels are closed (t=86..96) so NO ion EVER crosses a closed channel wall!
+        // t < 86: ions stay on their post-channel side (opacity 1).
+        // t = 86..91: displaced ions gently fade out in place (opacity 1 -> 0).
+        // t = 91..96: ions silently reset to resting sides & fade back in (opacity 0 -> 1).
+        const recoveryReset = t >= 91;
+        let ionRecoveryOpacity = 1;
+        if (t >= 86 && t < 91) {
+          ionRecoveryOpacity = 1 - smoothstep(86, 91, t);
+        } else if (t >= 91 && t < 96) {
+          ionRecoveryOpacity = smoothstep(91, 96, t);
+        }
+
+        // Na+ ions: 2 extracellular ions ALWAYS remain outside + 3 staggered ions cross ONLY while Na+ channel is open!
+        const naP1 = recoveryReset ? 0 : smoothstep(48, 57.5, t);
+        const naP2 = recoveryReset ? 0 : smoothstep(50.5, 60.5, t);
+        const naP3 = recoveryReset ? 0 : smoothstep(53, 62.5, t);
         const pNa1 = ionLanePos(naP1, 222, 260, 36, 148);
         const pNa2 = ionLanePos(naP2, 260, 260, 34, 148);
         const pNa3 = ionLanePos(naP3, 296, 260, 36, 148);
-        if (apNa1) apNa1.setAttribute('transform', `translate(${pNa1.x.toFixed(1)} ${pNa1.y.toFixed(1)})`);
-        if (apNa2) apNa2.setAttribute('transform', `translate(${pNa2.x.toFixed(1)} ${pNa2.y.toFixed(1)})`);
-        if (apNa3) apNa3.setAttribute('transform', `translate(${pNa3.x.toFixed(1)} ${pNa3.y.toFixed(1)})`);
+        if (apNa1) {
+          apNa1.setAttribute('transform', `translate(${pNa1.x.toFixed(1)} ${pNa1.y.toFixed(1)})`);
+          apNa1.setAttribute('opacity', ionRecoveryOpacity.toFixed(2));
+        }
+        if (apNa2) {
+          apNa2.setAttribute('transform', `translate(${pNa2.x.toFixed(1)} ${pNa2.y.toFixed(1)})`);
+          apNa2.setAttribute('opacity', ionRecoveryOpacity.toFixed(2));
+        }
+        if (apNa3) {
+          apNa3.setAttribute('transform', `translate(${pNa3.x.toFixed(1)} ${pNa3.y.toFixed(1)})`);
+          apNa3.setAttribute('opacity', ionRecoveryOpacity.toFixed(2));
+        }
         // Gentle pull of extracellular reserve Na+ ions toward the open mouth (staying clearly outside!)
         if (apNaExt1) apNaExt1.setAttribute('transform', `translate(${(174 + naOpen * 16).toFixed(1)} ${(36 + naOpen * 5).toFixed(1)})`);
         if (apNaExt2) apNaExt2.setAttribute('transform', `translate(${(332 - naOpen * 14).toFixed(1)} ${(36 + naOpen * 5).toFixed(1)})`);
@@ -10818,16 +10990,25 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (apKClosedBar) apKClosedBar.setAttribute('opacity', Math.max(0, 0.85 * (1 - kOpen * 3)).toFixed(2));
         if (apKArrow) apKArrow.setAttribute('opacity', kOpen > 0.18 ? kOpen.toFixed(2) : '0');
 
-        const kReturn = 1 - smoothstep(86, 94, t);
-        const kP1 = smoothstep(62, 74, t) * kReturn;
-        const kP2 = smoothstep(64.5, 77.5, t) * kReturn;
-        const kP3 = smoothstep(67, 81, t) * kReturn;
+        // K+ ions cross ONLY while K+ channel is open; restored cleanly via ambient fade-reset after channel closes!
+        const kP1 = recoveryReset ? 0 : smoothstep(62, 74, t);
+        const kP2 = recoveryReset ? 0 : smoothstep(64.5, 77.5, t);
+        const kP3 = recoveryReset ? 0 : smoothstep(67, 81, t);
         const pK1 = ionLanePos(kP1, 474, 510, 148, 36);
         const pK2 = ionLanePos(kP2, 510, 510, 148, 34);
         const pK3 = ionLanePos(kP3, 546, 510, 148, 36);
-        if (apK1) apK1.setAttribute('transform', `translate(${pK1.x.toFixed(1)} ${pK1.y.toFixed(1)})`);
-        if (apK2) apK2.setAttribute('transform', `translate(${pK2.x.toFixed(1)} ${pK2.y.toFixed(1)})`);
-        if (apK3) apK3.setAttribute('transform', `translate(${pK3.x.toFixed(1)} ${pK3.y.toFixed(1)})`);
+        if (apK1) {
+          apK1.setAttribute('transform', `translate(${pK1.x.toFixed(1)} ${pK1.y.toFixed(1)})`);
+          apK1.setAttribute('opacity', ionRecoveryOpacity.toFixed(2));
+        }
+        if (apK2) {
+          apK2.setAttribute('transform', `translate(${pK2.x.toFixed(1)} ${pK2.y.toFixed(1)})`);
+          apK2.setAttribute('opacity', ionRecoveryOpacity.toFixed(2));
+        }
+        if (apK3) {
+          apK3.setAttribute('transform', `translate(${pK3.x.toFixed(1)} ${pK3.y.toFixed(1)})`);
+          apK3.setAttribute('opacity', ionRecoveryOpacity.toFixed(2));
+        }
 
         // Highlight active stage pill
         const activeStageKey = getActiveStageKey(t);
@@ -11014,10 +11195,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (btnVoteExcite) {
         btnVoteExcite.addEventListener('click', () => {
           voteLastClickTs = performance.now();
-          if (apPlaying) {
+          if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH) {
             stopApPlay();
+            stopVoteDecay();
             voteLevel = 0;
+            inhibitLevel = 0;
           }
+          voteFromClicks = true;
           voteLevel = Math.min(3, voteLevel + 1);
           renderVoteMeter(true, true);
         });
@@ -11025,10 +11209,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (btnVoteInhibit) {
         btnVoteInhibit.addEventListener('click', () => {
           voteLastClickTs = performance.now();
-          if (apPlaying) {
+          if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH) {
             stopApPlay();
+            stopVoteDecay();
             voteLevel = 0;
+            inhibitLevel = 0;
           }
+          voteFromClicks = true;
           voteLevel = Math.max(-2, voteLevel - 1);
           renderVoteMeter(false, true);
         });
@@ -11036,6 +11223,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (btnVoteReset) {
         btnVoteReset.addEventListener('click', () => {
           stopVoteDecay();
+          voteFromClicks = false;
           voteLevel = 0;
           renderVoteMeter(false, false);
         });
