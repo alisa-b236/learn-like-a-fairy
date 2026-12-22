@@ -23,12 +23,12 @@
       font-display: swap;
     }
 
-    html, body, button, input, select, textarea, svg, svg text {
-      font-family: 'Hofont', 'Assistant', 'Rubik', sans-serif !important;
+    html, body, input, select, textarea {
+      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
     }
 
     body {
-      font-family: 'Hofont', 'Assistant', 'Rubik', sans-serif !important;
+      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
       background: linear-gradient(135deg, #fff2f5 0%, #fce7f0 50%, #fdf4f8 100%);
       color: #5c3344;
       min-height: 100vh;
@@ -651,8 +651,11 @@
     }
 
     /* =========================================================================
-       MINIMUM 15PX FONT SIZE FLOOR, UNBOLDED SMALL TEXT FOR HOFONT CLARITY
-       & MULTI-DEVICE RESPONSIVE ADAPTATION (Desktop, iPad/Tablet, Mobile Phone)
+       HALF-AND-HALF TYPOGRAPHY & MINIMUM 15PX FLOOR (ZERO FAUX BOLD ON HOFONT!)
+       - Hofont (weight 400, font-synthesis: none) ONLY for headings, short labels/badges,
+         buttons & short SVG labels in Slides 1-2 & top nav.
+       - Clean Assistant/Rubik with TRUE bold weights (600/700) for long explanations,
+         text cards, small subtitles & status panels!
        ========================================================================= */
     html, body {
       font-size: 16px;
@@ -678,25 +681,83 @@
       font-size: max(15px, 0.9375rem);
     }
 
-    /* Keep Hofont headings & regular body clean without smudged synthetic bold, while restoring real bold emphasis on strong & bold titles in Slides 1-2! */
-    p, li, mark,
-    .lobe-card, .fairy-pill-badge, #status-subtitle, #vp-status-bar,
-    #neglect-title-a, #neglect-title-b, #neglect-explanation-box,
-    svg text {
-      font-weight: 400;
-      font-synthesis: none;
+    /* Hofont strictly for headings, short pill badges, buttons & short SVG labels (ALWAYS 400, NEVER faux bold!) */
+    h1, h2, .hofont-title,
+    .fairy-pill-badge, .fairy-pill-badge span,
+    nav button, nav button span,
+    #view-lobes h3, #view-lobes h4, #view-lobes h5,
+    #view-lobes h3 mark, #view-lobes h4 mark, #view-lobes h5 mark,
+    #view-lobes button, #view-lobes button span,
+    #view-lobes .lobe-card-icons span,
+    #view-lobes span.rounded-full,
+    #view-lobes span.rounded[class*="px-2"],
+    #view-lobes svg text,
+    #view-split-brain h3, #view-split-brain h4, #view-split-brain h5,
+    #view-split-brain button, #view-split-brain button span,
+    #view-split-brain .btn-action .font-bold,
+    #view-split-brain svg text {
+      font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-weight: 400 !important;
+      font-synthesis: none !important;
     }
-    #view-lobes strong,
-    #view-lobes b,
-    #view-lobes .font-bold,
-    #view-lobes .font-extrabold,
-    #view-split-brain strong,
-    #view-split-brain b,
-    #view-split-brain .font-bold,
-    #view-split-brain .font-extrabold {
+
+    /* Clean Assistant with REAL bold for long explanations, cards, small text & dense SVG captions in Slides 1-2 */
+    #view-lobes p, #view-lobes li, #view-lobes .lobe-card mark,
+    #view-lobes #lobe-status-hint, #view-lobes #vp-status-bar,
+    #view-lobes #neglect-explanation-box,
+    #view-lobes #mini-blindsight-output, #view-lobes #mini-blindsight-output *,
+    #view-lobes #mini-aphasia-output p, #view-lobes #mini-aphasia-output .bg-sky-50,
+    #view-lobes #mini-aphasia-output .bg-emerald-50, #view-lobes #mini-aphasia-output .text-slate-500,
+    #view-lobes #neglect-plate-caption, #view-lobes #neglect-shave-caption,
+    #view-lobes #neglect-flower-caption, #view-lobes [id^="popup-"] text,
+    #view-split-brain p, #view-split-brain li, #view-split-brain #theory-content,
+    #view-split-brain #theory-content *, #view-split-brain #status-panel, #view-split-brain #status-panel *,
+    #view-split-brain .btn-action .text-slate-500,
+    #glinda-bubble-text, #footer-subtitle {
+      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+    }
+
+    /* True Assistant bold weights (600/700) on emphasized text inside explanations & cards (NEVER on Hofont!) */
+    #view-lobes p strong, #view-lobes p b, #view-lobes p .font-bold, #view-lobes p .font-extrabold,
+    #view-lobes li strong, #view-lobes li b,
+    #view-lobes .lobe-card mark,
+    #view-lobes #vp-status-bar strong,
+    #view-lobes #neglect-explanation-box strong, #view-lobes #neglect-explanation-box mark,
+    #view-lobes #mini-blindsight-output strong, #view-lobes #mini-blindsight-output p.font-bold,
+    #view-lobes #mini-aphasia-output p strong,
+    #view-lobes #mini-aphasia-output .bg-sky-50, #view-lobes #mini-aphasia-output .bg-emerald-50,
+    #view-split-brain #status-title,
+    #view-split-brain #theory-content .font-bold, #view-split-brain #theory-content mark {
       font-weight: 700 !important;
-      font-synthesis: weight !important;
     }
+    #view-lobes p.font-extrabold, #view-lobes p .text-blue-700, #view-lobes p .text-rose-700,
+    #view-lobes #neglect-plate-caption, #view-lobes #neglect-shave-caption, #view-lobes #neglect-flower-caption,
+    #view-lobes [id^="popup-"] text,
+    #view-split-brain #status-subtitle.font-semibold,
+    #glinda-bubble-text {
+      font-weight: 600 !important;
+    }
+
+    /* Reflex Stage 5: Delicate gold-pink brain awareness sparkles (enter gently, fade out cleanly) */
+    .brain-sparkle-star {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes brain-sparkle-gentle {
+      0%   { opacity: 0; transform: scale(0.35) rotate(-12deg); }
+      28%  { opacity: 0.92; transform: scale(1.06) rotate(4deg); }
+      62%  { opacity: 0.78; transform: scale(0.94) rotate(12deg); }
+      100% { opacity: 0; transform: scale(0.4) rotate(22deg); }
+    }
+    .brain-sparkles-active .brain-sparkle-star {
+      animation: brain-sparkle-gentle 1.85s ease-in-out forwards;
+    }
+    .brain-sparkles-active .brain-sparkle-d1 { animation-delay: 0.05s; }
+    .brain-sparkles-active .brain-sparkle-d2 { animation-delay: 0.20s; }
+    .brain-sparkles-active .brain-sparkle-d3 { animation-delay: 0.34s; }
+    .brain-sparkles-active .brain-sparkle-d4 { animation-delay: 0.14s; }
+    .brain-sparkles-active .brain-sparkle-d5 { animation-delay: 0.28s; }
 
     /* Preserve larger responsive font sizes on >=640px & >=768px when paired with text-xs/text-sm */
     @media (min-width: 640px) {
@@ -1100,6 +1161,7 @@
       .nh-axon-zip,
       .bbb-rbc-float,
       .fairy-sparkle,
+      .brain-sparkle-star,
       .animate-pulse,
       .animate-ping {
         animation: none !important;
@@ -4392,6 +4454,15 @@
               </g>
             </g>
 
+            <!-- Delicate Gold-Pink Sparkles Around Brain (Appear gently in Stage 5 with lightbulb & fade away) -->
+            <g id="brain-idea-sparkles" pointer-events="none">
+              <path class="brain-sparkle-star brain-sparkle-d1" d="M 52 142 L 54.2 148.8 L 61 151 L 54.2 153.2 L 52 160 L 49.8 153.2 L 43 151 L 49.8 148.8 Z" fill="#fde047" stroke="#eab308" stroke-width="0.7" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d2" d="M 178 146 L 180 152 L 186 154 L 180 156 L 178 162 L 176 156 L 170 154 L 176 152 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.7" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d3" d="M 42 206 L 43.7 211 L 48.8 212.7 L 43.7 214.4 L 42 219.5 L 40.3 214.4 L 35.2 212.7 L 40.3 211 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.65" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d4" d="M 186 224 L 188 229.8 L 193.8 231.8 L 188 233.8 L 186 239.6 L 184 233.8 L 178.2 231.8 L 184 229.8 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="0.7" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d5" d="M 60 258 L 61.6 262.6 L 66.2 264.2 L 61.6 265.8 L 60 270.4 L 58.4 265.8 L 53.8 264.2 L 58.4 262.6 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="0.65" stroke-linejoin="round"/>
+            </g>
+
             <!-- Brain Delay Callout -->
             <rect x="28" y="308" width="178" height="58" rx="10" fill="#ffffff" stroke="#e39bb8" stroke-width="1.5"/>
             <text x="117" y="331" text-anchor="middle" class="ns-svg-sm" fill="#7a1f47">דיווח מאוחר למוח:</text>
@@ -4647,6 +4718,14 @@
                 <path d="M 4 6 C 18 2, 30 8, 38 18"/>
                 <path d="M -36 22 C -24 26, -10 22, 0 14"/>
               </g>
+            </g>
+            <!-- Delicate Gold-Pink Sparkles Around Mobile Brain (Appear gently in Stage 5 with lightbulb & fade away) -->
+            <g id="brain-idea-sparkles-m" pointer-events="none">
+              <path class="brain-sparkle-star brain-sparkle-d1" d="M 40 568 L 41.6 573 L 46.6 574.6 L 41.6 576.2 L 40 581.2 L 38.4 576.2 L 33.4 574.6 L 38.4 573 Z" fill="#fde047" stroke="#eab308" stroke-width="0.65" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d2" d="M 140 570 L 141.4 574.5 L 145.9 576 L 141.4 577.5 L 140 582 L 138.6 577.5 L 134.1 576 L 138.6 574.5 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="0.65" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d3" d="M 32 612 L 33.3 616 L 37.3 617.3 L 33.3 618.6 L 32 622.6 L 30.7 618.6 L 26.7 617.3 L 30.7 616 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="0.6" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d4" d="M 146 624 L 147.5 628.5 L 152 630 L 147.5 631.5 L 146 636 L 144.5 631.5 L 140 630 L 144.5 628.5 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="0.65" stroke-linejoin="round"/>
+              <path class="brain-sparkle-star brain-sparkle-d5" d="M 46 644 L 47.2 647.8 L 51 649 L 47.2 650.2 L 46 654 L 44.8 650.2 L 41 649 L 44.8 647.8 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="0.6" stroke-linejoin="round"/>
             </g>
             <text x="91" y="672" text-anchor="middle" class="ns-svg-md" fill="#b53d6e">״איי! זה רותח!״</text>
 
@@ -8973,11 +9052,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       });
     }
 
+    const brainIdeaSparkles = document.getElementById('brain-idea-sparkles');
+    const brainIdeaSparklesM = document.getElementById('brain-idea-sparkles-m');
+
     function setBrainBulb(visible) {
       [brainIdeaBulb, brainIdeaBulbM].forEach(b => {
         if (!b) return;
         b.style.opacity = visible ? '1' : '0';
         b.style.transform = visible ? 'scale(1)' : 'scale(0.35)';
+      });
+      [brainIdeaSparkles, brainIdeaSparklesM].forEach(sp => {
+        if (!sp) return;
+        sp.classList.remove('brain-sparkles-active');
+        if (visible) {
+          void sp.getBoundingClientRect();
+          sp.classList.add('brain-sparkles-active');
+        }
       });
     }
     const reflexBadgeTimer = document.getElementById('reflex-badge-timer');
