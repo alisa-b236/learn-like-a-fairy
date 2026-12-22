@@ -6126,43 +6126,58 @@
               <path id="cns-neuron-axon" d="M 420 248 L 420 398" stroke="#a78bfa" stroke-width="7.5" stroke-linecap="round"/>
               <path d="M 418.5 252 L 418.5 394" stroke="#ddd6fe" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
 
-              <!-- Layered Myelin Wraps on CNS Neuron Axon (appear ONLY when Oligodendrocyte is active!) -->
-              <g id="cns-neuron-myelin-wraps" class="myelin-wrap-layer" opacity="0">
-                <!-- Connecting tentacle reaching from Oligodendrocyte to CNS neuron axon -->
-                <path d="M 556 322 C 512 318, 472 304, 434 294" stroke="#4b83c3" stroke-width="7" stroke-linecap="round" fill="none"/>
-                <path d="M 556 322 C 512 318, 472 304, 434 294" stroke="#a5d8ff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
-                <path d="M 556 344 C 508 352, 472 358, 434 366" stroke="#4b83c3" stroke-width="7" stroke-linecap="round" fill="none"/>
-                <path d="M 556 344 C 508 352, 472 358, 434 366" stroke="#a5d8ff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+              <!-- Layered Myelin Wraps on CNS Neuron Axon (built progressively layer-by-layer ONLY when Oligodendrocyte is active!) -->
+              <g id="cns-neuron-myelin-wraps" opacity="0">
+                <!-- Connecting tentacles reaching from Oligodendrocyte to CNS neuron axon -->
+                <g id="cns-oligo-arms" opacity="0">
+                  <path d="M 556 322 C 512 318, 472 304, 434 294" stroke="#4b83c3" stroke-width="7" stroke-linecap="round" fill="none"/>
+                  <path d="M 556 322 C 512 318, 472 304, 434 294" stroke="#a5d8ff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                  <path d="M 556 344 C 508 352, 472 358, 434 366" stroke="#4b83c3" stroke-width="7" stroke-linecap="round" fill="none"/>
+                  <path d="M 556 344 C 508 352, 472 358, 434 366" stroke="#a5d8ff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                </g>
                 <!-- Wrap 1 (y=268..300) -->
                 <g transform="translate(420 284)">
-                  <rect x="-14" y="-16" width="28" height="32" rx="7" fill="#d1fae5" stroke="#2f8564" stroke-width="1.7"/>
-                  <path d="M -13 -8 C -4 -5, 4 -5, 13 -8 M -13 0 C -4 3, 4 3, 13 0 M -13 8 C -4 11, 4 11, 13 8" stroke="#34a87a" stroke-width="1.6" fill="none"/>
-                  <ellipse cx="0" cy="-16" rx="11" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="0" cy="16" rx="11" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <line x1="0" y1="-19" x2="0" y2="-13" stroke="#a78bfa" stroke-width="5.5"/>
-                  <line x1="0" y1="13" x2="0" y2="19" stroke="#a78bfa" stroke-width="5.5"/>
+                  <g class="oligo-v-sleeve">
+                    <rect class="oligo-l1" x="-7" y="-16" width="14" height="32" rx="4" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.3"/>
+                    <rect class="oligo-l2" x="-11" y="-16" width="22" height="32" rx="6" fill="#d1fae5" stroke="#2f8564" stroke-width="1.5"/>
+                    <rect class="oligo-l3" x="-14.5" y="-16" width="29" height="32" rx="7" fill="#d1fae5" stroke="#2f8564" stroke-width="1.7"/>
+                    <path class="oligo-l2" d="M -10 -7 C -3 -4, 3 -4, 10 -7 M -10 7 C -3 10, 3 10, 10 7" stroke="#34a87a" stroke-width="1.5" fill="none"/>
+                    <path class="oligo-l3" d="M -13.5 -8 C -4 -5, 4 -5, 13.5 -8 M -13.5 0 C -4 3, 4 3, 13.5 0 M -13.5 8 C -4 11, 4 11, 13.5 8" stroke="#2f8564" stroke-width="1.6" fill="none"/>
+                    <ellipse class="oligo-l3" cx="0" cy="-16" rx="11.5" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                    <ellipse class="oligo-l3" cx="0" cy="16" rx="11.5" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                    <line x1="0" y1="-19" x2="0" y2="-13" stroke="#a78bfa" stroke-width="5.5"/>
+                    <line x1="0" y1="13" x2="0" y2="19" stroke="#a78bfa" stroke-width="5.5"/>
+                  </g>
                 </g>
-                <!-- Node gap at y=300..314 -->
                 <!-- Wrap 2 (y=314..346) -->
                 <g transform="translate(420 330)">
-                  <rect x="-14" y="-16" width="28" height="32" rx="7" fill="#d1fae5" stroke="#2f8564" stroke-width="1.7"/>
-                  <path d="M -13 -8 C -4 -5, 4 -5, 13 -8 M -13 0 C -4 3, 4 3, 13 0 M -13 8 C -4 11, 4 11, 13 8" stroke="#34a87a" stroke-width="1.6" fill="none"/>
-                  <ellipse cx="0" cy="-16" rx="11" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="0" cy="16" rx="11" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <line x1="0" y1="-19" x2="0" y2="-13" stroke="#a78bfa" stroke-width="5.5"/>
-                  <line x1="0" y1="13" x2="0" y2="19" stroke="#a78bfa" stroke-width="5.5"/>
+                  <g class="oligo-v-sleeve">
+                    <rect class="oligo-l1" x="-7" y="-16" width="14" height="32" rx="4" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.3"/>
+                    <rect class="oligo-l2" x="-11" y="-16" width="22" height="32" rx="6" fill="#d1fae5" stroke="#2f8564" stroke-width="1.5"/>
+                    <rect class="oligo-l3" x="-14.5" y="-16" width="29" height="32" rx="7" fill="#d1fae5" stroke="#2f8564" stroke-width="1.7"/>
+                    <path class="oligo-l2" d="M -10 -7 C -3 -4, 3 -4, 10 -7 M -10 7 C -3 10, 3 10, 10 7" stroke="#34a87a" stroke-width="1.5" fill="none"/>
+                    <path class="oligo-l3" d="M -13.5 -8 C -4 -5, 4 -5, 13.5 -8 M -13.5 0 C -4 3, 4 3, 13.5 0 M -13.5 8 C -4 11, 4 11, 13.5 8" stroke="#2f8564" stroke-width="1.6" fill="none"/>
+                    <ellipse class="oligo-l3" cx="0" cy="-16" rx="11.5" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                    <ellipse class="oligo-l3" cx="0" cy="16" rx="11.5" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                    <line x1="0" y1="-19" x2="0" y2="-13" stroke="#a78bfa" stroke-width="5.5"/>
+                    <line x1="0" y1="13" x2="0" y2="19" stroke="#a78bfa" stroke-width="5.5"/>
+                  </g>
                 </g>
-                <!-- Node gap at y=346..360 -->
                 <!-- Wrap 3 (y=360..390) -->
                 <g transform="translate(420 375)">
-                  <rect x="-14" y="-15" width="28" height="30" rx="7" fill="#d1fae5" stroke="#2f8564" stroke-width="1.7"/>
-                  <path d="M -13 -7 C -4 -4, 4 -4, 13 -7 M -13 1 C -4 4, 4 4, 13 1 M -13 8 C -4 11, 4 11, 13 8" stroke="#34a87a" stroke-width="1.6" fill="none"/>
-                  <ellipse cx="0" cy="-15" rx="11" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="0" cy="15" rx="11" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <line x1="0" y1="-18" x2="0" y2="-12" stroke="#a78bfa" stroke-width="5.5"/>
-                  <line x1="0" y1="12" x2="0" y2="18" stroke="#a78bfa" stroke-width="5.5"/>
+                  <g class="oligo-v-sleeve">
+                    <rect class="oligo-l1" x="-7" y="-15" width="14" height="30" rx="4" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.3"/>
+                    <rect class="oligo-l2" x="-11" y="-15" width="22" height="30" rx="6" fill="#d1fae5" stroke="#2f8564" stroke-width="1.5"/>
+                    <rect class="oligo-l3" x="-14.5" y="-15" width="29" height="30" rx="7" fill="#d1fae5" stroke="#2f8564" stroke-width="1.7"/>
+                    <path class="oligo-l2" d="M -10 -6 C -3 -3, 3 -3, 10 -6 M -10 6 C -3 9, 3 9, 10 6" stroke="#34a87a" stroke-width="1.5" fill="none"/>
+                    <path class="oligo-l3" d="M -13.5 -7 C -4 -4, 4 -4, 13.5 -7 M -13.5 1 C -4 4, 4 4, 13.5 1 M -13.5 8 C -4 11, 4 11, 13.5 8" stroke="#2f8564" stroke-width="1.6" fill="none"/>
+                    <ellipse class="oligo-l3" cx="0" cy="-15" rx="11.5" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                    <ellipse class="oligo-l3" cx="0" cy="15" rx="11.5" ry="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                    <line x1="0" y1="-18" x2="0" y2="-12" stroke="#a78bfa" stroke-width="5.5"/>
+                    <line x1="0" y1="12" x2="0" y2="18" stroke="#a78bfa" stroke-width="5.5"/>
+                  </g>
                 </g>
-                <path class="nh-axon-zip" d="M 420 250 L 420 398" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path id="cns-oligo-zip" class="nh-axon-zip" d="M 420 250 L 420 398" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none" opacity="0"/>
               </g>
 
               <!-- Axon Terminals (Pink boutons) -->
@@ -6291,93 +6306,118 @@
                 <path id="oligo-axon-3" d="M 552 396 L 810 396"/>
               </g>
 
-              <!-- LAYERED SPIRAL MYELIN WRAPS around multiple axons (with small Nodes of Ranvier gaps!) -->
-              <!-- Hidden (opacity=0) before Oligodendrocyte acts so axons are NOT pre-wrapped! -->
-              <g id="oligo-myelin-sleeves" class="myelin-wrap-layer" opacity="0">
-                <!-- Axon 1 (y=284): Two adjacent layered sleeves on left & two on right with small node gaps -->
-                <!-- Left pair: x=562..594, gap 594..605, x=605..637 -->
-                <g transform="translate(578 284)">
-                  <rect x="-16" y="-10" width="32" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+              <!-- LAYERED SPIRAL MYELIN WRAPS around multiple axons (built progressively layer-by-layer when Oligodendrocyte acts!) -->
+              <g id="oligo-myelin-sleeves" opacity="0">
+                <!-- Axon 1 (y=284): 4 sleeves with small node gaps -->
+                <g transform="translate(578 284)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-16" y="-4.8" width="32" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-16" y="-7.6" width="32" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-16" y="-10.2" width="32" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -7 -7.2 C -4 -2, -4 2, -7 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-19" y1="0" x2="-13" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="13" y1="0" x2="19" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
-                <g transform="translate(621 284)">
-                  <rect x="-16" y="-10" width="32" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                </g></g>
+                <g transform="translate(621 284)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-16" y="-4.8" width="32" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-16" y="-7.6" width="32" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-16" y="-10.2" width="32" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -7 -7.2 C -4 -2, -4 2, -7 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-19" y1="0" x2="-13" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="13" y1="0" x2="19" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
-                <!-- Right pair on Axon 1: x=725..757, gap 757..768, x=768..800 -->
-                <g transform="translate(741 284)">
-                  <rect x="-16" y="-10" width="32" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                </g></g>
+                <g transform="translate(741 284)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-16" y="-4.8" width="32" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-16" y="-7.6" width="32" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-16" y="-10.2" width="32" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -7 -7.2 C -4 -2, -4 2, -7 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-19" y1="0" x2="-13" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="13" y1="0" x2="19" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
-                <g transform="translate(784 284)">
-                  <rect x="-16" y="-10" width="32" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="16" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                </g></g>
+                <g transform="translate(784 284)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-16" y="-4.8" width="32" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-16" y="-7.6" width="32" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-16" y="-10.2" width="32" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -7 -7.2 C -4 -2, -4 2, -7 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -8 -9.5 C -5 -3, -5 3, -8 9.5 M 0 -9.5 C 3 -3, 3 3, 0 9.5 M 8 -9.5 C 11 -3, 11 3, 8 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="16" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-19" y1="0" x2="-13" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="13" y1="0" x2="19" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
+                </g></g>
 
                 <!-- Axon 2 (y=340): Left & Right layered sleeves -->
-                <g transform="translate(588 340)">
-                  <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                <g transform="translate(588 340)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-20" y="-4.8" width="40" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-20" y="-7.6" width="40" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-20" y="-10.2" width="40" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -9 -7.2 C -6 -2, -6 2, -9 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-23" y1="0" x2="-17" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="17" y1="0" x2="23" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
-                <g transform="translate(774 340)">
-                  <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                </g></g>
+                <g transform="translate(774 340)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-20" y="-4.8" width="40" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-20" y="-7.6" width="40" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-20" y="-10.2" width="40" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -9 -7.2 C -6 -2, -6 2, -9 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-23" y1="0" x2="-17" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="17" y1="0" x2="23" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
+                </g></g>
 
-                <!-- Axon 3 (y=396): Left & Right layered sleeves with small node gaps -->
-                <g transform="translate(598 396)">
-                  <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                <!-- Axon 3 (y=396): Left & Right layered sleeves -->
+                <g transform="translate(598 396)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-20" y="-4.8" width="40" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-20" y="-7.6" width="40" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-20" y="-10.2" width="40" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -9 -7.2 C -6 -2, -6 2, -9 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-23" y1="0" x2="-17" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="17" y1="0" x2="23" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
-                <g transform="translate(764 396)">
-                  <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
-                  <path d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#34a87a" stroke-width="1.5" fill="none"/>
-                  <ellipse cx="-20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
-                  <ellipse cx="20" cy="0" rx="3" ry="8.5" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                </g></g>
+                <g transform="translate(764 396)"><g class="oligo-h-sleeve">
+                  <rect class="oligo-l1" x="-20" y="-4.8" width="40" height="9.6" rx="3" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <rect class="oligo-l2" x="-20" y="-7.6" width="40" height="15.2" rx="4" fill="#d1fae5" stroke="#2f8564" stroke-width="1.4"/>
+                  <rect class="oligo-l3" x="-20" y="-10.2" width="40" height="20.4" rx="5" fill="#d1fae5" stroke="#2f8564" stroke-width="1.6"/>
+                  <path class="oligo-l2" d="M -9 -7.2 C -6 -2, -6 2, -9 7.2 M 6 -7.2 C 9 -2, 9 2, 6 7.2" stroke="#34a87a" stroke-width="1.4" fill="none"/>
+                  <path class="oligo-l3" d="M -11 -9.5 C -8 -3, -8 3, -11 9.5 M -2 -9.5 C 1 -3, 1 3, -2 9.5 M 7 -9.5 C 10 -3, 10 3, 7 9.5" stroke="#2f8564" stroke-width="1.5" fill="none"/>
+                  <ellipse class="oligo-l3" cx="-20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
+                  <ellipse class="oligo-l3" cx="20" cy="0" rx="3" ry="8.8" fill="#a7f3d0" stroke="#2f8564" stroke-width="1.2"/>
                   <line x1="-23" y1="0" x2="-17" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
                   <line x1="17" y1="0" x2="23" y2="0" stroke="#9f7aea" stroke-width="4.5"/>
-                </g>
+                </g></g>
               </g>
 
               <!-- Active Job Animation Layer -->
               <g id="oligo-job-anim" opacity="0">
-                <path class="nh-axon-zip" d="M 552 284 L 810 284" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round" fill="none"/>
-                <path class="nh-axon-zip" d="M 552 340 L 810 340" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                <g id="oligo-zip-paths" opacity="0">
+                  <path class="nh-axon-zip" d="M 552 284 L 810 284" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                  <path class="nh-axon-zip" d="M 552 340 L 810 340" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                </g>
                 <!-- Node of Ranvier callout pointer on Axon 1 gap (x=599.5) -->
-                <line x1="599.5" y1="274" x2="599.5" y2="264" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="2 2"/>
-                <rect x="546" y="242" width="106" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.3"/>
-                <text x="599" y="258" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">רווח צומת</text>
-                <!-- Multi-segment badge -->
-                <rect x="682" y="242" width="132" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
-                <text x="748" y="258" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">עד ~50 מקטעים</text>
+                <g id="oligo-node-callout" opacity="0" style="transition: opacity 0.25s ease;">
+                  <line x1="599.5" y1="274" x2="599.5" y2="264" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <rect x="546" y="242" width="106" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.3"/>
+                  <text x="599" y="258" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">רווח צומת</text>
+                </g>
+                <!-- Live Build / Multi-segment badge -->
+                <rect x="668" y="242" width="146" height="22" rx="11" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+                <text id="oligo-build-text" x="741" y="258" text-anchor="middle" class="nh-svg-xs" fill="#4c2e7a">עד ~50 מקטעים</text>
               </g>
 
               <!-- Cute Smiling Pastel-Blue Octopus with 8 Distinct Curving Tentacles (PRESERVED!) -->
@@ -6632,12 +6672,16 @@
                 <text x="724" y="184" text-anchor="middle" class="nh-svg-sm" fill="#115e59">נוירון היקפי (PNS)</text>
               </g>
 
-              <!-- Neighboring Segment Dashed Outlines (appear subtly when Schwann wraps, showing 1 cell = 1 segment + Bilateral Nodes!) -->
+              <!-- Electrical Zip Pulse rendered BEHIND neighboring labels so it never cuts across text -->
+              <g id="schwann-zip-layer" opacity="0" style="transition: opacity 0.35s ease;">
+                <path class="nh-axon-zip" d="M 678 108 L 82 108" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Neighboring Segment Dashed Outlines (appear once Schwann finishes building its myelin segment!) -->
               <g id="schwann-nodes-guide" class="myelin-wrap-layer" opacity="0">
-                <!-- Faint neighboring segment outlines on far left & far right to emphasize Nodes of Ranvier gaps -->
-                <rect x="134" y="88" width="124" height="40" rx="10" fill="#fefce8" fill-opacity="0.92" stroke="#d99b38" stroke-width="1.6" stroke-dasharray="5 4"/>
+                <rect x="134" y="88" width="124" height="40" rx="10" fill="#fefce8" fill-opacity="0.94" stroke="#d99b38" stroke-width="1.6" stroke-dasharray="5 4"/>
                 <text x="196" y="113" text-anchor="middle" class="nh-svg-xs" fill="#92400e">תא שוואן שכן</text>
-                <rect x="524" y="88" width="124" height="40" rx="10" fill="#fefce8" fill-opacity="0.92" stroke="#d99b38" stroke-width="1.6" stroke-dasharray="5 4"/>
+                <rect x="524" y="88" width="124" height="40" rx="10" fill="#fefce8" fill-opacity="0.94" stroke="#d99b38" stroke-width="1.6" stroke-dasharray="5 4"/>
                 <text x="586" y="113" text-anchor="middle" class="nh-svg-xs" fill="#92400e">תא שוואן שכן</text>
 
                 <!-- Left Node of Ranvier Gap Callout (x=258..310) -->
@@ -6653,56 +6697,75 @@
                 <text x="497" y="168.5" text-anchor="middle" class="nh-svg-xs" fill="#115e59">רווח צומת</text>
               </g>
 
-              <!-- Waiting Hint (shown ONLY while Schwann is NOT active so axon stays bare!) -->
+              <!-- Waiting Hint + Unwrapped Compact Schwann Cell BEFORE building myelin (so myelin is NOT pre-built!) -->
               <g id="schwann-idle-hint" opacity="1" style="transition: opacity 0.3s ease;">
+                <g transform="translate(390 54)">
+                  <ellipse cx="0" cy="0" rx="34" ry="16" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
+                  <ellipse cx="0" cy="-1" rx="13" ry="6.5" fill="#a5d8ff" stroke="#2563eb" stroke-width="1.6"/>
+                  <ellipse cx="-4" cy="-3" rx="3.5" ry="1.4" fill="#ffffff" opacity="0.8"/>
+                </g>
                 <path d="M 390 74 L 390 95 M 384 89 L 390 96 L 396 89" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <rect x="292" y="136" width="196" height="26" rx="13" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
-                <text x="390" y="153.5" text-anchor="middle" class="nh-svg-xs" fill="#92400e">האקסון חשוף — לחצו לעטיפה</text>
+                <rect x="278" y="136" width="224" height="26" rx="13" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+                <text x="390" y="153.5" text-anchor="middle" class="nh-svg-xs" fill="#92400e">האקסון חשוף — לחצו לבניית מיאלין</text>
               </g>
 
-              <!-- SCHWANN CELL — LAYERED MYELIN SHEATH + OUTER NUCLEUS (ZERO hotdog/mustard!) -->
-              <!-- Moves smoothly from hovering above (when idle) right onto the bare axon segment (when active!) -->
-              <g id="schwann-cell-group" transform="translate(390 46) scale(0.76)" style="transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
+              <!-- SCHWANN CELL — PROGRESSIVE LAYER-BY-LAYER MYELIN BUILDING AROUND ONE AXON SEGMENT -->
+              <g id="schwann-cell-group" transform="translate(390 108)" opacity="0">
                 <g id="schwann-sheath-visual">
-                  <!-- Outer Cytoplasmic Nucleus Bulge on the outer edge (top rim!) -->
-                  <path d="M -38 -22 C -34 -42, 34 -42, 38 -22 Z" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
-                  <!-- Distinct Schwann Cell Nucleus inside outer bulge -->
-                  <ellipse cx="0" cy="-29" rx="17" ry="7.5" fill="#a5d8ff" stroke="#2563eb" stroke-width="1.8"/>
-                  <ellipse cx="-5" cy="-31" rx="4.5" ry="1.8" fill="#ffffff" opacity="0.8"/>
+                  <!-- LAYER 1: First thin inner myelin wrap tightly hugging the axon -->
+                  <g id="schwann-layer-1" opacity="0">
+                    <rect x="-78" y="-10" width="156" height="20" rx="6" fill="#fef9c3" stroke="#d99b38" stroke-width="1.6"/>
+                    <ellipse cx="-78" cy="0" rx="3.5" ry="9" fill="#fef9c3" stroke="#d99b38" stroke-width="1.3"/>
+                    <ellipse cx="78" cy="0" rx="3.5" ry="9" fill="#fef9c3" stroke="#d99b38" stroke-width="1.3"/>
+                  </g>
 
-                  <!-- Main Multi-Layered Cylindrical Myelin Sheath wrapping around axon -->
-                  <rect x="-78" y="-23" width="156" height="46" rx="11" fill="url(#nh-schwann-layer-grad)" stroke="#c2841a" stroke-width="2.2"/>
-                  <!-- Concentric Layered Membrane Wrap Ridges curving around the axon -->
-                  <path d="M -56 -22 C -46 -8, -46 8, -56 22" stroke="#d99b38" stroke-width="2" fill="none"/>
-                  <path d="M -32 -22 C -22 -8, -22 8, -32 22" stroke="#b87c19" stroke-width="2" fill="none"/>
-                  <path d="M -8 -22 C 2 -8, 2 8, -8 22" stroke="#d99b38" stroke-width="2" fill="none"/>
-                  <path d="M 16 -22 C 26 -8, 26 8, 16 22" stroke="#b87c19" stroke-width="2" fill="none"/>
-                  <path d="M 40 -22 C 50 -8, 50 8, 40 22" stroke="#d99b38" stroke-width="2" fill="none"/>
-                  <!-- Soft concentric highlight arcs showing rolled myelin layers -->
-                  <path d="M -68 -13 L 68 -13" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
-                  <path d="M -66 13 L 66 13" stroke="#d99b38" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+                  <!-- LAYER 2: Second thicker middle myelin wrap coiling around Layer 1 -->
+                  <g id="schwann-layer-2" opacity="0">
+                    <rect x="-78" y="-16.5" width="156" height="33" rx="8.5" fill="#fde68a" stroke="#c2841a" stroke-width="1.9"/>
+                    <path d="M -44 -16 C -36 -5, -36 5, -44 16 M -8 -16 C 0 -5, 0 5, -8 16 M 28 -16 C 36 -5, 36 5, 28 16" stroke="#d99b38" stroke-width="1.7" fill="none"/>
+                    <ellipse cx="-78" cy="0" rx="5.2" ry="15.5" fill="#fef3c7" stroke="#c2841a" stroke-width="1.6"/>
+                    <ellipse cx="78" cy="0" rx="5.2" ry="15.5" fill="#fef3c7" stroke="#c2841a" stroke-width="1.6"/>
+                  </g>
 
-                  <!-- Left & Right Spiral Cross-Section Cuffs showing rolled layers around the axon -->
-                  <ellipse cx="-78" cy="0" rx="7" ry="22" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
-                  <ellipse cx="-78" cy="0" rx="4.5" ry="14" fill="none" stroke="#d99b38" stroke-width="1.5"/>
-                  <ellipse cx="-78" cy="0" rx="2.4" ry="7" fill="#5eead4" stroke="#0f766e" stroke-width="1.3"/>
+                  <!-- LAYER 3: Full outer concentric myelin sheath + spiral ridges + coiled cuffs -->
+                  <g id="schwann-layer-3" opacity="0">
+                    <rect x="-78" y="-23" width="156" height="46" rx="11" fill="url(#nh-schwann-layer-grad)" stroke="#c2841a" stroke-width="2.2"/>
+                    <path d="M -56 -22 C -46 -8, -46 8, -56 22" stroke="#d99b38" stroke-width="2" fill="none"/>
+                    <path d="M -32 -22 C -22 -8, -22 8, -32 22" stroke="#b87c19" stroke-width="2" fill="none"/>
+                    <path d="M -8 -22 C 2 -8, 2 8, -8 22" stroke="#d99b38" stroke-width="2" fill="none"/>
+                    <path d="M 16 -22 C 26 -8, 26 8, 16 22" stroke="#b87c19" stroke-width="2" fill="none"/>
+                    <path d="M 40 -22 C 50 -8, 50 8, 40 22" stroke="#d99b38" stroke-width="2" fill="none"/>
+                    <path d="M -68 -13 L 68 -13" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+                    <path d="M -66 13 L 66 13" stroke="#d99b38" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+                    <!-- Left & Right Spiral Cross-Section Cuffs showing rolled layers around the axon -->
+                    <ellipse cx="-78" cy="0" rx="7" ry="22" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
+                    <ellipse cx="-78" cy="0" rx="4.5" ry="14" fill="none" stroke="#d99b38" stroke-width="1.5"/>
+                    <ellipse cx="-78" cy="0" rx="2.4" ry="7" fill="#5eead4" stroke="#0f766e" stroke-width="1.3"/>
+                    <ellipse cx="78" cy="0" rx="7" ry="22" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
+                    <ellipse cx="78" cy="0" rx="4.5" ry="14" fill="none" stroke="#d99b38" stroke-width="1.5"/>
+                    <ellipse cx="78" cy="0" rx="2.4" ry="7" fill="#5eead4" stroke="#0f766e" stroke-width="1.3"/>
+                  </g>
 
-                  <ellipse cx="78" cy="0" rx="7" ry="22" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
-                  <ellipse cx="78" cy="0" rx="4.5" ry="14" fill="none" stroke="#d99b38" stroke-width="1.5"/>
-                  <ellipse cx="78" cy="0" rx="2.4" ry="7" fill="#5eead4" stroke="#0f766e" stroke-width="1.3"/>
+                  <!-- Outer Cytoplasmic Nucleus Bulge — visibly pushed outward as each myelin layer builds! -->
+                  <g id="schwann-nucleus-outer" transform="translate(0 0)">
+                    <path d="M -36 -10 C -32 -29, 32 -29, 36 -10 Z" fill="#fef3c7" stroke="#c2841a" stroke-width="2"/>
+                    <ellipse cx="0" cy="-17" rx="16.5" ry="7" fill="#a5d8ff" stroke="#2563eb" stroke-width="1.8"/>
+                    <ellipse cx="-5" cy="-19" rx="4.5" ry="1.8" fill="#ffffff" opacity="0.82"/>
+                  </g>
                 </g>
               </g>
 
-              <!-- Active Job Animation Layer (when Schwann is selected) -->
+              <!-- Active Job Animation Labels (when Schwann is selected) -->
               <g id="schwann-job-anim" opacity="0" style="transition: opacity 0.35s ease;">
-                <path class="nh-axon-zip" d="M 678 108 L 82 108" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                <!-- Outer nucleus callout pill -->
-                <rect x="312" y="16" width="156" height="24" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
-                <text x="390" y="32.5" text-anchor="middle" class="nh-svg-xs" fill="#1e40af">גרעין בקצה החיצוני</text>
-                <line x1="390" y1="40" x2="390" y2="66" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 2"/>
-                <!-- 1 cell = 1 segment badge -->
-                <rect x="44" y="16" width="186" height="26" rx="13" fill="#fffbeb" stroke="#eab308" stroke-width="1.5"/>
-                <text x="137" y="33.5" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">תא שוואן אחד ← מקטע אחד</text>
+                <!-- Outer nucleus callout pill (shown once outer layer pushes nucleus to the edge!) -->
+                <g id="schwann-nucleus-callout" opacity="0" style="transition: opacity 0.3s ease;">
+                  <rect x="312" y="16" width="156" height="24" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
+                  <text x="390" y="32.5" text-anchor="middle" class="nh-svg-xs" fill="#1e40af">גרעין בקצה החיצוני</text>
+                  <line x1="390" y1="40" x2="390" y2="66" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 2"/>
+                </g>
+                <!-- Live Build / 1 cell = 1 segment badge -->
+                <rect x="44" y="16" width="194" height="26" rx="13" fill="#fffbeb" stroke="#eab308" stroke-width="1.5"/>
+                <text id="schwann-build-text" x="141" y="33.5" text-anchor="middle" class="nh-svg-xs" fill="#854d0e">תא שוואן אחד ← מקטע אחד</text>
               </g>
             </g>
           </svg>
@@ -6725,6 +6788,16 @@
         <p id="glia-info-desc" class="text-sm sm:text-base text-[#5c3344] leading-relaxed">
           מחבר בין נים הדם לבין הנוירון ומעביר אליו חומרי הזנה (כמו גלוקוז), ובכיוון ההפוך מפנה פסולת ועודפי נוירוטרנסמיטרים מהסינפסות. בנוסף, רגלי הקצה שלו עוטפות את נימי הדם ותומכות במחסום דם־מוח מצד המוח.
         </p>
+        <!-- Cute Mini Hotdog Analogy Badge (Shown ONLY for Schwann Cell beside the explanation!) -->
+        <div id="glia-schwann-hotdog-note" class="hidden mt-3 items-center gap-2.5 px-3 py-2 rounded-xl bg-white/90 border border-[#f5dfa5] text-[#78420c] text-xs sm:text-sm">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#fffbeb" stroke="#f7d78c" stroke-width="1.5"/>
+            <rect x="9" y="15" width="30" height="18" rx="9" fill="#fde68a" stroke="#d99b38" stroke-width="1.5"/>
+            <rect x="7" y="20" width="34" height="8.5" rx="4.25" fill="#f39a7e" stroke="#c25e42" stroke-width="1.4"/>
+            <path d="M 12 24.2 Q 16 21.2 20 24.2 T 28 24.2 T 36 24.2" stroke="#facc15" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span><strong class="nh-bold">דימוי לזכירה:</strong> כמו לחמנייה שמתלבשת על נקניקייה — כך כל תא שוואן בונה מעטפת ועוטף מקטע אחד של האקסון.</span>
+        </div>
       </div>
     </section>
 
@@ -6907,6 +6980,11 @@
               <stop offset="0%" stop-color="#e5dcff"/>
               <stop offset="100%" stop-color="#c4b5fd"/>
             </linearGradient>
+            <!-- Cute Pastel White-Pink Barrier Stripes (Schlagbaum symbol for BBB!) -->
+            <pattern id="bbb-gate-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="14" fill="#ffffff"/>
+              <rect x="7" width="7" height="14" fill="#f472b6"/>
+            </pattern>
             <marker id="bbb-route-arrow-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
               <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#059669"/>
             </marker>
@@ -7003,6 +7081,23 @@
 
             <!-- Cell 4 (Dedicated Alternating-Access Glucose Carrier Protein!) -->
             <rect x="486" y="246" width="114" height="78" rx="14" fill="url(#bbb-endo-grad)" stroke="#7c3aed" stroke-width="2.2"/>
+
+            <!-- Decorative Pastel White-Pink Boom Barrier Symbol (Schlagbaum icon at top blood-endothelial border; purely symbolic, never blocks glucose or tight-junction mechanics!) -->
+            <g id="bbb-gate-symbol" transform="translate(608 106)">
+              <!-- Soft pedestal base -->
+              <rect x="-10" y="-2" width="20" height="8" rx="3" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.4"/>
+              <!-- Cute pastel upright barrier post -->
+              <rect x="-5.5" y="-32" width="11" height="31" rx="4" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+              <!-- Tiny pastel beacon dome on top of post -->
+              <circle cx="0" cy="-34" r="4" fill="#fbcfe8" stroke="#db2777" stroke-width="1.3"/>
+              <!-- White-Pink Striped Boom Arm (gently tilts up for passing molecules, level for blocked — purely symbolic!) -->
+              <g id="bbb-gate-arm" style="transform-origin: 0px -24px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);">
+                <rect x="-2" y="-29" width="66" height="10" rx="5" fill="url(#bbb-gate-stripes)" stroke="#db2777" stroke-width="1.6"/>
+                <circle cx="0" cy="-24" r="3.4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+                <!-- Soft pink counterweight nub on left end -->
+                <rect x="-10" y="-28" width="8" height="8" rx="3" fill="#f9a8d4" stroke="#be185d" stroke-width="1.2"/>
+              </g>
+            </g>
 
             <!-- Tight Junction Locks (צמתים הדוקים — בלי סדקים!) -->
             <g id="bbb-tight-junctions" stroke="#5b21b6" stroke-width="3.2" stroke-linecap="round">
@@ -7106,18 +7201,13 @@
 
       <!-- Dynamic Substance Explanation DIRECTLY BELOW the Animation -->
       <div id="bbb-info-panel" class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#f0fdf7] border-2 border-[#95d5b2] transition-colors duration-200 text-right">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2">
-            <span id="bbb-info-badge" class="px-3 py-0.5 rounded-full text-xs nh-bold bg-[#d1fae5] text-[#065f46] border border-[#6ee7b7]">
-              ✓ עובר בקלות
-            </span>
-            <h3 id="bbb-info-title" class="text-lg sm:text-xl text-[#164e3a] nh-bold">
-              חמצן ומים (O₂ / H₂O)
-            </h3>
-          </div>
-          <button id="btn-bbb-replay" type="button" class="px-3 py-1 rounded-xl bg-white hover:bg-pink-50 text-[#6e1f43] border border-[#f2c6d8] text-xs nh-bold cursor-pointer transition shadow-2xs">
-            ↻ הפעלה מחדש
-          </button>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="bbb-info-badge" class="px-3 py-0.5 rounded-full text-xs nh-bold bg-[#d1fae5] text-[#065f46] border border-[#6ee7b7]">
+            ✓ עובר בקלות
+          </span>
+          <h3 id="bbb-info-title" class="text-lg sm:text-xl text-[#164e3a] nh-bold">
+            חמצן ומים (O₂ / H₂O)
+          </h3>
         </div>
         <p id="bbb-info-desc" class="text-sm sm:text-base text-[#5c3344] leading-relaxed">
           מולקולות זעירות וחיוניות להישרדות הנוירונים. הן עוברות ישירות ובחופשיות דרך קרומי תאי האנדותל עד לצד המוח.
@@ -7353,9 +7443,10 @@
             </g>
             <!-- Subtle Closed Midline Seam (visible when closed, fades immediately as pore opens) -->
             <line id="ap-na-closed-bar" x1="0" y1="-22" x2="0" y2="22" stroke="#9a3412" stroke-width="2" stroke-dasharray="3 3" opacity="0.85"/>
-            <!-- Label pill -->
+            <!-- Label pill (explicit spaced Hebrew + LTR ion symbol so space never collapses!) -->
             <rect x="-182" y="-15" width="128" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-            <text x="-118" y="5" text-anchor="middle" class="nh-svg-sm" fill="#92400e">תעלת <tspan direction="ltr" unicode-bidi="isolate">Na⁺</tspan></text>
+            <text x="-97" y="5" text-anchor="middle" class="nh-svg-sm" fill="#92400e">תעלת</text>
+            <text x="-137" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-sm" fill="#92400e">Na⁺</text>
             <!-- Bold Inward Entry Arrow (active ONLY while Na+ ions are actively entering through the open pore!) -->
             <g id="ap-na-arrow" opacity="0">
               <line x1="0" y1="-34" x2="0" y2="34" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
@@ -7379,9 +7470,10 @@
             </g>
             <!-- Subtle Closed Midline Seam -->
             <line id="ap-k-closed-bar" x1="0" y1="-22" x2="0" y2="22" stroke="#1e40af" stroke-width="2" stroke-dasharray="3 3" opacity="0.85"/>
-            <!-- Label pill -->
+            <!-- Label pill (explicit spaced Hebrew + LTR ion symbol so space never collapses!) -->
             <rect x="-182" y="-15" width="128" height="30" rx="15" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
-            <text x="-118" y="5" text-anchor="middle" class="nh-svg-sm" fill="#1e40af">תעלת <tspan direction="ltr" unicode-bidi="isolate">K⁺</tspan></text>
+            <text x="-101" y="5" text-anchor="middle" class="nh-svg-sm" fill="#1e40af">תעלת</text>
+            <text x="-134" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="nh-svg-sm" fill="#1e40af">K⁺</text>
             <!-- Bold Outward Exit Arrow -->
             <g id="ap-k-arrow" opacity="0">
               <line x1="0" y1="36" x2="0" y2="-34" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
@@ -9544,8 +9636,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         },
         oligo: {
           title: 'אוליגודנדרוציט (מערכת מרכזית — CNS)',
-          tag: 'מיאלין שכבתי במערכת המרכזית · עד ~50 מקטעים',
-          desc: 'מייצר את מעטפת המיאלין במערכת העצבים המרכזית (המוח וחוט השדרה). כמו תמנון, תא אחד שולח זרועות רבות ומתלפף בשכבות מיאלין סביב כמה אקסונים במקביל — עד כ־50 מקטעי מיאלין עם רווחי צומת קטנים ביניהם — כדי להאיץ את הולכת הדחף.',
+          tag: 'מייצר מיאלין במערכת המרכזית · עד ~50 מקטעים',
+          desc: 'מייצר ובונה את מעטפת המיאלין במערכת העצבים המרכזית (המוח וחוט השדרה). כמו תמנון, תא אחד שולח זרועות רבות ובונה בהדרגה שכבות מיאלין סביב כמה אקסונים במקביל — עד כ־50 מקטעי מיאלין עם רווחי צומת קטנים ביניהם — כדי להאיץ את הולכת הדחף.',
           panelBg: '#f4f0ff',
           panelBorder: '#c4b5fd',
           titleColor: '#4c2e7a',
@@ -9568,8 +9660,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         },
         schwann: {
           title: 'תא שוואן (מערכת היקפית — PNS)',
-          tag: 'מיאלין במערכת ההיקפית · תא אחד ← מקטע אחד',
-          desc: 'פועל במערכת העצבים ההיקפית (מחוץ למוח ולחוט השדרה). כל תא שוואן מתלפף בשכבות מיאלין סביב מקטע אקסון אחד בלבד, כאשר הגרעין שלו נשאר בקצה החיצוני של המעטפת ורווחי צומת נשארים חשופים משני הצדדים.',
+          tag: 'מייצר מיאלין במערכת ההיקפית · תא אחד ← מקטע אחד',
+          desc: 'מייצר ובונה את מעטפת המיאלין במערכת העצבים ההיקפית (מחוץ למוח ולחוט השדרה). כל תא שוואן מתלפף בהדרגה שכבה אחר שכבה סביב מקטע אקסון אחד בלבד, כאשר הגרעין שלו נדחק אל הקצה החיצוני של המעטפת ורווחי צומת נשארים חשופים משני הצדדים.',
           panelBg: '#fffbeb',
           panelBorder: '#f7d78c',
           titleColor: '#78420c',
@@ -9592,9 +9684,17 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       };
       const astroJobAnim = document.getElementById('astro-job-anim');
       const oligoJobAnim = document.getElementById('oligo-job-anim');
+      const oligoZipPaths = document.getElementById('oligo-zip-paths');
+      const oligoNodeCallout = document.getElementById('oligo-node-callout');
+      const oligoBuildText = document.getElementById('oligo-build-text');
       const oligoTentacles = document.getElementById('oligo-tentacles');
       const oligoMyelinSleeves = document.getElementById('oligo-myelin-sleeves');
       const cnsNeuronMyelinWraps = document.getElementById('cns-neuron-myelin-wraps');
+      const cnsOligoArms = document.getElementById('cns-oligo-arms');
+      const cnsOligoZip = document.getElementById('cns-oligo-zip');
+      const oligoL1Nodes = document.querySelectorAll('.oligo-l1');
+      const oligoL2Nodes = document.querySelectorAll('.oligo-l2');
+      const oligoL3Nodes = document.querySelectorAll('.oligo-l3');
       const microCellZoom = document.getElementById('micro-cell-zoom');
       const microFrontArms = document.getElementById('micro-front-arms');
       const microScanBeam = document.getElementById('micro-scan-beam');
@@ -9605,9 +9705,154 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const microLensCaptionText = document.getElementById('micro-lens-caption-text');
       const schwannCellGroup = document.getElementById('schwann-cell-group');
       const schwannSheathVisual = document.getElementById('schwann-sheath-visual');
+      const schwannLayer1 = document.getElementById('schwann-layer-1');
+      const schwannLayer2 = document.getElementById('schwann-layer-2');
+      const schwannLayer3 = document.getElementById('schwann-layer-3');
+      const schwannNucleusOuter = document.getElementById('schwann-nucleus-outer');
+      const schwannNucleusCallout = document.getElementById('schwann-nucleus-callout');
+      const schwannBuildText = document.getElementById('schwann-build-text');
+      const schwannZipLayer = document.getElementById('schwann-zip-layer');
       const schwannNodesGuide = document.getElementById('schwann-nodes-guide');
       const schwannIdleHint = document.getElementById('schwann-idle-hint');
       const schwannJobAnim = document.getElementById('schwann-job-anim');
+      const gliaSchwannHotdogNote = document.getElementById('glia-schwann-hotdog-note');
+
+      let oligoRaf = null;
+      let schwannRaf = null;
+
+      function stopOligoBuild() {
+        if (oligoRaf) {
+          cancelAnimationFrame(oligoRaf);
+          oligoRaf = null;
+        }
+        if (oligoMyelinSleeves) oligoMyelinSleeves.setAttribute('opacity', '0');
+        if (cnsNeuronMyelinWraps) cnsNeuronMyelinWraps.setAttribute('opacity', '0');
+        if (cnsOligoArms) cnsOligoArms.setAttribute('opacity', '0');
+        if (cnsOligoZip) cnsOligoZip.setAttribute('opacity', '0');
+        if (oligoJobAnim) oligoJobAnim.setAttribute('opacity', '0');
+        if (oligoZipPaths) oligoZipPaths.setAttribute('opacity', '0');
+        if (oligoNodeCallout) oligoNodeCallout.setAttribute('opacity', '0');
+        oligoL1Nodes.forEach(el => el.setAttribute('opacity', '0'));
+        oligoL2Nodes.forEach(el => el.setAttribute('opacity', '0'));
+        oligoL3Nodes.forEach(el => el.setAttribute('opacity', '0'));
+      }
+
+      function startOligoBuild() {
+        stopOligoBuild();
+        if (oligoMyelinSleeves) oligoMyelinSleeves.setAttribute('opacity', '1');
+        if (cnsNeuronMyelinWraps) cnsNeuronMyelinWraps.setAttribute('opacity', '1');
+        if (oligoJobAnim) oligoJobAnim.setAttribute('opacity', '1');
+
+        const duration = 1850;
+        const t0 = performance.now();
+
+        function tick(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          // 0..0.18: Octopus arms reach CNS axon; 0.14..0.44: Layer 1; 0.44..0.72: Layer 2; 0.72..1.0: Layer 3
+          const armOp = Math.min(1, p / 0.18);
+          const l1 = Math.max(0, Math.min(1, (p - 0.12) / 0.28));
+          const l2 = Math.max(0, Math.min(1, (p - 0.42) / 0.28));
+          const l3 = Math.max(0, Math.min(1, (p - 0.70) / 0.28));
+
+          if (cnsOligoArms) cnsOligoArms.setAttribute('opacity', armOp.toFixed(2));
+          oligoL1Nodes.forEach(el => el.setAttribute('opacity', l1.toFixed(2)));
+          oligoL2Nodes.forEach(el => el.setAttribute('opacity', l2.toFixed(2)));
+          oligoL3Nodes.forEach(el => el.setAttribute('opacity', l3.toFixed(2)));
+
+          if (oligoBuildText) {
+            if (p < 0.42) oligoBuildText.textContent = 'בונה מיאלין: שכבה 1';
+            else if (p < 0.70) oligoBuildText.textContent = 'בונה מיאלין: שכבה 2';
+            else if (p < 0.98) oligoBuildText.textContent = 'בונה מיאלין: שכבה 3';
+            else oligoBuildText.textContent = 'עד ~50 מקטעים';
+          }
+
+          if (p >= 0.96) {
+            if (oligoNodeCallout) oligoNodeCallout.setAttribute('opacity', '1');
+            if (oligoZipPaths) oligoZipPaths.setAttribute('opacity', '1');
+            if (cnsOligoZip) cnsOligoZip.setAttribute('opacity', '1');
+          }
+
+          if (p < 1) {
+            oligoRaf = requestAnimationFrame(tick);
+          } else {
+            oligoRaf = null;
+          }
+        }
+        oligoRaf = requestAnimationFrame(tick);
+      }
+
+      function stopSchwannBuild() {
+        if (schwannRaf) {
+          cancelAnimationFrame(schwannRaf);
+          schwannRaf = null;
+        }
+        if (schwannCellGroup) schwannCellGroup.setAttribute('opacity', '0');
+        if (schwannLayer1) schwannLayer1.setAttribute('opacity', '0');
+        if (schwannLayer2) schwannLayer2.setAttribute('opacity', '0');
+        if (schwannLayer3) schwannLayer3.setAttribute('opacity', '0');
+        if (schwannNucleusOuter) schwannNucleusOuter.setAttribute('transform', 'translate(0 0)');
+        if (schwannNucleusCallout) schwannNucleusCallout.setAttribute('opacity', '0');
+        if (schwannNodesGuide) schwannNodesGuide.setAttribute('opacity', '0');
+        if (schwannZipLayer) schwannZipLayer.setAttribute('opacity', '0');
+        if (schwannJobAnim) schwannJobAnim.setAttribute('opacity', '0');
+        if (schwannIdleHint) schwannIdleHint.setAttribute('opacity', '1');
+      }
+
+      function startSchwannBuild() {
+        stopSchwannBuild();
+        if (schwannIdleHint) schwannIdleHint.setAttribute('opacity', '0');
+        if (schwannCellGroup) schwannCellGroup.setAttribute('opacity', '1');
+        if (schwannJobAnim) schwannJobAnim.setAttribute('opacity', '1');
+
+        const duration = 2100;
+        const t0 = performance.now();
+
+        function tick(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          // Progressive layer-by-layer build around the bare teal axon:
+          // Layer 1 (0.05..0.38) -> Layer 2 (0.38..0.68) -> Layer 3 (0.68..0.98), pushing nucleus smoothly outward!
+          const l1 = Math.max(0, Math.min(1, (p - 0.04) / 0.30));
+          const l2 = Math.max(0, Math.min(1, (p - 0.36) / 0.30));
+          const l3 = Math.max(0, Math.min(1, (p - 0.66) / 0.30));
+          const nucShiftY = -(l2 * 6 + l3 * 6.5); // nucleus pushed outward from y=0 -> -12.5 as layers thicken!
+
+          if (schwannLayer1) {
+            schwannLayer1.setAttribute('opacity', l1.toFixed(2));
+            schwannLayer1.setAttribute('transform', `scale(1 ${(0.35 + 0.65 * l1).toFixed(2)})`);
+          }
+          if (schwannLayer2) {
+            schwannLayer2.setAttribute('opacity', l2.toFixed(2));
+            schwannLayer2.setAttribute('transform', `scale(1 ${(0.55 + 0.45 * l2).toFixed(2)})`);
+          }
+          if (schwannLayer3) {
+            schwannLayer3.setAttribute('opacity', l3.toFixed(2));
+            schwannLayer3.setAttribute('transform', `scale(1 ${(0.72 + 0.28 * l3).toFixed(2)})`);
+          }
+          if (schwannNucleusOuter) {
+            schwannNucleusOuter.setAttribute('transform', `translate(0 ${nucShiftY.toFixed(1)})`);
+          }
+
+          if (schwannBuildText) {
+            if (p < 0.36) schwannBuildText.textContent = 'בונה מיאלין: שכבה 1';
+            else if (p < 0.66) schwannBuildText.textContent = 'בונה מיאלין: שכבה 2';
+            else if (p < 0.96) schwannBuildText.textContent = 'בונה מיאלין: שכבה 3';
+            else schwannBuildText.textContent = 'תא שוואן אחד ← מקטע אחד';
+          }
+
+          if (p >= 0.95) {
+            if (schwannNucleusCallout) schwannNucleusCallout.setAttribute('opacity', '1');
+            if (schwannNodesGuide) schwannNodesGuide.setAttribute('opacity', '1');
+            if (schwannZipLayer) schwannZipLayer.setAttribute('opacity', '1');
+          }
+
+          if (p < 1) {
+            schwannRaf = requestAnimationFrame(tick);
+          } else {
+            schwannRaf = null;
+          }
+        }
+        schwannRaf = requestAnimationFrame(tick);
+      }
 
       let microRaf = null;
       let microStartTs = 0;
@@ -9764,23 +10009,24 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           }
         });
 
-        // Toggle active animations cleanly per helper — AXONS STAY BARE UNTIL HELPER ACTS!
+        // Toggle active animations cleanly per helper — AXONS STAY BARE UNTIL HELPER BUILDS MYELIN LAYER BY LAYER!
         if (astroJobAnim) astroJobAnim.setAttribute('opacity', key === 'astro' ? '1' : '0.14');
-        if (oligoJobAnim) oligoJobAnim.setAttribute('opacity', key === 'oligo' ? '1' : '0');
-        if (oligoMyelinSleeves) oligoMyelinSleeves.setAttribute('opacity', key === 'oligo' ? '1' : '0');
-        if (cnsNeuronMyelinWraps) cnsNeuronMyelinWraps.setAttribute('opacity', key === 'oligo' ? '1' : '0');
+        if (key === 'oligo') startOligoBuild();
+        else stopOligoBuild();
         if (oligoTentacles) oligoTentacles.classList.toggle('oligo-hug-active', key === 'oligo');
 
         if (key === 'micro') startMicroPatrol();
         else stopMicroPatrol();
 
-        if (schwannCellGroup) {
-          schwannCellGroup.setAttribute('transform', isPns ? 'translate(390 108) scale(1)' : 'translate(390 46) scale(0.76)');
-        }
-        if (schwannNodesGuide) schwannNodesGuide.setAttribute('opacity', isPns ? '1' : '0');
-        if (schwannIdleHint) schwannIdleHint.setAttribute('opacity', isPns ? '0' : '1');
-        if (schwannJobAnim) schwannJobAnim.setAttribute('opacity', isPns ? '1' : '0');
+        if (isPns) startSchwannBuild();
+        else stopSchwannBuild();
         if (schwannSheathVisual) schwannSheathVisual.classList.toggle('schwann-wrap-active', isPns);
+
+        // Show cute mini hotdog analogy badge ONLY for Schwann cell beside explanation!
+        if (gliaSchwannHotdogNote) {
+          gliaSchwannHotdogNote.classList.toggle('hidden', !isPns);
+          gliaSchwannHotdogNote.classList.toggle('flex', isPns);
+        }
 
         // Update explanation card below animation
         if (gliaInfoPanel) {
@@ -9963,6 +10209,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       const bbbButtons = document.querySelectorAll('.btn-bbb-select');
       const bbbTokenLayer = document.getElementById('bbb-token-layer');
+      const bbbGateArm = document.getElementById('bbb-gate-arm');
       const bbbRouteTrack = document.getElementById('bbb-route-track');
       const bbbBrainArrival = document.getElementById('bbb-brain-arrival');
       const bbbTjFlash = document.getElementById('bbb-tj-flash');
@@ -9981,7 +10228,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const bbbInfoBadge = document.getElementById('bbb-info-badge');
       const bbbInfoTitle = document.getElementById('bbb-info-title');
       const bbbInfoDesc = document.getElementById('bbb-info-desc');
-      const btnBbbReplay = document.getElementById('btn-bbb-replay');
 
       let bbbCurrentKey = 'o2water';
       let bbbAnimRaf = null;
@@ -10095,6 +10341,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         // Reset visuals & configure single continuous visible path track
         bbbTokenLayer.innerHTML = sub.tokenSvg;
         setCarrierState('idle');
+        // Decorative pastel white-pink boom barrier tilts gently for passing molecules, stays level for blocked (purely symbolic!)
+        if (bbbGateArm) {
+          bbbGateArm.style.transform = sub.outcome !== 'block' ? 'rotate(-22deg)' : 'rotate(0deg)';
+        }
         if (bbbAstroFeet) bbbAstroFeet.style.filter = 'none';
         if (bbbTjFlash) bbbTjFlash.setAttribute('opacity', '0');
         if (bbbBrainArrival) {
@@ -10211,9 +10461,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       bbbButtons.forEach(btn => {
         btn.addEventListener('click', () => runBbbAnimation(btn.getAttribute('data-bbb')));
       });
-      if (btnBbbReplay) {
-        btnBbbReplay.addEventListener('click', () => runBbbAnimation(bbbCurrentKey));
-      }
       runBbbAnimation('o2water');
 
       // -----------------------------------------------------------------------
