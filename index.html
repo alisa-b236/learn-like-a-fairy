@@ -1413,8 +1413,8 @@
       box-shadow: 0 4px 16px rgba(244, 114, 182, 0.38), 0 0 10px rgba(255, 255, 255, 0.85) inset;
     }
     @keyframes pink-check-twinkle {
-      0%, 100% { box-shadow: 0 0 6px rgba(244, 114, 182, 0.45), 0 1px 3px rgba(219, 39, 119, 0.18); transform: scale(1); }
-      50%      { box-shadow: 0 0 13px rgba(236, 72, 153, 0.8), 0 0 4px rgba(255, 255, 255, 0.95) inset; transform: scale(1.07); }
+      0%, 100% { box-shadow: 0 0 6px rgba(244, 114, 182, 0.42), 0 1px 3px rgba(219, 39, 119, 0.16); }
+      50%      { box-shadow: 0 0 12px rgba(236, 72, 153, 0.72), 0 0 6px rgba(255, 255, 255, 0.95) inset; }
     }
     .explored-star-badge {
       position: relative;
@@ -1424,23 +1424,12 @@
       width: 22px;
       height: 22px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, #fff5fa 0%, #fbcfe8 100%);
+      background: linear-gradient(135deg, #fff5fa 0%, #fbcfe8 65%, #f9a8d4 100%);
       border: 1.5px solid #f472b6;
       color: #db2777;
       line-height: 1;
       flex-shrink: 0;
-      animation: star-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), pink-check-twinkle 2.6s ease-in-out 0.4s infinite;
-    }
-    .explored-star-badge::after {
-      content: '✦';
-      position: absolute;
-      top: -5px;
-      right: -4px;
-      font-size: 9px;
-      color: #f472b6;
-      text-shadow: 0 0 5px rgba(244, 114, 182, 0.95), 0 0 8px #ffffff;
-      pointer-events: none;
-      animation: star-twinkle-soft 2s ease-in-out infinite;
+      animation: star-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), pink-check-twinkle 2.8s ease-in-out 0.4s infinite;
     }
     @keyframes star-pop-in {
       from { transform: scale(0.2) rotate(-45deg); opacity: 0; }
@@ -1649,71 +1638,141 @@
         <span class="text-pink-400">✦</span>
       </div>
 
-      <!-- Baby-Pink Shimmering Main Title with Custom Brain-Blossom Fairy -->
-      <div class="flex items-center justify-center gap-2 sm:gap-3">
+      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (fills spacious left hero area!) -->
+      <svg class="hidden sm:block absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-28 h-32 md:w-36 md:h-40 pointer-events-none z-10" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
+        <defs>
+          <linearGradient id="f1-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
+            <stop offset="52%" stop-color="#fbcfe8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="f1-hair" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#fff0c4"/>
+            <stop offset="42%" stop-color="#f7ca79"/>
+            <stop offset="82%" stop-color="#e3a154"/>
+            <stop offset="100%" stop-color="#ce843d"/>
+          </linearGradient>
+          <linearGradient id="f1-hair-back" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3be6b"/>
+            <stop offset="65%" stop-color="#da9449"/>
+            <stop offset="100%" stop-color="#be7634"/>
+          </linearGradient>
+        </defs>
+        <g class="nh-fairy-float">
+          <!-- Soft Iridescent Pastel Wings with Delicate Vein Shimmer -->
+          <path d="M 85 98 C 46 54, 10 54, 18 90 C 24 110, 56 114, 83 109 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M 76 99 C 54 84, 34 78, 28 89" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+          <path d="M 83 109 C 52 110, 36 127, 45 140 C 53 150, 75 135, 85 119 Z" fill="#e0f2fe" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.7"/>
+          <path d="M 99 98 C 130 60, 162 58, 156 90 C 151 108, 122 112, 100 108 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M 108 99 C 128 84, 146 79, 148 90" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+          <path d="M 100 108 C 125 110, 140 126, 131 138 C 123 147, 107 134, 98 119 Z" fill="#fef9c3" fill-opacity="0.9" stroke="#facc15" stroke-width="1.6"/>
+
+          <!-- Lush Flowing Romantic Wavy Back Hair (Cascading Past Shoulders!) -->
+          <path d="M 65 56 C 54 74, 52 96, 58 114 C 63 128, 76 132, 86 124 L 98 124 C 108 132, 121 128, 126 114 C 132 96, 130 74, 119 56 C 110 38, 74 38, 65 56 Z" fill="url(#f1-hair-back)" stroke="#c77e39" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Soft Wavy Hair Curls Flowing Behind Shoulders -->
+          <path d="M 60 94 C 50 106, 52 122, 64 130 C 70 124, 72 112, 70 100 Z" fill="url(#f1-hair)" stroke="#d28a42" stroke-width="1"/>
+          <path d="M 124 94 C 134 106, 132 122, 120 130 C 114 124, 112 112, 114 100 Z" fill="url(#f1-hair)" stroke="#d28a42" stroke-width="1"/>
+
+          <!-- Neck & Ballet Legs -->
+          <rect x="88" y="84" width="8" height="12" rx="4" fill="#ffe6d5"/>
+          <path d="M 85 146 C 80 162, 74 174, 68 182" stroke="#f9d8c2" stroke-width="5.8" stroke-linecap="round"/>
+          <path d="M 98 146 C 100 162, 96 174, 92 185" stroke="#f9d8c2" stroke-width="5.8" stroke-linecap="round"/>
+          <ellipse cx="66" cy="184" rx="7.5" ry="4" transform="rotate(-18 66 184)" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
+          <ellipse cx="91" cy="187" rx="7.5" ry="4" transform="rotate(-12 91 187)" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
+
+          <!-- 4-Lobe Pastel Petal Dress (Blue, Mint, Yellow, Pink!) -->
+          <path d="M 74 115 C 58 135, 54 149, 64 155 C 72 158, 81 145, 88 127 Z" fill="#cfe2f8" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M 110 115 C 124 135, 128 149, 118 155 C 110 158, 100 145, 94 127 Z" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
+          <path d="M 81 113 C 68 137, 68 158, 80 160 C 89 161, 92 143, 92 123 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+          <path d="M 103 113 C 116 137, 116 158, 104 160 C 95 161, 92 143, 92 123 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+          <path d="M 83 95 C 83 91, 101 91, 101 95 L 104 115 C 98 119, 86 119, 80 115 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+
+          <!-- Arms & Wand with Mini Glowing Pastel Brain -->
+          <path d="M 82 99 C 68 103, 56 97, 46 89" stroke="#f9d8c2" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M 102 99 C 116 101, 126 93, 134 85" stroke="#f9d8c2" stroke-width="5.2" stroke-linecap="round"/>
+          <line x1="132" y1="87" x2="152" y2="55" stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"/>
+          <g transform="translate(155, 43)">
+            <path d="M -12 4 C -16 -2, -11 -11, -3 -9 C 0 -14, 10 -12, 11 -5 C 16 -3, 15 6, 9 8 C 5 11, -7 11, -12 4 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+            <path d="M -6 -2 Q 0 -6 5 -1 M -4 3 Q 1 6 6 2" stroke="#db2777" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <path class="twinkle-star-1" d="M 12 -13 L 13.5 -9.5 L 17 -8 L 13.5 -6.5 L 12 -3 L 10.5 -6.5 L 7 -8 L 10.5 -9.5 Z" fill="#fde047" stroke="#eab308" stroke-width="0.7"/>
+          </g>
+
+          <!-- Delicate Sweet Face -->
+          <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="1.1"/>
+          <!-- Expressive Sparkling Eyes + Tiny Lashes -->
+          <path d="M 81.5 66.5 Q 85.5 64 89 66.5" stroke="#5c3344" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M 95 66.5 Q 98.5 64 102.5 66.5" stroke="#5c3344" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <circle cx="85.5" cy="69" r="3" fill="#5c3344"/>
+          <circle cx="84.6" cy="68" r="1.15" fill="#ffffff"/>
+          <circle cx="98.5" cy="69" r="3" fill="#5c3344"/>
+          <circle cx="97.6" cy="68" r="1.15" fill="#ffffff"/>
+          <ellipse cx="80.5" cy="74.5" rx="3.6" ry="2" fill="#f9a8d4" opacity="0.68"/>
+          <ellipse cx="103.5" cy="74.5" rx="3.6" ry="2" fill="#f9a8d4" opacity="0.68"/>
+          <path d="M 88.5 76.5 Q 92 80 95.5 76.5" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+          <!-- Gorgeous Romantic Curtain Bangs, Soft Side Locks & Glossy Highlights -->
+          <path d="M 70 59 C 71 42, 90 39, 94 45 C 88 53, 81 59, 73 68 C 69 78, 72 90, 76 96 C 68 92, 64 78, 66 66 Z" fill="url(#f1-hair)" stroke="#d28a42" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M 114 59 C 113 42, 95 39, 91 45 C 97 53, 104 59, 111 68 C 115 78, 112 90, 108 96 C 116 92, 120 78, 118 66 Z" fill="url(#f1-hair)" stroke="#d28a42" stroke-width="1" stroke-linejoin="round"/>
+          <!-- Delicate Glossy Golden-Cream Hair Shine Strands -->
+          <path d="M 75 49 C 80 45, 86 45, 90 48" stroke="#fff9e2" stroke-width="2" stroke-linecap="round" opacity="0.78" fill="none"/>
+          <path d="M 96 47 C 102 45, 108 48, 112 55" stroke="#fff9e2" stroke-width="1.8" stroke-linecap="round" opacity="0.72" fill="none"/>
+          <path d="M 65 82 C 62 92, 63 104, 67 112" stroke="#fff9e2" stroke-width="1.6" stroke-linecap="round" opacity="0.58" fill="none"/>
+          <path d="M 119 82 C 122 92, 121 104, 117 112" stroke="#fff9e2" stroke-width="1.6" stroke-linecap="round" opacity="0.58" fill="none"/>
+
+          <!-- Dainty Pearl & Blossom Tiara -->
+          <path d="M 79 44 Q 92 34 105 44" stroke="#f59e0b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="83" cy="41.5" r="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="0.9"/>
+          <circle cx="101" cy="41.5" r="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="0.9"/>
+          <path d="M 92 32.5 L 94 37 L 98.5 38.5 L 94 40 L 92 44.5 L 90 40 L 85.5 38.5 L 90 37 Z" fill="#fef08a" stroke="#d97706" stroke-width="0.9"/>
+        </g>
+      </svg>
+
+      <!-- Baby-Pink Shimmering Main Title with Twinkling Sparkles (plus compact fairy on narrow phones) -->
+      <div class="flex items-center justify-center gap-2 sm:gap-3 relative z-10">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-1" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
           <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
         </svg>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight fairy-baby-pink-title py-0.5">
           המיספרות ואונות המוח — מבנה ותפקוד
         </h1>
-        <!-- Slide 1 Unique Fairy: Blossom Brain Fairy (Sky & Blush Wings, Star Wand + Mini Pastel Brain Halo) -->
-        <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיית האונות הפסטלית ליד הכותרת">
+        <svg class="hidden sm:block w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-2" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
+          <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
+        </svg>
+        <!-- Compact Mobile-Only Version of the Blossom Brain Fairy -->
+        <svg class="sm:hidden w-12 h-14 shrink-0" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
           <defs>
-            <linearGradient id="f1-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="f1m-wing" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
-              <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.9"/>
+              <stop offset="52%" stop-color="#fbcfe8" stop-opacity="0.9"/>
               <stop offset="100%" stop-color="#fef08a" stop-opacity="0.82"/>
             </linearGradient>
-            <linearGradient id="f1-hair" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde68a"/>
-              <stop offset="55%" stop-color="#f6c453"/>
-              <stop offset="100%" stop-color="#d9963a"/>
+            <linearGradient id="f1m-hair" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#fff0c4"/>
+              <stop offset="45%" stop-color="#f7ca79"/>
+              <stop offset="100%" stop-color="#ce843d"/>
+            </linearGradient>
+            <linearGradient id="f1m-hair-back" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3be6b"/>
+              <stop offset="100%" stop-color="#be7634"/>
             </linearGradient>
           </defs>
           <g class="nh-fairy-float">
-            <!-- Soft Pastel Wings -->
-            <path d="M 85 96 C 50 56, 12 56, 20 90 C 26 108, 56 112, 83 107 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M 83 107 C 54 108, 38 124, 46 137 C 54 147, 75 133, 85 117 Z" fill="#e0f2fe" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.8"/>
-            <path d="M 99 96 C 128 62, 160 60, 154 90 C 149 108, 122 111, 100 106 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M 100 106 C 124 108, 138 123, 130 135 C 122 144, 107 131, 98 117 Z" fill="#fef9c3" fill-opacity="0.9" stroke="#facc15" stroke-width="1.7"/>
-            <!-- Neck & Ballet Legs -->
-            <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
-            <path d="M 85 144 C 80 160, 74 172, 68 180" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 98 144 C 100 160, 96 172, 92 183" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
-            <ellipse cx="66" cy="182" rx="7.5" ry="4" transform="rotate(-18 66 182)" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
-            <ellipse cx="91" cy="185" rx="7.5" ry="4" transform="rotate(-12 91 185)" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
-            <!-- 4-Lobe Pastel Petal Dress (Pink, Mint, Blue, Yellow!) -->
-            <path d="M 74 114 C 58 134, 54 148, 64 154 C 72 157, 81 144, 88 126 Z" fill="#cfe2f8" stroke="#60a5fa" stroke-width="1.5"/>
-            <path d="M 110 114 C 124 134, 128 148, 118 154 C 110 157, 100 144, 94 126 Z" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
-            <path d="M 81 112 C 68 136, 68 157, 80 159 C 89 160, 92 142, 92 122 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
-            <path d="M 103 112 C 116 136, 116 157, 104 159 C 95 160, 92 142, 92 122 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
-            <path d="M 83 94 C 83 90, 101 90, 101 94 L 104 114 C 98 118, 86 118, 80 114 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
-            <!-- Arms & Wand pointing to Mini Glowing Pastel Brain -->
-            <path d="M 82 98 C 68 102, 56 96, 46 88" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M 102 98 C 116 100, 126 92, 134 84" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
-            <line x1="132" y1="86" x2="152" y2="54" stroke="#ec4899" stroke-width="2.8" stroke-linecap="round"/>
-            <!-- Mini Glowing Pastel Brain Cloud on Wand Tip -->
-            <g transform="translate(154, 42)">
-              <path d="M -12 4 C -16 -2, -11 -11, -3 -9 C 0 -14, 10 -12, 11 -5 C 16 -3, 15 6, 9 8 C 5 11, -7 11, -12 4 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
-              <path d="M -6 -2 Q 0 -6 5 -1 M -4 3 Q 1 6 6 2" stroke="#db2777" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-              <path class="twinkle-star-1" d="M 12 -13 L 13.5 -9.5 L 17 -8 L 13.5 -6.5 L 12 -3 L 10.5 -6.5 L 7 -8 L 10.5 -9.5 Z" fill="#fde047" stroke="#eab308" stroke-width="0.7"/>
-            </g>
-            <!-- Blonde Wavy Ponytail & Delicate Face -->
-            <path d="M 70 50 C 56 58, 52 78, 62 88 C 68 84, 72 74, 75 64 Z" fill="url(#f1-hair)" stroke="#d9963a" stroke-width="1.1"/>
-            <path d="M 73 59 C 71 42, 113 42, 111 59 C 112 67, 108 74, 105 76 C 98 68, 86 68, 79 76 C 76 74, 72 67, 73 59 Z" fill="url(#f1-hair)"/>
+            <path d="M 85 98 C 46 54, 10 54, 18 90 C 24 110, 56 114, 83 109 Z" fill="url(#f1m-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M 83 109 C 52 110, 36 127, 45 140 C 53 150, 75 135, 85 119 Z" fill="#e0f2fe" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.7"/>
+            <path d="M 99 98 C 130 60, 162 58, 156 90 C 151 108, 122 112, 100 108 Z" fill="url(#f1m-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M 100 108 C 125 110, 140 126, 131 138 C 123 147, 107 134, 98 119 Z" fill="#fef9c3" fill-opacity="0.9" stroke="#facc15" stroke-width="1.6"/>
+            <path d="M 65 56 C 54 74, 52 96, 58 114 C 63 128, 76 132, 86 124 L 98 124 C 108 132, 121 128, 126 114 C 132 96, 130 74, 119 56 C 110 38, 74 38, 65 56 Z" fill="url(#f1m-hair-back)" stroke="#c77e39" stroke-width="1.2"/>
+            <path d="M 74 115 C 58 135, 54 149, 64 155 C 72 158, 81 145, 88 127 Z" fill="#cfe2f8" stroke="#60a5fa" stroke-width="1.5"/>
+            <path d="M 110 115 C 124 135, 128 149, 118 155 C 110 158, 100 145, 94 127 Z" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
+            <path d="M 81 113 C 68 137, 68 158, 80 160 C 89 161, 92 143, 92 123 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+            <path d="M 103 113 C 116 137, 116 158, 104 160 C 95 161, 92 143, 92 123 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+            <path d="M 83 95 C 83 91, 101 91, 101 95 L 104 115 C 98 119, 86 119, 80 115 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
             <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="1.1"/>
-            <path d="M 75 63 C 75 47, 109 47, 109 63 C 103 55, 96 54, 92 59 C 88 54, 81 55, 75 63 Z" fill="url(#f1-hair)"/>
-            <circle cx="85.5" cy="68.5" r="3" fill="#5c3344"/>
-            <circle cx="84.7" cy="67.5" r="1.1" fill="#ffffff"/>
-            <circle cx="98.5" cy="68.5" r="3" fill="#5c3344"/>
-            <circle cx="97.7" cy="67.5" r="1.1" fill="#ffffff"/>
-            <ellipse cx="81" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
-            <ellipse cx="103" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
-            <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-            <!-- Tiny Golden Princess Crown -->
-            <path d="M 82 47 L 85 37 L 92 43 L 99 37 L 102 47 Z" fill="#fde047" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/>
-            <circle cx="92" cy="43" r="1.8" fill="#f472b6"/>
+            <circle cx="85.5" cy="69" r="3" fill="#5c3344"/><circle cx="98.5" cy="69" r="3" fill="#5c3344"/>
+            <path d="M 88.5 76.5 Q 92 80 95.5 76.5" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <path d="M 70 59 C 71 42, 90 39, 94 45 C 88 53, 81 59, 73 68 C 69 78, 72 90, 76 96 C 68 92, 64 78, 66 66 Z" fill="url(#f1m-hair)" stroke="#d28a42" stroke-width="1"/>
+            <path d="M 114 59 C 113 42, 95 39, 91 45 C 97 53, 104 59, 111 68 C 115 78, 112 90, 108 96 C 116 92, 120 78, 118 66 Z" fill="url(#f1m-hair)" stroke="#d28a42" stroke-width="1"/>
+            <path d="M 92 32.5 L 94 37 L 98.5 38.5 L 94 40 L 92 44.5 L 90 40 L 85.5 38.5 L 90 37 Z" fill="#fef08a" stroke="#d97706" stroke-width="0.9"/>
           </g>
         </svg>
       </div>
@@ -1752,7 +1811,7 @@
           </p>
         </div>
         <span id="progress-lobes" class="discovery-pill self-center" aria-live="polite">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>נחקרו 0 מתוך 4 אונות</span>
         </span>
       </div>
@@ -4069,7 +4128,7 @@
             <span>בקשות לפעולה (לחצו לבדיקת תגובת הדמות):</span>
           </h3>
           <span id="progress-split" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>נחקרו 0 מתוך 6 ניסויים</span>
           </span>
         </div>
@@ -5803,7 +5862,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-organelles" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>נחקרו 1 מתוך 6 אברונים</span>
           </span>
         </div>
@@ -6878,7 +6937,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-glia" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>נחקרו 1 מתוך 4 תאי גלייה</span>
           </span>
         </div>
@@ -7807,7 +7866,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-bbb" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>נבדקו 1 מתוך 6 חומרים</span>
           </span>
         </div>
