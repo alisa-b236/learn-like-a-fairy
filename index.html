@@ -936,7 +936,17 @@
       transition: opacity 0.25s ease, filter 0.25s ease;
     }
 
-    /* Never draw ugly rectangular focus boxes around organic SVG drawings on click or tap! */
+    /* Never draw ugly browser orange rectangular focus boxes around buttons, links, or SVG drawings! */
+    button:focus,
+    button:focus-visible,
+    a:focus,
+    a:focus-visible,
+    [role="button"]:focus,
+    [role="button"]:focus-visible,
+    [tabindex]:focus,
+    [tabindex]:focus-visible,
+    svg:focus,
+    svg:focus-visible,
     svg *:focus,
     svg *:focus-visible,
     svg [tabindex]:focus,
@@ -949,24 +959,14 @@
     #view-helpers .glia-node:focus-visible {
       outline: none !important;
     }
-    /* Keyboard-only focus on SVG drawings uses a soft shape-hugging pastel glow (zero rectangle!) */
+    /* Keyboard-only focus uses a soft pastel pink glow (zero rectangular outline!) */
+    svg:focus-visible,
     svg [tabindex]:focus-visible {
       filter: drop-shadow(0 0 9px rgba(219, 39, 119, 0.55));
     }
-
-    /* Accessible Focus Styles for HTML controls (keyboard only) */
-    #view-nervous button:focus-visible,
-    #view-nervous a:focus-visible,
-    #floating-fairy-btn:focus-visible,
-    #signature-toggle:focus-visible {
-      outline: 3px solid #a63a66 !important;
-      outline-offset: 2px !important;
-    }
-    #view-helpers button:focus-visible,
-    #view-helpers a:focus-visible,
-    #view-helpers input[type="range"]:focus-visible {
-      outline: 2.5px solid #d96b94 !important;
-      outline-offset: 2px !important;
+    button:focus-visible,
+    a:focus-visible {
+      box-shadow: 0 0 0 2.5px rgba(244, 114, 182, 0.48);
     }
 
     /* =========================================================================
@@ -1434,6 +1434,14 @@
       flex-shrink: 0;
       animation: star-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
+    .glia-explored-slot .explored-star-badge {
+      width: 20px;
+      height: 20px;
+    }
+    .glia-explored-slot .explored-star-badge svg {
+      width: 18px;
+      height: 18px;
+    }
     @keyframes star-pop-in {
       from { transform: scale(0.2) rotate(-45deg); opacity: 0; }
       to   { transform: scale(1) rotate(0deg); opacity: 1; }
@@ -1484,13 +1492,51 @@
         height: 40px;
       }
     }
-    /* Pocket Kitten gentle cozy peek animation & click heart */
+    /* Pocket Kitten gentle cozy peek animation, click peek-out & paw meow bubble */
     @keyframes pocket-kitten-peek {
       0%, 100% { transform: translateY(0px); }
       50%      { transform: translateY(-1.8px); }
     }
     .pocket-kitten-head {
       animation: pocket-kitten-peek 3.8s ease-in-out infinite;
+    }
+    @keyframes kitten-peek-out-anim {
+      0%   { transform: translateY(0px) rotate(0deg); }
+      14%  { transform: translateY(-11.5px) rotate(-3deg); }
+      28%  { transform: translateY(-10.5px) rotate(2.5deg); }
+      44%  { transform: translateY(-11.5px) rotate(-1.5deg); }
+      72%  { transform: translateY(-10.5px) rotate(0.8deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .pocket-kitten-lift {
+      transform-origin: 500px 452px;
+    }
+    .pocket-kitten-lift.kitten-peek-out {
+      animation: kitten-peek-out-anim 2.2s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
+    @keyframes kitten-meow-mouth-anim {
+      0%, 10%  { opacity: 0; transform: scale(0.4); }
+      18%, 48% { opacity: 1; transform: scale(1); }
+      62%, 100%{ opacity: 0; transform: scale(0.4); }
+    }
+    #pocket-kitten-meow-mouth {
+      transform-origin: 500px 449.2px;
+    }
+    .pocket-kitten-lift.kitten-peek-out #pocket-kitten-meow-mouth {
+      animation: kitten-meow-mouth-anim 2.2s ease-in-out forwards;
+    }
+    @keyframes kitten-paw-bubble-pop {
+      0%   { opacity: 0; transform: translate(-8px, 12px) scale(0.35) rotate(-8deg); }
+      14%  { opacity: 1; transform: translate(0px, -2px) scale(1.06) rotate(2deg); }
+      24%  { opacity: 1; transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      78%  { opacity: 1; transform: translate(0px, -3px) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(4px, -14px) scale(0.78) rotate(3deg); }
+    }
+    #pocket-kitten-meow-bubble {
+      transform-origin: 0px 10px;
+    }
+    #pocket-kitten-meow-bubble.kitten-paw-pop {
+      animation: kitten-paw-bubble-pop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes kitten-heart-rise {
       0%   { opacity: 0; transform: translate(0, 4px) scale(0.5); }
@@ -1499,6 +1545,65 @@
     }
     .kitten-heart-pop {
       animation: kitten-heart-rise 1.2s ease-out forwards;
+    }
+
+    /* Interactive Ticklish Header Fairies (Wing Flutter + Gentle Giggle) */
+    .header-fairy-interactive {
+      cursor: pointer;
+      transition: filter 0.2s ease;
+      outline: none !important;
+    }
+    .header-fairy-interactive:focus,
+    .header-fairy-interactive:focus-visible,
+    #pocket-kitten-group:focus,
+    #pocket-kitten-group:focus-visible {
+      outline: none !important;
+    }
+    .header-fairy-interactive:hover {
+      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.52));
+    }
+    .header-fairy-interactive .fairy-wing-l {
+      transform-origin: 84px 104px;
+    }
+    .header-fairy-interactive .fairy-wing-r {
+      transform-origin: 99px 104px;
+    }
+    .header-fairy-interactive .fairy-body-giggle-wrap {
+      transform-origin: 92px 112px;
+    }
+    @keyframes fairy-wing-tickle-l {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      12%      { transform: rotate(17deg) scaleX(0.82); }
+      24%      { transform: rotate(-11deg) scaleX(1.06); }
+      38%      { transform: rotate(20deg) scaleX(0.78); }
+      52%      { transform: rotate(-12deg) scaleX(1.07); }
+      66%      { transform: rotate(15deg) scaleX(0.84); }
+      82%      { transform: rotate(-6deg) scaleX(1.03); }
+    }
+    @keyframes fairy-wing-tickle-r {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      12%      { transform: rotate(-17deg) scaleX(0.82); }
+      24%      { transform: rotate(11deg) scaleX(1.06); }
+      38%      { transform: rotate(-20deg) scaleX(0.78); }
+      52%      { transform: rotate(12deg) scaleX(1.07); }
+      66%      { transform: rotate(-15deg) scaleX(0.84); }
+      82%      { transform: rotate(6deg) scaleX(1.03); }
+    }
+    @keyframes fairy-body-giggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      16%      { transform: rotate(-5.5deg) scale(1.05); }
+      34%      { transform: rotate(5.5deg) scale(1.06); }
+      52%      { transform: rotate(-4deg) scale(1.04); }
+      70%      { transform: rotate(3deg) scale(1.02); }
+    }
+    .header-fairy-interactive.fairy-tickled .fairy-wing-l {
+      animation: fairy-wing-tickle-l 0.82s ease-in-out;
+    }
+    .header-fairy-interactive.fairy-tickled .fairy-wing-r {
+      animation: fairy-wing-tickle-r 0.82s ease-in-out;
+    }
+    .header-fairy-interactive.fairy-tickled .fairy-body-giggle-wrap {
+      animation: fairy-body-giggle 0.82s ease-in-out;
     }
   </style>
 </head>
@@ -1657,8 +1762,8 @@
         <span class="text-pink-400">✦</span>
       </div>
 
-      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (floats high & clear above anchor buttons!) -->
-      <svg class="hidden sm:block absolute left-1 md:left-3 -top-1 md:top-0 w-24 h-28 md:w-32 md:h-36 pointer-events-none z-10" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
+      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (centered in the left margin space!) -->
+      <svg data-fairy-palette="lobes" class="header-fairy-interactive hidden sm:block absolute left-2 top-1 md:left-4 md:top-3 lg:left-12 lg:top-[56%] lg:-translate-y-1/2 w-24 h-28 md:w-28 md:h-32 lg:w-32 lg:h-36 z-10" viewBox="0 0 185 205" fill="none" role="button" tabindex="0" title="לחצי עליי! ✨" aria-label="פיית האונות הפסטלית — לחצי עליי לנצנצים">
         <defs>
           <linearGradient id="f1-wing" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
@@ -1676,17 +1781,42 @@
             <stop offset="65%" stop-color="#da9449"/>
             <stop offset="100%" stop-color="#be7634"/>
           </linearGradient>
+          <linearGradient id="f1-dress-tulle" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fce7f3"/>
+            <stop offset="55%" stop-color="#f5d0fe" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+          </linearGradient>
+          <linearGradient id="f1-dress-petal" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fff5fa"/>
+            <stop offset="45%" stop-color="#fbcfe8"/>
+            <stop offset="100%" stop-color="#f472b6" stop-opacity="0.9"/>
+          </linearGradient>
+          <linearGradient id="f1-dress-center" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="42%" stop-color="#fce7f3"/>
+            <stop offset="100%" stop-color="#f9a8d4"/>
+          </linearGradient>
+          <linearGradient id="f1-bodice" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fdf2f8"/>
+            <stop offset="55%" stop-color="#fbcfe8"/>
+            <stop offset="100%" stop-color="#f472b6"/>
+          </linearGradient>
         </defs>
         <g class="nh-fairy-float">
+          <g class="fairy-body-giggle-wrap">
           <!-- Soft Iridescent Pastel Wings (All 4 Wing Petals Match the Fairy Gradient!) -->
-          <path d="M 85 98 C 46 54, 10 54, 18 90 C 24 110, 56 114, 83 109 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
-          <path d="M 76 99 C 54 84, 34 78, 28 89" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-          <path d="M 83 109 C 52 110, 36 127, 45 140 C 53 150, 75 135, 85 119 Z" fill="url(#f1-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
-          <path d="M 75 117 C 61 122, 52 129, 51 134" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
-          <path d="M 99 98 C 130 60, 162 58, 156 90 C 151 108, 122 112, 100 108 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
-          <path d="M 108 99 C 128 84, 146 79, 148 90" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
-          <path d="M 100 108 C 125 110, 140 126, 131 138 C 123 147, 107 134, 98 119 Z" fill="url(#f1-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
-          <path d="M 108 117 C 120 122, 128 128, 127 134" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          <g class="fairy-wing-l">
+            <path d="M 85 98 C 46 54, 10 54, 18 90 C 24 110, 56 114, 83 109 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M 76 99 C 54 84, 34 78, 28 89" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+            <path d="M 83 109 C 52 110, 36 127, 45 140 C 53 150, 75 135, 85 119 Z" fill="url(#f1-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
+            <path d="M 75 117 C 61 122, 52 129, 51 134" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          </g>
+          <g class="fairy-wing-r">
+            <path d="M 99 98 C 130 60, 162 58, 156 90 C 151 108, 122 112, 100 108 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M 108 99 C 128 84, 146 79, 148 90" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+            <path d="M 100 108 C 125 110, 140 126, 131 138 C 123 147, 107 134, 98 119 Z" fill="url(#f1-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
+            <path d="M 108 117 C 120 122, 128 128, 127 134" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          </g>
 
           <!-- Lush Flowing Romantic Wavy Back Hair (Cascading Past Shoulders!) -->
           <path d="M 65 56 C 54 74, 52 96, 58 114 C 63 128, 76 132, 86 124 L 98 124 C 108 132, 121 128, 126 114 C 132 96, 130 74, 119 56 C 110 38, 74 38, 65 56 Z" fill="url(#f1-hair-back)" stroke="#c77e39" stroke-width="1.2" stroke-linejoin="round"/>
@@ -1714,16 +1844,37 @@
             <circle cx="0" cy="-0.4" r="1.1" fill="#fff5fa" stroke="#ec4899" stroke-width="0.6"/>
           </g>
 
-          <!-- 4-Lobe Pastel Petal Dress (Blue, Mint, Yellow, Pink!) -->
-          <path d="M 74 115 C 58 135, 54 149, 64 155 C 72 158, 81 145, 88 127 Z" fill="#cfe2f8" stroke="#60a5fa" stroke-width="1.5"/>
-          <path d="M 110 115 C 124 135, 128 149, 118 155 C 110 158, 100 145, 94 127 Z" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
-          <path d="M 81 113 C 68 137, 68 158, 80 160 C 89 161, 92 143, 92 123 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
-          <path d="M 103 113 C 116 137, 116 158, 104 160 C 95 161, 92 143, 92 123 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
-          <path d="M 83 95 C 83 91, 101 91, 101 95 L 104 115 C 98 119, 86 119, 80 115 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+          <!-- Elegant Layered Fairy-Princess Blossom & Tulle Gown -->
+          <!-- Soft Flared Iridescent Tulle Under-Skirt -->
+          <path d="M 79 114 C 66 130, 56 146, 58 156 C 67 161, 79 158, 92 162 C 105 158, 117 161, 126 156 C 128 146, 118 130, 105 114 Z" fill="url(#f1-dress-tulle)" stroke="#e879f9" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Soft Sheer Tulle Fold Lines -->
+          <path d="M 84 118 C 76 134, 71 147, 70 156 M 100 118 C 108 134, 113 147, 114 156" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.65" fill="none"/>
+          <!-- Graceful Outer Rose-Blush Blossom Petals -->
+          <path d="M 80 114 C 67 126, 61 141, 66 151 C 74 154, 83 144, 88 124 Z" fill="url(#f1-dress-petal)" stroke="#ec4899" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M 104 114 C 117 126, 123 141, 118 151 C 110 154, 101 144, 96 124 Z" fill="url(#f1-dress-petal)" stroke="#ec4899" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Center Pearly Satin Blossom Petal Over-Skirt -->
+          <path d="M 83 114 C 75 130, 76 148, 86 156 C 90 159, 94 159, 98 156 C 108 148, 109 130, 101 114 Z" fill="url(#f1-dress-center)" stroke="#f472b6" stroke-width="1.25" stroke-linejoin="round"/>
+          <!-- Delicate Center Dress Shimmer & Tiny Fairy Star Sparkles -->
+          <path d="M 92 121 C 90 133, 90 144, 92 152" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.78" fill="none"/>
+          <circle cx="81" cy="144" r="1.2" fill="#fef08a"/>
+          <circle cx="103" cy="144" r="1.2" fill="#fef08a"/>
+          <circle cx="92" cy="147" r="1.3" fill="#ffffff"/>
 
-          <!-- Arms & Wand with Mini Glowing Pastel Brain -->
-          <path d="M 82 99 C 68 103, 56 97, 46 89" stroke="#f9d8c2" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M 102 99 C 116 101, 126 93, 134 85" stroke="#f9d8c2" stroke-width="5.2" stroke-linecap="round"/>
+          <!-- Relaxed Left Arm Resting Gracefully at Side & Right Arm Holding Wand -->
+          <path d="M 81 98 C 75 107, 71 118, 68 129" stroke="#f9d8c2" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M 103 98 C 116 100, 126 93, 134 85" stroke="#f9d8c2" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+          <!-- Sweetheart Satin Bodice, Flutter Sleeves & Ribbon Waist Sash -->
+          <path d="M 81 96 C 84 92, 89 93, 92 96.5 C 95 93, 100 92, 103 96 L 104 114 Q 92 118, 80 114 Z" fill="url(#f1-bodice)" stroke="#db2777" stroke-width="1.3" stroke-linejoin="round"/>
+          <!-- Delicate Flutter Petal Shoulder Sleeves -->
+          <path d="M 81 96 C 75 95, 74 101, 79 103 Z" fill="#fce7f3" stroke="#ec4899" stroke-width="1.1" stroke-linejoin="round"/>
+          <path d="M 103 96 C 109 95, 110 101, 105 103 Z" fill="#fce7f3" stroke="#ec4899" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Satin Ribbon Waistband & Tiny Golden-Pearl Gem -->
+          <path d="M 79.5 113 Q 92 117.5, 104.5 113" stroke="#db2777" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M 80.5 113 Q 92 117, 103.5 113" stroke="#fbcfe8" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <circle cx="92" cy="115.2" r="2.2" fill="#fef08a" stroke="#d97706" stroke-width="0.8"/>
+
+          <!-- Magic Wand with Mini Glowing Pastel Brain -->
           <line x1="132" y1="87" x2="152" y2="55" stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"/>
           <g transform="translate(155, 43)">
             <path d="M -12 4 C -16 -2, -11 -11, -3 -9 C 0 -14, 10 -12, 11 -5 C 16 -3, 15 6, 9 8 C 5 11, -7 11, -12 4 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
@@ -1764,6 +1915,7 @@
           <circle cx="83" cy="41.5" r="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="0.9"/>
           <circle cx="101" cy="41.5" r="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="0.9"/>
           <path d="M 92 32.5 L 94 37 L 98.5 38.5 L 94 40 L 92 44.5 L 90 40 L 85.5 38.5 L 90 37 Z" fill="#fef08a" stroke="#d97706" stroke-width="0.9"/>
+          </g>
         </g>
       </svg>
 
@@ -1779,7 +1931,7 @@
           <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
         </svg>
         <!-- Compact Mobile-Only Version of the Blossom Brain Fairy -->
-        <svg class="sm:hidden w-12 h-14 shrink-0" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
+        <svg data-fairy-palette="lobes" class="header-fairy-interactive sm:hidden w-12 h-14 shrink-0" viewBox="0 0 185 205" fill="none" role="button" tabindex="0" title="לחצי עליי! ✨" aria-label="פיית האונות הפסטלית — לחצי עליי לנצנצים">
           <defs>
             <linearGradient id="f1m-wing" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
@@ -1797,22 +1949,28 @@
             </linearGradient>
           </defs>
           <g class="nh-fairy-float">
-            <path d="M 85 98 C 46 54, 10 54, 18 90 C 24 110, 56 114, 83 109 Z" fill="url(#f1m-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
-            <path d="M 83 109 C 52 110, 36 127, 45 140 C 53 150, 75 135, 85 119 Z" fill="url(#f1m-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
-            <path d="M 99 98 C 130 60, 162 58, 156 90 C 151 108, 122 112, 100 108 Z" fill="url(#f1m-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
-            <path d="M 100 108 C 125 110, 140 126, 131 138 C 123 147, 107 134, 98 119 Z" fill="url(#f1m-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
+            <g class="fairy-body-giggle-wrap">
+            <g class="fairy-wing-l">
+              <path d="M 85 98 C 46 54, 10 54, 18 90 C 24 110, 56 114, 83 109 Z" fill="url(#f1m-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M 83 109 C 52 110, 36 127, 45 140 C 53 150, 75 135, 85 119 Z" fill="url(#f1m-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
+            </g>
+            <g class="fairy-wing-r">
+              <path d="M 99 98 C 130 60, 162 58, 156 90 C 151 108, 122 112, 100 108 Z" fill="url(#f1m-wing)" stroke="#f472b6" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M 100 108 C 125 110, 140 126, 131 138 C 123 147, 107 134, 98 119 Z" fill="url(#f1m-wing)" fill-opacity="0.9" stroke="#f472b6" stroke-width="1.65" stroke-linejoin="round"/>
+            </g>
             <path d="M 65 56 C 54 74, 52 96, 58 114 C 63 128, 76 132, 86 124 L 98 124 C 108 132, 121 128, 126 114 C 132 96, 130 74, 119 56 C 110 38, 74 38, 65 56 Z" fill="url(#f1m-hair-back)" stroke="#c77e39" stroke-width="1.2"/>
-            <path d="M 74 115 C 58 135, 54 149, 64 155 C 72 158, 81 145, 88 127 Z" fill="#cfe2f8" stroke="#60a5fa" stroke-width="1.5"/>
-            <path d="M 110 115 C 124 135, 128 149, 118 155 C 110 158, 100 145, 94 127 Z" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
-            <path d="M 81 113 C 68 137, 68 158, 80 160 C 89 161, 92 143, 92 123 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
-            <path d="M 103 113 C 116 137, 116 158, 104 160 C 95 161, 92 143, 92 123 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
-            <path d="M 83 95 C 83 91, 101 91, 101 95 L 104 115 C 98 119, 86 119, 80 115 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+            <path d="M 79 114 C 66 130, 56 146, 58 156 C 67 161, 79 158, 92 162 C 105 158, 117 161, 126 156 C 128 146, 118 130, 105 114 Z" fill="#f5d0fe" fill-opacity="0.88" stroke="#e879f9" stroke-width="1.2"/>
+            <path d="M 80 114 C 67 126, 61 141, 66 151 C 74 154, 83 144, 88 124 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2"/>
+            <path d="M 104 114 C 117 126, 123 141, 118 151 C 110 154, 101 144, 96 124 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2"/>
+            <path d="M 83 114 C 75 130, 76 148, 86 156 C 90 159, 94 159, 98 156 C 108 148, 109 130, 101 114 Z" fill="#fce7f3" stroke="#f472b6" stroke-width="1.25"/>
+            <path d="M 81 96 C 84 92, 89 93, 92 96.5 C 95 93, 100 92, 103 96 L 104 114 Q 92 118, 80 114 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.3"/>
             <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="1.1"/>
             <circle cx="85.5" cy="69" r="3" fill="#5c3344"/><circle cx="98.5" cy="69" r="3" fill="#5c3344"/>
             <path d="M 88.5 76.5 Q 92 80 95.5 76.5" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
             <path d="M 70 59 C 71 42, 90 39, 94 45 C 88 53, 81 59, 73 68 C 69 78, 72 90, 76 96 C 68 92, 64 78, 66 66 Z" fill="url(#f1m-hair)" stroke="#d28a42" stroke-width="1"/>
             <path d="M 114 59 C 113 42, 95 39, 91 45 C 97 53, 104 59, 111 68 C 115 78, 112 90, 108 96 C 116 92, 120 78, 118 66 Z" fill="url(#f1m-hair)" stroke="#d28a42" stroke-width="1"/>
             <path d="M 92 32.5 L 94 37 L 98.5 38.5 L 94 40 L 92 44.5 L 90 40 L 85.5 38.5 L 90 37 Z" fill="#fef08a" stroke="#d97706" stroke-width="0.9"/>
+            </g>
           </g>
         </svg>
       </div>
@@ -3225,11 +3383,26 @@
         הזנחת צד מתרחשת בעקבות <mark class="bg-[#fef08a] text-amber-950 font-bold px-1.5 py-0.5 rounded shadow-sm">פגיעה באונה הפריאטלית בהמיספרה ימין</mark> (האחראית על עיבוד מרחבי וקשב במרחב). מכיוון שהמיספרה ימין נותנת ״גיבוי״ קשבי לכל המרחב (גם לשמאל וגם לימין), אם האונה הפריאטלית השמאלית נפגעת — המיספרה ימין עדיין מחפה על צד ימין. לעומת זאת, <strong>כאשר נפגעת האונה הפריאטלית בהמיספרה ימין, אין כמעט פיקוח על צד שמאל</strong>, והאדם מתעלם מחפצים, מאוכל בצד שמאל של הצלחת או מגירויים בשדה השמאלי.
       </div>
 
-      <!-- Spacer (~1.5 lines) + Heading for Additional Disorders -->
+      <!-- Spacer (~1.5 lines) + Heading for Additional Disorders + Yellow Gradient Split-Brain Link -->
       <div class="mt-8 pt-2">
-        <h3 class="text-base sm:text-lg font-extrabold text-pink-950 mb-3.5">הפרעות נוספות:</h3>
+        <div class="flex flex-wrap items-center gap-3 mb-3.5">
+          <h3 class="text-base sm:text-lg font-extrabold text-pink-950">הפרעות נוספות:</h3>
+          <button id="btn-goto-split-brain" type="button" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#fff9db] via-[#fef5b7] to-[#fdeea2] hover:from-[#fef5b7] hover:via-[#fef08a] hover:to-[#fde68a] text-[#78420c] border border-[#f2d675] text-xs sm:text-sm font-extrabold shadow-xs hover:shadow-sm transition inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+              <!-- Left Hemisphere (separated) -->
+              <path d="M11 4.8C8.3 4.2 5.4 5.5 4.4 8C2.9 9.1 2.7 11.7 4 13.3C3.3 15.6 4.8 18.2 7.3 18.7C8.4 19.6 10.1 19.5 11 18.6Z" fill="#dbeafe" stroke="#8a5a18" stroke-width="1.45" stroke-linejoin="round"/>
+              <path d="M8.8 8.3C7.6 8.3 6.8 9.1 7 10.2M8.7 14.3C7.6 14.2 6.9 13.4 7.1 12.4" stroke="#3b82f6" stroke-width="1.15" stroke-linecap="round"/>
+              <!-- Right Hemisphere (separated) -->
+              <path d="M17 4.8C19.7 4.2 22.6 5.5 23.6 8C25.1 9.1 25.3 11.7 24 13.3C24.7 15.6 23.2 18.2 20.7 18.7C19.6 19.6 17.9 19.5 17 18.6Z" fill="#ffe4e6" stroke="#8a5a18" stroke-width="1.45" stroke-linejoin="round"/>
+              <path d="M19.2 8.3C20.4 8.3 21.2 9.1 21 10.2M19.3 14.3C20.4 14.2 21.1 13.4 20.9 12.4" stroke="#f43f5e" stroke-width="1.15" stroke-linecap="round"/>
+              <!-- Split gap dashed line -->
+              <line x1="14" y1="3.5" x2="14" y2="20.5" stroke="#c99a3b" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="2.2 2.2"/>
+            </svg>
+            <span>הדמיית מוח חצוי</span>
+          </button>
+        </div>
 
-        <!-- Mini Interactive Cards for Other Course Disorders (Blindsight, Aphasia) + Direct Link to Split-Brain -->
+        <!-- Mini Interactive Cards for Other Course Disorders (Blindsight 1/3 + Expanded Aphasia Broca/Wernicke 2/3) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
           <!-- Mini Card 1: Blindsight -->
           <div class="bg-[#fff5f9] border border-pink-200 rounded-xl p-4 flex flex-col justify-between shadow-sm">
@@ -3263,8 +3436,8 @@
             </div>
           </div>
 
-          <!-- Mini Card 2: Aphasia (Broca vs Wernicke) -->
-          <div class="bg-[#f4fdf7] border border-emerald-200 rounded-xl p-4 flex flex-col justify-between shadow-sm">
+          <!-- Wide Card 2: Aphasia (Broca vs Wernicke — Expanded across 2 columns with inline comparison) -->
+          <div class="md:col-span-2 bg-[#f4fdf7] border border-emerald-200 rounded-xl p-4 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#bbf7d0] text-emerald-950">פרונטלית מול טמפורלית (שמאל)</span>
@@ -3281,173 +3454,152 @@
               <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="#dcfce7"/><path d="M20 20l-4-4"/></svg>
               <span>למידע נוסף, סרטוטי מוח והדגמת דיבור</span>
             </button>
-          </div>
 
-          <!-- Card 3: Direct Link to Split-Brain Full Simulation -->
-          <div class="bg-gradient-to-br from-blue-50 via-indigo-50 to-pink-50 border-2 border-blue-300 rounded-xl p-4 flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-900">מעבדה אינטראקטיבית מלאה</span>
-                <svg class="w-4 h-4 text-blue-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="8" cy="12" r="5"/>
-                  <circle cx="16" cy="12" r="5"/>
-                </svg>
-              </div>
-              <h4 class="text-sm sm:text-base font-extrabold text-blue-950">הדמיית מוח חצוי (Split-Brain)</h4>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
-                עכשיו כשראינו כיצד כל המיספרה שולטת בהצלבה על הגוף ועל שדות הראייה (וללא הצלבה בריח) — בואו לבדוק מה קורה כשהקורפוס קולוסום ביניהן מנותק!
-              </p>
-            </div>
-            <button id="btn-goto-split-brain" type="button" class="mt-3 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#f472b6] to-[#ec4899] hover:from-[#ec4899] hover:to-[#db2777] text-white text-xs sm:text-sm font-extrabold transition shadow flex items-center justify-center gap-1.5">
-              <span>עברו להדמיית מוח חצוי</span>
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Expanded Full-Width Section for Aphasia (Broca vs Wernicke) -->
-        <div id="mini-aphasia-output" class="hidden mt-6 w-full p-4 sm:p-6 rounded-2xl bg-[#f8fdf9] border-2 border-emerald-300 shadow-md">
-          <!-- Header Bar with Title & Close Button -->
-          <div class="flex items-center justify-between pb-3 mb-5 border-b border-emerald-200">
-            <div class="flex items-center gap-2">
-              <svg class="w-6 h-6 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5a3.5 3.5 0 0 0-3.3 4.6A3.2 3.2 0 0 0 5 14.8a3.2 3.2 0 0 0 3.5 3.2h7a3.5 3.5 0 0 0 2.7-5.7 3.3 3.3 0 0 0-1.8-5.6 3.5 3.5 0 0 0-6.9-2.2z" fill="#dcfce7"/></svg>
-              <h4 class="text-base sm:text-lg font-extrabold text-emerald-950">
-                השוואה חזותית: פגיעה באזור ברוקה מול פגיעה באזור ורניקה (המיספרה שמאל)
-              </h4>
-            </div>
-            <button id="btn-close-aphasia" type="button" class="text-xs sm:text-sm font-extrabold text-emerald-900 hover:text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-3 py-1.5 rounded-lg transition flex items-center gap-1">
-              <span>✕ סגור</span>
-            </button>
-          </div>
-
-          <!-- Two Spacious Side-by-Side Comparison Cards -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-            <!-- 1. BROCA CARD -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-[#f0f9ff] border-2 border-sky-300 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-2 mb-1.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span>
-                  <h5 class="text-base sm:text-lg font-extrabold text-sky-950">
-                    אזור ברוקה — <mark class="bg-[#cfe2f8] text-sky-950 px-2 py-0.5 rounded font-extrabold" style="background-color:#cfe2f8 !important; color:#082f49 !important;">אונה פרונטלית</mark>
-                  </h5>
+            <!-- Expanded Section for Aphasia (Broca vs Wernicke) Directly Inside the 2-Column Card -->
+            <div id="mini-aphasia-output" class="hidden mt-3.5 pt-3.5 w-full border-t border-emerald-200/90">
+              <!-- Header Bar with Title & Close Button -->
+              <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-emerald-200/80">
+                <div class="flex items-center gap-2 min-w-0">
+                  <svg class="w-5 h-5 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5a3.5 3.5 0 0 0-3.3 4.6A3.2 3.2 0 0 0 5 14.8a3.2 3.2 0 0 0 3.5 3.2h7a3.5 3.5 0 0 0 2.7-5.7 3.3 3.3 0 0 0-1.8-5.6 3.5 3.5 0 0 0-6.9-2.2z" fill="#dcfce7"/></svg>
+                  <h4 class="text-sm sm:text-base font-extrabold text-emerald-950 leading-snug">
+                    השוואה חזותית: פגיעה באזור ברוקה מול פגיעה באזור ורניקה (המיספרה שמאל)
+                  </h4>
                 </div>
-                <p class="text-sm sm:text-base text-slate-800 font-bold mb-4 leading-relaxed">
-                  • <strong>פגיעה בהפקת הדיבור:</strong> האדם מבין הכל, אך מתקשה מאוד להוציא מילים מהפה.
-                </p>
-
-                <!-- Simplified Brain SVG (Frontal Lobe Light Blue, Neglect-Style Lesion) -->
-                <div class="bg-white rounded-xl p-3 border border-sky-200 shadow-2xs flex justify-center mb-4">
-                  <svg viewBox="0 0 320 180" class="w-full max-w-[320px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Base Brain Outline (Neutral, NO Cerebellum) -->
-                    <path d="M 160,38 C 225,38 280,65 280,100 C 280,128 245,138 200,138 C 160,138 120,142 80,132 C 55,120 42,108 42,92 C 42,65 95,38 160,38 Z" 
-                          fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
-
-                    <!-- ONLY FRONTAL LOBE COLORED (Light Sky Blue #cfe2f8) -->
-                    <path d="M 160,38 C 95,38 42,65 42,92 C 42,108 55,112 75,110 C 105,110 135,102 160,95 Z" 
-                          fill="#cfe2f8" stroke="#3b82f6" stroke-width="2.2" stroke-linejoin="round"/>
-                    <path d="M 85,62 Q 105,72 125,66" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
-
-                    <!-- Sulcus Division Lines -->
-                    <line x1="160" y1="38" x2="160" y2="95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
-                    <path d="M 75,110 C 105,110 135,102 200,100" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,2"/>
-
-                    <!-- LESION SPOT (Exact Neglect Style: Dark Necrosis + Dashed Red Circle + Pointer + High-Contrast Badge) -->
-                    <circle cx="105" cy="88" r="14" fill="#475569" opacity="0.8"/>
-                    <circle cx="107" cy="88" r="8" fill="#1e293b" opacity="0.9"/>
-                    <circle cx="103" cy="85" r="17" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3,2"/>
-                    <line x1="103" y1="68" x2="103" y2="34" stroke="#be123c" stroke-width="1.8" stroke-dasharray="2,2"/>
-                    <rect x="22" y="12" width="162" height="26" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
-                    <text x="103" y="29" fill="#9f1239" font-size="15" font-weight="800" text-anchor="middle">פגיעה באזור ברוקה</text>
-
-                    <!-- Lobe Label Badge (aligned at y=145 matching Wernicke badge, cleanly below brain outline!) -->
-                    <rect x="35" y="145" width="130" height="26" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="100" y="162" fill="#1e40af" font-size="15" font-weight="800" text-anchor="middle">אונה פרונטלית</text>
-                  </svg>
-                </div>
+                <button id="btn-close-aphasia" type="button" class="shrink-0 text-xs font-extrabold text-emerald-900 hover:text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                  <span>✕ סגור</span>
+                </button>
               </div>
 
-              <!-- Speech Bubble: Halting Speech -->
-              <div class="bg-white border-2 border-sky-300 rounded-xl p-3.5 shadow-2xs">
-                <div class="text-xs sm:text-sm text-sky-950 font-extrabold mb-1.5 flex items-center gap-1.5">
-                  <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#e0f2fe"/><path d="M9 11h6M9 14h4"/></svg>
-                  <span>מה שומעים כשהוא מדבר?</span>
+              <!-- Two Side-by-Side Comparison Cards inside the Wide Aphasia Area -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+                <!-- 1. BROCA CARD -->
+                <div class="p-3.5 rounded-xl bg-[#f0f9ff] border-2 border-sky-300 shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-1.5 mb-1.5">
+                      <span class="w-3 h-3 rounded-full bg-sky-500 shrink-0"></span>
+                      <h5 class="text-sm sm:text-base font-extrabold text-sky-950 leading-snug">
+                        אזור ברוקה — <mark class="bg-[#cfe2f8] text-sky-950 px-1.5 py-0.5 rounded font-extrabold" style="background-color:#cfe2f8 !important; color:#082f49 !important;">אונה פרונטלית</mark>
+                      </h5>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-800 font-bold mb-3 leading-relaxed">
+                      • <strong>פגיעה בהפקת הדיבור:</strong> האדם מבין הכל, אך מתקשה מאוד להוציא מילים מהפה.
+                    </p>
+
+                    <!-- Simplified Brain SVG (Frontal Lobe Light Blue, Neglect-Style Lesion) -->
+                    <div class="bg-white rounded-xl p-2 border border-sky-200 shadow-2xs flex justify-center mb-3">
+                      <svg viewBox="0 0 320 180" class="w-full max-w-[290px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Base Brain Outline (Neutral, NO Cerebellum) -->
+                        <path d="M 160,38 C 225,38 280,65 280,100 C 280,128 245,138 200,138 C 160,138 120,142 80,132 C 55,120 42,108 42,92 C 42,65 95,38 160,38 Z" 
+                              fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+
+                        <!-- ONLY FRONTAL LOBE COLORED (Light Sky Blue #cfe2f8) -->
+                        <path d="M 160,38 C 95,38 42,65 42,92 C 42,108 55,112 75,110 C 105,110 135,102 160,95 Z" 
+                              fill="#cfe2f8" stroke="#3b82f6" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M 85,62 Q 105,72 125,66" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Sulcus Division Lines -->
+                        <line x1="160" y1="38" x2="160" y2="95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+                        <path d="M 75,110 C 105,110 135,102 200,100" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+                        <!-- LESION SPOT (Exact Neglect Style: Dark Necrosis + Dashed Red Circle + Pointer + High-Contrast Badge) -->
+                        <circle cx="105" cy="88" r="14" fill="#475569" opacity="0.8"/>
+                        <circle cx="107" cy="88" r="8" fill="#1e293b" opacity="0.9"/>
+                        <circle cx="103" cy="85" r="17" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3,2"/>
+                        <line x1="103" y1="68" x2="103" y2="34" stroke="#be123c" stroke-width="1.8" stroke-dasharray="2,2"/>
+                        <rect x="22" y="12" width="162" height="26" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+                        <text x="103" y="29" fill="#9f1239" font-size="15" font-weight="800" text-anchor="middle">פגיעה באזור ברוקה</text>
+
+                        <!-- Lobe Label Badge (aligned at y=145 matching Wernicke badge, cleanly below brain outline!) -->
+                        <rect x="35" y="145" width="130" height="26" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                        <text x="100" y="162" fill="#1e40af" font-size="15" font-weight="800" text-anchor="middle">אונה פרונטלית</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Speech Bubble: Halting Speech -->
+                  <div class="bg-white border-2 border-sky-300 rounded-xl p-3 shadow-2xs">
+                    <div class="text-xs text-sky-950 font-extrabold mb-1.5 flex items-center gap-1.5">
+                      <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#e0f2fe"/><path d="M9 11h6M9 14h4"/></svg>
+                      <span>מה שומעים כשהוא מדבר?</span>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 rounded-lg p-2.5 text-slate-900 font-extrabold text-sm sm:text-base leading-relaxed shadow-2xs">
+                      ״א... אֲנִי... רוֹ... צֶה... מַיִם...״
+                    </div>
+                    <div class="text-xs text-slate-500 mt-1.5 font-semibold">
+                      (דיבור איטי, מאומץ ומקוטע — אך מבין הכל לחלוטין)
+                    </div>
+                  </div>
                 </div>
-                <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed shadow-2xs">
-                  ״א... אֲנִי... רוֹ... צֶה... מַיִם...״
+
+                <!-- 2. WERNICKE CARD -->
+                <div class="p-3.5 rounded-xl bg-[#f0fdf4] border-2 border-emerald-300 shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-1.5 mb-1.5">
+                      <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                      <h5 class="text-sm sm:text-base font-extrabold text-emerald-950 leading-snug">
+                        אזור ורניקה — <mark class="bg-[#bbf7d0] text-emerald-950 px-1.5 py-0.5 rounded font-extrabold" style="background-color:#bbf7d0 !important; color:#022c22 !important;">אונה טמפורלית</mark>
+                      </h5>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-800 font-bold mb-3 leading-relaxed">
+                      • <strong>פגיעה בהבנת הדיבור:</strong> האדם אינו מבין שפה, אך מדבר בשטף מלא במשפטים חסרי הקשר ומשמעות.
+                    </p>
+
+                    <!-- Simplified Brain SVG (Temporal Lobe Green, Neglect-Style Lesion) -->
+                    <div class="bg-white rounded-xl p-2 border border-emerald-200 shadow-2xs flex justify-center mb-3">
+                      <svg viewBox="0 0 320 180" class="w-full max-w-[290px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Base Brain Outline (Neutral, NO Cerebellum) -->
+                        <path d="M 160,38 C 225,38 280,65 280,100 C 280,128 245,138 200,138 C 160,138 120,142 80,132 C 55,120 42,108 42,92 C 42,65 95,38 160,38 Z" 
+                              fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
+
+                        <!-- ONLY TEMPORAL LOBE COLORED (Pastel Green #bbf7d0) -->
+                        <path d="M 75,110 C 105,110 135,102 190,95 C 230,95 245,105 240,118 C 235,130 205,138 170,138 C 120,138 90,135 75,124 Z" 
+                              fill="#bbf7d0" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M 95,122 Q 135,118 180,115" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Sulcus Division Lines -->
+                        <line x1="160" y1="38" x2="160" y2="95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+                        <path d="M 75,110 C 105,110 135,102 200,100" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+                        <!-- LESION SPOT (Exact Neglect Style: Dark Necrosis + Dashed Red Circle + Pointer + High-Contrast Badge) -->
+                        <circle cx="175" cy="106" r="14" fill="#475569" opacity="0.8"/>
+                        <circle cx="177" cy="106" r="8" fill="#1e293b" opacity="0.9"/>
+                        <circle cx="173" cy="103" r="17" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3,2"/>
+                        <line x1="173" y1="86" x2="173" y2="34" stroke="#be123c" stroke-width="1.8" stroke-dasharray="2,2"/>
+                        <rect x="95" y="12" width="162" height="26" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+                        <text x="176" y="29" fill="#9f1239" font-size="15" font-weight="800" text-anchor="middle">פגיעה באזור ורניקה</text>
+
+                        <!-- Lobe Label Badge -->
+                        <rect x="110" y="145" width="130" height="26" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+                        <text x="175" y="162" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle">אונה טמפורלית</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Speech Bubble: Fluent Hebrew Word Salad (Real words, fluent grammar, no coherent meaning) -->
+                  <div class="bg-white border-2 border-emerald-300 rounded-xl p-3 shadow-2xs">
+                    <div class="text-xs text-emerald-950 font-extrabold mb-1.5 flex items-center gap-1.5">
+                      <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#dcfce7"/><path d="M9 11h6M9 14h4"/></svg>
+                      <span>מה שומעים כשהוא מדבר?</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-slate-900 font-extrabold text-sm sm:text-base leading-relaxed shadow-2xs text-right">
+                      ״אתמול השולחן הלך לקנות עננים ירוקים כי הכפית שרה מהר בטלפון...״
+                    </div>
+                    <div class="text-xs text-slate-500 mt-1.5 font-semibold">
+                      (דיבור שוטף וקולח עם מילים אמיתיות, אך ללא הקשר ומשמעות)
+                    </div>
+                  </div>
                 </div>
-                <div class="text-xs sm:text-sm text-slate-500 mt-2 font-semibold">
-                  (דיבור איטי, מאומץ ומקוטע — אך מבין הכל לחלוטין)
-                </div>
+
               </div>
-            </div>
 
-            <!-- 2. WERNICKE CARD -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-[#f0fdf4] border-2 border-emerald-300 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-2 mb-1.5">
-                  <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0"></span>
-                  <h5 class="text-base sm:text-lg font-extrabold text-emerald-950">
-                    אזור ורניקה — <mark class="bg-[#bbf7d0] text-emerald-950 px-2 py-0.5 rounded font-extrabold" style="background-color:#bbf7d0 !important; color:#022c22 !important;">אונה טמפורלית</mark>
-                  </h5>
-                </div>
-                <p class="text-sm sm:text-base text-slate-800 font-bold mb-4 leading-relaxed">
-                  • <strong>פגיעה בהבנת הדיבור:</strong> האדם אינו מבין שפה, אך מדבר בשטף מלא במשפטים חסרי הקשר ומשמעות.
-                </p>
-
-                <!-- Simplified Brain SVG (Temporal Lobe Green, Neglect-Style Lesion) -->
-                <div class="bg-white rounded-xl p-3 border border-emerald-200 shadow-2xs flex justify-center mb-4">
-                  <svg viewBox="0 0 320 180" class="w-full max-w-[320px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Base Brain Outline (Neutral, NO Cerebellum) -->
-                    <path d="M 160,38 C 225,38 280,65 280,100 C 280,128 245,138 200,138 C 160,138 120,142 80,132 C 55,120 42,108 42,92 C 42,65 95,38 160,38 Z" 
-                          fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/>
-
-                    <!-- ONLY TEMPORAL LOBE COLORED (Pastel Green #bbf7d0) -->
-                    <path d="M 75,110 C 105,110 135,102 190,95 C 230,95 245,105 240,118 C 235,130 205,138 170,138 C 120,138 90,135 75,124 Z" 
-                          fill="#bbf7d0" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round"/>
-                    <path d="M 95,122 Q 135,118 180,115" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
-
-                    <!-- Sulcus Division Lines -->
-                    <line x1="160" y1="38" x2="160" y2="95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
-                    <path d="M 75,110 C 105,110 135,102 200,100" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,2"/>
-
-                    <!-- LESION SPOT (Exact Neglect Style: Dark Necrosis + Dashed Red Circle + Pointer + High-Contrast Badge) -->
-                    <circle cx="175" cy="106" r="14" fill="#475569" opacity="0.8"/>
-                    <circle cx="177" cy="106" r="8" fill="#1e293b" opacity="0.9"/>
-                    <circle cx="173" cy="103" r="17" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3,2"/>
-                    <line x1="173" y1="86" x2="173" y2="34" stroke="#be123c" stroke-width="1.8" stroke-dasharray="2,2"/>
-                    <rect x="95" y="12" width="162" height="26" rx="6" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
-                    <text x="176" y="29" fill="#9f1239" font-size="15" font-weight="800" text-anchor="middle">פגיעה באזור ורניקה</text>
-
-                    <!-- Lobe Label Badge -->
-                    <rect x="110" y="145" width="130" height="26" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-                    <text x="175" y="162" fill="#14532d" font-size="15" font-weight="800" text-anchor="middle">אונה טמפורלית</text>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Speech Bubble: Fluent Hebrew Word Salad (Real words, fluent grammar, no coherent meaning) -->
-              <div class="bg-white border-2 border-emerald-300 rounded-xl p-3.5 shadow-2xs">
-                <div class="text-xs sm:text-sm text-emerald-950 font-extrabold mb-1.5 flex items-center gap-1.5">
-                  <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#dcfce7"/><path d="M9 11h6M9 14h4"/></svg>
-                  <span>מה שומעים כשהוא מדבר?</span>
-                </div>
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed shadow-2xs text-right">
-                  ״אתמול השולחן הלך לקנות עננים ירוקים כי הכפית שרה מהר בטלפון...״
-                </div>
-                <div class="text-xs sm:text-sm text-slate-500 mt-2 font-semibold">
-                  (דיבור שוטף וקולח עם מילים אמיתיות, אך ללא הקשר ומשמעות)
-                </div>
+              <!-- Bottom Close Button -->
+              <div class="mt-3.5 pt-2.5 border-t border-emerald-200/80 flex justify-center">
+                <button id="btn-close-aphasia-bottom" type="button" class="text-xs sm:text-sm font-extrabold text-emerald-900 hover:text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                  <span>▲ סגור סרטוטי מוח</span>
+                </button>
               </div>
             </div>
-
-          </div>
-
-          <!-- Bottom Close Button -->
-          <div class="mt-5 pt-3 border-t border-emerald-200 flex justify-center">
-            <button id="btn-close-aphasia-bottom" type="button" class="text-xs sm:text-sm font-extrabold text-emerald-900 hover:text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 px-4 py-2 rounded-xl transition flex items-center gap-1.5">
-              <span>▲ סגור סרטוטי מוח</span>
-            </button>
           </div>
         </div>
       </div>
@@ -3492,7 +3644,7 @@
         הדמיית מוח חצוי
       </h1>
       <!-- Slide 2 Unique Fairy: Twin-Wing Split-Brain Fairy (Left Blue Wing + Right Rose Wing, Holding Flower & Coffee Sparkle) -->
-      <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיית המוח החצוי עם כנפיים בשני צבעים">
+      <svg data-fairy-palette="split" class="header-fairy-interactive w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="button" tabindex="0" title="לחצי עליי! ✨" aria-label="פיית המוח החצוי עם כנפיים בשני צבעים — לחצי עליי לנצנצים">
         <defs>
           <linearGradient id="f2-wing-l" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.96"/>
@@ -3508,11 +3660,16 @@
           </linearGradient>
         </defs>
         <g class="nh-fairy-float">
+          <g class="fairy-body-giggle-wrap">
           <!-- Left Hemisphere Sky-Blue Wing & Right Hemisphere Rose-Coral Wing -->
-          <path d="M 85 96 C 50 56, 12 52, 18 86 C 24 106, 56 112, 83 107 Z" fill="url(#f2-wing-l)" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#dbeafe" fill-opacity="0.9" stroke="#60a5fa" stroke-width="1.7"/>
-          <path d="M 99 96 C 128 60, 162 56, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#f2-wing-r)" stroke="#fb7185" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#ffe4e6" fill-opacity="0.9" stroke="#fb7185" stroke-width="1.7"/>
+          <g class="fairy-wing-l">
+            <path d="M 85 96 C 50 56, 12 52, 18 86 C 24 106, 56 112, 83 107 Z" fill="url(#f2-wing-l)" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#dbeafe" fill-opacity="0.9" stroke="#60a5fa" stroke-width="1.7"/>
+          </g>
+          <g class="fairy-wing-r">
+            <path d="M 99 96 C 128 60, 162 56, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#f2-wing-r)" stroke="#fb7185" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#ffe4e6" fill-opacity="0.9" stroke="#fb7185" stroke-width="1.7"/>
+          </g>
           <!-- Neck & Ballet Legs -->
           <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
           <path d="M 84 144 C 78 160, 70 170, 64 179" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
@@ -3555,6 +3712,7 @@
           <ellipse cx="81" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
           <ellipse cx="103" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
           <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </g>
         </g>
       </svg>
     </div>
@@ -3891,39 +4049,46 @@
           <path d="M 505,435 Q 480,446 465,442" fill="none" stroke="#389c76" stroke-width="1.4" stroke-linecap="round" opacity="0.25"/>
 
           <!-- Stylish Chest Pocket with Adorable Peeking Pastel Kitten! -->
-          <g id="pocket-kitten-group" class="cursor-pointer" role="button" tabindex="0" aria-label="חתלתול קטן מציץ מהכיס">
+          <g id="pocket-kitten-group" class="cursor-pointer" role="button" tabindex="0" aria-label="חתלתול קטן מציץ מהכיס — לחצי כדי שיעשה מיאו">
             <!-- Tiny Floating Heart (pops right above the pocket kitten on click!) -->
-            <g transform="translate(500, 422)" pointer-events="none">
+            <g transform="translate(486, 412)" pointer-events="none">
               <g id="pocket-kitten-heart" opacity="0">
                 <path d="M 0,4 C -4,0 -7,-3.2 -4.6,-6 C -2.8,-8 0,-6.2 0,-4.4 C 0,-6.2 2.8,-8 4.6,-6 C 7,-3.2 4,0 0,4 Z" fill="#f472b6" stroke="#db2777" stroke-width="0.8"/>
               </g>
             </g>
 
-            <!-- Kitten Head & Ears (tucked behind the top rim of the pocket!) -->
-            <g class="pocket-kitten-head">
-              <!-- Pointy Kitten Ears -->
-              <path d="M 488.5,442 L 486.2,429.5 Q 486.8,427.8 488.8,428.8 L 496.5,436 Z" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.35" stroke-linejoin="round"/>
-              <path d="M 489.2,439.5 L 487.9,432 L 494,436.4 Z" fill="#fbcfe8"/>
-              <path d="M 511.5,442 L 513.8,429.5 Q 513.2,427.8 511.2,428.8 L 503.5,436 Z" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.35" stroke-linejoin="round"/>
-              <path d="M 510.8,439.5 L 512.1,432 L 506,436.4 Z" fill="#fbcfe8"/>
-              <!-- Fluffy Round Kitten Head -->
-              <ellipse cx="500" cy="445.5" rx="13.5" ry="11.2" fill="#fffdf8" stroke="#9c6c56" stroke-width="1.35"/>
-              <!-- Tiny Soft Pastel Peach Forehead Stripes -->
-              <path d="M 500,435.2 L 500,438.4 M 496.8,435.8 L 497.5,438.5 M 503.2,435.8 L 502.5,438.5" stroke="#f0b68a" stroke-width="1.25" stroke-linecap="round"/>
-              <!-- Sparkling Kitty Eyes -->
-              <circle cx="495.2" cy="443.6" r="2.1" fill="#4e2e24"/>
-              <circle cx="494.6" cy="442.9" r="0.8" fill="#ffffff"/>
-              <circle cx="504.8" cy="443.6" r="2.1" fill="#4e2e24"/>
-              <circle cx="504.2" cy="442.9" r="0.8" fill="#ffffff"/>
-              <!-- Tiny Rosy Cheek Blush -->
-              <ellipse cx="491.3" cy="446.4" rx="2.1" ry="1.2" fill="#f9a8d4" opacity="0.72"/>
-              <ellipse cx="508.7" cy="446.4" rx="2.1" ry="1.2" fill="#f9a8d4" opacity="0.72"/>
-              <!-- Tiny Pink Triangle Nose & :3 Kitty Smile -->
-              <polygon points="498.6,445.6 501.4,445.6 500,447.3" fill="#f472b6"/>
-              <path d="M 497.5,448.2 Q 498.8,449.6 500,448 Q 501.2,449.6 502.5,448.2" fill="none" stroke="#9c6c56" stroke-width="1" stroke-linecap="round"/>
-              <!-- Delicate Tiny Whiskers -->
-              <path d="M 488.5,445.3 L 483.8,444.5 M 488.5,447.3 L 484,448.2" stroke="#b38873" stroke-width="0.9" stroke-linecap="round"/>
-              <path d="M 511.5,445.3 L 516.2,444.5 M 511.5,447.3 L 516,448.2" stroke="#b38873" stroke-width="0.9" stroke-linecap="round"/>
+            <!-- Kitten Head & Ears (tucked behind the top rim of the pocket; lifts higher out on click!) -->
+            <g id="pocket-kitten-peek-lift" class="pocket-kitten-lift">
+              <g class="pocket-kitten-head">
+                <!-- Cozy Fluffy Neck/Chest Tuft (revealed when kitten peeks higher out of the pocket!) -->
+                <ellipse cx="500" cy="457" rx="11.5" ry="9" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.25"/>
+                <path d="M 496.5,455.5 Q 500,458 503.5,455.5" fill="none" stroke="#f0b68a" stroke-width="1.1" stroke-linecap="round"/>
+                <!-- Pointy Kitten Ears -->
+                <path d="M 488.5,442 L 486.2,429.5 Q 486.8,427.8 488.8,428.8 L 496.5,436 Z" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M 489.2,439.5 L 487.9,432 L 494,436.4 Z" fill="#fbcfe8"/>
+                <path d="M 511.5,442 L 513.8,429.5 Q 513.2,427.8 511.2,428.8 L 503.5,436 Z" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M 510.8,439.5 L 512.1,432 L 506,436.4 Z" fill="#fbcfe8"/>
+                <!-- Fluffy Round Kitten Head -->
+                <ellipse cx="500" cy="445.5" rx="13.5" ry="11.2" fill="#fffdf8" stroke="#9c6c56" stroke-width="1.35"/>
+                <!-- Tiny Soft Pastel Peach Forehead Stripes -->
+                <path d="M 500,435.2 L 500,438.4 M 496.8,435.8 L 497.5,438.5 M 503.2,435.8 L 502.5,438.5" stroke="#f0b68a" stroke-width="1.25" stroke-linecap="round"/>
+                <!-- Sparkling Kitty Eyes -->
+                <circle cx="495.2" cy="443.6" r="2.1" fill="#4e2e24"/>
+                <circle cx="494.6" cy="442.9" r="0.8" fill="#ffffff"/>
+                <circle cx="504.8" cy="443.6" r="2.1" fill="#4e2e24"/>
+                <circle cx="504.2" cy="442.9" r="0.8" fill="#ffffff"/>
+                <!-- Tiny Rosy Cheek Blush -->
+                <ellipse cx="491.3" cy="446.4" rx="2.1" ry="1.2" fill="#f9a8d4" opacity="0.72"/>
+                <ellipse cx="508.7" cy="446.4" rx="2.1" ry="1.2" fill="#f9a8d4" opacity="0.72"/>
+                <!-- Tiny Pink Triangle Nose & :3 Kitty Smile -->
+                <polygon points="498.6,445.6 501.4,445.6 500,447.3" fill="#f472b6"/>
+                <path d="M 497.5,448.2 Q 498.8,449.6 500,448 Q 501.2,449.6 502.5,448.2" fill="none" stroke="#9c6c56" stroke-width="1" stroke-linecap="round"/>
+                <!-- Cute Open Pink Meow Mouth (appears briefly when kitten meows!) -->
+                <ellipse id="pocket-kitten-meow-mouth" cx="500" cy="449.5" rx="2.1" ry="1.7" fill="#fb7185" stroke="#9c6c56" stroke-width="0.7" opacity="0"/>
+                <!-- Delicate Tiny Whiskers -->
+                <path d="M 488.5,445.3 L 483.8,444.5 M 488.5,447.3 L 484,448.2" stroke="#b38873" stroke-width="0.9" stroke-linecap="round"/>
+                <path d="M 511.5,445.3 L 516.2,444.5 M 511.5,447.3 L 516,448.2" stroke="#b38873" stroke-width="0.9" stroke-linecap="round"/>
+              </g>
             </g>
 
             <!-- Chest Pocket Front (hides kitten's lower body cleanly inside!) -->
@@ -3939,6 +4104,35 @@
               <ellipse cx="509.8" cy="453" rx="4.2" ry="3.1" fill="#fffdf8" stroke="#9c6c56" stroke-width="1.2"/>
               <line x1="508.6" y1="452.2" x2="508.6" y2="454.8" stroke="#c89f8b" stroke-width="0.85" stroke-linecap="round"/>
               <line x1="511" y1="452.2" x2="511" y2="454.8" stroke="#c89f8b" stroke-width="0.85" stroke-linecap="round"/>
+            </g>
+
+            <!-- Cute Cat Paw-Print Speech Bubble ("מיאו!") -->
+            <g transform="translate(544, 404)" pointer-events="none">
+              <g id="pocket-kitten-meow-bubble" opacity="0" filter="url(#shadow)">
+                <!-- Speech Tail pointing toward the peeking kitten -->
+                <path d="M -16,13 L -28,23 L -8,16 Z" fill="#fffafd" stroke="#ec4899" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- 4 Adorable Cat Paw Toe Beans along the top -->
+                <g>
+                  <ellipse cx="-20.5" cy="-12.5" rx="6.2" ry="8" transform="rotate(-24 -20.5 -12.5)" fill="#fffafd" stroke="#ec4899" stroke-width="1.6"/>
+                  <ellipse cx="-20.5" cy="-12.5" rx="3.4" ry="4.8" transform="rotate(-24 -20.5 -12.5)" fill="#fbcfe8"/>
+
+                  <ellipse cx="-7.5" cy="-20.5" rx="6.4" ry="8.4" transform="rotate(-8 -7.5 -20.5)" fill="#fffafd" stroke="#ec4899" stroke-width="1.6"/>
+                  <ellipse cx="-7.5" cy="-20.5" rx="3.6" ry="5" transform="rotate(-8 -7.5 -20.5)" fill="#fbcfe8"/>
+
+                  <ellipse cx="7.5" cy="-20.5" rx="6.4" ry="8.4" transform="rotate(8 7.5 -20.5)" fill="#fffafd" stroke="#ec4899" stroke-width="1.6"/>
+                  <ellipse cx="7.5" cy="-20.5" rx="3.6" ry="5" transform="rotate(8 7.5 -20.5)" fill="#fbcfe8"/>
+
+                  <ellipse cx="20.5" cy="-12.5" rx="6.2" ry="8" transform="rotate(24 20.5 -12.5)" fill="#fffafd" stroke="#ec4899" stroke-width="1.6"/>
+                  <ellipse cx="20.5" cy="-12.5" rx="3.4" ry="4.8" transform="rotate(24 20.5 -12.5)" fill="#fbcfe8"/>
+                </g>
+                <!-- Main Plump Cat Paw Pad (Speech Bubble Body) -->
+                <path d="M 0,-10 C 12,-10 23,-2 23,7 C 23,14.5 16.5,18.5 9.5,17.2 C 5.5,16.5 2.5,15.5 0,15.5 C -2.5,15.5 -5.5,16.5 -9.5,17.2 C -16.5,18.5 -23,14.5 -23,7 C -23,-2 -12,-10 0,-10 Z"
+                      fill="#fffafd" stroke="#ec4899" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Seamless tail mask -->
+                <path d="M -16.5,12.5 L -9,15.8 L -13.5,9.5 Z" fill="#fffafd"/>
+                <!-- Cute "מיאו!" Text inside Paw Pad -->
+                <text x="0" y="7.5" text-anchor="middle" fill="#be185d" font-size="13.5" font-weight="800" style="font-family: 'Fredoka', 'Assistant', sans-serif;">מיאו!</text>
+              </g>
             </g>
           </g>
         </g>
@@ -4380,7 +4574,7 @@
           מערכת העצבים
         </h1>
         <!-- Slide 3 Unique Fairy: Star-Spark Neuron Fairy (Mint & Buttercream Wings, Glowing Neuron Spark Wand) -->
-        <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיית מערכת העצבים עם ניצוץ נוירוני">
+        <svg data-fairy-palette="nervous" class="header-fairy-interactive w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="button" tabindex="0" title="לחצי עליי! ✨" aria-label="פיית מערכת העצבים עם ניצוץ נוירוני — לחצי עליי לנצנצים">
           <defs>
             <linearGradient id="f3-wing" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.96"/>
@@ -4394,11 +4588,16 @@
             </linearGradient>
           </defs>
           <g class="nh-fairy-float">
+            <g class="fairy-body-giggle-wrap">
             <!-- Luminous Mint & Golden Wings -->
-            <path d="M 85 96 C 50 56, 12 52, 18 86 C 24 106, 56 112, 83 107 Z" fill="url(#f3-wing)" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#facc15" stroke-width="1.7"/>
-            <path d="M 99 96 C 128 60, 162 56, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#f3-wing)" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#facc15" stroke-width="1.7"/>
+            <g class="fairy-wing-l">
+              <path d="M 85 96 C 50 56, 12 52, 18 86 C 24 106, 56 112, 83 107 Z" fill="url(#f3-wing)" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#facc15" stroke-width="1.7"/>
+            </g>
+            <g class="fairy-wing-r">
+              <path d="M 99 96 C 128 60, 162 56, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#f3-wing)" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#facc15" stroke-width="1.7"/>
+            </g>
             <!-- Neck & Ballet Legs -->
             <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
             <path d="M 85 144 C 78 160, 68 172, 60 180" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
@@ -4436,6 +4635,7 @@
             <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
             <!-- Tiny Star Hairpin -->
             <path class="twinkle-star-1" d="M 103 42 L 105 46 L 109 47 L 105 48.5 L 103 52.5 L 101 48.5 L 97 47 L 101 46 Z" fill="#fef08a" stroke="#eab308" stroke-width="0.9"/>
+            </g>
           </g>
         </svg>
       </div>
@@ -6923,7 +7123,7 @@
             צוות התמיכה של הנוירון
           </h1>
           <!-- Delicate Small Frameless Pastel Fairy Accent beside the Title -->
-          <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיה פסטלית קטנה ליד הכותרת">
+          <svg data-fairy-palette="helpers" class="header-fairy-interactive w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="button" tabindex="0" title="לחצי עליי! ✨" aria-label="פיה פסטלית קטנה ליד הכותרת — לחצי עליי לנצנצים">
             <defs>
               <linearGradient id="nh-wing-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#f5eaff" stop-opacity="0.96"/>
@@ -6942,11 +7142,16 @@
             </defs>
 
             <g class="nh-fairy-float">
+              <g class="fairy-body-giggle-wrap">
               <!-- Translucent Iridescent Fairy Wings -->
-              <path d="M 85 96 C 52 58, 12 52, 19 86 C 24 106, 56 112, 83 107 Z" fill="url(#nh-wing-grad)" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#fce7f3" fill-opacity="0.9" stroke="#d8b4fe" stroke-width="1.8"/>
-              <path d="M 99 96 C 128 62, 162 58, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#nh-wing-grad)" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#fce7f3" fill-opacity="0.88" stroke="#d8b4fe" stroke-width="1.8"/>
+              <g class="fairy-wing-l">
+                <path d="M 85 96 C 52 58, 12 52, 19 86 C 24 106, 56 112, 83 107 Z" fill="url(#nh-wing-grad)" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#fce7f3" fill-opacity="0.9" stroke="#d8b4fe" stroke-width="1.8"/>
+              </g>
+              <g class="fairy-wing-r">
+                <path d="M 99 96 C 128 62, 162 58, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#nh-wing-grad)" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#fce7f3" fill-opacity="0.88" stroke="#d8b4fe" stroke-width="1.8"/>
+              </g>
               <!-- Neck, Legs & Ballet Slippers -->
               <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
               <path d="M 84 144 C 78 160, 70 170, 62 178" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
@@ -6981,6 +7186,7 @@
               <circle cx="77" cy="43" r="4.5" fill="#fbcfe8" stroke="#ec8ab9" stroke-width="0.9"/>
               <circle cx="87" cy="40" r="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
               <circle cx="96" cy="43" r="4.3" fill="#ddd6fe" stroke="#a78bfa" stroke-width="0.9"/>
+              </g>
             </g>
           </svg>
         </div>
@@ -7033,19 +7239,19 @@
       <!-- 4 Synced Helper Selector Buttons (Clearly labeled CNS vs PNS) -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-3xl mx-auto mb-3.5" role="group" aria-label="בחירת תא גלייה">
         <button type="button" data-glia="astro" aria-pressed="true" class="btn-glia-select min-h-[46px] px-2.5 py-1.5 rounded-xl text-sm nh-bold transition cursor-pointer flex flex-col items-center justify-center leading-tight border-2">
-          <span class="flex items-center gap-1"><span>✦</span><span>אסטרוציט</span></span>
+          <span class="flex items-center gap-1"><span class="glia-explored-slot inline-flex items-center justify-center h-5 shrink-0" aria-hidden="true">✦</span><span>אסטרוציט</span></span>
           <span class="text-[11px] opacity-80 font-semibold">מערכת מרכזית (CNS)</span>
         </button>
         <button type="button" data-glia="oligo" aria-pressed="false" class="btn-glia-select min-h-[46px] px-2.5 py-1.5 rounded-xl text-sm nh-bold transition cursor-pointer flex flex-col items-center justify-center leading-tight border-2">
-          <span class="flex items-center gap-1"><span>✦</span><span>אוליגודנדרוציט</span></span>
+          <span class="flex items-center gap-1"><span class="glia-explored-slot inline-flex items-center justify-center h-5 shrink-0" aria-hidden="true">✦</span><span>אוליגודנדרוציט</span></span>
           <span class="text-[11px] opacity-80 font-semibold">מערכת מרכזית (CNS)</span>
         </button>
         <button type="button" data-glia="micro" aria-pressed="false" class="btn-glia-select min-h-[46px] px-2.5 py-1.5 rounded-xl text-sm nh-bold transition cursor-pointer flex flex-col items-center justify-center leading-tight border-2">
-          <span class="flex items-center gap-1"><span>✦</span><span>מיקרוגלייה</span></span>
+          <span class="flex items-center gap-1"><span class="glia-explored-slot inline-flex items-center justify-center h-5 shrink-0" aria-hidden="true">✦</span><span>מיקרוגלייה</span></span>
           <span class="text-[11px] opacity-80 font-semibold">מערכת מרכזית (CNS)</span>
         </button>
         <button type="button" data-glia="schwann" aria-pressed="false" class="btn-glia-select min-h-[46px] px-2.5 py-1.5 rounded-xl text-sm nh-bold transition cursor-pointer flex flex-col items-center justify-center leading-tight border-2">
-          <span class="flex items-center gap-1"><span>✦</span><span>תא שוואן</span></span>
+          <span class="flex items-center gap-1"><span class="glia-explored-slot inline-flex items-center justify-center h-5 shrink-0" aria-hidden="true">✦</span><span>תא שוואן</span></span>
           <span class="text-[11px] opacity-80 font-semibold">מערכת היקפית (PNS)</span>
         </button>
       </div>
@@ -8933,16 +9139,98 @@
     // Reset button listener
     document.getElementById('btn-reset').addEventListener('click', resetToDefaultState);
 
-    // Cute Easter Egg: Clicking the tiny pocket kitten pops a pastel pink heart!
+    // Cute Easter Egg: Clicking the pocket kitten makes it peek higher out, play a cute meow sound & show a paw-print "מיאו!" bubble!
     const pocketKittenGroup = document.getElementById('pocket-kitten-group');
     const pocketKittenHeart = document.getElementById('pocket-kitten-heart');
-    if (pocketKittenGroup && pocketKittenHeart) {
+    const pocketKittenLift = document.getElementById('pocket-kitten-peek-lift');
+    const pocketKittenMeowBubble = document.getElementById('pocket-kitten-meow-bubble');
+    let kittenAudioCtx = null;
+
+    function playKittenMeow() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!kittenAudioCtx) kittenAudioCtx = new AudioCtx();
+        if (kittenAudioCtx.state === 'suspended') kittenAudioCtx.resume();
+        const now = kittenAudioCtx.currentTime;
+
+        // Soft two-oscillator kitten vocalization ("Mee-aa-ow~") through a warm formant filter
+        const oscMain = kittenAudioCtx.createOscillator();
+        const oscHarm = kittenAudioCtx.createOscillator();
+        const filter = kittenAudioCtx.createBiquadFilter();
+        const gainMain = kittenAudioCtx.createGain();
+        const gainHarm = kittenAudioCtx.createGain();
+
+        oscMain.type = 'triangle';
+        oscHarm.type = 'sine';
+
+        // Classic cute high kitten pitch glide: rise softly then curve down
+        oscMain.frequency.setValueAtTime(640, now);
+        oscMain.frequency.exponentialRampToValueAtTime(1040, now + 0.13);
+        oscMain.frequency.exponentialRampToValueAtTime(920, now + 0.25);
+        oscMain.frequency.exponentialRampToValueAtTime(560, now + 0.44);
+
+        oscHarm.frequency.setValueAtTime(1280, now);
+        oscHarm.frequency.exponentialRampToValueAtTime(2080, now + 0.13);
+        oscHarm.frequency.exponentialRampToValueAtTime(1840, now + 0.25);
+        oscHarm.frequency.exponentialRampToValueAtTime(1120, now + 0.44);
+
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(2.6, now);
+        filter.frequency.setValueAtTime(1150, now);
+        filter.frequency.exponentialRampToValueAtTime(2100, now + 0.14);
+        filter.frequency.exponentialRampToValueAtTime(980, now + 0.44);
+
+        gainMain.gain.setValueAtTime(0.0001, now);
+        gainMain.gain.exponentialRampToValueAtTime(0.11, now + 0.045);
+        gainMain.gain.exponentialRampToValueAtTime(0.085, now + 0.24);
+        gainMain.gain.exponentialRampToValueAtTime(0.0001, now + 0.46);
+
+        gainHarm.gain.setValueAtTime(0.0001, now);
+        gainHarm.gain.exponentialRampToValueAtTime(0.032, now + 0.05);
+        gainHarm.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+
+        oscMain.connect(filter);
+        oscHarm.connect(gainHarm);
+        filter.connect(gainMain);
+        gainMain.connect(kittenAudioCtx.destination);
+        gainHarm.connect(kittenAudioCtx.destination);
+
+        oscMain.start(now);
+        oscHarm.start(now);
+        oscMain.stop(now + 0.48);
+        oscHarm.stop(now + 0.48);
+      } catch (_) {}
+    }
+
+    if (pocketKittenGroup) {
+      let kittenTimer = null;
       const petPocketKitten = (e) => {
         e.stopPropagation();
-        if (window.playFairyChime) window.playFairyChime('soft');
-        pocketKittenHeart.classList.remove('kitten-heart-pop');
-        void pocketKittenHeart.offsetWidth;
-        pocketKittenHeart.classList.add('kitten-heart-pop');
+        playKittenMeow();
+
+        if (pocketKittenLift) {
+          pocketKittenLift.classList.remove('kitten-peek-out');
+          void pocketKittenLift.getBoundingClientRect();
+          pocketKittenLift.classList.add('kitten-peek-out');
+        }
+        if (pocketKittenMeowBubble) {
+          pocketKittenMeowBubble.classList.remove('kitten-paw-pop');
+          void pocketKittenMeowBubble.getBoundingClientRect();
+          pocketKittenMeowBubble.classList.add('kitten-paw-pop');
+        }
+        if (pocketKittenHeart) {
+          pocketKittenHeart.classList.remove('kitten-heart-pop');
+          void pocketKittenHeart.getBoundingClientRect();
+          pocketKittenHeart.classList.add('kitten-heart-pop');
+        }
+
+        if (kittenTimer) clearTimeout(kittenTimer);
+        kittenTimer = setTimeout(() => {
+          if (pocketKittenLift) pocketKittenLift.classList.remove('kitten-peek-out');
+          if (pocketKittenMeowBubble) pocketKittenMeowBubble.classList.remove('kitten-paw-pop');
+          if (pocketKittenHeart) pocketKittenHeart.classList.remove('kitten-heart-pop');
+        }, 2300);
       };
       pocketKittenGroup.addEventListener('click', petPocketKitten);
       pocketKittenGroup.addEventListener('keydown', (e) => {
@@ -9435,6 +9723,7 @@
       const nowDone = cfg.set.size >= cfg.total;
       if (groupKey === 'lobes') markItemStarred(`#card-lobe-${itemKey} .lobe-explored-slot`);
       if (groupKey === 'split') markItemStarred(`#${itemKey} .split-explored-slot`);
+      if (groupKey === 'glia') markItemStarred(`.btn-glia-select[data-glia="${itemKey}"] .glia-explored-slot`);
       renderDiscoveryBadge(groupKey, isNew && !wasDone && nowDone);
     };
 
@@ -9827,6 +10116,84 @@
         document.body.appendChild(sp);
         setTimeout(() => sp.remove(), 1450);
       }
+    });
+
+    // Cute Easter Egg: Clicking any Header Fairy tickles her wings & bursts magical sparkles matching her dress & wings!
+    const fairyTicklePalettes = {
+      lobes: {
+        colors: ['#f472b6', '#f9a8d4', '#fbcfe8', '#f5d0fe', '#e879f9', '#7dd3fc', '#fde047'],
+        glow: 'drop-shadow(0 0 6px rgba(244, 114, 182, 0.85)) drop-shadow(0 0 11px rgba(232, 121, 249, 0.55))'
+      },
+      split: {
+        colors: ['#60a5fa', '#93c5fd', '#bfdbfe', '#fb7185', '#fda4af', '#fecdd3', '#c084fc'],
+        glow: 'drop-shadow(0 0 6px rgba(96, 165, 250, 0.8)) drop-shadow(0 0 11px rgba(251, 113, 133, 0.7))'
+      },
+      nervous: {
+        colors: ['#34d399', '#6ee7b7', '#a7f3d0', '#facc15', '#fde047', '#d8b4fe', '#f0abfc'],
+        glow: 'drop-shadow(0 0 6px rgba(52, 211, 153, 0.82)) drop-shadow(0 0 11px rgba(250, 204, 21, 0.72))'
+      },
+      helpers: {
+        colors: ['#c084fc', '#a78bfa', '#ddd6fe', '#f472b6', '#fbcfe8', '#86efac', '#fde047'],
+        glow: 'drop-shadow(0 0 6px rgba(192, 132, 252, 0.85)) drop-shadow(0 0 11px rgba(244, 114, 182, 0.65))'
+      }
+    };
+
+    function spawnFairyTickleBurst(fairyEl) {
+      const rect = fairyEl.getBoundingClientRect();
+      const originX = rect.left + rect.width * 0.5;
+      const originY = rect.top + rect.height * 0.48;
+      const burstCount = 26;
+      const theme = fairyTicklePalettes[fairyEl.dataset.fairyPalette] || { colors: magicBurstColors, glow: '' };
+
+      for (let i = 0; i < burstCount; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'fairy-click-sparkle';
+        sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
+
+        const ring = i % 3;
+        const baseRadius = ring === 0 ? 28 : (ring === 1 ? 64 : 108);
+        const radius = baseRadius + Math.random() * 38;
+        const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.4 - 0.2);
+
+        const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.7, 68);
+        const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.6, 58);
+
+        sp.style.left = `${originX + startOffsetX}px`;
+        sp.style.top = `${originY + startOffsetY}px`;
+        sp.style.fontSize = `${Math.floor(Math.random() * 11) + 12}px`;
+        sp.style.color = theme.colors[i % theme.colors.length];
+        if (theme.glow) sp.style.filter = theme.glow;
+        sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
+        sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
+        sp.style.setProperty('--dur', `${(0.75 + Math.random() * 0.45).toFixed(2)}s`);
+        sp.style.setProperty('--delay', `${(Math.random() * 0.1).toFixed(2)}s`);
+
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 1350);
+      }
+    }
+
+    document.querySelectorAll('.header-fairy-interactive').forEach((fairyEl) => {
+      let tickleTimer = null;
+      const tickleFairy = (e) => {
+        e.stopPropagation();
+        fairyEl.classList.remove('fairy-tickled');
+        void fairyEl.getBoundingClientRect();
+        fairyEl.classList.add('fairy-tickled');
+        spawnFairyTickleBurst(fairyEl);
+        if (window.playFairyChime) window.playFairyChime('sparkle');
+        if (tickleTimer) clearTimeout(tickleTimer);
+        tickleTimer = setTimeout(() => {
+          fairyEl.classList.remove('fairy-tickled');
+        }, 880);
+      };
+      fairyEl.addEventListener('click', tickleFairy);
+      fairyEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tickleFairy(e);
+        }
+      });
     });
 
     // =========================================================================
