@@ -920,27 +920,37 @@
       transition: opacity 0.25s ease, filter 0.25s ease;
     }
 
-    /* Accessible Focus Styles */
+    /* Never draw ugly rectangular focus boxes around organic SVG drawings on click or tap! */
+    svg *:focus,
+    svg *:focus-visible,
+    svg [tabindex]:focus,
+    svg [tabindex]:focus-visible,
+    .organelle-interactive:focus,
+    .organelle-interactive:focus-visible,
+    .lobe-group:focus,
+    .lobe-group:focus-visible,
+    #view-helpers .glia-node:focus,
+    #view-helpers .glia-node:focus-visible {
+      outline: none !important;
+    }
+    /* Keyboard-only focus on SVG drawings uses a soft shape-hugging pastel glow (zero rectangle!) */
+    svg [tabindex]:focus-visible {
+      filter: drop-shadow(0 0 9px rgba(219, 39, 119, 0.55));
+    }
+
+    /* Accessible Focus Styles for HTML controls (keyboard only) */
     #view-nervous button:focus-visible,
     #view-nervous a:focus-visible,
-    #view-nervous [tabindex]:focus-visible,
     #floating-fairy-btn:focus-visible,
     #signature-toggle:focus-visible {
       outline: 3px solid #a63a66 !important;
       outline-offset: 2px !important;
-    }
-    #view-helpers .glia-node:focus {
-      outline: none !important;
     }
     #view-helpers button:focus-visible,
     #view-helpers a:focus-visible,
     #view-helpers input[type="range"]:focus-visible {
       outline: 2.5px solid #d96b94 !important;
       outline-offset: 2px !important;
-    }
-    #view-helpers .glia-node:focus-visible {
-      outline: 2.5px solid #c084fc !important;
-      outline-offset: 3px !important;
     }
 
     /* =========================================================================
