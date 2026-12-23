@@ -113,8 +113,8 @@
     }
 
     @keyframes pain-shimmer {
-      0%, 100% { opacity: 0.25; transform: scale(0.92); }
-      50%      { opacity: 0.78; transform: scale(1.18); }
+      0%, 100% { opacity: 0.45; transform: scale(0.94); }
+      50%      { opacity: 0.92; transform: scale(1.24); }
     }
 
     .pain-shimmer-active {
@@ -4244,10 +4244,10 @@
               <text x="32" y="112" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
             </g>
 
-            <!-- Natural Pointing Hand with Distinct Curled Fingers (NO red dot covering fingernail — subtle heat shimmer instead!) -->
-            <g id="reflex-hand-group" style="transform-box: fill-box; transform-origin: left center;">
-              <!-- Subtle pain-receptor shimmer halo right beside fingertip (never hides fingernail!) -->
-              <circle id="reflex-pain-shimmer" cx="708" cy="157" r="9" fill="#fda4af" opacity="0.28" style="transform-box: fill-box; transform-origin: center;"/>
+            <!-- Natural Pointing Hand with Distinct Curled Fingers (Starts slightly back before play; advances to touch pot!) -->
+            <g id="reflex-hand-group" style="transform-box: fill-box; transform-origin: left center; transform: translate(-16px, 0px);">
+              <!-- Rosy-red contact glow halo at fingertip (hidden until the exact moment of pot contact!) -->
+              <circle id="reflex-pain-shimmer" cx="710" cy="157" r="10.5" fill="#fb7185" opacity="0" style="transform-box: fill-box; transform-origin: center; transition: opacity 0.16s ease;"/>
               <!-- 1. Wrist, Palm Back & Extended Pointing Index Finger -->
               <path d="
                 M 616 149
@@ -4303,7 +4303,7 @@
             <!-- Clean Pain Receptor Label above fingertip (NO red dot on finger!) -->
             <rect x="614" y="64" width="114" height="32" rx="9" fill="#fff1f5" stroke="#e39bb1" stroke-width="1.4"/>
             <text x="671" y="85" text-anchor="middle" class="ns-svg-sm" fill="#8a2849">קולטן כאב</text>
-            <line x1="684" y1="96" x2="706" y2="150" stroke="#d96b8c" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="684" y1="96" x2="696" y2="150" stroke="#d96b8c" stroke-width="1.4" stroke-dasharray="3,2"/>
 
             <!-- Arm Muscle (Bottom of Right Zone) -->
             <g transform="translate(604, 304)">
@@ -4512,10 +4512,10 @@
               <text x="29" y="102" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
             </g>
 
-            <!-- Natural Pointing Hand with Distinct Curled Fingers on Mobile (NO red dot!) -->
-            <g id="reflex-hand-group-m" style="transform-box: fill-box; transform-origin: left center;">
-              <!-- Subtle pain-receptor shimmer halo at contact tip -->
-              <circle id="reflex-pain-shimmer-m" cx="251" cy="95" r="10" fill="#fda4af" opacity="0.28" style="transform-box: fill-box; transform-origin: center;"/>
+            <!-- Natural Pointing Hand with Distinct Curled Fingers on Mobile (Starts slightly back; advances to touch pot!) -->
+            <g id="reflex-hand-group-m" style="transform-box: fill-box; transform-origin: left center; transform: translate(-20px, 0px);">
+              <!-- Rosy-red contact glow halo at fingertip (hidden until the exact moment of pot contact!) -->
+              <circle id="reflex-pain-shimmer-m" cx="253" cy="95" r="11.5" fill="#fb7185" opacity="0" style="transform-box: fill-box; transform-origin: center; transition: opacity 0.16s ease;"/>
               <!-- 1. Wrist, Palm Back & Extended Pointing Index Finger -->
               <path d="
                 M 114 85
@@ -4568,7 +4568,7 @@
               <path d="M 249.5 91.5 C 245.5 90 241 90 239 92.5 C 239 95.5 242 97 249.5 95.5 C 251.5 94.5 251.5 92.5 249.5 91.5 Z" fill="#fff7f2" stroke="#dfa88b" stroke-width="0.95"/>
             </g>
             <!-- Clean Pain Receptor Label Below Finger (NO red dot!) -->
-            <line x1="248" y1="102" x2="210" y2="136" stroke="#d96b8c" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <line x1="234" y1="102" x2="210" y2="136" stroke="#d96b8c" stroke-width="1.4" stroke-dasharray="3,2"/>
             <rect x="96" y="134" width="124" height="24" rx="7" fill="#fff1f5" stroke="#e39bb1" stroke-width="1.2"/>
             <text x="158" y="151" text-anchor="middle" class="ns-svg-xs" fill="#8a2849">קולטן כאב וחום</text>
 
@@ -9067,11 +9067,34 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       [reflexPainShimmer, reflexPainShimmerM].forEach(s => {
         if (!s) return;
         if (active) {
+          s.style.opacity = '0.8';
           s.classList.add('pain-shimmer-active');
         } else {
           s.classList.remove('pain-shimmer-active');
+          s.style.opacity = '0';
         }
       });
+    }
+
+    function setReflexHandPose(pose, transitionCss) {
+      const desktopPoses = {
+        idle: 'translate(-16px, 0px)',
+        touch: 'translate(5px, 0px)',
+        retract: 'translate(-24px, -8px) rotate(-7deg)'
+      };
+      const mobilePoses = {
+        idle: 'translate(-20px, 0px)',
+        touch: 'translate(9px, 0px)',
+        retract: 'translate(-28px, -7px) rotate(-5deg)'
+      };
+      if (reflexHandGroup) {
+        reflexHandGroup.style.transition = transitionCss || 'transform 0.25s ease';
+        reflexHandGroup.style.transform = desktopPoses[pose] || desktopPoses.idle;
+      }
+      if (reflexHandGroupM) {
+        reflexHandGroupM.style.transition = transitionCss || 'transform 0.25s ease';
+        reflexHandGroupM.style.transform = mobilePoses[pose] || mobilePoses.idle;
+      }
     }
 
     function scheduleReflexStage(baseDelayMs, fn) {
@@ -9194,7 +9217,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       reflexPulseRafs.push(id);
     }
 
-    function resetReflexVisuals() {
+    function resetReflexVisuals(instantHand) {
       cancelReflexPulses();
       [pulseAfferent, pulseEfferent, pulseBrain, pulseAfferentM, pulseEfferentM, pulseBrainM].forEach(p => {
         if (!p) return;
@@ -9208,11 +9231,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       setSpinalGlow(false);
       setBrainBulb(false);
       setPainShimmer(false);
-      [reflexHandGroup, reflexHandGroupM].forEach(h => {
-        if (!h) return;
-        h.style.transition = 'transform 0.2s ease';
-        h.style.transform = 'translate(0px, 0px)';
-      });
+      setReflexHandPose('idle', instantHand ? 'none' : 'transform 0.2s ease');
       [reflexMuscle, reflexMuscleM].forEach(m => {
         if (!m) return;
         m.style.fill = '#f3a6b8';
@@ -9241,8 +9260,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       };
 
       if (stepNum === 1) {
+        setReflexHandPose('touch', 'transform 0.28s ease-out');
         setPainShimmer(true);
       } else if (stepNum === 2) {
+        setReflexHandPose('touch', 'transform 0.2s ease');
         if (pulseAfferent) {
           placePulseOnPath(pulseAfferent, pathAfferent, 0.52);
           pulseAfferent.style.opacity = '1';
@@ -9252,6 +9273,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           pulseAfferentM.style.transform = 'translate(0px, 32px)';
         }
       } else if (stepNum === 3) {
+        setReflexHandPose('touch', 'transform 0.2s ease');
         setSpinalGlow(true);
       } else if (stepNum === 4 || stepNum === 5) {
         [reflexMuscle, reflexMuscleM].forEach(m => {
@@ -9259,12 +9281,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           m.style.fill = '#d95b84';
           m.style.transform = 'scale(1.14)';
         });
-        if (reflexHandGroup) {
-          reflexHandGroup.style.transform = 'translate(-18px, -8px) rotate(-6deg)';
-        }
-        if (reflexHandGroupM) {
-          reflexHandGroupM.style.transform = 'translate(-16px, -6px) rotate(-4deg)';
-        }
+        setReflexHandPose('retract', 'transform 0.26s cubic-bezier(0.18, 0.89, 0.32, 1.28)');
         if (stepNum === 5) {
           setBrainBulb(true);
         }
@@ -9291,104 +9308,108 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         btnTriggerReflex.disabled = true;
         btnTriggerReflex.classList.add('opacity-60', 'cursor-not-allowed');
 
-        // Reset Desktop & Mobile visual states cleanly
-        resetReflexVisuals();
-        setPainShimmer(true);
+        // Start cleanly from idle (finger slightly back from pot, ZERO red contact glow!)
+        resetReflexVisuals(true);
+        if (reflexHandGroup) void reflexHandGroup.getBoundingClientRect();
+        if (reflexHandGroupM) void reflexHandGroupM.getBoundingClientRect();
 
         if (reflexBadgeTimer) {
-          reflexBadgeTimer.textContent = 'קליטת גירוי בעור';
+          reflexBadgeTimer.textContent = 'מגע בסיר הלוהט';
           reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs';
         }
 
-        // Stage 1: Contact hot pot (brisk readable default, scaled live by reflex speed!)
+        // Stage 1A: Finger advances forward to physically touch the hot pot (NO glow yet!)
         setReflexStepState(1);
+        const approachDur = (0.38 / getReflexSpeed()).toFixed(2);
+        setReflexHandPose('touch', `transform ${approachDur}s ease-in-out`);
 
-        scheduleReflexStage(850, () => {
-          // Stage 2: Afferent nerve pulse RIGHT -> LEFT strictly along curved #path-afferent!
-          setReflexStepState(2);
-          setPainShimmer(false);
-          const dur = (0.62 / getReflexSpeed()).toFixed(2);
+        // Stage 1B: ONLY at the exact moment of pot contact does the red pain shimmer appear!
+        scheduleReflexStage(380, () => {
+          setPainShimmer(true);
           if (reflexBadgeTimer) {
-            reflexBadgeTimer.textContent = 'אות נכנס לחוט השדרה';
-            reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eef6ff] text-[#1c4266] border border-[#7fb3e0] ns-bold text-xs';
-          }
-          animateReflexPulseAlongPath(pulseAfferent, pathAfferent, 620);
-          if (pulseAfferentM) {
-            pulseAfferentM.style.opacity = '1';
-            pulseAfferentM.style.transition = `all ${dur}s ease-out`;
-            pulseAfferentM.style.transform = 'translate(0px, 56px)';
+            reflexBadgeTimer.textContent = 'קליטת גירוי בעור';
           }
 
-          scheduleReflexStage(1050, () => {
-            // Stage 3: Spinal cord butterfly & pink interneuron glow processing BEFORE EXIT fires!
-            setReflexStepState(3);
-            setSpinalGlow(true);
-            if (pulseAfferent) pulseAfferent.style.opacity = '0';
-            if (pulseAfferentM) pulseAfferentM.style.opacity = '0';
+          scheduleReflexStage(620, () => {
+            // Stage 2: Afferent nerve pulse RIGHT -> LEFT strictly along curved #path-afferent!
+            setReflexStepState(2);
+            setPainShimmer(false);
+            const dur = (0.62 / getReflexSpeed()).toFixed(2);
             if (reflexBadgeTimer) {
-              reflexBadgeTimer.textContent = 'עיבוד ומעקף בחוט השדרה';
-              reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#e39bb8] ns-bold text-xs';
+              reflexBadgeTimer.textContent = 'אות נכנס לחוט השדרה';
+              reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eef6ff] text-[#1c4266] border border-[#7fb3e0] ns-bold text-xs';
+            }
+            animateReflexPulseAlongPath(pulseAfferent, pathAfferent, 620);
+            if (pulseAfferentM) {
+              pulseAfferentM.style.opacity = '1';
+              pulseAfferentM.style.transition = `all ${dur}s ease-out`;
+              pulseAfferentM.style.transform = 'translate(0px, 56px)';
             }
 
-            scheduleReflexStage(1150, () => {
-              // Stage 4A: Efferent (EXIT) signal travels LEFT -> RIGHT strictly along curved #path-efferent FIRST!
-              setReflexStepState(4);
-              setSpinalGlow(false);
-              const dur4 = (0.62 / getReflexSpeed()).toFixed(2);
+            scheduleReflexStage(1050, () => {
+              // Stage 3: Spinal cord butterfly & pink interneuron glow processing BEFORE EXIT fires!
+              setReflexStepState(3);
+              setSpinalGlow(true);
+              if (pulseAfferent) pulseAfferent.style.opacity = '0';
+              if (pulseAfferentM) pulseAfferentM.style.opacity = '0';
               if (reflexBadgeTimer) {
-                reflexBadgeTimer.textContent = 'פקודה יוצאת אל השריר';
-                reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6] ns-bold text-xs';
-              }
-              animateReflexPulseAlongPath(pulseEfferent, pathEfferent, 620);
-              if (pulseEfferentM) {
-                pulseEfferentM.style.opacity = '1';
-                pulseEfferentM.style.transition = `all ${dur4}s ease-out`;
-                pulseEfferentM.style.transform = 'translate(0px, 76px)';
+                reflexBadgeTimer.textContent = 'עיבוד ומעקף בחוט השדרה';
+                reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#e39bb8] ns-bold text-xs';
               }
 
-              // Stage 4B: ONLY AFTER the efferent motor pulse reaches the muscle do the muscle contract & hand pull back!
-              scheduleReflexStage(640, () => {
-                if (pulseEfferent) pulseEfferent.style.opacity = '0';
-                if (pulseEfferentM) pulseEfferentM.style.opacity = '0';
-                if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'תגובה מהירה בשריר';
-                [reflexMuscle, reflexMuscleM].forEach(m => {
-                  if (!m) return;
-                  m.style.fill = '#d95b84';
-                  m.style.transform = 'scale(1.14)';
-                });
-                if (reflexHandGroup) {
-                  reflexHandGroup.style.transition = 'transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-                  reflexHandGroup.style.transform = 'translate(-18px, -8px) rotate(-6deg)';
+              scheduleReflexStage(1150, () => {
+                // Stage 4A: Efferent (EXIT) signal travels LEFT -> RIGHT strictly along curved #path-efferent FIRST!
+                setReflexStepState(4);
+                setSpinalGlow(false);
+                const dur4 = (0.62 / getReflexSpeed()).toFixed(2);
+                if (reflexBadgeTimer) {
+                  reflexBadgeTimer.textContent = 'פקודה יוצאת אל השריר';
+                  reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#eefbf4] text-[#14533c] border border-[#7ec7a6] ns-bold text-xs';
                 }
-                if (reflexHandGroupM) {
-                  reflexHandGroupM.style.transition = 'transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28)';
-                  reflexHandGroupM.style.transform = 'translate(-16px, -6px) rotate(-4deg)';
+                animateReflexPulseAlongPath(pulseEfferent, pathEfferent, 620);
+                if (pulseEfferentM) {
+                  pulseEfferentM.style.opacity = '1';
+                  pulseEfferentM.style.transition = `all ${dur4}s ease-out`;
+                  pulseEfferentM.style.transform = 'translate(0px, 76px)';
                 }
 
-                scheduleReflexStage(560, () => {
-                  // Stage 5: Delayed signal ascends RIGHT -> LEFT strictly along curved #path-to-brain, then Idea Bulb pops in!
-                  setReflexStepState(5);
-                  const dur5 = (0.72 / getReflexSpeed()).toFixed(2);
-                  animateReflexPulseAlongPath(pulseBrain, pathToBrain, 700);
-                  if (pulseBrainM) {
-                    pulseBrainM.style.opacity = '1';
-                    pulseBrainM.style.transition = `all ${dur5}s ease-out`;
-                    pulseBrainM.style.transform = 'translate(0px, 76px)';
-                  }
+                // Stage 4B: ONLY AFTER the efferent motor pulse reaches the muscle do the muscle contract & hand snap back!
+                scheduleReflexStage(640, () => {
+                  if (pulseEfferent) pulseEfferent.style.opacity = '0';
+                  if (pulseEfferentM) pulseEfferentM.style.opacity = '0';
+                  if (reflexBadgeTimer) reflexBadgeTimer.textContent = 'תגובה מהירה בשריר';
+                  [reflexMuscle, reflexMuscleM].forEach(m => {
+                    if (!m) return;
+                    m.style.fill = '#d95b84';
+                    m.style.transform = 'scale(1.14)';
+                  });
+                  setReflexHandPose('retract', 'transform 0.24s cubic-bezier(0.18, 0.89, 0.32, 1.28)');
 
-                  scheduleReflexStage(720, () => {
-                    if (pulseBrain) pulseBrain.style.opacity = '0';
-                    if (pulseBrainM) pulseBrainM.style.opacity = '0';
-                    setBrainBulb(true);
-                    if (reflexBadgeTimer) {
-                      reflexBadgeTimer.textContent = 'דיווח מאוחר למוח';
-                      reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
+                  scheduleReflexStage(560, () => {
+                    // Stage 5: Delayed signal ascends RIGHT -> LEFT strictly along curved #path-to-brain, then Idea Bulb pops in!
+                    setReflexStepState(5);
+                    const dur5 = (0.72 / getReflexSpeed()).toFixed(2);
+                    animateReflexPulseAlongPath(pulseBrain, pathToBrain, 700);
+                    if (pulseBrainM) {
+                      pulseBrainM.style.opacity = '1';
+                      pulseBrainM.style.transition = `all ${dur5}s ease-out`;
+                      pulseBrainM.style.transform = 'translate(0px, 76px)';
                     }
 
-                    scheduleReflexStage(900, () => {
-                      isReflexAnimating = false;
-                      btnTriggerReflex.disabled = false;
-                      btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
+                    scheduleReflexStage(720, () => {
+                      if (pulseBrain) pulseBrain.style.opacity = '0';
+                      if (pulseBrainM) pulseBrainM.style.opacity = '0';
+                      setBrainBulb(true);
+                      if (reflexBadgeTimer) {
+                        reflexBadgeTimer.textContent = 'דיווח מאוחר למוח';
+                        reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
+                      }
+
+                      scheduleReflexStage(900, () => {
+                        isReflexAnimating = false;
+                        btnTriggerReflex.disabled = false;
+                        btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
+                      });
                     });
                   });
                 });
