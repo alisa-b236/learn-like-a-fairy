@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff0f7' stroke='%23f472b6' stroke-width='3'/%3E%3Cellipse cx='19' cy='34' rx='11' ry='7' transform='rotate(-26 19 34)' fill='%23e0f2fe' stroke='%2393c5fd' stroke-width='1.8' opacity='.92'/%3E%3Cellipse cx='45' cy='34' rx='11' ry='7' transform='rotate(26 45 34)' fill='%23e0f2fe' stroke='%2393c5fd' stroke-width='1.8' opacity='.92'/%3E%3Cellipse cx='22' cy='43' rx='7.5' ry='5' transform='rotate(20 22 43)' fill='%23fce7f3' stroke='%23f9a8d4' stroke-width='1.6'/%3E%3Cellipse cx='42' cy='43' rx='7.5' ry='5' transform='rotate(-20 42 43)' fill='%23fce7f3' stroke='%23f9a8d4' stroke-width='1.6'/%3E%3Cpath d='M22 46 Q32 34 42 46 L46 55 Q32 59 18 55 Z' fill='%23f9a8d4' stroke='%23db2777' stroke-width='1.8'/%3E%3Ccircle cx='32' cy='27' r='10.5' fill='%23ffe4d6' stroke='%23d98a6c' stroke-width='1.6'/%3E%3Cpath d='M21 26 C21 15 43 15 43 26 C39 20 25 20 21 26 Z' fill='%23fcd34d' stroke='%23d97706' stroke-width='1.3'/%3E%3Ccircle cx='28.5' cy='27.5' r='1.4' fill='%235c2438'/%3E%3Ccircle cx='35.5' cy='27.5' r='1.4' fill='%235c2438'/%3E%3Cpath d='M29.2 31.5 Q32 34 34.8 31.5' fill='none' stroke='%23db2777' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M49 14 L50.8 18.2 L55 20 L50.8 21.8 L49 26 L47.2 21.8 L43 20 L47.2 18.2 Z' fill='%23fde047' stroke='%23eab308' stroke-width='1.1'/%3E%3Cline x1='40' y1='42' x2='48' y2='24' stroke='%23db2777' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Great+Vibes&family=Rubik:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Great+Vibes&family=Rubik:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @font-face {
@@ -28,12 +28,18 @@
     }
 
     html, body, input, select, textarea {
-      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
     }
 
     body {
-      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
-      background: linear-gradient(135deg, #fff2f5 0%, #fce7f0 50%, #fdf4f8 100%);
+      font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      background:
+        radial-gradient(ellipse 52% 42% at 12% 14%, rgba(243, 232, 255, 0.72) 0%, rgba(243, 232, 255, 0) 70%),
+        radial-gradient(ellipse 46% 38% at 88% 18%, rgba(255, 241, 230, 0.78) 0%, rgba(255, 241, 230, 0) 68%),
+        radial-gradient(ellipse 50% 42% at 82% 76%, rgba(254, 249, 195, 0.45) 0%, rgba(254, 249, 195, 0) 70%),
+        radial-gradient(ellipse 48% 40% at 18% 82%, rgba(251, 207, 232, 0.55) 0%, rgba(251, 207, 232, 0) 70%),
+        linear-gradient(135deg, #fff4f7 0%, #fceaf2 50%, #fdf5f9 100%);
+      background-attachment: fixed;
       color: #5c3344;
       min-height: 100vh;
       overflow-x: hidden;
@@ -551,12 +557,18 @@
 
     /* Pearl-Blush Header Frame around the Main Title */
     .fairy-header-card {
-      background: linear-gradient(135deg, rgba(255, 252, 254, 0.94) 0%, rgba(255, 238, 246, 0.92) 50%, rgba(255, 252, 254, 0.94) 100%);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(243, 232, 255, 0.55), transparent 46%),
+        radial-gradient(circle at 88% 20%, rgba(255, 244, 224, 0.58), transparent 45%),
+        linear-gradient(135deg, rgba(255, 253, 254, 0.90) 0%, rgba(255, 240, 247, 0.86) 50%, rgba(255, 252, 254, 0.90) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1.5px solid rgba(251, 207, 232, 0.95);
       box-shadow:
-        0 8px 28px -6px rgba(244, 114, 182, 0.22),
-        0 0 0 3px rgba(255, 255, 255, 0.65) inset,
-        0 0 18px rgba(252, 231, 243, 0.6) inset;
+        0 12px 34px -8px rgba(236, 114, 174, 0.22),
+        0 2px 10px -2px rgba(196, 181, 253, 0.16),
+        0 0 0 2.5px rgba(255, 255, 255, 0.72) inset,
+        0 0 22px rgba(252, 231, 243, 0.65) inset;
     }
 
     .twinkle-star-1 {
@@ -580,10 +592,14 @@
 
     /* Subtle Pearlescent Section Card & Pill Styling */
     .fairy-section-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 250, 253, 0.89) 100%) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       box-shadow:
-        0 10px 30px -8px rgba(244, 114, 182, 0.18),
+        0 14px 36px -10px rgba(236, 114, 174, 0.19),
+        0 3px 12px -4px rgba(196, 181, 253, 0.14),
         0 0 0 1px rgba(251, 207, 232, 0.85),
-        0 1px 0 0 rgba(255, 255, 255, 0.95) inset;
+        0 1.5px 0 0 rgba(255, 255, 255, 0.96) inset;
     }
     .fairy-pill-badge {
       background: linear-gradient(135deg, #fff0f6 0%, #fce7f3 50%, #fff5f9 100%);
@@ -739,10 +755,10 @@
     #view-split-brain #theory-content *, #view-split-brain #status-panel, #view-split-brain #status-panel *,
     #view-split-brain .btn-action .text-slate-500,
     #glinda-bubble-text, #footer-subtitle {
-      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
     }
 
-    /* True Assistant bold weights (600/700) on emphasized text inside explanations & cards (NEVER on Hofont!) */
+    /* True Fredoka/Assistant bold weights (600/700) on emphasized text inside explanations & cards (NEVER on Hofont!) */
     #view-lobes p strong, #view-lobes p b, #view-lobes p .font-bold, #view-lobes p .font-extrabold,
     #view-lobes li strong, #view-lobes li b,
     #view-lobes .lobe-card mark,
@@ -839,7 +855,7 @@
     /* =========================================================================
        SLIDE 3: NERVOUS SYSTEM STYLES (Pastel Fairy Palette, Clean Typography & A11y)
        ========================================================================= */
-    /* Clean Hebrew typography inside Slide 3: Hofont for headings/pills, Assistant/Rubik for dense body & SVG labels */
+    /* Clean Hebrew typography inside Slide 3: Hofont for headings/pills, Fredoka for dense body & SVG labels */
     #view-nervous p,
     #view-nervous li,
     #view-nervous button,
@@ -848,7 +864,7 @@
     #view-nervous span,
     #view-nervous svg,
     #view-nervous svg text {
-      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
     }
     #view-nervous h1,
     #view-nervous h1 span,
@@ -964,7 +980,7 @@
     #view-helpers span,
     #view-helpers svg,
     #view-helpers svg text {
-      font-family: 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
     }
     #view-helpers h1,
     #view-helpers h2,
@@ -1194,6 +1210,268 @@
         transition-duration: 0.05s !important;
       }
     }
+
+    /* =========================================================================
+       FAIRY UPGRADES: STICKY NAV, DOCKED BUBBLE-FAIRY, SILVERY-PINK TRAIL,
+       PASTEL SVG ICONS, DISCOVERY PROGRESS & DRAGGABLE AP GRAPH
+       ========================================================================= */
+    /* Sticky frosted top tab navigation */
+    #main-tabs-nav {
+      position: sticky;
+      top: 6px;
+      z-index: 45;
+      background: rgba(255, 252, 254, 0.86) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 8px 24px -6px rgba(236, 114, 174, 0.22),
+        0 0 0 1px rgba(251, 207, 232, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.95) inset;
+    }
+
+    /* Consistent Pastel Inline SVG Icon Helper */
+    .pastel-ico {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+
+    /* Top Bar Fairy Utility Dock (Bubble-Fairy + Sound Toggle) */
+    #fairy-header-dock {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    #floating-fairy-widget.fairy-gliding {
+      bottom: auto !important;
+      left: auto !important;
+      gap: 0;
+      z-index: 90;
+    }
+    #floating-fairy-widget.fairy-gliding #floating-fairy-btn {
+      opacity: 1 !important;
+      animation: none !important;
+      box-shadow:
+        0 0 22px rgba(244, 114, 182, 0.65),
+        0 0 14px rgba(226, 232, 240, 0.95),
+        0 0 14px rgba(255, 255, 255, 0.98) inset;
+    }
+
+    /* Docked state inside the top header beside "learn like a fairy" */
+    #floating-fairy-btn.fairy-docked {
+      width: 34px !important;
+      height: 34px !important;
+      opacity: 0.94;
+      animation: glinda-float-bob 4.2s ease-in-out infinite;
+      box-shadow:
+        0 3px 12px rgba(244, 114, 182, 0.34),
+        0 0 8px rgba(255, 255, 255, 0.95) inset,
+        -2px -2px 7px rgba(244, 114, 182, 0.35) inset;
+    }
+    #floating-fairy-btn.fairy-docked svg.fairy-inner-art {
+      width: 22px !important;
+      height: 22px !important;
+    }
+    #floating-fairy-btn.fairy-docked:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    /* Docked toast under top bar when toggling sparkles */
+    #fairy-dock-toast {
+      position: fixed;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 80;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(255,238,247,0.96));
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 8px 24px -4px rgba(236, 72, 153, 0.28);
+      color: #6e1f43;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #fairy-dock-toast.toast-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Silvery-Pink Fairy Dust Flight Trail */
+    @keyframes silver-pink-trail-fade {
+      0%   { opacity: 0.96; transform: translate(-50%, -50%) scale(0.9) rotate(0deg); }
+      45%  { opacity: 0.82; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 6px))) scale(1.15) rotate(65deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx2, 0px)), calc(-50% + var(--ty2, 18px))) scale(0.22) rotate(145deg); }
+    }
+    .fairy-glide-trail {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 85;
+      animation: silver-pink-trail-fade var(--tdur, 0.95s) ease-out forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Sound Toggle Pill in Top Bar */
+    #fairy-sound-toggle {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #f9a8d4;
+      color: #7a495d;
+      font-size: 13px !important;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 10px rgba(244, 114, 182, 0.16);
+      transition: all 0.22s ease;
+    }
+    #fairy-sound-toggle:hover {
+      background: #fff0f6;
+      border-color: #f472b6;
+      color: #6e1f43;
+      transform: translateY(-1px);
+    }
+    #fairy-sound-toggle.sound-on {
+      background: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 100%);
+      border-color: #ec4899;
+      color: #6e1f43;
+      box-shadow: 0 3px 12px rgba(236, 72, 153, 0.25);
+    }
+
+    /* Global Floating Fairy-Wing Back-to-Top Button */
+    #global-scroll-top-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 55;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,232,245,0.94));
+      border: 1.5px solid #f9a8d4;
+      color: #9d174d;
+      box-shadow: 0 8px 22px -4px rgba(236, 72, 153, 0.34), 0 0 10px rgba(255,255,255,0.9) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.85);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    #global-scroll-top-btn.visible {
+      opacity: 0.94;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    #global-scroll-top-btn:hover {
+      opacity: 1;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 12px 26px -4px rgba(236, 72, 153, 0.45);
+    }
+
+    /* Discovery Progress Pill & Explored Star Marker */
+    .discovery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fff9fc 0%, #f5eeff 100%);
+      border: 1.5px solid #e9c2da;
+      color: #6e1f43;
+      font-size: 13px !important;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.1);
+      transition: all 0.3s ease;
+    }
+    .discovery-pill.discovery-complete {
+      background: linear-gradient(135deg, #fef9c3 0%, #fce7f3 55%, #e9d5ff 100%);
+      border-color: #f472b6;
+      color: #831843;
+      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.3);
+    }
+    .explored-star-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      color: #ca8a04;
+      font-size: 11px !important;
+      line-height: 1;
+      box-shadow: 0 1px 4px rgba(234, 179, 8, 0.3);
+      flex-shrink: 0;
+      animation: star-pop-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes star-pop-in {
+      from { transform: scale(0.2) rotate(-45deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* Enhanced Lobe Cards (Smooth full-card pastel stationery look, zero jagged inline highlight) */
+    .lobe-card {
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .lobe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(236, 114, 174, 0.26);
+    }
+
+    /* Action Potential Graph Direct Dragging & Mobile Sticky Ion Preview */
+    #ap-graph-svg.ap-draggable {
+      touch-action: none;
+      cursor: ew-resize;
+    }
+    #ap-cursor-dot {
+      cursor: grab;
+    }
+    #ap-cursor-dot.ap-dragging {
+      cursor: grabbing;
+    }
+    #ap-cursor-dot .ap-drag-halo {
+      transition: r 0.16s ease, opacity 0.16s ease;
+    }
+    #ap-graph-svg:hover #ap-cursor-dot .ap-drag-halo,
+    #ap-cursor-dot.ap-dragging .ap-drag-halo {
+      opacity: 0.68;
+    }
+    @media (max-width: 767px) {
+      #ap-ions-sticky-wrap {
+        position: sticky;
+        bottom: 6px;
+        z-index: 30;
+        box-shadow: 0 -4px 18px -4px rgba(139, 92, 246, 0.18), 0 8px 22px -6px rgba(236, 72, 153, 0.22);
+        background: rgba(255, 251, 245, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      #global-scroll-top-btn {
+        bottom: 14px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-start p-2 sm:p-4 text-slate-800 relative">
@@ -1211,7 +1489,7 @@
         <path d="M 35 34 A 14 14 0 0 1 24 40" stroke="#f9a8d4" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
       </svg>
       <!-- Little Glinda / Fairy inside the Bubble -->
-      <svg class="w-7 h-7 text-pink-500 relative z-10" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <svg class="fairy-inner-art w-7 h-7 text-pink-500 relative z-10" viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <!-- Upper & Lower Fairy Wings -->
         <path d="M17 16 C10 6, 2 9, 5 17 C7 21, 13 20, 17 18 Z" fill="#fbcfe8" fill-opacity="0.9" stroke="#db2777" stroke-width="1.2" stroke-linejoin="round"/>
         <path d="M16.5 19 C10 21, 6 27, 10 30 C13 32, 16 26, 17 21 Z" fill="#fce7f3" stroke="#db2777" stroke-width="1.1" stroke-linejoin="round"/>
@@ -1245,10 +1523,38 @@
     </div>
   </div>
 
-  <!-- Top Side Brand Logo: "learn like a fairy" in Elegant Feminine Cursive + Small Fairy Icon (Directly on background, no frame) -->
-  <div class="w-full max-w-5xl flex items-center justify-between mb-1 px-1.5 relative z-10">
-    <div></div>
+  <!-- Compact Toast Notification when Bubble-Fairy is docked in Top Bar -->
+  <div id="fairy-dock-toast" dir="rtl" role="status" aria-live="polite"></div>
+
+  <!-- Global Floating Fairy-Wing Back-to-Top Button -->
+  <button id="global-scroll-top-btn" type="button" aria-label="חזרה לראש הדף" title="חזרה למעלה">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="M5 12l7-7 7 7"/>
+      <path d="M4 17c-1.5-2-1-4.5 1-5.5M20 17c1.5-2 1-4.5-1-5.5" stroke="#f472b6" stroke-width="1.5"/>
+    </svg>
+  </button>
+
+  <!-- Top Utility Bar: Fairy Sound Toggle (Right in RTL) + Brand Logo & Bubble-Fairy Dock (Left in RTL) -->
+  <div class="w-full max-w-5xl flex items-center justify-between gap-2 mb-1.5 px-1.5 relative z-50">
+    <!-- Fairy Sound Chimes Toggle -->
+    <button id="fairy-sound-toggle" type="button" aria-pressed="false" title="הפעלת או כיבוי צלילי פיות קסומים">
+      <svg id="fairy-sound-ico-off" class="w-4 h-4 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#fce7f3"/>
+        <line x1="22" y1="9" x2="16" y2="15"/>
+        <line x1="16" y1="9" x2="22" y2="15"/>
+      </svg>
+      <svg id="fairy-sound-ico-on" class="hidden w-4 h-4 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" fill="#fbcfe8"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#ec4899"/>
+        <path d="M18.8 5.8a9 9 0 0 1 0 12.4" stroke="#c084fc"/>
+      </svg>
+      <span id="fairy-sound-label">צלילי פיות</span>
+    </button>
+
     <div dir="ltr" class="inline-flex items-center gap-1.5 px-1 select-none">
+      <!-- Dedicated Top-Bar Dock where the Bubble-Fairy gracefully lands -->
+      <div id="fairy-header-dock" aria-label="מיקום כפתור אבק פיות"></div>
       <!-- Small Delicate Fairy Icon (Wings, Silhouette & Magic Wand with Star) -->
       <svg class="w-5 h-5 text-pink-500 princess-crown-icon shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <!-- Upper & Lower Fairy Wings -->
@@ -1271,8 +1577,8 @@
     </div>
   </div>
 
-  <!-- Top Navigation Tabs (Only Titles, No "Tab 1 / Tab 2" prefix — Baby Pink Princess Style) -->
-  <nav class="w-full max-w-5xl mb-3 bg-white/95 border border-pink-200/90 rounded-2xl p-1.5 sm:p-2 shadow-md shadow-pink-100/60 grid grid-cols-2 md:grid-cols-4 items-stretch gap-1.5 sm:gap-2 relative z-10">
+  <!-- Top Navigation Tabs (Sticky Frosted Pearl Princess Bar) -->
+  <nav id="main-tabs-nav" class="w-full max-w-5xl mb-3 bg-white/90 border border-pink-200/90 rounded-2xl p-1.5 sm:p-2 shadow-md shadow-pink-100/60 grid grid-cols-2 md:grid-cols-4 items-stretch gap-1.5 sm:gap-2">
     <button id="tab-btn-lobes" type="button" class="py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-r from-[#ffe4ef] via-[#fbcfe8] to-[#ffe4ef] text-pink-950 border border-pink-300 shadow-sm">
       <span class="text-pink-500 text-xs sm:text-sm shrink-0">✦</span>
       <span>המיספרות ואונות המוח</span>
@@ -1323,7 +1629,7 @@
         <span class="text-pink-400">✦</span>
       </div>
 
-      <!-- Baby-Pink Shimmering Main Title with Twinkling Sparkles -->
+      <!-- Baby-Pink Shimmering Main Title with Custom Brain-Blossom Fairy -->
       <div class="flex items-center justify-center gap-2 sm:gap-3">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-1" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
           <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
@@ -1331,8 +1637,64 @@
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight fairy-baby-pink-title py-0.5">
           המיספרות ואונות המוח — מבנה ותפקוד
         </h1>
-        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-2" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
-          <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
+        <!-- Slide 1 Unique Fairy: Blossom Brain Fairy (Sky & Blush Wings, Star Wand + Mini Pastel Brain Halo) -->
+        <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיית האונות הפסטלית ליד הכותרת">
+          <defs>
+            <linearGradient id="f1-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
+              <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0.82"/>
+            </linearGradient>
+            <linearGradient id="f1-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="55%" stop-color="#f6c453"/>
+              <stop offset="100%" stop-color="#d9963a"/>
+            </linearGradient>
+          </defs>
+          <g class="nh-fairy-float">
+            <!-- Soft Pastel Wings -->
+            <path d="M 85 96 C 50 56, 12 56, 20 90 C 26 108, 56 112, 83 107 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 83 107 C 54 108, 38 124, 46 137 C 54 147, 75 133, 85 117 Z" fill="#e0f2fe" fill-opacity="0.92" stroke="#93c5fd" stroke-width="1.8"/>
+            <path d="M 99 96 C 128 62, 160 60, 154 90 C 149 108, 122 111, 100 106 Z" fill="url(#f1-wing)" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 100 106 C 124 108, 138 123, 130 135 C 122 144, 107 131, 98 117 Z" fill="#fef9c3" fill-opacity="0.9" stroke="#facc15" stroke-width="1.7"/>
+            <!-- Neck & Ballet Legs -->
+            <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
+            <path d="M 85 144 C 80 160, 74 172, 68 180" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 98 144 C 100 160, 96 172, 92 183" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="66" cy="182" rx="7.5" ry="4" transform="rotate(-18 66 182)" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
+            <ellipse cx="91" cy="185" rx="7.5" ry="4" transform="rotate(-12 91 185)" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
+            <!-- 4-Lobe Pastel Petal Dress (Pink, Mint, Blue, Yellow!) -->
+            <path d="M 74 114 C 58 134, 54 148, 64 154 C 72 157, 81 144, 88 126 Z" fill="#cfe2f8" stroke="#60a5fa" stroke-width="1.5"/>
+            <path d="M 110 114 C 124 134, 128 148, 118 154 C 110 157, 100 144, 94 126 Z" fill="#bbf7d0" stroke="#4ade80" stroke-width="1.5"/>
+            <path d="M 81 112 C 68 136, 68 157, 80 159 C 89 160, 92 142, 92 122 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+            <path d="M 103 112 C 116 136, 116 157, 104 159 C 95 160, 92 142, 92 122 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+            <path d="M 83 94 C 83 90, 101 90, 101 94 L 104 114 C 98 118, 86 118, 80 114 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+            <!-- Arms & Wand pointing to Mini Glowing Pastel Brain -->
+            <path d="M 82 98 C 68 102, 56 96, 46 88" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 102 98 C 116 100, 126 92, 134 84" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="132" y1="86" x2="152" y2="54" stroke="#ec4899" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Mini Glowing Pastel Brain Cloud on Wand Tip -->
+            <g transform="translate(154, 42)">
+              <path d="M -12 4 C -16 -2, -11 -11, -3 -9 C 0 -14, 10 -12, 11 -5 C 16 -3, 15 6, 9 8 C 5 11, -7 11, -12 4 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+              <path d="M -6 -2 Q 0 -6 5 -1 M -4 3 Q 1 6 6 2" stroke="#db2777" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+              <path class="twinkle-star-1" d="M 12 -13 L 13.5 -9.5 L 17 -8 L 13.5 -6.5 L 12 -3 L 10.5 -6.5 L 7 -8 L 10.5 -9.5 Z" fill="#fde047" stroke="#eab308" stroke-width="0.7"/>
+            </g>
+            <!-- Blonde Wavy Ponytail & Delicate Face -->
+            <path d="M 70 50 C 56 58, 52 78, 62 88 C 68 84, 72 74, 75 64 Z" fill="url(#f1-hair)" stroke="#d9963a" stroke-width="1.1"/>
+            <path d="M 73 59 C 71 42, 113 42, 111 59 C 112 67, 108 74, 105 76 C 98 68, 86 68, 79 76 C 76 74, 72 67, 73 59 Z" fill="url(#f1-hair)"/>
+            <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="1.1"/>
+            <path d="M 75 63 C 75 47, 109 47, 109 63 C 103 55, 96 54, 92 59 C 88 54, 81 55, 75 63 Z" fill="url(#f1-hair)"/>
+            <circle cx="85.5" cy="68.5" r="3" fill="#5c3344"/>
+            <circle cx="84.7" cy="67.5" r="1.1" fill="#ffffff"/>
+            <circle cx="98.5" cy="68.5" r="3" fill="#5c3344"/>
+            <circle cx="97.7" cy="67.5" r="1.1" fill="#ffffff"/>
+            <ellipse cx="81" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
+            <ellipse cx="103" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.7"/>
+            <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <!-- Tiny Golden Princess Crown -->
+            <path d="M 82 47 L 85 37 L 92 43 L 99 37 L 102 47 Z" fill="#fde047" stroke="#d97706" stroke-width="1.1" stroke-linejoin="round"/>
+            <circle cx="92" cy="43" r="1.8" fill="#f472b6"/>
+          </g>
         </svg>
       </div>
 
@@ -1356,81 +1718,131 @@
 
     <!-- SECTION 1: THE 4 LOBES OF THE BRAIN -->
     <section id="section-lobes-intro" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
-      <div class="mb-3">
-        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-pink-900 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-1.5">
-          <span class="text-pink-500">✦</span>
-          <span>מבנה המוח וארבע האונות</span>
+      <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-pink-900 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-1.5">
+            <span class="text-pink-500">✦</span>
+            <span>מבנה המוח וארבע האונות</span>
+          </span>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-800">
+            המוח מורכב משתי המיספרות, ולכל אחת מהמיספרות המוח יש ארבע אונות עיקריות:
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            לחצו על כל אונה בסרטוט המוח או בכרטיס שלה כדי להציג את האייקונים המייצגים את תפקידיה
+          </p>
+        </div>
+        <span id="progress-lobes" class="discovery-pill self-center" aria-live="polite">
+          <svg class="w-3.5 h-3.5 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+          <span>נחקרו 0 מתוך 4 אונות</span>
         </span>
-        <h2 class="text-base sm:text-xl font-extrabold text-slate-800">
-          המוח מורכב משתי המיספרות, ולכל אחת מהמיספרות המוח יש ארבע אונות עיקריות:
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
-          לחצו על כל אונה בסרטוט המוח או ברשימה הממורקרת כדי להציג את האייקונים המייצגים את תפקידיה
-        </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
-        <!-- Right Column (in RTL): Highlighted Explanations for Each Lobe -->
+        <!-- Right Column (in RTL): Smooth Full-Card Pastel Stationery Explanations for Each Lobe -->
         <div class="lg:col-span-6 space-y-2.5 sm:space-y-3">
           <!-- Occipital Lobe (Baby Pink) -->
-          <div id="card-lobe-occipital" data-lobe="occipital" class="lobe-card cursor-pointer rounded-xl p-2.5 sm:p-3 border-2 border-pink-300/80 bg-[#fff5f9] hover:shadow-md transition-all">
-            <div class="text-xs sm:text-base leading-relaxed text-slate-800" style="text-wrap: pretty;">
-              <mark class="bg-[#fbcfe8] text-pink-950 font-bold px-2 py-0.5 rounded-md shadow-sm box-decoration-clone">
-                • האונה האוקסיפיטלית — קשורה בעיקר <span class="whitespace-nowrap">לעיבוד ראייה.</span>
-              </mark>
+          <div id="card-lobe-occipital" data-lobe="occipital" class="lobe-card cursor-pointer rounded-2xl p-3 sm:p-3.5 border-2 border-pink-300/85 bg-gradient-to-l from-[#fde4f1] via-[#fff2f8] to-[#fff8fb] hover:border-pink-400">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 text-xs sm:text-base leading-relaxed text-pink-950 font-bold" style="text-wrap: pretty;">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-[#f472b6] ring-2 ring-white shrink-0 shadow-xs"></span>
+                <span><strong>האונה האוקסיפיטלית</strong> — קשורה בעיקר <span class="whitespace-nowrap">לעיבוד ראייה.</span></span>
+              </div>
+              <span class="lobe-explored-slot shrink-0 flex items-center gap-1 text-pink-400 text-xs pt-0.5" aria-hidden="true">✦</span>
             </div>
-            <div class="lobe-card-icons hidden mt-2 pt-2 border-t border-pink-200/80 flex items-center gap-3 text-xs sm:text-sm text-pink-900 font-semibold">
-              <span class="inline-flex items-center gap-1 bg-pink-100 px-2.5 py-1 rounded-lg border border-pink-300">👁️ קליטה ראייתית</span>
-              <span class="inline-flex items-center gap-1 bg-pink-100 px-2.5 py-1 rounded-lg border border-pink-300">⚙️ עיבוד המידע הראייתי</span>
+            <div class="lobe-card-icons hidden mt-2.5 pt-2 border-t border-pink-200/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-pink-900 font-semibold">
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-pink-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" fill="#fce7f3"/><circle cx="12" cy="12" r="3" fill="#f472b6"/></svg>
+                <span>קליטה ראייתית</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-pink-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="#fbcfe8"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+                <span>עיבוד המידע הראייתי</span>
+              </span>
             </div>
           </div>
 
           <!-- Temporal Lobe (Pastel Green) -->
-          <div id="card-lobe-temporal" data-lobe="temporal" class="lobe-card cursor-pointer rounded-xl p-2.5 sm:p-3 border-2 border-emerald-200/90 bg-[#f4fdf7] hover:shadow-md transition-all">
-            <div class="text-xs sm:text-base leading-relaxed text-slate-800">
-              <mark class="bg-[#bbf7d0] text-emerald-950 font-bold px-2 py-0.5 rounded-md shadow-sm box-decoration-clone">
-                • האונה הטמפורלית — קשורה, בין היתר, לשמיעה ולעיבוד שפתי.
-              </mark>
+          <div id="card-lobe-temporal" data-lobe="temporal" class="lobe-card cursor-pointer rounded-2xl p-3 sm:p-3.5 border-2 border-emerald-200/95 bg-gradient-to-l from-[#dafbe6] via-[#effef4] to-[#f8fefb] hover:border-emerald-400">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 text-xs sm:text-base leading-relaxed text-emerald-950 font-bold" style="text-wrap: pretty;">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-[#34d399] ring-2 ring-white shrink-0 shadow-xs"></span>
+                <span><strong>האונה הטמפורלית</strong> — קשורה, בין היתר, לשמיעה ולעיבוד שפתי.</span>
+              </div>
+              <span class="lobe-explored-slot shrink-0 flex items-center gap-1 text-emerald-400 text-xs pt-0.5" aria-hidden="true">✦</span>
             </div>
-            <div class="lobe-card-icons hidden mt-2 pt-2 border-t border-emerald-200/80 flex items-center gap-3 text-xs sm:text-sm text-emerald-900 font-semibold">
-              <span class="inline-flex items-center gap-1 bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-300">👂 שמיעה</span>
-              <span class="inline-flex items-center gap-1 bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-300">🗣️ עיבוד שפתי ודיבור</span>
+            <div class="lobe-card-icons hidden mt-2.5 pt-2 border-t border-emerald-200/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-emerald-900 font-semibold">
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-emerald-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a5 5 0 0 1 9 3c0 3-2 4-3 6a2.5 2.5 0 0 1-4.5-.5" fill="#dcfce7"/><path d="M19 8a6 6 0 0 1 0 8"/></svg>
+                <span>שמיעה</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-emerald-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#dcfce7"/><path d="M9 11h6M9 14h4"/></svg>
+                <span>עיבוד שפתי ודיבור</span>
+              </span>
             </div>
           </div>
 
           <!-- Frontal Lobe (Light Pastel Baby Blue) -->
-          <div id="card-lobe-frontal" data-lobe="frontal" class="lobe-card cursor-pointer rounded-xl p-2.5 sm:p-3 border-2 border-sky-200/90 bg-[#f2f9ff] hover:shadow-md transition-all">
-            <div class="text-xs sm:text-base leading-relaxed text-slate-800" style="text-wrap: pretty;">
-              <mark class="bg-[#cfe2f8] text-sky-950 font-bold px-2 py-0.5 rounded-md shadow-sm box-decoration-clone">
-                • האונה הפרונטלית — קשורה לתפקודים ניהוליים; תכנון, ריכוז, בקרה, <span class="whitespace-nowrap">שיפוט וחשיבה.</span>
-              </mark>
+          <div id="card-lobe-frontal" data-lobe="frontal" class="lobe-card cursor-pointer rounded-2xl p-3 sm:p-3.5 border-2 border-sky-200/95 bg-gradient-to-l from-[#dcebfb] via-[#eff7ff] to-[#f8fbff] hover:border-sky-400">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 text-xs sm:text-base leading-relaxed text-sky-950 font-bold" style="text-wrap: pretty;">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-[#60a5fa] ring-2 ring-white shrink-0 shadow-xs"></span>
+                <span><strong>האונה הפרונטלית</strong> — קשורה לתפקודים ניהוליים; תכנון, ריכוז, בקרה, <span class="whitespace-nowrap">שיפוט וחשיבה.</span></span>
+              </div>
+              <span class="lobe-explored-slot shrink-0 flex items-center gap-1 text-sky-400 text-xs pt-0.5" aria-hidden="true">✦</span>
             </div>
-            <div class="lobe-card-icons hidden mt-2 pt-2 border-t border-sky-200/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-sky-900 font-semibold">
-              <span class="inline-flex items-center gap-1 bg-sky-100 px-2 py-1 rounded-lg border border-sky-300">👩‍💼 מנהלת העל</span>
-              <span class="inline-flex items-center gap-1 bg-sky-100 px-2 py-1 rounded-lg border border-sky-300">📋 תכנון ובקרה</span>
-              <span class="inline-flex items-center gap-1 bg-sky-100 px-2 py-1 rounded-lg border border-sky-300">🎯 ריכוז</span>
-              <span class="inline-flex items-center gap-1 bg-sky-100 px-2 py-1 rounded-lg border border-sky-300">⚖️ שיפוט</span>
-              <span class="inline-flex items-center gap-1 bg-sky-100 px-2 py-1 rounded-lg border border-sky-300">💡 חשיבה</span>
+            <div class="lobe-card-icons hidden mt-2.5 pt-2 border-t border-sky-200/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-sky-900 font-semibold">
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-sky-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l2-9 6 4 6-4 2 9H4z" fill="#bae6fd"/><circle cx="12" cy="6" r="1.6" fill="#fde047"/></svg>
+                <span>מנהלת העל</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-sky-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5" fill="#e0f2fe"/><path d="M9 4.5h6M8.5 11l2 2 4.5-4.5M8.5 16h7"/></svg>
+                <span>תכנון ובקרה</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-sky-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#e0f2fe"/><circle cx="12" cy="12" r="4.5" fill="#bae6fd"/><circle cx="12" cy="12" r="1.6" fill="#0284c7"/></svg>
+                <span>ריכוז</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-sky-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 5h5L5 8zM19 8l-2.5 5h5L19 8z" fill="#bae6fd"/></svg>
+                <span>שיפוט</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-sky-300 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5C7 13 6.5 11 6.5 9.5a5.5 5.5 0 1 1 11 0c0 1.5-.5 3.5-2 5-.6.6-1 1.4-1 2.2h-5c0-.8-.4-1.6-1-2.2z" fill="#fef08a"/></svg>
+                <span>חשיבה</span>
+              </span>
             </div>
           </div>
 
           <!-- Parietal Lobe (Banana Yellow) -->
-          <div id="card-lobe-parietal" data-lobe="parietal" class="lobe-card cursor-pointer rounded-xl p-2.5 sm:p-3 border-2 border-yellow-300/90 bg-[#fffef2] hover:shadow-md transition-all">
-            <div class="text-xs sm:text-base leading-relaxed text-slate-800" style="text-wrap: pretty;">
-              <mark class="bg-[#fef08a] text-amber-950 font-bold px-2 py-0.5 rounded-md shadow-sm box-decoration-clone">
-                • האונה הפריאטלית — קשורה לעיבוד מרחבי <span class="whitespace-nowrap">ולקשב במרחב.</span>
-              </mark>
+          <div id="card-lobe-parietal" data-lobe="parietal" class="lobe-card cursor-pointer rounded-2xl p-3 sm:p-3.5 border-2 border-yellow-300/95 bg-gradient-to-l from-[#fef5b5] via-[#fffbe0] to-[#fffef5] hover:border-amber-400">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 text-xs sm:text-base leading-relaxed text-[#7c4300] font-bold" style="text-wrap: pretty;">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-[#f59e0b] ring-2 ring-white shrink-0 shadow-xs"></span>
+                <span><strong>האונה הפריאטלית</strong> — קשורה לעיבוד מרחבי <span class="whitespace-nowrap">ולקשב במרחב.</span></span>
+              </div>
+              <span class="lobe-explored-slot shrink-0 flex items-center gap-1 text-amber-500 text-xs pt-0.5" aria-hidden="true">✦</span>
             </div>
-            <div class="lobe-card-icons hidden mt-2 pt-2 border-t border-yellow-300/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-amber-900 font-semibold">
-              <span class="inline-flex items-center gap-1 bg-yellow-100 px-2.5 py-1 rounded-lg border border-yellow-400">🗺️📍 מפה והתמצאות במרחב</span>
-              <span class="inline-flex items-center gap-1 bg-yellow-100 px-2.5 py-1 rounded-lg border border-yellow-400">🧭 מצפן מרחבי</span>
-              <span class="inline-flex items-center gap-1 bg-yellow-100 px-2.5 py-1 rounded-lg border border-yellow-400">🔦 זרקור קשב במרחב</span>
+            <div class="lobe-card-icons hidden mt-2.5 pt-2 border-t border-yellow-300/80 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#8a4b00] font-semibold">
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-yellow-400 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" fill="#fef08a"/><circle cx="12" cy="11" r="2.2" fill="#f59e0b"/></svg>
+                <span>מפה והתמצאות במרחב</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-yellow-400 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#fef9c3"/><polygon points="15.5,8.5 13.3,13.3 8.5,15.5 10.7,10.7" fill="#f59e0b"/></svg>
+                <span>מצפן מרחבי</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-yellow-400 shadow-2xs">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#fde047"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                <span>זרקור קשב במרחב</span>
+              </span>
             </div>
           </div>
 
           <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
-            <span id="lobe-status-hint">💡 לחצו על אחת האונות כדי להציג אייקונים והסבר חי על המוח</span>
-            <button id="btn-reset-lobes" type="button" class="px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 font-semibold text-sm transition">
+            <span id="lobe-status-hint" class="inline-flex items-center gap-1.5">✦ לחצו על אחת האונות כדי להציג אייקונים והסבר חי על המוח</span>
+            <button id="btn-reset-lobes" type="button" class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 font-semibold text-sm transition">
               הצג את כל האונות יחד
             </button>
           </div>
@@ -1438,16 +1850,18 @@
 
         <!-- Left Column (in RTL): High-Detail Interactive Brain SVG (Side / Front / Back views) -->
         <div id="lobes-brain-stage" class="lg:col-span-6 flex flex-col items-center justify-center bg-gradient-to-b from-[#fff7fa] to-[#fdebf3]/50 border border-pink-200/80 rounded-2xl p-2 sm:p-4 relative">
-          <!-- Interactive Rotation Buttons: Back (עורף) | Side (מבט מהצד) | Front (מצח) -->
-          <div class="w-full flex flex-wrap justify-center sm:justify-between items-center gap-1.5 px-1 mb-2">
-            <button id="btn-brain-view-back" type="button" class="px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-white hover:bg-pink-100 text-pink-800 border border-pink-200 shadow-sm" title="סובב למבט מאחור (עורף)">
-              <span>🔄 אחורי המוח (עורף) ➡️</span>
+          <!-- Unified Clean Pastel Segmented Control Bar: Back (עורף) | Side (מבט מהצד) | Front (מצח) -->
+          <div class="w-full max-w-[440px] mb-2.5 p-1 rounded-2xl bg-[#fce9f2]/85 border border-pink-200/90 shadow-inner grid grid-cols-3 gap-1" role="group" aria-label="זווית צפייה במוח">
+            <button id="btn-brain-view-back" type="button" class="px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-transparent hover:bg-white/75 text-pink-800 border border-transparent" title="סובב למבט מאחור (עורף)">
+              <svg class="w-3.5 h-3.5 shrink-0 text-pink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+              <span>אחורי (עורף)</span>
             </button>
-            <button id="btn-brain-view-side" type="button" class="px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-pink-600 text-white border border-pink-600 shadow-sm" title="מבט מהצד (פרופיל)">
-              <span>🧠 מבט מהצד</span>
+            <button id="btn-brain-view-side" type="button" class="px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-b from-[#ffe4f0] to-[#fbcfe8] text-[#6e1f43] border border-[#f472b6] shadow-sm" title="מבט מהצד (פרופיל)">
+              <span>מבט מהצד</span>
             </button>
-            <button id="btn-brain-view-front" type="button" class="px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 shadow-sm" title="סובב למבט מקדימה (מצח)">
-              <span>⬅️ קדמת המוח (מצח) 🔄</span>
+            <button id="btn-brain-view-front" type="button" class="px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-transparent hover:bg-white/75 text-sky-900 border border-transparent" title="סובב למבט מקדימה (מצח)">
+              <span>קדמת (מצח)</span>
+              <svg class="w-3.5 h-3.5 shrink-0 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
             </button>
           </div>
 
@@ -1549,7 +1963,7 @@
                   <path d="M 348,188 C 362,174 374,176 388,180"/>
                 </g>
                 <rect x="294" y="112" width="108" height="32" rx="10" fill="#fef08a" fill-opacity="0.88" pointer-events="none"/>
-                <text x="348" y="135" fill="#713f12" font-size="22" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
+                <text x="348" y="135" fill="#a85d00" font-size="22" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
               </g>
 
               <!-- 3. TEMPORAL LOBE (Pastel Mint Green #bbf7d0, Middle/Lower) -->
@@ -1604,7 +2018,7 @@
                   <path d="M 464,290 C 468,304 478,316 488,324"/>
                   <path d="M 426,318 C 432,330 440,342 450,352"/>
                 </g>
-                <rect x="404" y="263" width="120" height="30" rx="10" fill="#fbcfe8" fill-opacity="0.85" pointer-events="none"/><text x="464" y="285" fill="#831843" font-size="19.5" font-weight="800" text-anchor="middle" pointer-events="none">אוקסיפיטלית</text>
+                <rect x="394" y="263" width="108" height="30" rx="10" fill="#fbcfe8" fill-opacity="0.88" pointer-events="none"/><text x="448" y="284.5" fill="#831843" font-size="18.5" font-weight="800" text-anchor="middle" pointer-events="none">אוקסיפיטלית</text>
               </g>
             </g>
 
@@ -1647,7 +2061,7 @@
                       fill="#fef08a" stroke="#ec6ead" stroke-width="4.5" stroke-linejoin="round"/>
                 <path d="M 192,66 Q 214,76 236,68 M 372,66 Q 350,76 328,68" fill="none" stroke="#ec6ead" stroke-width="3.8" stroke-linecap="round"/>
                 <rect x="198" y="60" width="168" height="24" rx="7" fill="#fef08a" fill-opacity="0.92" pointer-events="none"/>
-                <text x="282" y="77" fill="#713f12" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית (כתר המוח)</text>
+                <text x="282" y="77" fill="#a85d00" font-size="15" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית (כתר המוח)</text>
               </g>
 
               <!-- Lower Sides: Temporal Poles (#bbf7d0) -->
@@ -1779,9 +2193,9 @@
                   <path d="M 350,70 C 354,92 342,112 356,128"/>
                 </g>
                 <rect x="148" y="118" width="88" height="25" rx="7" fill="#fef08a" fill-opacity="0.90" pointer-events="none"/>
-                <text x="192" y="136" fill="#713f12" font-size="17" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
+                <text x="192" y="136" fill="#a85d00" font-size="17" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
                 <rect x="328" y="118" width="88" height="25" rx="7" fill="#fef08a" fill-opacity="0.90" pointer-events="none"/>
-                <text x="372" y="136" fill="#713f12" font-size="17" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
+                <text x="372" y="136" fill="#a85d00" font-size="17" font-weight="800" text-anchor="middle" pointer-events="none">פריאטלית</text>
               </g>
 
               <!-- Lower Lateral Sides: Posterior Temporal Lobes (#bbf7d0) -->
@@ -2173,14 +2587,17 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-vp-blue" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-extrabold transition shadow-sm">
-              🔵 שדה ראייה ימני ← המיספרה שמאל
+            <button id="btn-vp-blue" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-extrabold transition shadow-sm inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#60a5fa] ring-2 ring-blue-200 inline-block shrink-0" aria-hidden="true"></span>
+              <span>שדה ראייה ימני ← המיספרה שמאל</span>
             </button>
-            <button id="btn-vp-red" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold transition shadow-sm">
-              🔴 שדה ראייה שמאלי ← המיספרה ימין
+            <button id="btn-vp-red" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold transition shadow-sm inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#fb7185] ring-2 ring-rose-200 inline-block shrink-0" aria-hidden="true"></span>
+              <span>שדה ראייה שמאלי ← המיספרה ימין</span>
             </button>
-            <button id="btn-vp-both" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-xl bg-pink-100 text-pink-950 border-2 border-pink-400 ring-2 ring-pink-300/80 text-xs font-extrabold transition shadow-sm">
-              ✨ הצג את שני המסלולים יחד
+            <button id="btn-vp-both" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-xl bg-pink-100 text-pink-950 border-2 border-pink-400 ring-2 ring-pink-300/80 text-xs font-extrabold transition shadow-sm inline-flex items-center gap-1.5">
+              <span class="text-pink-500" aria-hidden="true">✦</span>
+              <span>הצג את שני המסלולים יחד</span>
             </button>
           </div>
         </div>
@@ -2407,7 +2824,7 @@
 
         <!-- Status Bar for Visual Pathways -->
         <div id="vp-status-bar" class="mt-2.5 bg-white/95 border border-pink-200 rounded-xl p-2.5 text-center text-xs sm:text-sm font-bold text-slate-700 shadow-sm">
-          💡 לחצו על <span class="text-blue-700">המיספרה שמאל / שדה הראייה הימני</span> או על <span class="text-rose-700">המיספרה ימין / שדה הראייה השמאלי</span> כדי לראות כיצד כל שדה ראייה נקלט בשתי העיניים וזורם להמיספרה הנגדית!
+          ✦ לחצו על <span class="text-blue-700">המיספרה שמאל / שדה הראייה הימני</span> או על <span class="text-rose-700">המיספרה ימין / שדה הראייה השמאלי</span> כדי לראות כיצד כל שדה ראייה נקלט בשתי העיניים וזורם להמיספרה הנגדית!
         </div>
       </div>
     </section>
@@ -2423,8 +2840,9 @@
               <span class="text-pink-500">✦</span>
               <span>קשב מרחבי והפרעות</span>
             </span>
-            <span class="inline-block bg-[#fef08a] text-amber-950 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full border border-yellow-300 shadow-sm">
-              📍 פגיעה באונה הפריאטלית בהמיספרה ימין
+            <span class="inline-flex items-center gap-1 bg-[#fef08a] text-[#8a4b00] text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full border border-yellow-300 shadow-sm">
+              <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" fill="#fde047"/><circle cx="12" cy="11" r="2" fill="#ffffff"/></svg>
+              <span>פגיעה באונה הפריאטלית בהמיספרה ימין</span>
             </span>
           </div>
           <h2 class="text-base sm:text-xl font-extrabold text-slate-800">
@@ -2436,11 +2854,13 @@
         </div>
         <!-- Toggle Buttons: Intact vs Right Hemisphere Parietal Lesion -->
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-neglect-normal" type="button" class="px-3.5 py-2 rounded-xl bg-pink-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
-            ✅ מוח תקין: ימין מגבה את כל המרחב
+          <button id="btn-neglect-normal" type="button" class="px-3.5 py-2 rounded-xl bg-pink-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+            <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.22)"/><path d="M8.5 12.5l2.3 2.3 4.8-5.2"/></svg>
+            <span>מוח תקין: ימין מגבה את כל המרחב</span>
           </button>
-          <button id="btn-neglect-damaged" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border-2 border-rose-300 font-extrabold text-xs sm:text-sm shadow-sm transition">
-            ❌ פגיעה באונה הפריאטלית בימין (הזנחת צד שמאל)
+          <button id="btn-neglect-damaged" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border-2 border-rose-300 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+            <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffe4e6"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+            <span>פגיעה באונה הפריאטלית בימין (הזנחת צד שמאל)</span>
           </button>
         </div>
       </div>
@@ -2524,15 +2944,16 @@
                 <!-- Plate Status Caption Below Plate -->
                 <rect x="8" y="250" width="424" height="26" rx="8" fill="#fff1f2" stroke="#fbcfe8" stroke-width="1.2"/>
                 <text id="neglect-plate-caption" x="220" y="268" fill="#881337" font-size="15" font-weight="800" text-anchor="middle">
-                  🍽️ האדם אכל מכל הצלחת
+                  ✦ האדם אכל מכל הצלחת
                 </text>
               </svg>
             </div>
 
             <!-- Side Illustration Beside View A: Shaving Face (גילוח הפנים) -->
             <div class="w-full sm:w-[37%] sm:border-r sm:border-pink-200/80 sm:pr-2.5 flex flex-col items-center justify-center">
-              <div class="text-sm font-extrabold text-pink-950 mb-1 text-center">
-                🪒 גילוח הפנים
+              <div class="text-sm font-extrabold text-pink-950 mb-1 text-center inline-flex items-center gap-1.5">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="5" rx="2" fill="#fce7f3"/><path d="M12 9v11M9 20h6"/></svg>
+                <span>גילוח הפנים</span>
               </div>
               <svg viewBox="0 0 230 180" class="w-full max-w-[185px] h-auto select-none">
                 <!-- Ears -->
@@ -2666,8 +3087,9 @@
 
             <!-- Side Illustration Beside View B: Pencil-Drawn Flower (ציור פרח בעיפרון) -->
             <div class="w-full sm:w-[37%] sm:border-r sm:border-pink-200/80 sm:pr-2.5 flex flex-col items-center justify-center">
-              <div class="text-xs font-extrabold text-pink-950 mb-1 text-center">
-                ✏️ העתקת ציור פרח בעיפרון
+              <div class="text-xs font-extrabold text-pink-950 mb-1 text-center inline-flex items-center gap-1.5">
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z" fill="#fce7f3"/></svg>
+                <span>העתקת ציור פרח בעיפרון</span>
               </div>
               <svg viewBox="0 0 230 180" class="w-full max-w-[175px] h-auto select-none">
                 <!-- Sketchbook paper background -->
@@ -2744,7 +3166,8 @@
               </p>
             </div>
             <button id="btn-mini-aphasia" type="button" class="mt-3 w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-2xs">
-              <span>🔍 למידע נוסף, סרטוטי מוח והדגמת דיבור</span>
+              <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="#dcfce7"/><path d="M20 20l-4-4"/></svg>
+              <span>למידע נוסף, סרטוטי מוח והדגמת דיבור</span>
             </button>
           </div>
 
@@ -2763,9 +3186,9 @@
                 עכשיו כשראינו כיצד כל המיספרה שולטת בהצלבה על הגוף ועל שדות הראייה (וללא הצלבה בריח) — בואו לבדוק מה קורה כשהקורפוס קולוסום ביניהן מנותק!
               </p>
             </div>
-            <button id="btn-goto-split-brain" type="button" class="mt-3 w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold transition shadow flex items-center justify-center gap-1.5">
+            <button id="btn-goto-split-brain" type="button" class="mt-3 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#f472b6] to-[#ec4899] hover:from-[#ec4899] hover:to-[#db2777] text-white text-xs sm:text-sm font-extrabold transition shadow flex items-center justify-center gap-1.5">
               <span>עברו להדמיית מוח חצוי</span>
-              <span>⬅️</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
             </button>
           </div>
         </div>
@@ -2775,7 +3198,7 @@
           <!-- Header Bar with Title & Close Button -->
           <div class="flex items-center justify-between pb-3 mb-5 border-b border-emerald-200">
             <div class="flex items-center gap-2">
-              <span class="text-xl sm:text-2xl">🧠</span>
+              <svg class="w-6 h-6 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5a3.5 3.5 0 0 0-3.3 4.6A3.2 3.2 0 0 0 5 14.8a3.2 3.2 0 0 0 3.5 3.2h7a3.5 3.5 0 0 0 2.7-5.7 3.3 3.3 0 0 0-1.8-5.6 3.5 3.5 0 0 0-6.9-2.2z" fill="#dcfce7"/></svg>
               <h4 class="text-base sm:text-lg font-extrabold text-emerald-950">
                 השוואה חזותית: פגיעה באזור ברוקה מול פגיעה באזור ורניקה (המיספרה שמאל)
               </h4>
@@ -2835,11 +3258,11 @@
               <!-- Speech Bubble: Halting Speech -->
               <div class="bg-white border-2 border-sky-300 rounded-xl p-3.5 shadow-2xs">
                 <div class="text-xs sm:text-sm text-sky-950 font-extrabold mb-1.5 flex items-center gap-1.5">
-                  <span>🗣️</span>
+                  <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#e0f2fe"/><path d="M9 11h6M9 14h4"/></svg>
                   <span>מה שומעים כשהוא מדבר?</span>
                 </div>
                 <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed shadow-2xs">
-                  💬 &quot;א... אֲנִי... רוֹ... צֶה... מַיִם...&quot;
+                  ״א... אֲנִי... רוֹ... צֶה... מַיִם...״
                 </div>
                 <div class="text-xs sm:text-sm text-slate-500 mt-2 font-semibold">
                   (דיבור איטי, מאומץ ומקוטע — אך מבין הכל לחלוטין)
@@ -2894,11 +3317,11 @@
               <!-- Speech Bubble: Fluent Hebrew Word Salad (Real words, fluent grammar, no coherent meaning) -->
               <div class="bg-white border-2 border-emerald-300 rounded-xl p-3.5 shadow-2xs">
                 <div class="text-xs sm:text-sm text-emerald-950 font-extrabold mb-1.5 flex items-center gap-1.5">
-                  <span>🗣️</span>
+                  <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.4-4.5A8 8 0 1 1 21 12z" fill="#dcfce7"/><path d="M9 11h6M9 14h4"/></svg>
                   <span>מה שומעים כשהוא מדבר?</span>
                 </div>
                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed shadow-2xs text-right">
-                  💬 &quot;אתמול השולחן הלך לקנות עננים ירוקים כי הכפית שרה מהר בטלפון...&quot;
+                  ״אתמול השולחן הלך לקנות עננים ירוקים כי הכפית שרה מהר בטלפון...״
                 </div>
                 <div class="text-xs sm:text-sm text-slate-500 mt-2 font-semibold">
                   (דיבור שוטף וקולח עם מילים אמיתיות, אך ללא הקשר ומשמעות)
@@ -2948,7 +3371,7 @@
       <span class="text-pink-400">✦</span>
     </div>
 
-    <!-- Baby-Pink Shimmering Main Title with Twinkling Sparkles -->
+    <!-- Baby-Pink Shimmering Main Title with Twin-Wing Split-Brain Fairy -->
     <div class="flex items-center justify-center gap-2 sm:gap-3">
       <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-1" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
         <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
@@ -2956,8 +3379,71 @@
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight fairy-baby-pink-title py-0.5">
         הדמיית מוח חצוי
       </h1>
-      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-2" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
-        <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
+      <!-- Slide 2 Unique Fairy: Twin-Wing Split-Brain Fairy (Left Blue Wing + Right Rose Wing, Holding Flower & Coffee Sparkle) -->
+      <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיית המוח החצוי עם כנפיים בשני צבעים">
+        <defs>
+          <linearGradient id="f2-wing-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.96"/>
+            <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+          </linearGradient>
+          <linearGradient id="f2-wing-r" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff1f2" stop-opacity="0.96"/>
+            <stop offset="100%" stop-color="#fda4af" stop-opacity="0.88"/>
+          </linearGradient>
+          <linearGradient id="f2-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9c6655"/>
+            <stop offset="100%" stop-color="#6d4338"/>
+          </linearGradient>
+        </defs>
+        <g class="nh-fairy-float">
+          <!-- Left Hemisphere Sky-Blue Wing & Right Hemisphere Rose-Coral Wing -->
+          <path d="M 85 96 C 50 56, 12 52, 18 86 C 24 106, 56 112, 83 107 Z" fill="url(#f2-wing-l)" stroke="#60a5fa" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#dbeafe" fill-opacity="0.9" stroke="#60a5fa" stroke-width="1.7"/>
+          <path d="M 99 96 C 128 60, 162 56, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#f2-wing-r)" stroke="#fb7185" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#ffe4e6" fill-opacity="0.9" stroke="#fb7185" stroke-width="1.7"/>
+          <!-- Neck & Ballet Legs -->
+          <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
+          <path d="M 84 144 C 78 160, 70 170, 64 179" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 98 144 C 102 160, 108 172, 114 180" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="62" cy="181" rx="7.5" ry="4" transform="rotate(-20 62 181)" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+          <ellipse cx="115" cy="182" rx="7.5" ry="4" transform="rotate(20 115 182)" fill="#fda4af" stroke="#e11d48" stroke-width="1"/>
+          <!-- Bi-Tone Hemisphere Petal Dress -->
+          <path d="M 76 113 C 58 134, 56 152, 72 156 C 84 159, 90 142, 92 122 Z" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M 108 113 C 126 134, 128 152, 112 156 C 100 159, 94 142, 92 122 Z" fill="#fecdd3" stroke="#fb7185" stroke-width="1.5"/>
+          <path d="M 92 112 C 82 135, 81 158, 92 162 C 103 158, 102 135, 92 112 Z" fill="#f5eaff" stroke="#c084fc" stroke-width="1.5"/>
+          <path d="M 83 94 C 83 90, 101 90, 101 94 L 104 114 C 98 118, 86 118, 80 114 Z" fill="#fde7f3" stroke="#ec4899" stroke-width="1.5"/>
+          <!-- Left Arm Holding Little Pastel Flower + Right Arm Holding Little Steaming Teacup -->
+          <path d="M 82 98 C 68 102, 54 96, 44 86" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
+          <g transform="translate(36, 72)">
+            <line x1="6" y1="14" x2="0" y2="2" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="-5" cy="-2" r="4.5" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
+            <circle cx="5" cy="-2" r="4.5" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
+            <circle cx="0" cy="-7" r="4.5" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
+            <circle cx="0" cy="3" r="4.5" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
+            <circle cx="0" cy="-2" r="3.2" fill="#fde047"/>
+          </g>
+          <path d="M 102 98 C 116 101, 128 96, 138 88" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
+          <g transform="translate(146, 82)">
+            <path d="M -9 -4 L 9 -4 L 7 7 C 6 11, -6 11, -7 7 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+            <path d="M 9 -2 C 14 -2, 14 5, 8 5" fill="none" stroke="#d97706" stroke-width="1.4"/>
+            <path d="M -3 -8 Q -5 -13 -1 -16 M 3 -8 Q 5 -13 2 -16" fill="none" stroke="#f9a8d4" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          <!-- Cute Space-Buns Hair (Symmetrical Left & Right!) -->
+          <circle cx="71" cy="44" r="11" fill="url(#f2-hair)" stroke="#5c3344" stroke-width="1.1"/>
+          <circle cx="113" cy="44" r="11" fill="url(#f2-hair)" stroke="#5c3344" stroke-width="1.1"/>
+          <circle cx="71" cy="44" r="4" fill="#93c5fd"/>
+          <circle cx="113" cy="44" r="4" fill="#fda4af"/>
+          <path d="M 73 59 C 71 42, 113 42, 111 59 C 112 67, 108 74, 105 76 C 98 68, 86 68, 79 76 C 76 74, 72 67, 73 59 Z" fill="url(#f2-hair)"/>
+          <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="1.1"/>
+          <path d="M 75 63 C 75 47, 109 47, 109 63 C 104 55, 97 53, 92 58 C 87 53, 80 55, 75 63 Z" fill="url(#f2-hair)"/>
+          <circle cx="85.5" cy="68.5" r="3" fill="#5c3344"/>
+          <circle cx="84.7" cy="67.5" r="1.1" fill="#ffffff"/>
+          <circle cx="98.5" cy="68.5" r="3" fill="#5c3344"/>
+          <circle cx="97.7" cy="67.5" r="1.1" fill="#ffffff"/>
+          <ellipse cx="81" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
+          <ellipse cx="103" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
+          <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </g>
       </svg>
     </div>
 
@@ -2970,7 +3456,9 @@
   <div class="w-full max-w-5xl mb-3 bg-white/95 border border-pink-200/90 rounded-2xl p-3 sm:p-4 shadow-md shadow-pink-100/50 transition-all">
     <div class="flex items-center justify-between cursor-pointer select-none" id="theory-toggle">
       <div class="flex items-center gap-2.5">
-        <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-pink-100 text-pink-600 font-bold text-base sm:text-lg shadow-inner">📖</span>
+        <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-pink-100 text-pink-600 font-bold text-base sm:text-lg shadow-inner">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z" fill="#fce7f3"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5z" fill="#fff0f6"/></svg>
+        </span>
         <h2 class="text-xs sm:text-base font-bold text-pink-950">
           תופעת המוח החצוי והשלכותיה (רקע תיאורטי)
         </h2>
@@ -3029,30 +3517,30 @@
             <stop offset="100%" stop-color="#fda4af" stop-opacity="0"/>
           </radialGradient>
 
-          <!-- Pastel Mint Green Shirt Gradient -->
+          <!-- Soft Pastel Sage-Mint Shirt Gradient (Desaturated dreamy pastel) -->
           <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#86efac"/>
-            <stop offset="50%" stop-color="#6ee7b7"/>
-            <stop offset="100%" stop-color="#34d399"/>
+            <stop offset="0%" stop-color="#dcf7e8"/>
+            <stop offset="50%" stop-color="#c3eed8"/>
+            <stop offset="100%" stop-color="#a6e1c4"/>
           </linearGradient>
 
           <!-- Shirt Shadow / Collar Accent -->
           <linearGradient id="shirtDarkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#34d399"/>
-            <stop offset="100%" stop-color="#10b981"/>
+            <stop offset="0%" stop-color="#a6e1c4"/>
+            <stop offset="100%" stop-color="#84cfa9"/>
           </linearGradient>
 
-          <!-- Warm Tanned Skin Gradient (טיפה יותר שזוף) -->
+          <!-- Soft Warm Skin Gradient -->
           <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fed7aa"/>
-            <stop offset="45%" stop-color="#fba876"/>
-            <stop offset="100%" stop-color="#e28751"/>
+            <stop offset="0%" stop-color="#ffebd8"/>
+            <stop offset="48%" stop-color="#fcd3b3"/>
+            <stop offset="100%" stop-color="#edb58e"/>
           </linearGradient>
 
           <!-- Neck Shadow Gradient -->
           <linearGradient id="neckShadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#c2410c" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#fba876" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#b57c62" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#fcd3b3" stop-opacity="0"/>
           </linearGradient>
 
           <!-- Arrow Markers -->
@@ -3212,10 +3700,10 @@
           <text x="530" y="146" fill="#fff1f2" font-size="15" font-weight="bold" text-anchor="middle">עיבוד מרחבי 📐</text>
         </g>
 
-        <!-- UPPER TORSO & BODY (Redesigned natural character body & T-shirt) -->
+        <!-- UPPER TORSO & BODY (Redesigned natural character body & soft pastel T-shirt) -->
         <!-- Neck with subtle chin shadow -->
         <g id="neck-group">
-          <path d="M 426,332 L 422,386 Q 450,404 478,386 L 474,332 Z" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2"/>
+          <path d="M 426,332 L 422,386 Q 450,404 478,386 L 474,332 Z" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.8"/>
           <path d="M 426,335 Q 450,356 474,335 L 475,352 Q 450,368 425,352 Z" fill="url(#neckShadowGrad)"/>
         </g>
 
@@ -3227,20 +3715,20 @@
                    C 596,482 608,518 612,556
                    L 582,560 
                    C 576,524 565,488 552,455 Z" 
-                fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2"/>
+                fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.8"/>
           <!-- Right Hand with thumb detail -->
           <g id="hand-right">
-            <ellipse cx="598" cy="568" rx="17" ry="21" transform="rotate(-8 598 568)" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
-            <ellipse cx="583" cy="562" rx="6" ry="11" transform="rotate(18 583 562)" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="1.8"/>
+            <ellipse cx="598" cy="568" rx="17" ry="21" transform="rotate(-8 598 568)" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.8" filter="url(#shadow)"/>
+            <ellipse cx="583" cy="562" rx="6" ry="11" transform="rotate(18 583 562)" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.6"/>
           </g>
           <!-- Short T-Shirt Sleeve -->
           <path d="M 548,382 
                    C 574,387 592,406 602,446
                    L 555,462 
                    C 548,438 540,415 532,395 Z" 
-                fill="url(#shirtGrad)" stroke="#059669" stroke-width="2.2" filter="url(#shadow)"/>
+                fill="url(#shirtGrad)" stroke="#68ad8f" stroke-width="2" filter="url(#shadow)"/>
           <!-- Sleeve Cuff Trim -->
-          <path d="M 602,446 L 555,462" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 602,446 L 555,462" stroke="#7ec4a5" stroke-width="3.6" stroke-linecap="round"/>
         </g>
 
         <!-- Left Arm (Screen Left) with shoulder pivot for lifting & grasping flower -->
@@ -3250,20 +3738,20 @@
                    C 304,482 292,518 288,556
                    L 318,560 
                    C 324,524 335,488 348,455 Z" 
-                fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2"/>
+                fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.8"/>
           <!-- Left Hand with thumb detail -->
           <g id="hand-left">
-            <ellipse cx="302" cy="568" rx="17" ry="21" transform="rotate(8 302 568)" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2" filter="url(#shadow)"/>
-            <ellipse cx="317" cy="562" rx="6" ry="11" transform="rotate(-18 317 562)" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="1.8"/>
+            <ellipse cx="302" cy="568" rx="17" ry="21" transform="rotate(8 302 568)" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.8" filter="url(#shadow)"/>
+            <ellipse cx="317" cy="562" rx="6" ry="11" transform="rotate(-18 317 562)" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.6"/>
           </g>
           <!-- Short T-Shirt Sleeve -->
           <path d="M 352,382 
                    C 326,387 308,406 298,446
                    L 345,462 
                    C 352,438 360,415 368,395 Z" 
-                fill="url(#shirtGrad)" stroke="#059669" stroke-width="2.2" filter="url(#shadow)"/>
+                fill="url(#shirtGrad)" stroke="#68ad8f" stroke-width="2" filter="url(#shadow)"/>
           <!-- Sleeve Cuff Trim -->
-          <path d="M 298,446 L 345,462" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 298,446 L 345,462" stroke="#7ec4a5" stroke-width="3.6" stroke-linecap="round"/>
         </g>
 
         <!-- TORSO & T-SHIRT BODY -->
@@ -3278,69 +3766,73 @@
                    L 334,422
                    C 330,398 338,385 352,382
                    Z" 
-                fill="url(#shirtGrad)" stroke="#059669" stroke-width="2.4" filter="url(#shadow)"/>
+                fill="url(#shirtGrad)" stroke="#68ad8f" stroke-width="2.2" filter="url(#shadow)"/>
 
           <!-- Ribbed Crew-Neck Collar -->
           <path d="M 408,375 Q 450,407 492,375 L 484,374 Q 450,398 416,374 Z" 
-                fill="url(#shirtDarkGrad)" stroke="#059669" stroke-width="1.8" stroke-linejoin="round"/>
+                fill="url(#shirtDarkGrad)" stroke="#68ad8f" stroke-width="1.6" stroke-linejoin="round"/>
 
           <!-- Subtle Chest & Fabric Folds for natural dimension -->
-          <path d="M 352,430 Q 362,475 356,525" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
-          <path d="M 548,430 Q 538,475 544,525" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
-          <path d="M 395,435 Q 420,446 435,442" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
-          <path d="M 505,435 Q 480,446 465,442" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+          <path d="M 352,430 Q 362,475 356,525" fill="none" stroke="#7ec4a5" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+          <path d="M 548,430 Q 538,475 544,525" fill="none" stroke="#7ec4a5" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+          <path d="M 395,435 Q 420,446 435,442" fill="none" stroke="#68ad8f" stroke-width="1.4" stroke-linecap="round" opacity="0.25"/>
+          <path d="M 505,435 Q 480,446 465,442" fill="none" stroke="#68ad8f" stroke-width="1.4" stroke-linecap="round" opacity="0.25"/>
 
           <!-- Stylish Chest Pocket -->
           <path d="M 482,452 L 518,452 L 518,484 Q 500,494 482,484 Z" 
-                fill="#a7f3d0" fill-opacity="0.55" stroke="#059669" stroke-width="1.6" stroke-linejoin="round"/>
-          <line x1="482" y1="459" x2="518" y2="459" stroke="#059669" stroke-width="1.4" opacity="0.7"/>
+                fill="#ebfbf2" fill-opacity="0.72" stroke="#68ad8f" stroke-width="1.5" stroke-linejoin="round"/>
+          <line x1="482" y1="459" x2="518" y2="459" stroke="#68ad8f" stroke-width="1.3" opacity="0.65"/>
         </g>
 
-        <!-- HEAD & FACE (Clean bald contour, NO hair) -->
+        <!-- HEAD & FACE (Soft pastel features & cool matte light-brown eyebrows) -->
         <g id="head-group">
           <!-- Ears (Tucked naturally behind head contour) -->
-          <ellipse cx="378" cy="275" rx="9" ry="15" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="1.8"/>
-          <path d="M 377,269 Q 373,275 377,281" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
-          <ellipse cx="522" cy="275" rx="9" ry="15" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="1.8"/>
-          <path d="M 523,269 Q 527,275 523,281" fill="none" stroke="#c2410c" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+          <ellipse cx="378" cy="275" rx="9" ry="15" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.6"/>
+          <path d="M 377,269 Q 373,275 377,281" fill="none" stroke="#c2927b" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          <ellipse cx="522" cy="275" rx="9" ry="15" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="1.6"/>
+          <path d="M 523,269 Q 527,275 523,281" fill="none" stroke="#c2927b" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
 
           <!-- Head Contour (Smooth oval head) -->
-          <ellipse cx="450" cy="270" rx="72" ry="78" fill="url(#skinGrad)" stroke="#c2410c" stroke-width="2.5" filter="url(#shadow)"/>
+          <ellipse cx="450" cy="270" rx="72" ry="78" fill="url(#skinGrad)" stroke="#c2927b" stroke-width="2" filter="url(#shadow)"/>
+
+          <!-- Soft Subtle Rosy Cheek Blush -->
+          <ellipse cx="404" cy="289" rx="10" ry="6" fill="#f9a8d4" opacity="0.26"/>
+          <ellipse cx="496" cy="289" rx="10" ry="6" fill="#f9a8d4" opacity="0.26"/>
 
           <!-- EYES (Neutral natural irises — both eyes receive each visual field via optic chiasm!) -->
           <!-- Left Eye -->
           <g id="eye-left">
-            <ellipse cx="420" cy="260" rx="14" ry="9" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
-            <circle cx="420" cy="260" r="5.5" fill="#7c5b4b"/>
-            <circle cx="420" cy="260" r="2.5" fill="#1e1b18"/>
-            <circle cx="422" cy="258" r="1.5" fill="#ffffff"/>
-            <!-- Eyebrow -->
-            <path d="M 405,242 Q 420,238 435,240" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="420" cy="260" rx="13.5" ry="8.5" fill="#ffffff" stroke="#8b8896" stroke-width="1.5"/>
+            <circle cx="420" cy="260" r="5.2" fill="#7c6860"/>
+            <circle cx="420" cy="260" r="2.4" fill="#3a2f2d"/>
+            <circle cx="421.8" cy="258" r="1.5" fill="#ffffff"/>
+            <!-- Soft Cool Matte Light-Brown Eyebrow -->
+            <path d="M 406,243 Q 420,239 434,241.5" fill="none" stroke="#8f7e77" stroke-width="2.3" stroke-linecap="round"/>
           </g>
 
           <!-- Right Eye -->
           <g id="eye-right">
-            <ellipse cx="480" cy="260" rx="14" ry="9" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
-            <circle cx="480" cy="260" r="5.5" fill="#7c5b4b"/>
-            <circle cx="480" cy="260" r="2.5" fill="#1e1b18"/>
-            <circle cx="482" cy="258" r="1.5" fill="#ffffff"/>
-            <!-- Eyebrow -->
-            <path d="M 465,240 Q 480,238 495,242" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="480" cy="260" rx="13.5" ry="8.5" fill="#ffffff" stroke="#8b8896" stroke-width="1.5"/>
+            <circle cx="480" cy="260" r="5.2" fill="#7c6860"/>
+            <circle cx="480" cy="260" r="2.4" fill="#3a2f2d"/>
+            <circle cx="481.8" cy="258" r="1.5" fill="#ffffff"/>
+            <!-- Soft Cool Matte Light-Brown Eyebrow -->
+            <path d="M 466,241.5 Q 480,239 494,243" fill="none" stroke="#8f7e77" stroke-width="2.3" stroke-linecap="round"/>
           </g>
 
-          <!-- NOSE & NOSTRILS (Clean, no text overlay on face) -->
+          <!-- NOSE & NOSTRILS (Soft delicate contour, no text overlay on face) -->
           <g id="nose-group">
-            <path d="M 450,255 L 450,295 Q 450,305 440,305" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
-            <path d="M 440,305 Q 450,310 460,305" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 450,257 L 450,295 Q 450,304 441,304" fill="none" stroke="#d49c7e" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M 441,304 Q 450,309 459,304" fill="none" stroke="#d49c7e" stroke-width="1.8" stroke-linecap="round"/>
             <!-- Left Nostril (Screen Left, Blue - connected to Left Hemisphere) -->
-            <circle id="nostril-left" cx="442" cy="305" r="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1"/>
+            <circle id="nostril-left" cx="442" cy="304.5" r="2.8" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
             <!-- Right Nostril (Screen Right, Red - connected to Right Hemisphere) -->
-            <circle id="nostril-right" cx="458" cy="305" r="3" fill="#ef4444" stroke="#b91c1c" stroke-width="1"/>
+            <circle id="nostril-right" cx="458" cy="304.5" r="2.8" fill="#fb7185" stroke="#e11d48" stroke-width="1"/>
           </g>
 
           <!-- MOUTH -->
           <g id="mouth">
-            <path d="M 435,325 Q 450,330 465,325" fill="none" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M 436,324 Q 450,331 464,324" fill="none" stroke="#e47a96" stroke-width="3" stroke-linecap="round"/>
           </g>
         </g>
 
@@ -3558,24 +4050,31 @@
       
       <!-- Utility Buttons: Guess Mode, Aroma Toggle & Reset -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-          <span>🎮</span>
-          <span>בקשות לפעולה (לחצו לבדיקת תגובת הדמות):</span>
-        </h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1z" fill="#fbcfe8"/></svg>
+            <span>בקשות לפעולה (לחצו לבדיקת תגובת הדמות):</span>
+          </h3>
+          <span id="progress-split" class="discovery-pill" aria-live="polite">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <span>נחקרו 0 מתוך 6 ניסויים</span>
+          </span>
+        </div>
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <!-- Optional Guess Mode Toggle (OFF by default) -->
-          <button id="btn-toggle-guess" type="button" aria-pressed="false" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1 shadow-sm" title="במצב ניחוש תנחשו את התוצאה לפני שהאנימציה רצה">
-            <span>🎯</span>
+          <button id="btn-toggle-guess" type="button" aria-pressed="false" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1.5 shadow-sm" title="במצב ניחוש תנחשו את התוצאה לפני שהאנימציה רצה">
+            <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#fce7f3"/><circle cx="12" cy="12" r="4.5" fill="#fbcfe8"/><circle cx="12" cy="12" r="1.8" fill="#ec4899"/></svg>
             <span id="guess-btn-text">מצב ניחוש: כבוי</span>
           </button>
           <!-- Button to stop/pause aromas for concentration -->
-          <button id="btn-toggle-aroma" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1 shadow-sm" title="עצרו או הפעילו את אנימציית הניחוחות">
-            <span id="aroma-btn-icon">✨</span>
+          <button id="btn-toggle-aroma" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1.5 shadow-sm" title="עצרו או הפעילו את אנימציית הניחוחות">
+            <span id="aroma-btn-icon" class="text-pink-500">✦</span>
             <span id="aroma-btn-text">עצרו ניחוחות</span>
           </button>
           <!-- Reset button -->
-          <button id="btn-reset" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1 shadow-sm">
-            <span>🔄 איפוס למצב רגיל</span>
+          <button id="btn-reset" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+            <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>איפוס למצב רגיל</span>
           </button>
         </div>
       </div>
@@ -3584,10 +4083,10 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
         <!-- Button 1 -->
         <button id="btn-act-1" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-rose-50/70 border border-pink-200/90 hover:border-rose-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-rose-200 shadow-inner">
-            🌸
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform border border-rose-200 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="16.2" cy="10.5" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="14.5" cy="15.3" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="9.5" cy="15.3" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="7.8" cy="10.5" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="12" cy="11.8" r="2.6" fill="#fde047" stroke="#eab308" stroke-width="1"/></svg>
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-rose-700 leading-snug">
               תרים ביד ימין את מה שראית בשמאל
             </div>
@@ -3595,14 +4094,15 @@
               ראייה בשדה השמאלי ← ניסיון הרמה ביד ימין
             </div>
           </div>
+          <span class="split-explored-slot shrink-0" aria-hidden="true"></span>
         </button>
 
         <!-- Button 2 -->
         <button id="btn-act-2" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-blue-50/70 border border-pink-200/90 hover:border-blue-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-blue-200 shadow-inner">
-            🌸
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform border border-blue-200 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3"/><circle cx="16.2" cy="10.5" r="3.4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3"/><circle cx="14.5" cy="15.3" r="3.4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3"/><circle cx="9.5" cy="15.3" r="3.4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3"/><circle cx="7.8" cy="10.5" r="3.4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.3"/><circle cx="12" cy="11.8" r="2.6" fill="#fde047" stroke="#eab308" stroke-width="1"/></svg>
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-blue-700 leading-snug">
               תריח בנחיר שמאל
             </div>
@@ -3610,14 +4110,15 @@
               הרחת הפרח בצד שמאל בנחיר שמאל
             </div>
           </div>
+          <span class="split-explored-slot shrink-0" aria-hidden="true"></span>
         </button>
 
         <!-- Button 3 -->
         <button id="btn-act-3" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-blue-50/70 border border-pink-200/90 hover:border-blue-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-blue-200 shadow-inner">
-            👁️
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform border border-blue-200 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z" fill="#dbeafe"/><circle cx="12" cy="12" r="3" fill="#60a5fa"/></svg>
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-blue-700 leading-snug">
               מה אתה רואה בצד ימין?
             </div>
@@ -3625,14 +4126,15 @@
               דיווח מילולי על מה שהוא רואה בימין
             </div>
           </div>
+          <span class="split-explored-slot shrink-0" aria-hidden="true"></span>
         </button>
 
         <!-- Button 4 -->
         <button id="btn-act-4" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-rose-50/70 border border-pink-200/90 hover:border-rose-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-rose-200 shadow-inner">
-            🌸
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform border border-rose-200 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="16.2" cy="10.5" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="14.5" cy="15.3" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="9.5" cy="15.3" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="7.8" cy="10.5" r="3.4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.3"/><circle cx="12" cy="11.8" r="2.6" fill="#fde047" stroke="#eab308" stroke-width="1"/></svg>
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-rose-700 leading-snug">
               תרים את הפרח ביד שמאל
             </div>
@@ -3640,14 +4142,15 @@
               הרמת הפרח שנמצא בצד שמאל
             </div>
           </div>
+          <span class="split-explored-slot shrink-0" aria-hidden="true"></span>
         </button>
 
         <!-- Button 5 -->
         <button id="btn-act-5" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-rose-50/70 border border-pink-200/90 hover:border-rose-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-rose-200 shadow-inner">
-            ☕
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform border border-rose-200 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6z" fill="#fef3c7"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8.5 7c0-1.4 1.2-1.8 1.2-3M12.5 7c0-1.4 1.2-1.8 1.2-3" stroke="#f472b6"/></svg>
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-rose-700 leading-snug">
               תריח בנחיר ימין
             </div>
@@ -3655,14 +4158,15 @@
               הרחת הקפה בצד ימין בנחיר ימין
             </div>
           </div>
+          <span class="split-explored-slot shrink-0" aria-hidden="true"></span>
         </button>
 
         <!-- Button 6 -->
         <button id="btn-act-6" class="btn-action flex items-center gap-2.5 sm:gap-3 p-2.5 rounded-xl bg-white hover:bg-rose-50/70 border border-pink-200/90 hover:border-rose-300 text-right transition-all group shadow-sm">
-          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform text-base sm:text-lg border border-rose-200 shadow-inner">
-            👁️
+          <span class="flex-shrink-0 h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 group-hover:scale-110 transition-transform border border-rose-200 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z" fill="#ffe4e6"/><circle cx="12" cy="12" r="3" fill="#fb7185"/></svg>
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-rose-700 leading-snug">
               מה אתה רואה בצד שמאל?
             </div>
@@ -3670,6 +4174,7 @@
               דיווח מילולי על מה שהוא רואה בשמאל
             </div>
           </div>
+          <span class="split-explored-slot shrink-0" aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -3707,7 +4212,7 @@
 
 
 
-      <!-- Main Title -->
+      <!-- Main Title with Electric-Spark Neuron Fairy -->
       <div class="flex items-center justify-center gap-2 sm:gap-3">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-1" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
           <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
@@ -3715,8 +4220,64 @@
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight fairy-baby-pink-title py-0.5">
           מערכת העצבים
         </h1>
-        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 shrink-0 twinkle-star-2" viewBox="0 0 24 24" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.2" aria-hidden="true">
-          <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z"/>
+        <!-- Slide 3 Unique Fairy: Star-Spark Neuron Fairy (Mint & Buttercream Wings, Glowing Neuron Spark Wand) -->
+        <svg class="w-12 h-14 sm:w-14 sm:h-16 shrink-0" viewBox="0 0 180 200" fill="none" role="img" aria-label="פיית מערכת העצבים עם ניצוץ נוירוני">
+          <defs>
+            <linearGradient id="f3-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.96"/>
+              <stop offset="55%" stop-color="#a7f3d0" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0.85"/>
+            </linearGradient>
+            <linearGradient id="f3-hair" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d8b4fe"/>
+              <stop offset="60%" stop-color="#f0abfc"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <g class="nh-fairy-float">
+            <!-- Luminous Mint & Golden Wings -->
+            <path d="M 85 96 C 50 56, 12 52, 18 86 C 24 106, 56 112, 83 107 Z" fill="url(#f3-wing)" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 83 107 C 54 108, 36 124, 44 137 C 52 148, 75 133, 85 117 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#facc15" stroke-width="1.7"/>
+            <path d="M 99 96 C 128 60, 162 56, 156 88 C 151 106, 124 110, 100 106 Z" fill="url(#f3-wing)" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M 100 106 C 124 108, 140 123, 132 135 C 124 144, 108 131, 98 117 Z" fill="#fef9c3" fill-opacity="0.92" stroke="#facc15" stroke-width="1.7"/>
+            <!-- Neck & Ballet Legs -->
+            <rect x="88" y="83" width="8" height="12" rx="4" fill="#ffe6d5"/>
+            <path d="M 85 144 C 78 160, 68 172, 60 180" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 98 144 C 98 160, 92 172, 86 183" stroke="#f9d8c2" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="58" cy="182" rx="7.5" ry="4" transform="rotate(-24 58 182)" fill="#34d399" stroke="#059669" stroke-width="1"/>
+            <ellipse cx="85" cy="185" rx="7.5" ry="4" transform="rotate(-16 85 185)" fill="#34d399" stroke="#059669" stroke-width="1"/>
+            <!-- Mint & Starlight Petal Dress -->
+            <path d="M 74 114 C 58 134, 54 148, 64 154 C 72 157, 81 144, 88 126 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+            <path d="M 110 114 C 124 134, 128 148, 118 154 C 110 157, 100 144, 94 126 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+            <path d="M 80 112 C 66 136, 66 156, 78 158 C 88 160, 92 142, 92 122 Z" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+            <path d="M 102 112 C 116 136, 116 156, 104 158 C 94 160, 92 142, 92 122 Z" fill="#a7f3d0" stroke="#10b981" stroke-width="1.5"/>
+            <path d="M 92 112 C 80 134, 78 158, 92 162 C 106 158, 104 134, 92 112 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.6"/>
+            <path d="M 83 94 C 83 90, 101 90, 101 94 L 104 114 C 98 118, 86 118, 80 114 Z" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+            <!-- Arms & Glowing Neuron Spark Wand -->
+            <path d="M 82 98 C 68 103, 56 105, 48 98" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 102 98 C 116 100, 126 92, 134 82" stroke="#f9d8c2" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Delicate Glowing Neuron-Wand with Dendrite Star Rays -->
+            <line x1="132" y1="84" x2="152" y2="50" stroke="#10b981" stroke-width="2.8" stroke-linecap="round"/>
+            <g transform="translate(154, 44)">
+              <circle cx="0" cy="0" r="9" fill="#fef08a" stroke="#f59e0b" stroke-width="1.6"/>
+              <circle cx="0" cy="0" r="3.6" fill="#ec4899"/>
+              <path class="twinkle-star-2" d="M 0 -16 L 0 -10 M 13 -9 L 8 -5 M -13 -9 L -8 -5 M 14 5 L 9 3 M -14 5 L -9 3" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- Lavender-Pink Side Braid & Sweet Face -->
+            <path d="M 108 58 C 120 72, 122 96, 114 112 C 108 108, 106 94, 106 76 Z" fill="url(#f3-hair)" stroke="#a855f7" stroke-width="1.1"/>
+            <path d="M 73 59 C 71 42, 113 42, 111 59 C 112 67, 108 74, 105 76 C 98 68, 86 68, 79 76 C 76 74, 72 67, 73 59 Z" fill="url(#f3-hair)"/>
+            <path d="M 76 62 C 76 49, 108 49, 108 62 C 108 77, 100 86, 92 86 C 84 86, 76 77, 76 62 Z" fill="#ffebdc" stroke="#e5bca3" stroke-width="1.1"/>
+            <path d="M 75 63 C 75 47, 109 47, 109 63 C 104 55, 97 53, 92 58 C 87 53, 80 55, 75 63 Z" fill="url(#f3-hair)"/>
+            <circle cx="85.5" cy="68.5" r="3" fill="#5c3344"/>
+            <circle cx="84.7" cy="67.5" r="1.1" fill="#ffffff"/>
+            <circle cx="98.5" cy="68.5" r="3" fill="#5c3344"/>
+            <circle cx="97.7" cy="67.5" r="1.1" fill="#ffffff"/>
+            <ellipse cx="81" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
+            <ellipse cx="103" cy="74" rx="3.4" ry="2" fill="#f9a8d4" opacity="0.65"/>
+            <path d="M 88.5 76 Q 92 79.5 95.5 76" stroke="#b55278" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <!-- Tiny Star Hairpin -->
+            <path class="twinkle-star-1" d="M 103 42 L 105 46 L 109 47 L 105 48.5 L 103 52.5 L 101 48.5 L 97 47 L 101 46 Z" fill="#fef08a" stroke="#eab308" stroke-width="0.9"/>
+          </g>
         </svg>
       </div>
 
@@ -4266,7 +4827,8 @@
           </div>
           <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 w-full sm:w-auto shrink-0">
             <button id="btn-trigger-reflex" type="button" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d95b84] via-[#c94a76] to-[#db6b8e] hover:from-[#c44871] hover:to-[#b83f69] text-white ns-bold text-sm shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer flex-1 sm:flex-none">
-              <span>🔥 הפעל רפלקס</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C14.5 6 18 8.6 18 13a6 6 0 1 1-12 0c0-2.4 1.1-4.3 2.5-6-.1 1.6.7 2.8 1.8 3.2C9.8 7.5 10.6 4.8 12 2.5z"/></svg>
+              <span>הפעל רפלקס</span>
             </button>
             <div class="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1.5 rounded-xl border border-[#f0c7d9] shadow-2xs" role="group" aria-label="התאמת מהירות רפלקס">
               <span class="text-xs ns-bold text-[#6e1f43] pl-1">התאמת מהירות</span>
@@ -5226,6 +5788,12 @@
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
           לחצו על כל אברון בתרשים או בכפתורים כדי להדגיש אותו בתוך התא ולקרוא על תפקידו.
         </p>
+        <div class="mt-2">
+          <span id="progress-organelles" class="discovery-pill" aria-live="polite">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <span>נחקרו 1 מתוך 6 אברונים</span>
+          </span>
+        </div>
       </div>
 
       <!-- Single Unified Organelles Stage -->
@@ -5454,7 +6022,8 @@
               <span>▶ זרימה רציפה</span>
             </button>
             <button id="btn-step-synapse" type="button" aria-pressed="false" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#f5b3cb] hover:bg-[#ee9ab9] text-[#5c1a36] ns-bold text-sm shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-              <span>⚡ דחף בודד</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg>
+              <span>דחף בודד</span>
             </button>
             <button id="btn-pause-synapse" type="button" aria-pressed="false" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#663e5a] hover:bg-[#784b6b] text-[#fff2f7] border border-[#8e5f80] ns-bold text-sm transition cursor-pointer">
               <span>⏸ השהה</span>
@@ -5535,7 +6104,7 @@
 
             <!-- SYNAPSE CLEFT -->
             <g id="synapse-marker-box">
-              <rect x="368" y="54" width="124" height="168" rx="22" fill="rgba(167, 243, 208, 0.14)" stroke="#9be3c2" stroke-width="2.6" stroke-dasharray="7,4"/>
+              <rect x="368" y="54" width="124" height="154" rx="22" fill="rgba(167, 243, 208, 0.14)" stroke="#9be3c2" stroke-width="2.6" stroke-dasharray="7,4"/>
               <rect x="384" y="14" width="92" height="32" rx="9" fill="#c9f2dd" stroke="#6ec49e" stroke-width="1.6"/>
               <text x="430" y="35" text-anchor="middle" class="ns-svg-md" fill="#14533c">סינפסה</text>
             </g>
@@ -5613,15 +6182,23 @@
             <rect x="655" y="56" width="72" height="28" rx="8" fill="rgba(255, 242, 248, 0.18)" stroke="#f9c2d6" stroke-width="1.4"/>
             <text x="691" y="75" text-anchor="middle" class="ns-svg-xs" fill="#ffeaf3">אקסון</text>
 
-            <!-- Phase-Synced Bottom Summary Labels -->
-            <rect id="syn-step-pill-1" x="58" y="246" width="248" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.4"/>
-            <text x="182" y="269" text-anchor="middle" class="ns-svg-sm" fill="#ffe6f0">1. זרימה חשמלית בנוירון 1</text>
+            <!-- Subtle Direction Guide Banner matching Left->Right Neural Flow -->
+            <rect x="330" y="216" width="200" height="22" rx="11" fill="rgba(255, 242, 248, 0.14)" stroke="#f3b6cf" stroke-width="1"/>
+            <text x="430" y="231" text-anchor="middle" class="ns-svg-xs" fill="#fde7f3">כיוון הזרימה בתרשים: משמאל לימין →</text>
 
-            <rect id="syn-step-pill-2" x="322" y="246" width="216" height="36" rx="10" fill="rgba(167, 243, 208, 0.16)" stroke="#9be3c2" stroke-width="1.4"/>
-            <text x="430" y="269" text-anchor="middle" class="ns-svg-sm" fill="#d1fae5">2. הפרשה כימית בסינפסה</text>
+            <!-- Phase-Synced Bottom Summary Labels with Clear Directional Arrows (1 -> 2 -> 3) -->
+            <rect id="syn-step-pill-1" x="42" y="248" width="246" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.4"/>
+            <text x="165" y="271" text-anchor="middle" class="ns-svg-sm" fill="#ffe6f0">1. זרימה חשמלית בנוירון 1</text>
 
-            <rect id="syn-step-pill-3" x="554" y="246" width="248" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.4"/>
-            <text x="678" y="269" text-anchor="middle" class="ns-svg-sm" fill="#ffe6f0">3. הצתת דחף חשמלי בנוירון 2</text>
+            <path d="M 294 266 L 314 266 M 309 261 L 315 266 L 309 271" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <rect id="syn-step-pill-2" x="322" y="248" width="216" height="36" rx="10" fill="rgba(167, 243, 208, 0.16)" stroke="#9be3c2" stroke-width="1.4"/>
+            <text x="430" y="271" text-anchor="middle" class="ns-svg-sm" fill="#d1fae5">2. הפרשה כימית בסינפסה</text>
+
+            <path d="M 544 266 L 564 266 M 559 261 L 565 266 L 559 271" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <rect id="syn-step-pill-3" x="572" y="248" width="246" height="36" rx="10" fill="rgba(255, 245, 249, 0.14)" stroke="#f3b6cf" stroke-width="1.4"/>
+            <text x="695" y="271" text-anchor="middle" class="ns-svg-sm" fill="#ffe6f0">3. הצתת דחף חשמלי בנוירון 2</text>
           </svg>
         </div>
 
@@ -6286,6 +6863,12 @@
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
           שלושת העוזרים הראשונים פועלים במערכת העצבים המרכזית, ותא שוואן פועל במערכת ההיקפית — לחצו על כל עוזר כדי להפעיל אותו
         </p>
+        <div class="mt-2">
+          <span id="progress-glia" class="discovery-pill" aria-live="polite">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <span>נחקרו 1 מתוך 4 תאי גלייה</span>
+          </span>
+        </div>
       </div>
 
       <!-- 4 Synced Helper Selector Buttons (Clearly labeled CNS vs PNS) -->
@@ -7201,14 +7784,20 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>מחסום דם־מוח (BBB)</span>
+          <span>מחסום דם־מוח · BBB (Blood-Brain Barrier)</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          מחסום דם־מוח: מי עובר ומי נעצר?
+          מחסום דם־מוח (Blood-Brain Barrier): מי עובר ומי נעצר?
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
-          בחרו חומר מזרם הדם וראו איך תאי האנדותל המהודקים ורגליות האסטרוציט מחליטים מי נכנס למוח
+          בחרו חומר מזרם הדם וראו איך מחסום ה-<strong>BBB</strong> (תאי האנדותל המהודקים ורגליות האסטרוציט) מחליט מי נכנס למוח
         </p>
+        <div class="mt-2">
+          <span id="progress-bbb" class="discovery-pill" aria-live="polite">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <span>נבדקו 1 מתוך 6 חומרים</span>
+          </span>
+        </div>
       </div>
 
       <!-- 6 Substance Selector Buttons -->
@@ -7587,9 +8176,15 @@
         </div>
       </div>
 
-      <!-- LARGE VOLTAGE GRAPH SVG (Qualitative Y-axis — NO guessed mV numbers!) -->
+      <!-- LARGE VOLTAGE GRAPH SVG (Qualitative Y-axis — Draggable directly on the graph!) -->
       <div class="w-full rounded-2xl bg-[#fbf9ff] border border-[#e3d5fb] p-2 sm:p-3 overflow-hidden mb-3">
-        <svg id="ap-graph-svg" class="w-full h-auto block select-none" viewBox="0 0 840 310" fill="none" role="img" aria-label="גרף מתח פוטנציאל פעולה לאורך הזמן המציג מנוחה, גירוי מתחת לסף שנכבה, הגעה לסף, קפיצה, חזרה והיפרפולריזציה">
+        <div class="flex items-center justify-center sm:justify-end mb-1 px-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#fff0f6] border border-[#f9a8d4] text-[#831843] text-xs nh-bold">
+            <span class="text-pink-500">✦</span>
+            <span>טיפ: אפשר גם לגרור את הנקודה הוורודה ישירות על הגרף בקצב שלך!</span>
+          </span>
+        </div>
+        <svg id="ap-graph-svg" class="ap-draggable w-full h-auto block select-none" viewBox="0 0 840 310" fill="none" role="img" aria-label="גרף מתח פוטנציאל פעולה לאורך הזמן המציג מנוחה, גירוי מתחת לסף שנכבה, הגעה לסף, קפיצה, חזרה והיפרפולריזציה — ניתן לגרור את הנקודה ישירות על הגרף">
           <defs>
             <linearGradient id="ap-curve-fill" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.22"/>
@@ -7668,16 +8263,17 @@
           <!-- Subtle Vertical Time Guide Line (soft hairline, not a cliff!) -->
           <line id="ap-cursor-line" x1="142" y1="40" x2="142" y2="274" stroke="#d8b4fe" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.58"/>
 
-          <!-- Glowing Riding Cursor Marker -->
+          <!-- Glowing Draggable Riding Cursor Marker -->
           <g id="ap-cursor-dot" transform="translate(142 222)">
-            <circle cx="0" cy="0" r="13" fill="#f9a8d4" opacity="0.4"/>
+            <circle class="ap-drag-halo" cx="0" cy="0" r="17" fill="#f9a8d4" opacity="0.35"/>
+            <circle cx="0" cy="0" r="11" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5" opacity="0.8"/>
             <circle cx="0" cy="0" r="7.5" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/>
           </g>
         </svg>
       </div>
 
-      <!-- SYNCED ION MOVEMENT ACROSS MEMBRANE SVG (Moves in sync with slider!) -->
-      <div class="w-full rounded-2xl bg-[#fffbf5] border border-[#f2decb] p-2 sm:p-3 overflow-hidden">
+      <!-- SYNCED ION MOVEMENT ACROSS MEMBRANE SVG (Sticky at bottom on mobile so live ion channels stay visible while dragging/tapping!) -->
+      <div id="ap-ions-sticky-wrap" class="w-full rounded-2xl bg-[#fffbf5] border border-[#f2decb] p-2 sm:p-3 overflow-hidden">
         <svg id="ap-ions-svg" class="w-full h-auto block select-none" viewBox="0 0 840 185" fill="none" role="img" aria-label="תרשים ממברנת הנוירון המציג תנועת יוני נתרן (Na+) פנימה ואשלגן (K+) החוצה בסנכרון עם גרף המתח">
           <!-- Extracellular band (Top) -->
           <rect x="12" y="8" width="816" height="58" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.4"/>
@@ -7906,13 +8502,13 @@
         flowerAroma.classList.remove('aromas-paused');
         cupAroma.classList.remove('aromas-paused');
         aromaBtnText.textContent = 'עצרו ניחוחות';
-        aromaBtnIcon.textContent = '✨';
+        aromaBtnIcon.textContent = '✦';
         btnToggleAroma.classList.remove('bg-pink-100', 'text-pink-900');
       } else {
         flowerAroma.classList.add('aromas-paused');
         cupAroma.classList.add('aromas-paused');
         aromaBtnText.textContent = 'הפעילו ניחוחות';
-        aromaBtnIcon.textContent = '🌸';
+        aromaBtnIcon.textContent = '✧';
         btnToggleAroma.classList.add('bg-pink-100', 'text-pink-900');
       }
     });
@@ -8165,7 +8761,11 @@
     // Execute scenario with mandatory preceding return-to-default-state
     function triggerScenario(scenarioAction, activeBtnId) {
       resetToDefaultState();
-      if (activeBtnId) setActiveSplitBtn(activeBtnId);
+      if (activeBtnId) {
+        setActiveSplitBtn(activeBtnId);
+        if (window.llafTrackDiscovery) window.llafTrackDiscovery('split', activeBtnId);
+      }
+      if (window.playFairyChime) window.playFairyChime('sparkle');
       scheduleSplitTimer(160, () => {
         scenarioAction();
       });
@@ -8472,10 +9072,12 @@
           splitGuessFeedback.classList.remove('hidden');
           if (isCorrect) {
             splitGuessFeedback.className = 'mb-1.5 px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-[#ecfdf5] text-[#065f46] border border-[#6ee7b7]';
-            splitGuessFeedback.textContent = '✨ צדקת! בואו נראה את המנגנון בפעולה:';
+            splitGuessFeedback.textContent = '✦ צדקת! בואו נראה את המנגנון בפעולה:';
+            if (window.playFairyChime) window.playFairyChime('success');
           } else {
             splitGuessFeedback.className = 'mb-1.5 px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-[#fffbeb] text-[#92400e] border border-[#fcd34d]';
-            splitGuessFeedback.textContent = '💡 לא בדיוק — בואו נראה למה:';
+            splitGuessFeedback.textContent = '✧ לא בדיוק — בואו נראה למה:';
+            if (window.playFairyChime) window.playFairyChime('block');
           }
         }
         spec.run();
@@ -8530,18 +9132,143 @@
     });
 
     // =========================================================================
-    // 1. FLOATING BACKGROUND SPARKLES & FOOTER SIGNATURE TOGGLE
+    // 1. FLOATING BACKGROUND SPARKLES, BUBBLE-FAIRY GLIDE DOCK, CHIMES & PROGRESS
     // =========================================================================
     const sparklesLayer = document.getElementById('sparkles-layer');
     const signatureToggle = document.getElementById('signature-toggle');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let savedSparklesPaused = false;
-    let glindaIntroAlreadySeen = false;
+    let glindaDockIntroSeen = false;
     try {
       savedSparklesPaused = localStorage.getItem('llaf_sparkles_paused') === '1';
-      glindaIntroAlreadySeen = localStorage.getItem('llaf_glinda_intro_seen') === '1';
+      glindaDockIntroSeen = localStorage.getItem('llaf_fairy_dock_v2') === '1';
     } catch (_) {}
     let sparklesRunning = !prefersReducedMotion && !savedSparklesPaused;
+
+    // --- MAGICAL FAIRY CHIMES (Optional Web Audio Synthesizer, OFF by default) ---
+    let fairySoundEnabled = false;
+    let fairyAudioCtx = null;
+    try {
+      fairySoundEnabled = localStorage.getItem('llaf_fairy_sound') === '1';
+    } catch (_) {}
+
+    const fairySoundBtn = document.getElementById('fairy-sound-toggle');
+    const fairySoundIcoOff = document.getElementById('fairy-sound-ico-off');
+    const fairySoundIcoOn = document.getElementById('fairy-sound-ico-on');
+    const fairySoundLabel = document.getElementById('fairy-sound-label');
+
+    function syncFairySoundUI() {
+      if (!fairySoundBtn) return;
+      fairySoundBtn.setAttribute('aria-pressed', fairySoundEnabled ? 'true' : 'false');
+      fairySoundBtn.classList.toggle('sound-on', fairySoundEnabled);
+      if (fairySoundIcoOff) fairySoundIcoOff.classList.toggle('hidden', fairySoundEnabled);
+      if (fairySoundIcoOn) fairySoundIcoOn.classList.toggle('hidden', !fairySoundEnabled);
+      if (fairySoundLabel) fairySoundLabel.textContent = fairySoundEnabled ? 'צלילי פיות: פעיל' : 'צלילי פיות';
+    }
+
+    function playFairyChime(kind = 'soft') {
+      if (!fairySoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!fairyAudioCtx) fairyAudioCtx = new AudioCtx();
+        if (fairyAudioCtx.state === 'suspended') fairyAudioCtx.resume();
+        const now = fairyAudioCtx.currentTime;
+
+        const presets = {
+          soft:    [{ f: 880, t: 0, d: 0.22, g: 0.045 }, { f: 1174.66, t: 0.055, d: 0.26, g: 0.032 }],
+          sparkle: [{ f: 987.77, t: 0, d: 0.2, g: 0.045 }, { f: 1318.51, t: 0.06, d: 0.26, g: 0.04 }, { f: 1567.98, t: 0.12, d: 0.34, g: 0.032 }],
+          success: [{ f: 783.99, t: 0, d: 0.22, g: 0.05 }, { f: 1046.5, t: 0.07, d: 0.26, g: 0.048 }, { f: 1318.51, t: 0.14, d: 0.32, g: 0.045 }, { f: 1567.98, t: 0.22, d: 0.45, g: 0.038 }],
+          block:   [{ f: 440, t: 0, d: 0.18, g: 0.042 }, { f: 349.23, t: 0.07, d: 0.24, g: 0.036 }]
+        };
+        const notes = presets[kind] || presets.soft;
+        notes.forEach(n => {
+          const osc = fairyAudioCtx.createOscillator();
+          const gain = fairyAudioCtx.createGain();
+          osc.type = kind === 'block' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(fairyAudioCtx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      } catch (_) {}
+    }
+    window.playFairyChime = playFairyChime;
+
+    syncFairySoundUI();
+    if (fairySoundBtn) {
+      fairySoundBtn.addEventListener('click', () => {
+        fairySoundEnabled = !fairySoundEnabled;
+        try { localStorage.setItem('llaf_fairy_sound', fairySoundEnabled ? '1' : '0'); } catch (_) {}
+        syncFairySoundUI();
+        if (fairySoundEnabled) playFairyChime('success');
+      });
+    }
+
+    // --- GAMIFIED DISCOVERY PROGRESS TRACKER ---
+    const discoveryState = {
+      lobes:      { set: new Set(), total: 4, elId: 'progress-lobes',      noun: 'אונות',    verb: 'נחקרו' },
+      split:      { set: new Set(), total: 6, elId: 'progress-split',      noun: 'ניסויים',  verb: 'נחקרו' },
+      organelles: { set: new Set(['membrane']), total: 6, elId: 'progress-organelles', noun: 'אברונים', verb: 'נחקרו' },
+      glia:       { set: new Set(['astro']), total: 4, elId: 'progress-glia', noun: 'תאי גלייה', verb: 'נחקרו' },
+      bbb:        { set: new Set(['o2water']), total: 6, elId: 'progress-bbb', noun: 'חומרים',   verb: 'נבדקו' }
+    };
+
+    function renderDiscoveryBadge(groupKey, justCompleted = false) {
+      const cfg = discoveryState[groupKey];
+      if (!cfg) return;
+      const pill = document.getElementById(cfg.elId);
+      if (!pill) return;
+      const count = cfg.set.size;
+      const done = count >= cfg.total;
+      pill.classList.toggle('discovery-complete', done);
+      const textSpan = pill.querySelector('span');
+      if (textSpan) {
+        textSpan.textContent = done
+          ? `✦ הושלם! ${cfg.verb} כל ${cfg.total} ה${cfg.noun}`
+          : `${cfg.verb} ${count} מתוך ${cfg.total} ${cfg.noun}`;
+      }
+      if (justCompleted) {
+        playFairyChime('success');
+      }
+    }
+
+    function markItemStarred(selector) {
+      const slot = document.querySelector(selector);
+      if (!slot || slot.dataset.starred === '1') return;
+      slot.dataset.starred = '1';
+      slot.innerHTML = '<span class="explored-star-badge" title="נחקר!">★</span>';
+    }
+
+    window.llafTrackDiscovery = function(groupKey, itemKey) {
+      const cfg = discoveryState[groupKey];
+      if (!cfg || !itemKey) return;
+      const wasDone = cfg.set.size >= cfg.total;
+      const isNew = !cfg.set.has(itemKey);
+      if (isNew) cfg.set.add(itemKey);
+      const nowDone = cfg.set.size >= cfg.total;
+      if (groupKey === 'lobes') markItemStarred(`#card-lobe-${itemKey} .lobe-explored-slot`);
+      if (groupKey === 'split') markItemStarred(`#${itemKey} .split-explored-slot`);
+      renderDiscoveryBadge(groupKey, isNew && !wasDone && nowDone);
+    };
+
+    // --- GLOBAL FLOATING BACK-TO-TOP FAIRY BUTTON ---
+    const globalScrollTopBtn = document.getElementById('global-scroll-top-btn');
+    if (globalScrollTopBtn) {
+      const syncScrollTopBtn = () => {
+        globalScrollTopBtn.classList.toggle('visible', window.scrollY > 360);
+      };
+      window.addEventListener('scroll', syncScrollTopBtn, { passive: true });
+      syncScrollTopBtn();
+      globalScrollTopBtn.addEventListener('click', () => {
+        playFairyChime('soft');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     function initBackgroundSparkles() {
       const sparkleSymbols = ['✦', '✧', '⋆', '✶', '•'];
@@ -8577,28 +9304,158 @@
       sparklesLayer.classList.add('sparkles-paused');
     }
 
+    const floatingFairyWidget = document.getElementById('floating-fairy-widget');
     const floatingFairyBtn = document.getElementById('floating-fairy-btn');
+    const fairyHeaderDock = document.getElementById('fairy-header-dock');
+    const fairyDockToast = document.getElementById('fairy-dock-toast');
     if (!sparklesRunning && floatingFairyBtn) {
       floatingFairyBtn.classList.add('fairy-sparkles-off');
     }
     const glindaSpeechBubble = document.getElementById('glinda-speech-bubble');
     const glindaBubbleText = document.getElementById('glinda-bubble-text');
     let glindaBubbleTimer = null;
+    let fairyDockToastTimer = null;
+    let fairyDocked = false;
+    let fairyGliding = false;
+
+    function spawnSilveryPinkTrailParticle(x, y, burst = false) {
+      const palette = ['#f8fafc', '#e2e8f0', '#cbd5e1', '#fbcfe8', '#f9a8d4', '#f472b6', '#ffffff'];
+      const symbols = ['✦', '✧', '⋆', '•'];
+      const count = burst ? 10 : 2;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'fairy-glide-trail';
+        const isStar = burst ? (i % 2 === 0) : (i === 0);
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        if (isStar) {
+          p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          p.style.fontSize = `${(burst ? 11 : 8) + Math.floor(Math.random() * 6)}px`;
+          p.style.color = col;
+          p.style.textShadow = '0 0 8px rgba(244, 114, 182, 0.85), 0 0 12px rgba(226, 232, 240, 0.95)';
+        } else {
+          const sz = (3.2 + Math.random() * 3).toFixed(1);
+          p.style.width = `${sz}px`;
+          p.style.height = `${sz}px`;
+          p.style.borderRadius = '9999px';
+          p.style.background = col;
+          p.style.boxShadow = '0 0 8px rgba(244, 114, 182, 0.8), 0 0 10px rgba(241, 245, 249, 0.95)';
+        }
+        const spread = burst ? 42 : 16;
+        const ang = Math.random() * Math.PI * 2;
+        const r = Math.random() * spread;
+        const ox = (Math.random() - 0.5) * 10;
+        const oy = (Math.random() - 0.5) * 10;
+        p.style.left = `${(x + ox).toFixed(1)}px`;
+        p.style.top = `${(y + oy).toFixed(1)}px`;
+        p.style.setProperty('--tx', `${(Math.cos(ang) * r * 0.5).toFixed(1)}px`);
+        p.style.setProperty('--ty', `${(Math.sin(ang) * r * 0.5 + (burst ? 0 : 8)).toFixed(1)}px`);
+        p.style.setProperty('--tx2', `${(Math.cos(ang) * r).toFixed(1)}px`);
+        p.style.setProperty('--ty2', `${(Math.sin(ang) * r + (burst ? 8 : 22)).toFixed(1)}px`);
+        const dur = burst ? 760 : (780 + Math.floor(Math.random() * 240));
+        p.style.setProperty('--tdur', `${(dur / 1000).toFixed(2)}s`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), dur + 60);
+      }
+    }
+
+    function dockFairyIntoHeaderImmediate() {
+      if (!floatingFairyBtn || !fairyHeaderDock) return;
+      fairyDocked = true;
+      fairyGliding = false;
+      if (glindaSpeechBubble) glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+      floatingFairyBtn.classList.add('fairy-docked');
+      fairyHeaderDock.appendChild(floatingFairyBtn);
+      if (floatingFairyWidget) floatingFairyWidget.style.display = 'none';
+    }
+
+    function glideBubbleFairyToTopBar() {
+      if (fairyDocked || fairyGliding || !floatingFairyBtn || !fairyHeaderDock || !floatingFairyWidget) return;
+      if (prefersReducedMotion) {
+        dockFairyIntoHeaderImmediate();
+        return;
+      }
+      fairyGliding = true;
+      if (glindaSpeechBubble) glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+
+      const startRect = floatingFairyBtn.getBoundingClientRect();
+      const targetRect = fairyHeaderDock.getBoundingClientRect();
+      const startX = startRect.left + startRect.width / 2;
+      const startY = startRect.top + startRect.height / 2;
+      const endX = targetRect.left + targetRect.width / 2;
+      const endY = targetRect.top + targetRect.height / 2;
+
+      // Graceful upward S-curve control points inside her translucent soap bubble
+      const ctrl1X = Math.min(window.innerWidth - 36, startX + Math.max(48, window.innerWidth * 0.14));
+      const ctrl1Y = startY - (startY - endY) * 0.34;
+      const ctrl2X = Math.max(36, endX - Math.max(32, window.innerWidth * 0.08));
+      const ctrl2Y = startY - (startY - endY) * 0.72;
+
+      floatingFairyWidget.classList.add('fairy-gliding');
+      floatingFairyWidget.style.left = `${startRect.left}px`;
+      floatingFairyWidget.style.top = `${startRect.top}px`;
+
+      const durationMs = 1480;
+      const t0 = performance.now();
+      let lastTrailTs = 0;
+
+      function easeInOutCubic(u) {
+        return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      }
+
+      function flightStep(now) {
+        const raw = Math.min(1, (now - t0) / durationMs);
+        const u = easeInOutCubic(raw);
+        const inv = 1 - u;
+        const cx = inv*inv*inv*startX + 3*inv*inv*u*ctrl1X + 3*inv*u*u*ctrl2X + u*u*u*endX;
+        const cy = inv*inv*inv*startY + 3*inv*inv*u*ctrl1Y + 3*inv*u*u*ctrl2Y + u*u*u*endY;
+        const scale = 1 - u * 0.24;
+        const swayDeg = Math.sin(u * Math.PI * 2.2) * 7;
+
+        floatingFairyWidget.style.left = `${(cx - startRect.width / 2).toFixed(1)}px`;
+        floatingFairyWidget.style.top = `${(cy - startRect.height / 2).toFixed(1)}px`;
+        floatingFairyBtn.style.transform = `scale(${scale.toFixed(3)}) rotate(${swayDeg.toFixed(1)}deg)`;
+
+        if (now - lastTrailTs >= 30) {
+          lastTrailTs = now;
+          spawnSilveryPinkTrailParticle(cx, cy + 8, false);
+        }
+
+        if (raw < 1) {
+          requestAnimationFrame(flightStep);
+        } else {
+          floatingFairyBtn.style.transform = '';
+          floatingFairyWidget.classList.remove('fairy-gliding');
+          spawnSilveryPinkTrailParticle(endX, endY, true);
+          dockFairyIntoHeaderImmediate();
+        }
+      }
+      requestAnimationFrame(flightStep);
+    }
+
+    function showFairyDockToast(msg) {
+      if (!fairyDockToast) return;
+      clearTimeout(fairyDockToastTimer);
+      fairyDockToast.textContent = msg;
+      fairyDockToast.classList.add('toast-visible');
+      fairyDockToastTimer = setTimeout(() => {
+        fairyDockToast.classList.remove('toast-visible');
+      }, 2400);
+    }
 
     if (glindaSpeechBubble) {
       glindaSpeechBubble.style.cursor = 'pointer';
       glindaSpeechBubble.title = 'לחצו לסגירה';
       glindaSpeechBubble.addEventListener('click', () => {
         clearTimeout(glindaBubbleTimer);
-        glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+        glideBubbleFairyToTopBar();
       });
-      if (glindaIntroAlreadySeen) {
-        glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+      if (glindaDockIntroSeen) {
+        dockFairyIntoHeaderImmediate();
       } else {
-        try { localStorage.setItem('llaf_glinda_intro_seen', '1'); } catch (_) {}
+        try { localStorage.setItem('llaf_fairy_dock_v2', '1'); } catch (_) {}
         glindaBubbleTimer = setTimeout(() => {
-          glindaSpeechBubble.classList.add('glinda-bubble-hidden');
-        }, 4200);
+          glideBubbleFairyToTopBar();
+        }, 2000);
       }
     }
 
@@ -8606,21 +9463,29 @@
       sparklesRunning = !sparklesRunning;
       try { localStorage.setItem('llaf_sparkles_paused', sparklesRunning ? '0' : '1'); } catch (_) {}
       clearTimeout(glindaBubbleTimer);
+      playFairyChime(sparklesRunning ? 'sparkle' : 'soft');
+
+      const msg = sparklesRunning
+        ? '✦ חזרתי לפזר אבק פיות ונצנצים!'
+        : '✧ הפסקתי לפזר אבק פיות ונצנצים (לחצי עליי שוב כדי להחזיר)';
 
       if (sparklesRunning) {
         sparklesLayer.classList.remove('sparkles-paused');
-        floatingFairyBtn.classList.remove('fairy-sparkles-off');
-        glindaBubbleText.textContent = '✨ חזרתי לפזר אבק פיות ונצנצים!';
+        if (floatingFairyBtn) floatingFairyBtn.classList.remove('fairy-sparkles-off');
       } else {
         sparklesLayer.classList.add('sparkles-paused');
-        floatingFairyBtn.classList.add('fairy-sparkles-off');
-        glindaBubbleText.textContent = '✧ הפסקתי לפזר אבק פיות ונצנצים (לחצי עליי שוב כדי להחזיר)';
+        if (floatingFairyBtn) floatingFairyBtn.classList.add('fairy-sparkles-off');
       }
 
-      glindaSpeechBubble.classList.remove('glinda-bubble-hidden');
-      glindaBubbleTimer = setTimeout(() => {
-        glindaSpeechBubble.classList.add('glinda-bubble-hidden');
-      }, 2600);
+      if (fairyDocked) {
+        showFairyDockToast(msg);
+      } else if (glindaSpeechBubble && glindaBubbleText) {
+        glindaBubbleText.textContent = msg;
+        glindaSpeechBubble.classList.remove('glinda-bubble-hidden');
+        glindaBubbleTimer = setTimeout(() => {
+          glideBubbleFairyToTopBar();
+        }, 1800);
+      }
     }
 
     signatureToggle.addEventListener('click', toggleFairySparkles);
@@ -8973,21 +9838,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     };
 
     const lobeDescriptions = {
-      occipital: '🌸 האונה האוקסיפיטלית פעילה: קליטה ועיבוד של מידע ראייתי',
-      temporal: '🌿 האונה הטמפורלית פעילה: שמיעה ועיבוד שפתי ודיבור',
-      frontal: '💎 האונה הפרונטלית פעילה: מנהלת העל — תכנון, ריכוז, בקרה, שיפוט וחשיבה',
-      parietal: '🌟 האונה הפריאטלית פעילה: עיבוד מרחבי, מפת המרחב וזרקור קשב במרחב'
+      occipital: '✦ האונה האוקסיפיטלית פעילה: קליטה ועיבוד של מידע ראייתי',
+      temporal: '✦ האונה הטמפורלית פעילה: שמיעה ועיבוד שפתי ודיבור',
+      frontal: '✦ האונה הפרונטלית פעילה: מנהלת העל — תכנון, ריכוז, בקרה, שיפוט וחשיבה',
+      parietal: '✦ האונה הפריאטלית פעילה: עיבוד מרחבי, מפת המרחב וזרקור קשב במרחב'
     };
 
     function updateBrainViewButtons(angle) {
-      const inactiveBack = 'px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-white hover:bg-pink-100 text-pink-800 border border-pink-200 shadow-sm';
-      const activeBack = 'px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-pink-600 text-white border border-pink-600 shadow-sm';
+      const inactiveBack = 'px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-transparent hover:bg-white/75 text-pink-800 border border-transparent';
+      const activeBack = 'px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-b from-[#ffe4f0] to-[#fbcfe8] text-[#6e1f43] border border-[#f472b6] shadow-sm';
 
-      const inactiveSide = 'px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-white hover:bg-pink-100 text-pink-800 border border-pink-200 shadow-sm';
-      const activeSide = 'px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-pink-600 text-white border border-pink-600 shadow-sm';
+      const inactiveSide = 'px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-transparent hover:bg-white/75 text-pink-800 border border-transparent';
+      const activeSide = 'px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-b from-[#ffe4f0] to-[#fbcfe8] text-[#6e1f43] border border-[#f472b6] shadow-sm';
 
-      const inactiveFront = 'px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-white hover:bg-sky-100 text-sky-900 border border-sky-200 shadow-sm';
-      const activeFront = 'px-2.5 py-1 rounded-xl text-sm font-extrabold transition-all flex items-center gap-1 bg-sky-600 text-white border border-sky-600 shadow-sm';
+      const inactiveFront = 'px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-transparent hover:bg-white/75 text-sky-900 border border-transparent';
+      const activeFront = 'px-2 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-b from-[#edf7ff] to-[#d4ecff] text-[#0c4a6e] border border-[#93c5fd] shadow-sm';
 
       btnBrainViewBack.className = angle === 'back' ? activeBack : inactiveBack;
       btnBrainViewSide.className = angle === 'side' ? activeSide : inactiveSide;
@@ -9065,8 +9930,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (selected && lobeDescriptions[selected]) {
         lobeStatusHint.textContent = lobeDescriptions[selected];
         lobeStatusHint.className = 'text-pink-900 font-bold';
+        if (window.playFairyChime) window.playFairyChime('soft');
+        if (window.llafTrackDiscovery) window.llafTrackDiscovery('lobes', selected);
       } else {
-        lobeStatusHint.textContent = '💡 לחצו על אחת האונות כדי להציג אייקונים והסבר חי על המוח';
+        lobeStatusHint.textContent = '✦ לחצו על אחת האונות כדי להציג אייקונים והסבר חי על המוח';
         lobeStatusHint.className = 'text-slate-500';
       }
     }
@@ -9249,12 +10116,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       vpFlowRed2.classList.add('hidden');
       if (vpChiasmBlue) vpChiasmBlue.setAttribute('opacity', '0');
       if (vpChiasmRed) vpChiasmRed.setAttribute('opacity', '0');
-      vpStatusBar.innerHTML = '💡 לחצו על <span class="text-blue-700">המיספרה שמאל / שדה הראייה הימני</span> או על <span class="text-rose-700">המיספרה ימין / שדה הראייה השמאלי</span> כדי לראות כיצד כל שדה ראייה נקלט בשתי העיניים וזורם להמיספרה הנגדית!';
+      vpStatusBar.innerHTML = '✦ לחצו על <span class="text-blue-700">המיספרה שמאל / שדה הראייה הימני</span> או על <span class="text-rose-700">המיספרה ימין / שדה הראייה השמאלי</span> כדי לראות כיצד כל שדה ראייה נקלט בשתי העיניים וזורם להמיספרה הנגדית!';
     }
 
     function activateVisualPathway(colorMode) {
       if (vpTimer) clearTimeout(vpTimer);
       updateVpButtons(colorMode);
+      if (window.playFairyChime) window.playFairyChime('soft');
 
       // Step 1: Turn entire model into uniform warm rose-brown / strong soft pink (no black)
       vpSvg.classList.remove('vp-focus-blue', 'vp-focus-red');
@@ -9266,7 +10134,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (vpChiasmRed) vpChiasmRed.setAttribute('opacity', '0');
       vpSvg.classList.add('vp-uniform');
 
-      vpStatusBar.innerHTML = '✨ מאפס את הדגם לצבע בסיס אחיד ומתחיל זרימה משדה הראייה אל ההמיספרה...';
+      vpStatusBar.innerHTML = '✦ מאפס את הדגם לצבע בסיס אחיד ומתחיל זרימה משדה הראייה אל ההמיספרה...';
 
       // Step 2: Light up the chosen visual field (in BOTH eyes) and its target hemisphere + glowing flow
       vpTimer = setTimeout(() => {
@@ -9276,13 +10144,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           vpFlowBlue1.classList.remove('hidden');
           vpFlowBlue2.classList.remove('hidden');
           if (vpChiasmBlue) vpChiasmBlue.setAttribute('opacity', '1');
-          vpStatusBar.innerHTML = '🔵 <strong>שדה הראייה הימני ← המיספרה שמאל:</strong> האור משדה הראייה הימני נקלט גם בעין ימין וגם בעין שמאל, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר כחול אל האונה האוקסיפיטלית בהמיספרה שמאל!';
+          vpStatusBar.innerHTML = '<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#60a5fa] align-middle ml-1"></span><strong>שדה הראייה הימני ← המיספרה שמאל:</strong> האור משדה הראייה הימני נקלט גם בעין ימין וגם בעין שמאל, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר כחול אל האונה האוקסיפיטלית בהמיספרה שמאל!';
         } else {
           vpSvg.classList.add('vp-focus-red');
           vpFlowRed1.classList.remove('hidden');
           vpFlowRed2.classList.remove('hidden');
           if (vpChiasmRed) vpChiasmRed.setAttribute('opacity', '1');
-          vpStatusBar.innerHTML = '🔴 <strong>שדה הראייה השמאלי ← המיספרה ימין:</strong> האור משדה הראייה השמאלי נקלט גם בעין שמאל וגם בעין ימין, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר אדום אל האונה האוקסיפיטלית בהמיספרה ימין!';
+          vpStatusBar.innerHTML = '<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#fb7185] align-middle ml-1"></span><strong>שדה הראייה השמאלי ← המיספרה ימין:</strong> האור משדה הראייה השמאלי נקלט גם בעין שמאל וגם בעין ימין, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר אדום אל האונה האוקסיפיטלית בהמיספרה ימין!';
         }
       }, 380);
     }
@@ -9327,7 +10195,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         neglectRightArrowsA.style.opacity = '0';
         neglectSpaceRightLabel.textContent = 'מרחב ימין';
         neglectPizzaLeft.style.opacity = '1';
-        neglectPlateCaption.textContent = '🍽️ לא אכל מצד שמאל — אינו מודע אליו';
+        neglectPlateCaption.textContent = '✕ לא אכל מצד שמאל — אינו מודע אליו';
         neglectLesionSpot.classList.remove('hidden');
         neglectRightArrowsB.style.opacity = '0';
         neglectObjectsLeft.style.opacity = '0.16';
@@ -9340,8 +10208,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         neglectFlowerLeft.style.opacity = '0';
         neglectFlowerCaption.textContent = 'צייר עלים רק בצד ימין';
 
-        btnNeglectDamaged.className = 'px-3.5 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition';
-        btnNeglectNormal.className = 'px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border-2 border-pink-300 font-extrabold text-xs sm:text-sm shadow-sm transition';
+        btnNeglectDamaged.className = 'px-3.5 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5';
+        btnNeglectNormal.className = 'px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-900 border-2 border-pink-300 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5';
       } else {
         neglectTitleA.textContent = 'כשימין מגבה את כל המרחב...';
         neglectTitleB.textContent = 'המיספרת ימין ׳מגבה׳ את כל המרחב...';
@@ -9349,7 +10217,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         neglectRightArrowsA.style.opacity = '1';
         neglectSpaceRightLabel.textContent = 'מרחב ימין (מגובה!)';
         neglectPizzaLeft.style.opacity = '0';
-        neglectPlateCaption.textContent = '🍽️ האדם אכל מכל הצלחת';
+        neglectPlateCaption.textContent = '✦ האדם אכל מכל הצלחת';
         neglectLesionSpot.classList.add('hidden');
         neglectRightArrowsB.style.opacity = '1';
         neglectObjectsLeft.style.opacity = '1';
@@ -9362,8 +10230,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         neglectFlowerLeft.style.opacity = '1';
         neglectFlowerCaption.textContent = 'ציור מלא של פרח';
 
-        btnNeglectNormal.className = 'px-3.5 py-2 rounded-xl bg-pink-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition';
-        btnNeglectDamaged.className = 'px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border-2 border-rose-300 font-extrabold text-xs sm:text-sm shadow-sm transition';
+        btnNeglectNormal.className = 'px-3.5 py-2 rounded-xl bg-pink-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5';
+        btnNeglectDamaged.className = 'px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border-2 border-rose-300 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5';
       }
     }
 
@@ -9399,7 +10267,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       } else {
         miniAphasiaOutput.classList.add('hidden');
         const span = btnMiniAphasia.querySelector('span');
-        if (span) span.textContent = '🔍 למידע נוסף, סרטוטי מוח והדגמת דיבור';
+        if (span) span.textContent = 'למידע נוסף, סרטוטי מוח והדגמת דיבור';
       }
     }
 
@@ -9984,6 +10852,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     function selectOrganelle(key) {
       const data = organelleData[key];
       if (!data) return;
+      if (window.llafTrackDiscovery) window.llafTrackDiscovery('organelles', key);
+      if (window.playFairyChime && selectOrganelle._booted) window.playFairyChime('soft');
+      selectOrganelle._booted = true;
 
       if (orgInfoCard) orgInfoCard.style.borderColor = data.accent;
       if (orgColorSwatch) {
@@ -11120,6 +11991,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         const info = gliaData[key];
         if (!info) return;
         activeGliaKey = key;
+        if (window.llafTrackDiscovery) window.llafTrackDiscovery('glia', key);
+        if (window.playFairyChime && selectGlia._booted) window.playFairyChime('soft');
+        selectGlia._booted = true;
         const isPns = (key === 'schwann');
 
         // Highlight CNS stage vs PNS stage clearly
@@ -11449,6 +12323,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         const sub = bbbSubstances[key];
         if (!sub || !bbbTokenLayer) return;
         bbbCurrentKey = key;
+        if (window.llafTrackDiscovery) window.llafTrackDiscovery('bbb', key);
+        if (window.playFairyChime && runBbbAnimation._booted) {
+          window.playFairyChime(sub.outcome === 'block' ? 'block' : 'sparkle');
+        }
+        runBbbAnimation._booted = true;
 
         if (bbbAnimRaf) {
           cancelAnimationFrame(bbbAnimRaf);
@@ -12255,6 +13134,71 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       }
 
+      // Direct Pointer Dragging on the Voltage Graph SVG (Mouse & Touch — Scrub at your own pace!)
+      const apGraphSvg = document.getElementById('ap-graph-svg');
+      if (apGraphSvg) {
+        let apGraphDragging = false;
+        let lastDragThresholdCrossed = false;
+
+        function clientXToApT(clientX) {
+          let svgX = X_MIN;
+          const ctm = apGraphSvg.getScreenCTM();
+          if (ctm) {
+            const pt = apGraphSvg.createSVGPoint();
+            pt.x = clientX;
+            pt.y = 0;
+            svgX = pt.matrixTransform(ctm.inverse()).x;
+          } else {
+            const rect = apGraphSvg.getBoundingClientRect();
+            const frac = rect.width > 0 ? (clientX - rect.left) / rect.width : 0;
+            svgX = frac * 840;
+          }
+          const t = ((svgX - X_MIN) / (X_MAX - X_MIN)) * 100;
+          return Math.max(0, Math.min(100, t));
+        }
+
+        function applyGraphPointerDrag(clientX) {
+          stopApPlay();
+          stopVoteDecay();
+          inhibitLevel = 0;
+          keepVoteFireMsg = false;
+          const prevT = apCurrentT;
+          const nextT = clientXToApT(clientX);
+          if (prevT < 48 && nextT >= 48 && !lastDragThresholdCrossed) {
+            lastDragThresholdCrossed = true;
+            if (window.playFairyChime) window.playFairyChime('success');
+          } else if (nextT < 44) {
+            lastDragThresholdCrossed = false;
+          }
+          updateActionPotential(nextT, 'timeline');
+        }
+
+        apGraphSvg.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+          apGraphDragging = true;
+          lastDragThresholdCrossed = (apCurrentT >= 48);
+          if (apCursorDot) apCursorDot.classList.add('ap-dragging');
+          try { apGraphSvg.setPointerCapture(e.pointerId); } catch (_) {}
+          applyGraphPointerDrag(e.clientX);
+          e.preventDefault();
+        });
+
+        apGraphSvg.addEventListener('pointermove', (e) => {
+          if (!apGraphDragging) return;
+          applyGraphPointerDrag(e.clientX);
+          e.preventDefault();
+        });
+
+        function endGraphDrag(e) {
+          if (!apGraphDragging) return;
+          apGraphDragging = false;
+          if (apCursorDot) apCursorDot.classList.remove('ap-dragging');
+          try { apGraphSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        apGraphSvg.addEventListener('pointerup', endGraphDrag);
+        apGraphSvg.addEventListener('pointercancel', endGraphDrag);
+      }
+
       apStageButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           stopApPlay();
@@ -12338,6 +13282,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           keepVoteFireMsg = true;
           stopVoteDecay();
           setVoteVisual(89, '#10b981', 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — חוק "הכול או כלום" הופעל ונוצר פוטנציאל פעולה מלא!');
+          if (window.playFairyChime) window.playFairyChime('success');
           if (triggerSpikeIfHit) {
             // Start AT t=48 (threshold crossed!) & preserve the "all-or-none" vote message!
             startApPlay(48, true);
