@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KV6CS5XVFM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KV6CS5XVFM');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -9714,6 +9722,9 @@
       slot.innerHTML = '<span class="explored-star-badge" title="נחקר!"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg></span>';
     }
 
+    let llafAnalyticsReady = false;
+    requestAnimationFrame(() => { llafAnalyticsReady = true; });
+
     window.llafTrackDiscovery = function(groupKey, itemKey) {
       const cfg = discoveryState[groupKey];
       if (!cfg || !itemKey) return;
@@ -9724,7 +9735,21 @@
       if (groupKey === 'lobes') markItemStarred(`#card-lobe-${itemKey} .lobe-explored-slot`);
       if (groupKey === 'split') markItemStarred(`#${itemKey} .split-explored-slot`);
       if (groupKey === 'glia') markItemStarred(`.btn-glia-select[data-glia="${itemKey}"] .glia-explored-slot`);
-      renderDiscoveryBadge(groupKey, isNew && !wasDone && nowDone);
+      const justCompleted = isNew && !wasDone && nowDone;
+      renderDiscoveryBadge(groupKey, justCompleted);
+      if (llafAnalyticsReady && typeof window.gtag === 'function') {
+        window.gtag('event', 'simulation_explore', {
+          sim_group: groupKey,
+          sim_item: itemKey,
+          is_first_discovery: isNew
+        });
+        if (justCompleted) {
+          window.gtag('event', 'simulation_complete', {
+            sim_group: groupKey,
+            items_total: cfg.total
+          });
+        }
+      }
     };
 
     // --- GLOBAL FLOATING BACK-TO-TOP FAIRY BUTTON ---
@@ -10224,6 +10249,7 @@
 
     function switchTab(tabName, scrollUp = false) {
       const normalizedTab = (tabName === 'split-brain' || tabName === 'nervous' || tabName === 'helpers') ? tabName : 'lobes';
+      const previousTab = currentActiveTab;
       if (currentActiveTab && currentActiveTab !== normalizedTab && typeof window.__slideLifecycle.onLeave[currentActiveTab] === 'function') {
         window.__slideLifecycle.onLeave[currentActiveTab]();
       }
@@ -10296,6 +10322,26 @@
 
       if (typeof window.__slideLifecycle.onEnter[normalizedTab] === 'function') {
         window.__slideLifecycle.onEnter[normalizedTab]();
+      }
+
+      if (previousTab !== null && previousTab !== normalizedTab && typeof window.gtag === 'function') {
+        const tabHashMap = {
+          'lobes': 'lobes',
+          'split-brain': 'split-brain',
+          'nervous': 'nervous',
+          'helpers': 'neuron-helpers'
+        };
+        const virtualPath = `${window.location.pathname}#${tabHashMap[normalizedTab] || normalizedTab}`;
+        window.gtag('event', 'page_view', {
+          page_title: document.title,
+          page_path: virtualPath,
+          page_location: `${window.location.origin}${virtualPath}`
+        });
+        window.gtag('event', 'tab_switch', {
+          tab_id: normalizedTab,
+          tab_title: document.title,
+          previous_tab: previousTab
+        });
       }
 
       if (scrollUp) {
