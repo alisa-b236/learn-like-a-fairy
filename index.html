@@ -1238,7 +1238,7 @@
       flex-shrink: 0;
     }
 
-    /* Top Bar Fairy Utility Dock (Bubble-Fairy + Sound Toggle) */
+    /* Top Bar Fairy Utility Dock (Bubble-Fairy lands here on MOBILE only!) */
     #fairy-header-dock {
       width: 34px;
       height: 34px;
@@ -1247,6 +1247,11 @@
       justify-content: center;
       position: relative;
       flex-shrink: 0;
+    }
+    @media (min-width: 641px) {
+      #fairy-header-dock {
+        display: none !important;
+      }
     }
 
     #floating-fairy-widget.fairy-gliding {
@@ -1259,9 +1264,10 @@
       opacity: 1 !important;
       animation: none !important;
       box-shadow:
-        0 0 22px rgba(244, 114, 182, 0.65),
-        0 0 14px rgba(226, 232, 240, 0.95),
-        0 0 14px rgba(255, 255, 255, 0.98) inset;
+        0 0 26px rgba(244, 114, 182, 0.72),
+        0 0 18px rgba(226, 232, 240, 0.98),
+        0 0 16px rgba(255, 255, 255, 0.98) inset,
+        -3px -3px 12px rgba(244, 114, 182, 0.48) inset;
     }
 
     /* Docked state inside the top header beside "learn like a fairy" */
@@ -1401,26 +1407,40 @@
       transition: all 0.3s ease;
     }
     .discovery-pill.discovery-complete {
-      background: linear-gradient(135deg, #fef9c3 0%, #fce7f3 55%, #e9d5ff 100%);
-      border-color: #f472b6;
+      background: linear-gradient(135deg, #ffe4f2 0%, #fbcfe8 55%, #f3e8ff 100%);
+      border-color: #ec4899;
       color: #831843;
-      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.3);
+      box-shadow: 0 4px 16px rgba(244, 114, 182, 0.38), 0 0 10px rgba(255, 255, 255, 0.85) inset;
+    }
+    @keyframes pink-check-twinkle {
+      0%, 100% { box-shadow: 0 0 6px rgba(244, 114, 182, 0.45), 0 1px 3px rgba(219, 39, 119, 0.18); transform: scale(1); }
+      50%      { box-shadow: 0 0 13px rgba(236, 72, 153, 0.8), 0 0 4px rgba(255, 255, 255, 0.95) inset; transform: scale(1.07); }
     }
     .explored-star-badge {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 9999px;
-      background: #fef9c3;
-      border: 1px solid #facc15;
-      color: #ca8a04;
-      font-size: 11px !important;
+      background: linear-gradient(135deg, #fff5fa 0%, #fbcfe8 100%);
+      border: 1.5px solid #f472b6;
+      color: #db2777;
       line-height: 1;
-      box-shadow: 0 1px 4px rgba(234, 179, 8, 0.3);
       flex-shrink: 0;
-      animation: star-pop-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: star-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), pink-check-twinkle 2.6s ease-in-out 0.4s infinite;
+    }
+    .explored-star-badge::after {
+      content: '✦';
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      font-size: 9px;
+      color: #f472b6;
+      text-shadow: 0 0 5px rgba(244, 114, 182, 0.95), 0 0 8px #ffffff;
+      pointer-events: none;
+      animation: star-twinkle-soft 2s ease-in-out infinite;
     }
     @keyframes star-pop-in {
       from { transform: scale(0.2) rotate(-45deg); opacity: 0; }
@@ -1732,7 +1752,7 @@
           </p>
         </div>
         <span id="progress-lobes" class="discovery-pill self-center" aria-live="polite">
-          <svg class="w-3.5 h-3.5 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
           <span>נחקרו 0 מתוך 4 אונות</span>
         </span>
       </div>
@@ -1755,7 +1775,7 @@
                 <span>קליטה ראייתית</span>
               </span>
               <span class="inline-flex items-center gap-1.5 bg-white/85 px-2.5 py-1 rounded-xl border border-pink-300 shadow-2xs">
-                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="#fbcfe8"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+                <svg class="pastel-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 18.5,10.7 L 21.9,10.7 L 21.9,13.3 L 18.5,13.3 L 17.5,15.6 L 19.9,18.1 L 18.1,19.9 L 15.6,17.5 L 13.3,18.5 L 13.3,21.9 L 10.7,21.9 L 10.7,18.5 L 8.4,17.5 L 5.9,19.9 L 4.1,18.1 L 6.5,15.6 L 5.5,13.3 L 2.1,13.3 L 2.1,10.7 L 5.5,10.7 L 6.5,8.4 L 4.1,5.9 L 5.9,4.1 L 8.4,6.5 L 10.7,5.5 L 10.7,2.1 L 13.3,2.1 L 13.3,5.5 L 15.6,6.5 L 18.1,4.1 L 19.9,5.9 L 17.5,8.4 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/></svg>
                 <span>עיבוד המידע הראייתי</span>
               </span>
             </div>
@@ -2018,7 +2038,7 @@
                   <path d="M 464,290 C 468,304 478,316 488,324"/>
                   <path d="M 426,318 C 432,330 440,342 450,352"/>
                 </g>
-                <rect x="394" y="263" width="108" height="30" rx="10" fill="#fbcfe8" fill-opacity="0.88" pointer-events="none"/><text x="448" y="284.5" fill="#831843" font-size="18.5" font-weight="800" text-anchor="middle" pointer-events="none">אוקסיפיטלית</text>
+                <rect x="424" y="274" width="80" height="26" rx="9" fill="#fbcfe8" fill-opacity="0.92" pointer-events="none"/><text x="464" y="292.5" fill="#831843" font-size="16" font-weight="800" text-anchor="middle" pointer-events="none">אוקסיפיטלית</text>
               </g>
             </g>
 
@@ -2253,19 +2273,12 @@
             <!-- Occipital Icons Callout: Eye + Spinning Cogwheel (Docked cleanly below brain — zero overlap on any angle/width!) -->
             <g id="popup-occipital" class="hidden floating-icon-badge" transform="translate(187, 536)">
               <rect x="0" y="0" width="190" height="84" rx="16" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" filter="url(#lobeSoftShadow)"/>
-              <!-- Spinning Gear SVG + Eye SVG -->
+              <!-- Classic Mechanical Spinning Cogwheel SVG + Eye SVG -->
               <g transform="translate(46, 38)">
                 <g class="spin-gear">
-                  <circle cx="0" cy="0" r="14" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
-                  <circle cx="0" cy="0" r="5" fill="#db2777"/>
-                  <line x1="0" y1="-19" x2="0" y2="-13" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="0" y1="13" x2="0" y2="19" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="-19" y1="0" x2="-13" y2="0" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="13" y1="0" x2="19" y2="0" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="-13" y1="-13" x2="-9" y2="-9" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="9" y1="9" x2="13" y2="13" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="13" y1="-13" x2="9" y2="-9" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="-9" y1="9" x2="-13" y2="13" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M 12.7,-2.6 L 18.4,-2.5 L 18.4,2.5 L 12.7,2.6 L 10.9,7.1 L 14.8,11.3 L 11.3,14.8 L 7.1,10.9 L 2.6,12.7 L 2.5,18.4 L -2.5,18.4 L -2.6,12.7 L -7.1,10.9 L -11.3,14.8 L -14.8,11.3 L -10.9,7.1 L -12.7,2.6 L -18.4,2.5 L -18.4,-2.5 L -12.7,-2.6 L -10.9,-7.1 L -14.8,-11.3 L -11.3,-14.8 L -7.1,-10.9 L -2.6,-12.7 L -2.5,-18.4 L 2.5,-18.4 L 2.6,-12.7 L 7.1,-10.9 L 11.3,-14.8 L 14.8,-11.3 L 10.9,-7.1 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.1" stroke-linejoin="round"/>
+                  <circle cx="0" cy="0" r="9.6" fill="none" stroke="#f472b6" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+                  <circle cx="0" cy="0" r="5.6" fill="#ffffff" stroke="#db2777" stroke-width="2.1"/>
                 </g>
               </g>
               <g transform="translate(132, 38)">
@@ -4056,7 +4069,7 @@
             <span>בקשות לפעולה (לחצו לבדיקת תגובת הדמות):</span>
           </h3>
           <span id="progress-split" class="discovery-pill" aria-live="polite">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
             <span>נחקרו 0 מתוך 6 ניסויים</span>
           </span>
         </div>
@@ -5790,7 +5803,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-organelles" class="discovery-pill" aria-live="polite">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
             <span>נחקרו 1 מתוך 6 אברונים</span>
           </span>
         </div>
@@ -6865,7 +6878,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-glia" class="discovery-pill" aria-live="polite">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
             <span>נחקרו 1 מתוך 4 תאי גלייה</span>
           </span>
         </div>
@@ -7794,7 +7807,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-bbb" class="discovery-pill" aria-live="polite">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#fde047" stroke="#d97706" stroke-width="1.6" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11.5" cy="12.5" r="8.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8 12.6l2.4 2.5 5-5.3" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="twinkle-star-1" d="M19.5 2.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f472b6"/></svg>
             <span>נבדקו 1 מתוך 6 חומרים</span>
           </span>
         </div>
@@ -9138,12 +9151,15 @@
     const signatureToggle = document.getElementById('signature-toggle');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let savedSparklesPaused = false;
-    let glindaDockIntroSeen = false;
+    let glindaMobileDockSeen = false;
+    let glindaDesktopIntroSeen = false;
     try {
       savedSparklesPaused = localStorage.getItem('llaf_sparkles_paused') === '1';
-      glindaDockIntroSeen = localStorage.getItem('llaf_fairy_dock_v2') === '1';
+      glindaMobileDockSeen = localStorage.getItem('llaf_glinda_mobile_v3') === '1';
+      glindaDesktopIntroSeen = localStorage.getItem('llaf_glinda_intro_seen') === '1';
     } catch (_) {}
     let sparklesRunning = !prefersReducedMotion && !savedSparklesPaused;
+    const isMobileGlindaViewport = () => window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
 
     // --- MAGICAL FAIRY CHIMES (Optional Web Audio Synthesizer, OFF by default) ---
     let fairySoundEnabled = false;
@@ -9241,7 +9257,7 @@
       const slot = document.querySelector(selector);
       if (!slot || slot.dataset.starred === '1') return;
       slot.dataset.starred = '1';
-      slot.innerHTML = '<span class="explored-star-badge" title="נחקר!">★</span>';
+      slot.innerHTML = '<span class="explored-star-badge" title="נחקר!"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.4l3.5 3.6 7.5-8" stroke="#db2777" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     }
 
     window.llafTrackDiscovery = function(groupKey, itemKey) {
@@ -9319,42 +9335,51 @@
     let fairyGliding = false;
 
     function spawnSilveryPinkTrailParticle(x, y, burst = false) {
-      const palette = ['#f8fafc', '#e2e8f0', '#cbd5e1', '#fbcfe8', '#f9a8d4', '#f472b6', '#ffffff'];
-      const symbols = ['✦', '✧', '⋆', '•'];
-      const count = burst ? 10 : 2;
+      const palette = ['#ffffff', '#f8fafc', '#e2e8f0', '#cbd5e1', '#fbcfe8', '#f9a8d4', '#f472b6'];
+      const symbols = ['✦', '✧', '⋆', '✶'];
+      const count = burst ? 14 : 3;
       for (let i = 0; i < count; i++) {
         const p = document.createElement('span');
         p.className = 'fairy-glide-trail';
-        const isStar = burst ? (i % 2 === 0) : (i === 0);
         const col = palette[Math.floor(Math.random() * palette.length)];
-        if (isStar) {
+        const roll = Math.random();
+        if (!burst && i === 2 && roll < 0.55) {
+          // Tiny iridescent mini soap-bubble drifting behind Glinda's bubble
+          const bsz = (5 + Math.random() * 5).toFixed(1);
+          p.style.width = `${bsz}px`;
+          p.style.height = `${bsz}px`;
+          p.style.borderRadius = '9999px';
+          p.style.border = '1px solid rgba(255, 255, 255, 0.92)';
+          p.style.background = 'radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(251,207,232,0.45) 65%, rgba(226,232,240,0.35) 100%)';
+          p.style.boxShadow = '0 0 8px rgba(244, 114, 182, 0.45), 0 0 6px rgba(241, 245, 249, 0.85)';
+        } else if (burst ? (i % 2 === 0) : (i === 0)) {
           p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          p.style.fontSize = `${(burst ? 11 : 8) + Math.floor(Math.random() * 6)}px`;
+          p.style.fontSize = `${(burst ? 11 : 9) + Math.floor(Math.random() * 6)}px`;
           p.style.color = col;
-          p.style.textShadow = '0 0 8px rgba(244, 114, 182, 0.85), 0 0 12px rgba(226, 232, 240, 0.95)';
+          p.style.textShadow = '0 0 8px rgba(244, 114, 182, 0.88), 0 0 14px rgba(226, 232, 240, 0.98)';
         } else {
-          const sz = (3.2 + Math.random() * 3).toFixed(1);
+          const sz = (3 + Math.random() * 3.2).toFixed(1);
           p.style.width = `${sz}px`;
           p.style.height = `${sz}px`;
           p.style.borderRadius = '9999px';
           p.style.background = col;
-          p.style.boxShadow = '0 0 8px rgba(244, 114, 182, 0.8), 0 0 10px rgba(241, 245, 249, 0.95)';
+          p.style.boxShadow = '0 0 9px rgba(244, 114, 182, 0.82), 0 0 11px rgba(241, 245, 249, 0.98)';
         }
-        const spread = burst ? 42 : 16;
+        const spread = burst ? 48 : 22;
         const ang = Math.random() * Math.PI * 2;
         const r = Math.random() * spread;
-        const ox = (Math.random() - 0.5) * 10;
-        const oy = (Math.random() - 0.5) * 10;
+        const ox = (Math.random() - 0.5) * 14;
+        const oy = (Math.random() - 0.5) * 12;
         p.style.left = `${(x + ox).toFixed(1)}px`;
         p.style.top = `${(y + oy).toFixed(1)}px`;
-        p.style.setProperty('--tx', `${(Math.cos(ang) * r * 0.5).toFixed(1)}px`);
-        p.style.setProperty('--ty', `${(Math.sin(ang) * r * 0.5 + (burst ? 0 : 8)).toFixed(1)}px`);
+        p.style.setProperty('--tx', `${(Math.cos(ang) * r * 0.55).toFixed(1)}px`);
+        p.style.setProperty('--ty', `${(Math.sin(ang) * r * 0.5 + (burst ? 0 : 12)).toFixed(1)}px`);
         p.style.setProperty('--tx2', `${(Math.cos(ang) * r).toFixed(1)}px`);
-        p.style.setProperty('--ty2', `${(Math.sin(ang) * r + (burst ? 8 : 22)).toFixed(1)}px`);
-        const dur = burst ? 760 : (780 + Math.floor(Math.random() * 240));
+        p.style.setProperty('--ty2', `${(Math.sin(ang) * r + (burst ? 10 : 34)).toFixed(1)}px`);
+        const dur = burst ? 920 : (1050 + Math.floor(Math.random() * 380));
         p.style.setProperty('--tdur', `${(dur / 1000).toFixed(2)}s`);
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), dur + 60);
+        setTimeout(() => p.remove(), dur + 80);
       }
     }
 
@@ -9368,7 +9393,9 @@
       if (floatingFairyWidget) floatingFairyWidget.style.display = 'none';
     }
 
+    // Theatrical Wicked-style Glinda bubble ascent — MOBILE ONLY!
     function glideBubbleFairyToTopBar() {
+      if (!isMobileGlindaViewport()) return;
       if (fairyDocked || fairyGliding || !floatingFairyBtn || !fairyHeaderDock || !floatingFairyWidget) return;
       if (prefersReducedMotion) {
         dockFairyIntoHeaderImmediate();
@@ -9384,40 +9411,47 @@
       const endX = targetRect.left + targetRect.width / 2;
       const endY = targetRect.top + targetRect.height / 2;
 
-      // Graceful upward S-curve control points inside her translucent soap bubble
-      const ctrl1X = Math.min(window.innerWidth - 36, startX + Math.max(48, window.innerWidth * 0.14));
-      const ctrl1Y = startY - (startY - endY) * 0.34;
-      const ctrl2X = Math.max(36, endX - Math.max(32, window.innerWidth * 0.08));
-      const ctrl2Y = startY - (startY - endY) * 0.72;
-
       floatingFairyWidget.classList.add('fairy-gliding');
       floatingFairyWidget.style.left = `${startRect.left}px`;
       floatingFairyWidget.style.top = `${startRect.top}px`;
 
-      const durationMs = 1480;
+      // Slow, dreamy, weightless 3.4-second theatrical bubble float like Glinda in Wicked!
+      const durationMs = 3400;
       const t0 = performance.now();
       let lastTrailTs = 0;
 
-      function easeInOutCubic(u) {
-        return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      function easeInOutSineCubic(u) {
+        const sine = -(Math.cos(Math.PI * u) - 1) / 2;
+        const cubic = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        return sine * 0.65 + cubic * 0.35;
       }
 
       function flightStep(now) {
         const raw = Math.min(1, (now - t0) / durationMs);
-        const u = easeInOutCubic(raw);
-        const inv = 1 - u;
-        const cx = inv*inv*inv*startX + 3*inv*inv*u*ctrl1X + 3*inv*u*u*ctrl2X + u*u*u*endX;
-        const cy = inv*inv*inv*startY + 3*inv*inv*u*ctrl1Y + 3*inv*u*u*ctrl2Y + u*u*u*endY;
-        const scale = 1 - u * 0.24;
-        const swayDeg = Math.sin(u * Math.PI * 2.2) * 7;
+        const u = easeInOutSineCubic(raw);
+
+        // Graceful sweeping Glinda bubble float: wide theatrical double-drift arc across the stage!
+        const driftEnvelope = Math.sin(raw * Math.PI);
+        const horizontalSway = Math.sin(raw * Math.PI * 2.0) * Math.min(72, window.innerWidth * 0.20) * driftEnvelope
+          + Math.sin(raw * Math.PI) * Math.min(34, window.innerWidth * 0.09);
+        const gentleBob = Math.sin(raw * Math.PI * 4.5) * 4.5 * driftEnvelope;
+
+        const baseX = startX + (endX - startX) * u;
+        const baseY = startY + (endY - startY) * u;
+        const cx = Math.max(24, Math.min(window.innerWidth - 24, baseX + horizontalSway));
+        const cy = baseY + gentleBob;
+
+        // Subtle theatrical bubble swell mid-flight before settling delicately into the compact top dock
+        const bubbleBreath = 1 + Math.sin(raw * Math.PI) * 0.14 - u * 0.22;
+        const swayDeg = Math.cos(raw * Math.PI * 2.0) * 9 * driftEnvelope;
 
         floatingFairyWidget.style.left = `${(cx - startRect.width / 2).toFixed(1)}px`;
         floatingFairyWidget.style.top = `${(cy - startRect.height / 2).toFixed(1)}px`;
-        floatingFairyBtn.style.transform = `scale(${scale.toFixed(3)}) rotate(${swayDeg.toFixed(1)}deg)`;
+        floatingFairyBtn.style.transform = `scale(${bubbleBreath.toFixed(3)}) rotate(${swayDeg.toFixed(1)}deg)`;
 
-        if (now - lastTrailTs >= 30) {
+        if (now - lastTrailTs >= 42) {
           lastTrailTs = now;
-          spawnSilveryPinkTrailParticle(cx, cy + 8, false);
+          spawnSilveryPinkTrailParticle(cx, cy + 10, false);
         }
 
         if (raw < 1) {
@@ -9447,15 +9481,33 @@
       glindaSpeechBubble.title = 'לחצו לסגירה';
       glindaSpeechBubble.addEventListener('click', () => {
         clearTimeout(glindaBubbleTimer);
-        glideBubbleFairyToTopBar();
-      });
-      if (glindaDockIntroSeen) {
-        dockFairyIntoHeaderImmediate();
-      } else {
-        try { localStorage.setItem('llaf_fairy_dock_v2', '1'); } catch (_) {}
-        glindaBubbleTimer = setTimeout(() => {
+        if (isMobileGlindaViewport() && !fairyDocked) {
           glideBubbleFairyToTopBar();
-        }, 2000);
+        } else {
+          glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+        }
+      });
+
+      if (isMobileGlindaViewport()) {
+        // MOBILE: Show speech bubble at bottom for 2s, then float gracefully up to top bar like Glinda!
+        if (glindaMobileDockSeen) {
+          dockFairyIntoHeaderImmediate();
+        } else {
+          try { localStorage.setItem('llaf_glinda_mobile_v3', '1'); } catch (_) {}
+          glindaBubbleTimer = setTimeout(() => {
+            glideBubbleFairyToTopBar();
+          }, 2000);
+        }
+      } else {
+        // DESKTOP: Keep Glinda gently floating in the bottom-left corner (no fly-up)
+        if (glindaDesktopIntroSeen) {
+          glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+        } else {
+          try { localStorage.setItem('llaf_glinda_intro_seen', '1'); } catch (_) {}
+          glindaBubbleTimer = setTimeout(() => {
+            glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+          }, 4200);
+        }
       }
     }
 
@@ -9483,8 +9535,12 @@
         glindaBubbleText.textContent = msg;
         glindaSpeechBubble.classList.remove('glinda-bubble-hidden');
         glindaBubbleTimer = setTimeout(() => {
-          glideBubbleFairyToTopBar();
-        }, 1800);
+          if (isMobileGlindaViewport() && !fairyDocked) {
+            glideBubbleFairyToTopBar();
+          } else {
+            glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+          }
+        }, 2600);
       }
     }
 
