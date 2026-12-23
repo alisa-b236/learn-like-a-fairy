@@ -7,6 +7,12 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>המיספרות ואונות המוח — מבנה ותפקוד | Learn Like a Fairy</title>
+  <meta name="description" content="הדמיות לימודיות אינטראקטיביות בפסיכולוגיה פיזיולוגית — Learn Like a Fairy">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="Learn Like a Fairy — הדמיות לימודיות אינטראקטיביות">
+  <meta property="og:description" content="הדמיות לימודיות אינטראקטיביות: אונות המוח, מוח חצוי, מערכת העצבים וצוות התמיכה של הנוירון.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fff0f7' stroke='%23f472b6' stroke-width='3'/%3E%3Cellipse cx='19' cy='34' rx='11' ry='7' transform='rotate(-26 19 34)' fill='%23e0f2fe' stroke='%2393c5fd' stroke-width='1.8' opacity='.92'/%3E%3Cellipse cx='45' cy='34' rx='11' ry='7' transform='rotate(26 45 34)' fill='%23e0f2fe' stroke='%2393c5fd' stroke-width='1.8' opacity='.92'/%3E%3Cellipse cx='22' cy='43' rx='7.5' ry='5' transform='rotate(20 22 43)' fill='%23fce7f3' stroke='%23f9a8d4' stroke-width='1.6'/%3E%3Cellipse cx='42' cy='43' rx='7.5' ry='5' transform='rotate(-20 42 43)' fill='%23fce7f3' stroke='%23f9a8d4' stroke-width='1.6'/%3E%3Cpath d='M22 46 Q32 34 42 46 L46 55 Q32 59 18 55 Z' fill='%23f9a8d4' stroke='%23db2777' stroke-width='1.8'/%3E%3Ccircle cx='32' cy='27' r='10.5' fill='%23ffe4d6' stroke='%23d98a6c' stroke-width='1.6'/%3E%3Cpath d='M21 26 C21 15 43 15 43 26 C39 20 25 20 21 26 Z' fill='%23fcd34d' stroke='%23d97706' stroke-width='1.3'/%3E%3Ccircle cx='28.5' cy='27.5' r='1.4' fill='%235c2438'/%3E%3Ccircle cx='35.5' cy='27.5' r='1.4' fill='%235c2438'/%3E%3Cpath d='M29.2 31.5 Q32 34 34.8 31.5' fill='none' stroke='%23db2777' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M49 14 L50.8 18.2 L55 20 L50.8 21.8 L49 26 L47.2 21.8 L43 20 L47.2 18.2 Z' fill='%23fde047' stroke='%23eab308' stroke-width='1.1'/%3E%3Cline x1='40' y1='42' x2='48' y2='24' stroke='%23db2777' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Great+Vibes&family=Rubik:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
@@ -490,8 +496,21 @@
       pointer-events: none;
       user-select: none;
       z-index: 9999;
-      animation: cursor-dust-fade 0.75s ease-out forwards;
+      animation: cursor-dust-fade var(--dust-dur, 0.86s) ease-out forwards;
+      text-shadow: 0 0 6px currentColor;
       will-change: transform, opacity;
+    }
+    .fairy-dust-mote {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 9998;
+      border-radius: 9999px;
+      animation: cursor-dust-fade var(--dust-dur, 0.92s) ease-out forwards;
+      will-change: transform, opacity;
+    }
+    button, a, [role="button"], .lobe-group, .lobe-card, .organelle-interactive, .glia-node, .cursor-pointer {
+      -webkit-tap-highlight-color: transparent;
     }
 
     @keyframes click-sparkle-burst {
@@ -790,13 +809,22 @@
 
     @media (max-width: 640px) {
       #floating-fairy-widget {
-        bottom: 12px;
-        left: 12px;
-        gap: 8px;
+        bottom: 10px;
+        left: 10px;
+        gap: 6px;
       }
       #floating-fairy-btn {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
+      }
+      #glinda-speech-bubble {
+        max-width: min(195px, calc(100vw - 70px));
+        padding: 8px 12px;
+        border-radius: 22px;
+      }
+      #glinda-bubble-text {
+        font-size: 13px !important;
+        line-height: 1.35 !important;
       }
     }
 
@@ -1293,10 +1321,23 @@
       <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl mx-auto font-medium" style="text-wrap: balance;">
         הכירו את שתי ההמיספרות וארבע האונות העיקריות, מסלולי ההצלבה בגוף, בחוש הריח ובשדות הראייה, ומנגנון <span class="whitespace-nowrap">הגיבוי המרחבי</span>
       </p>
+
+      <!-- Internal Quick-Nav Buttons in Hofont (Matching Slides 3 & 4) -->
+      <nav aria-label="ניווט פנימי בהמיספרות ואונות המוח" class="mt-3.5 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2 relative z-10">
+        <a href="#section-lobes-intro" class="hofont-title min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm sm:text-base">
+          ארבע האונות
+        </a>
+        <a href="#section-crossings" class="hofont-title min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm sm:text-base">
+          הצלבה, ריח וראייה
+        </a>
+        <a href="#section-clinical" class="hofont-title min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm sm:text-base">
+          הזנחת צד ואפזיה
+        </a>
+      </nav>
     </header>
 
     <!-- SECTION 1: THE 4 LOBES OF THE BRAIN -->
-    <section class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
+    <section id="section-lobes-intro" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
       <div class="mb-3">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-pink-900 text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-pink-500">✦</span>
@@ -1886,7 +1927,7 @@
     <!-- ========================================================================= -->
     <!-- SECTION 2: THE 3 HEMISPHERE DIAGRAMS (BODY CONTRALATERAL, NOSE IPSILATERAL, VISUAL PATHWAYS) -->
     <!-- ========================================================================= -->
-    <section class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
+    <section id="section-crossings" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
       <div class="mb-4 text-center sm:text-right">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-pink-900 text-sm font-extrabold px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-pink-500">✦</span>
@@ -2316,6 +2357,33 @@
               <text x="606" y="416" text-anchor="middle">עין ימין</text>
               <line x1="576" y1="402" x2="524" y2="356" stroke="#8b4c63" stroke-width="2"/>
             </g>
+
+            <!-- LIVE CHIASM & UNCROSSED FIBER CALLOUTS (Appear delicately when a visual field is highlighted!) -->
+            <g id="vp-chiasm-blue" opacity="0" pointer-events="none" style="transition: opacity 0.3s ease;">
+              <!-- Uncrossed outer fibers (Top-Left, clear of all labels) -->
+              <line x1="252" y1="98" x2="252" y2="174" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <circle cx="252" cy="174" r="4" fill="#3b82f6" stroke="#ffffff" stroke-width="1.4"/>
+              <rect x="140" y="66" width="224" height="32" rx="11" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+              <text x="252" y="87" text-anchor="middle" fill="#1e40af" font-size="13.5" font-weight="800">חיצוניים (רקתיים): ממשיכים ישר</text>
+              <!-- Crossed inner fibers at Optic Chiasm (Bottom-Center, clear of labels) -->
+              <line x1="426" y1="454" x2="412" y2="290" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <circle cx="412" cy="290" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+              <rect x="306" y="454" width="244" height="32" rx="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.6"/>
+              <text x="428" y="475" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="800">תצלובת העצבים: פנימיים מצטלבים ✕</text>
+            </g>
+
+            <g id="vp-chiasm-red" opacity="0" pointer-events="none" style="transition: opacity 0.3s ease;">
+              <!-- Crossed inner fibers at Optic Chiasm (Top-Center, clear of labels) -->
+              <line x1="426" y1="98" x2="414" y2="250" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <circle cx="414" cy="250" r="4" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+              <rect x="306" y="66" width="244" height="32" rx="11" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.6"/>
+              <text x="428" y="87" text-anchor="middle" fill="#9f1239" font-size="13.5" font-weight="800">תצלובת העצבים: פנימיים מצטלבים ✕</text>
+              <!-- Uncrossed outer fibers (Bottom-Left, clear of all labels) -->
+              <line x1="252" y1="454" x2="252" y2="366" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <circle cx="252" cy="366" r="4" fill="#f43f5e" stroke="#ffffff" stroke-width="1.4"/>
+              <rect x="140" y="454" width="224" height="32" rx="11" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6"/>
+              <text x="252" y="475" text-anchor="middle" fill="#9f1239" font-size="13.5" font-weight="800">חיצוניים (רקתיים): ממשיכים ישר</text>
+            </g>
           </svg>
         </div>
 
@@ -2329,7 +2397,7 @@
     <!-- ========================================================================= -->
     <!-- SECTION 3: RIGHT HEMISPHERE BACKUP, HEMISPATIAL NEGLECT & RELATED DISORDERS -->
     <!-- ========================================================================= -->
-    <section class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
+    <section id="section-clinical" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <div class="flex flex-wrap items-center gap-1.5 mb-1">
@@ -3319,8 +3387,9 @@
         </g>
 
         <!-- OBJECTS ON SIDES -->
-        <!-- FLOWER (Screen Left) - NO POT, natural stem & leaves, floating aroma petals -->
-        <g id="flower-group" style="transform-origin: 140px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);">
+        <!-- FLOWER (Screen Left) - NO POT, natural stem & leaves, floating aroma petals (clickable!) -->
+        <g id="flower-group" class="cursor-pointer" role="button" tabindex="0" aria-label="פרח — לחצו להפעלת תרחיש עם הפרח" style="transform-origin: 140px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1), filter 0.25s ease;">
+          <title>לחצו להפעלת תרחיש עם הפרח</title>
           
           <!-- Floating Aroma Petals (Delicate fragrance rising from the flower) -->
           <g id="flower-aroma" class="aroma-element">
@@ -3351,13 +3420,14 @@
         </g>
 
         <!-- Flower Label (Detached from flower-group so it NEVER flies onto the character's chest!) -->
-        <g id="flower-label" style="transition: opacity 0.3s ease;">
+        <g id="flower-label" class="cursor-pointer" style="transition: opacity 0.3s ease;">
           <rect x="101" y="554" width="78" height="26" rx="6" fill="#ffffff" stroke="#f472b6" stroke-width="1.5" filter="url(#shadow)"/>
           <text x="140" y="572" fill="#db2777" font-size="15" font-weight="bold" text-anchor="middle">🌸 פרח</text>
         </g>
 
-        <!-- COFFEE CUP (Screen Right) - Scent/heat steam vapors rising from coffee -->
-        <g id="cup-group" style="transform-origin: 765px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1);">
+        <!-- COFFEE CUP (Screen Right) - Scent/heat steam vapors rising from coffee (clickable!) -->
+        <g id="cup-group" class="cursor-pointer" role="button" tabindex="0" aria-label="ספל קפה — לחצו להפעלת תרחיש עם ספל הקפה" style="transform-origin: 765px 480px; transition: transform 0.72s cubic-bezier(0.34, 1.25, 0.64, 1), filter 0.25s ease;">
+          <title>לחצו להפעלת תרחיש עם ספל הקפה</title>
           
           <!-- Scent / Heat Aroma Vapors (Curly steam wisps rising directly above the coffee cup) -->
           <g id="cup-aroma" class="aroma-element">
@@ -3381,7 +3451,7 @@
         </g>
 
         <!-- Coffee Cup Label (Detached from cup-group so it NEVER flies onto the character's collar!) -->
-        <g id="cup-label" style="transition: opacity 0.3s ease;">
+        <g id="cup-label" class="cursor-pointer" style="transition: opacity 0.3s ease;">
           <rect x="716" y="534" width="98" height="26" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadow)"/>
           <text x="765" y="552" fill="#d97706" font-size="15" font-weight="bold" text-anchor="middle">☕ ספל קפה</text>
         </g>
@@ -3445,24 +3515,39 @@
 
     <!-- Status / Announcement Panel (Positioned directly between the simulation canvas and action buttons for immediate visibility on desktop, iPad, and mobile) -->
     <div id="status-panel" role="status" aria-live="polite" class="w-full bg-pink-50/80 border border-pink-200 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm">
+      <div id="split-guess-feedback" class="hidden mb-1.5 px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold border"></div>
       <div id="status-title" class="text-sm sm:text-lg font-bold text-slate-800 leading-snug">
         מצב ניטרלי: לפניכם אדם שמוחו חצוי, משמאלו פרח ומימינו ספל קפה
       </div>
       <div id="status-subtitle" class="text-sm text-slate-600 mt-0.5 font-medium leading-snug">
-        בקשו מהאדם לבצע פעולות בעזרת הכפתורים למטה כדי לצפות בתגובתו
+        בקשו מהאדם לבצע פעולות בעזרת הכפתורים למטה (או לחצו ישירות על הפרח/הספל) כדי לצפות בתגובתו
+      </div>
+      <!-- Opt-in Guess Mode Prompt (Hidden unless Guess Mode is toggled ON) -->
+      <div id="split-guess-box" class="hidden mt-2.5 flex flex-wrap items-center justify-center gap-2">
+        <button id="btn-guess-yes" type="button" class="px-4 py-1.5 rounded-xl bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] border-2 border-[#6ee7b7] font-bold text-sm transition shadow-2xs cursor-pointer">
+          ✓ כן, יצליח
+        </button>
+        <button id="btn-guess-no" type="button" class="px-4 py-1.5 rounded-xl bg-[#fff0f6] hover:bg-[#fce7f3] text-[#9d174d] border-2 border-[#f9a8d4] font-bold text-sm transition shadow-2xs cursor-pointer">
+          ✕ לא יצליח
+        </button>
       </div>
     </div>
 
     <!-- CONTROLS & UTILITIES BAR -->
     <div class="w-full mt-2.5 bg-pink-50/60 border border-pink-200/80 rounded-xl p-2.5 sm:p-3.5">
       
-      <!-- Utility Buttons: Reset & Aroma Toggle -->
+      <!-- Utility Buttons: Guess Mode, Aroma Toggle & Reset -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
           <span>🎮</span>
           <span>בקשות לפעולה (לחצו לבדיקת תגובת הדמות):</span>
         </h3>
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Optional Guess Mode Toggle (OFF by default) -->
+          <button id="btn-toggle-guess" type="button" aria-pressed="false" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1 shadow-sm" title="במצב ניחוש תנחשו את התוצאה לפני שהאנימציה רצה">
+            <span>🎯</span>
+            <span id="guess-btn-text">מצב ניחוש: כבוי</span>
+          </button>
           <!-- Button to stop/pause aromas for concentration -->
           <button id="btn-toggle-aroma" class="text-sm px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-pink-100 text-slate-700 hover:text-slate-900 border border-pink-300 font-semibold transition-all flex items-center gap-1 shadow-sm" title="עצרו או הפעילו את אנימציית הניחוחות">
             <span id="aroma-btn-icon">✨</span>
@@ -4706,13 +4791,26 @@
         <!-- ROW-BY-ROW STEP EXPLANATION (QUALITATIVE — ZERO ms TIMESTAMPS!)   -->
         <!-- ================================================================= -->
         <div class="w-full bg-white rounded-2xl border border-[#f2c6d8] p-3.5 sm:p-5 shadow-2xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5d8e5] pb-2.5 mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5d8e5] pb-2.5 mb-2.5">
             <h4 class="text-[#5c2438] text-sm sm:text-base">
               שלבי התהליך:
             </h4>
             <span id="reflex-badge-timer" class="px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs">
               מוכן להפעלה
             </span>
+          </div>
+
+          <!-- Ultra-slim 5-step bypass overview strip (highlights fast spinal pull-back BEFORE delayed brain report!) -->
+          <div id="reflex-bypass-strip" class="flex flex-wrap items-center justify-center gap-1.5 mb-3 pb-2.5 border-b border-[#f8e3ec]" aria-label="תקציר רצף מעקף הרפלקס">
+            <button type="button" data-strip-step="1" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">1 מגע</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="2" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">2 נכנס</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="3" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">3 חוט שדרה</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="4" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#eefbf4] text-[#18543d] border border-[#b7e4cc] transition cursor-pointer">4 משיכת יד ⚡</button>
+            <span class="text-[#d9a8be] text-xs px-0.5" aria-hidden="true">|</span>
+            <button type="button" data-strip-step="5" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#fdf8ee] text-[#6b4a1b] border border-[#e6cca0] transition cursor-pointer">5 דיווח למוח 💡</button>
           </div>
 
           <div class="space-y-2.5" id="reflex-steps-container">
@@ -5082,7 +5180,14 @@
           </svg>
         </div>
 
-
+        <!-- Subtle tiny bridge to Slide 4 (Glia / Myelin builders) -->
+        <div class="mt-2 pt-2 border-t border-[#f7dce8]/80 flex justify-center">
+          <button type="button" data-bridge-tab="helpers" data-bridge-section="section-glia-team" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff6fa] hover:bg-[#fce7f3] text-[#7a284c] border border-[#f0c7d9] text-xs font-semibold transition cursor-pointer">
+            <span>✦</span>
+            <span>רוצים לראות מי בונה את שכבת המיאלין?</span>
+            <span class="underline decoration-[#d96b94]/60">תאי גליה ←</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -5517,6 +5622,14 @@
           <p>
             <strong>בין נוירון לנוירון (בסינפסה):</strong> הזרימה היא <strong>כימית</strong> – הכפתורים הטרמינליים מפרישים מולקולות כימיות החוצות את המרווח הסינפטי ונקלטות בדנדריטים של הנוירון הבא.
           </p>
+        </div>
+        <!-- Subtle tiny bridge to Slide 4 (Action Potential) -->
+        <div class="mt-3 pt-2.5 border-t border-[#d8efe3] flex justify-center sm:justify-start">
+          <button type="button" data-bridge-tab="helpers" data-bridge-section="section-action-potential" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 hover:bg-[#eefbf4] text-[#14533c] border border-[#b2e2ca] text-xs font-semibold transition cursor-pointer">
+            <span>✦</span>
+            <span>איך בדיוק נוצר הדחף החשמלי?</span>
+            <span class="underline decoration-[#4fa883]/60">פוטנציאל פעולה ←</span>
+          </button>
         </div>
       </div>
     </section>
@@ -7908,14 +8021,15 @@
       if (sbDot1) sbDot1.setAttribute('opacity', '0');
       if (sbDot2) sbDot2.setAttribute('opacity', '0');
 
-      // Clear active scenario highlight on all 6 buttons
+      // Clear active scenario highlight on all 6 buttons & hide guess prompt
       setActiveSplitBtn(null);
+      if (typeof clearSplitGuessUI === 'function') clearSplitGuessUI();
 
       // Reset status box to clean initial neutral message in pastel theme
       statusPanel.className = 'w-full bg-pink-50/80 border border-pink-200 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
       statusTitle.textContent = 'מצב ניטרלי: לפניכם אדם שמוחו חצוי, משמאלו פרח ומימינו ספל קפה';
       statusTitle.className = 'text-sm sm:text-lg font-bold text-slate-800 leading-snug';
-      statusSubtitle.textContent = 'בקשו מהאדם לבצע פעולות בעזרת הכפתורים למטה כדי לצפות בתגובתו';
+      statusSubtitle.textContent = 'בקשו מהאדם לבצע פעולות בעזרת הכפתורים למטה (או לחצו ישירות על הפרח/הספל) כדי לצפות בתגובתו';
       statusSubtitle.className = 'text-xs sm:text-sm text-slate-600 mt-0.5 font-medium leading-snug';
     }
 
@@ -8135,13 +8249,165 @@
       });
     }
 
+    // Opt-in Guess Mode (ONLY in Split-Brain) + Direct Clickable Flower & Cup SVG Objects
+    const btnToggleGuess = document.getElementById('btn-toggle-guess');
+    const guessBtnText = document.getElementById('guess-btn-text');
+    const splitGuessBox = document.getElementById('split-guess-box');
+    const splitGuessFeedback = document.getElementById('split-guess-feedback');
+    const btnGuessYes = document.getElementById('btn-guess-yes');
+    const btnGuessNo = document.getElementById('btn-guess-no');
+    let splitGuessMode = false;
+    let pendingGuessScenario = null;
+
+    const splitScenarioSpecs = {
+      'btn-act-1': {
+        run: runScenario1,
+        question: '🎯 לפני שרואים: האם האדם יצליח להרים ביד ימין את הפרח שראה בצד שמאל?',
+        hint: 'חשבו לאיזו המיספרה מגיע שדה הראייה השמאלי, ואיזו המיספרה שולטת ביד ימין',
+        yesLabel: '✓ כן, יד ימין תרים',
+        noLabel: '✕ לא יצליח להרים',
+        correct: false
+      },
+      'btn-act-2': {
+        run: runScenario2,
+        question: '🎯 לפני שרואים: האם האדם יצליח לומר במילים מה הוא מריח בנחיר שמאל?',
+        hint: 'חשבו לאיזו המיספרה מחובר נחיר שמאל (איפסילטרלי!) והיכן נמצא הדיבור',
+        yesLabel: '✓ כן, יצליח לומר',
+        noLabel: '✕ לא יצליח לומר',
+        correct: true
+      },
+      'btn-act-3': {
+        run: runScenario3,
+        question: '🎯 לפני שרואים: האם האדם יצליח לומר במילים מה הוא רואה בצד ימין?',
+        hint: 'חשבו לאיזו המיספרה מגיע שדה הראייה הימני',
+        yesLabel: '✓ כן, יצליח לומר',
+        noLabel: '✕ לא יצליח לומר',
+        correct: true
+      },
+      'btn-act-4': {
+        run: runScenario4,
+        question: '🎯 לפני שרואים: האם יד שמאל תצליח להרים את הפרח שראה בצד שמאל?',
+        hint: 'חשבו איזו המיספרה קולטת את שדה הראייה השמאלי ושולטת ביד שמאל',
+        yesLabel: '✓ כן, יד שמאל תרים',
+        noLabel: '✕ לא תצליח להרים',
+        correct: true
+      },
+      'btn-act-5': {
+        run: runScenario5,
+        question: '🎯 לפני שרואים: האם האדם יצליח לומר במילים מה הוא מריח בנחיר ימין?',
+        hint: 'חשבו לאיזו המיספרה מגיע נחיר ימין, ומה קורה בקורפוס קולוסום המנותק',
+        yesLabel: '✓ כן, יצליח לומר',
+        noLabel: '✕ לא יצליח לומר',
+        correct: false
+      },
+      'btn-act-6': {
+        run: runScenario6,
+        question: '🎯 לפני שרואים: האם האדם יצליח לומר במילים מה הוא רואה בצד שמאל?',
+        hint: 'חשבו לאיזו המיספרה מגיע שדה הראייה השמאלי, ואיפה נמצא מרכז הדיבור',
+        yesLabel: '✓ כן, יצליח לומר',
+        noLabel: '✕ לא יצליח לומר',
+        correct: false
+      }
+    };
+
+    function clearSplitGuessUI() {
+      pendingGuessScenario = null;
+      if (splitGuessBox) splitGuessBox.classList.add('hidden');
+      if (splitGuessFeedback) {
+        splitGuessFeedback.classList.add('hidden');
+        splitGuessFeedback.textContent = '';
+      }
+    }
+
+    function handleSplitScenarioRequest(btnId) {
+      const spec = splitScenarioSpecs[btnId];
+      if (!spec) return;
+      if (!splitGuessMode) {
+        triggerScenario(spec.run, btnId);
+        return;
+      }
+      resetToDefaultState();
+      setActiveSplitBtn(btnId);
+      pendingGuessScenario = { btnId, spec };
+      statusPanel.className = 'w-full bg-[#faf5ff] border-2 border-[#d8b4fe] rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+      statusTitle.textContent = spec.question;
+      statusTitle.className = 'text-sm sm:text-base font-bold text-[#4c2e7a] leading-snug';
+      statusSubtitle.textContent = spec.hint;
+      statusSubtitle.className = 'text-xs sm:text-sm text-[#6b3d50] mt-0.5 font-medium leading-snug';
+      if (btnGuessYes) btnGuessYes.textContent = spec.yesLabel;
+      if (btnGuessNo) btnGuessNo.textContent = spec.noLabel;
+      if (splitGuessBox) splitGuessBox.classList.remove('hidden');
+    }
+
+    function submitSplitGuess(userGuessedYes) {
+      if (!pendingGuessScenario) return;
+      const { btnId, spec } = pendingGuessScenario;
+      const isCorrect = (userGuessedYes === spec.correct);
+      pendingGuessScenario = null;
+      if (splitGuessBox) splitGuessBox.classList.add('hidden');
+
+      // Run scenario first, then keep gentle feedback pill visible above live status
+      triggerScenario(() => {
+        if (splitGuessFeedback) {
+          splitGuessFeedback.classList.remove('hidden');
+          if (isCorrect) {
+            splitGuessFeedback.className = 'mb-1.5 px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-[#ecfdf5] text-[#065f46] border border-[#6ee7b7]';
+            splitGuessFeedback.textContent = '✨ צדקת! בואו נראה את המנגנון בפעולה:';
+          } else {
+            splitGuessFeedback.className = 'mb-1.5 px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-[#fffbeb] text-[#92400e] border border-[#fcd34d]';
+            splitGuessFeedback.textContent = '💡 לא בדיוק — בואו נראה למה:';
+          }
+        }
+        spec.run();
+      }, btnId);
+    }
+
+    if (btnGuessYes) btnGuessYes.addEventListener('click', () => submitSplitGuess(true));
+    if (btnGuessNo) btnGuessNo.addEventListener('click', () => submitSplitGuess(false));
+
+    if (btnToggleGuess) {
+      btnToggleGuess.addEventListener('click', () => {
+        splitGuessMode = !splitGuessMode;
+        btnToggleGuess.setAttribute('aria-pressed', splitGuessMode ? 'true' : 'false');
+        if (guessBtnText) guessBtnText.textContent = splitGuessMode ? 'מצב ניחוש: פעיל' : 'מצב ניחוש: כבוי';
+        btnToggleGuess.classList.toggle('bg-[#f3e8ff]', splitGuessMode);
+        btnToggleGuess.classList.toggle('border-[#c084fc]', splitGuessMode);
+        btnToggleGuess.classList.toggle('text-[#581c87]', splitGuessMode);
+        btnToggleGuess.classList.toggle('ring-2', splitGuessMode);
+        btnToggleGuess.classList.toggle('ring-[#e9d5ff]', splitGuessMode);
+        btnToggleGuess.classList.toggle('bg-white', !splitGuessMode);
+        if (!splitGuessMode) clearSplitGuessUI();
+      });
+    }
+
     // Button Click Listeners with guaranteed initial reset & persistent active highlight
-    document.getElementById('btn-act-1').addEventListener('click', () => triggerScenario(runScenario1, 'btn-act-1'));
-    document.getElementById('btn-act-2').addEventListener('click', () => triggerScenario(runScenario2, 'btn-act-2'));
-    document.getElementById('btn-act-3').addEventListener('click', () => triggerScenario(runScenario3, 'btn-act-3'));
-    document.getElementById('btn-act-4').addEventListener('click', () => triggerScenario(runScenario4, 'btn-act-4'));
-    document.getElementById('btn-act-5').addEventListener('click', () => triggerScenario(runScenario5, 'btn-act-5'));
-    document.getElementById('btn-act-6').addEventListener('click', () => triggerScenario(runScenario6, 'btn-act-6'));
+    ['btn-act-1', 'btn-act-2', 'btn-act-3', 'btn-act-4', 'btn-act-5', 'btn-act-6'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', () => handleSplitScenarioRequest(id));
+    });
+
+    // Direct Click Interaction on Flower & Coffee Cup SVG objects (cycles cleanly through their scenarios!)
+    const flowerScenarios = ['btn-act-2', 'btn-act-4', 'btn-act-6'];
+    const cupScenarios = ['btn-act-3', 'btn-act-5'];
+    let flowerCycleIdx = 0;
+    let cupCycleIdx = 0;
+
+    [flowerGroup, flowerLabel].forEach(el => {
+      if (!el) return;
+      el.addEventListener('click', () => {
+        const nextBtnId = flowerScenarios[flowerCycleIdx % flowerScenarios.length];
+        flowerCycleIdx++;
+        handleSplitScenarioRequest(nextBtnId);
+      });
+    });
+    [cupGroup, cupLabel].forEach(el => {
+      if (!el) return;
+      el.addEventListener('click', () => {
+        const nextBtnId = cupScenarios[cupCycleIdx % cupScenarios.length];
+        cupCycleIdx++;
+        handleSplitScenarioRequest(nextBtnId);
+      });
+    });
 
     // =========================================================================
     // 1. FLOATING BACKGROUND SPARKLES & FOOTER SIGNATURE TOGGLE
@@ -8149,7 +8415,13 @@
     const sparklesLayer = document.getElementById('sparkles-layer');
     const signatureToggle = document.getElementById('signature-toggle');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let sparklesRunning = !prefersReducedMotion;
+    let savedSparklesPaused = false;
+    let glindaIntroAlreadySeen = false;
+    try {
+      savedSparklesPaused = localStorage.getItem('llaf_sparkles_paused') === '1';
+      glindaIntroAlreadySeen = localStorage.getItem('llaf_glinda_intro_seen') === '1';
+    } catch (_) {}
+    let sparklesRunning = !prefersReducedMotion && !savedSparklesPaused;
 
     function initBackgroundSparkles() {
       const sparkleSymbols = ['✦', '✧', '⋆', '✶', '•'];
@@ -8181,22 +8453,38 @@
     }
 
     initBackgroundSparkles();
-    if (prefersReducedMotion) {
+    if (!sparklesRunning) {
       sparklesLayer.classList.add('sparkles-paused');
     }
 
     const floatingFairyBtn = document.getElementById('floating-fairy-btn');
-    if (prefersReducedMotion && floatingFairyBtn) {
+    if (!sparklesRunning && floatingFairyBtn) {
       floatingFairyBtn.classList.add('fairy-sparkles-off');
     }
     const glindaSpeechBubble = document.getElementById('glinda-speech-bubble');
     const glindaBubbleText = document.getElementById('glinda-bubble-text');
-    let glindaBubbleTimer = setTimeout(() => {
-      glindaSpeechBubble.classList.add('glinda-bubble-hidden');
-    }, 5200);
+    let glindaBubbleTimer = null;
+
+    if (glindaSpeechBubble) {
+      glindaSpeechBubble.style.cursor = 'pointer';
+      glindaSpeechBubble.title = 'לחצו לסגירה';
+      glindaSpeechBubble.addEventListener('click', () => {
+        clearTimeout(glindaBubbleTimer);
+        glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+      });
+      if (glindaIntroAlreadySeen) {
+        glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+      } else {
+        try { localStorage.setItem('llaf_glinda_intro_seen', '1'); } catch (_) {}
+        glindaBubbleTimer = setTimeout(() => {
+          glindaSpeechBubble.classList.add('glinda-bubble-hidden');
+        }, 4200);
+      }
+    }
 
     function toggleFairySparkles() {
       sparklesRunning = !sparklesRunning;
+      try { localStorage.setItem('llaf_sparkles_paused', sparklesRunning ? '0' : '1'); } catch (_) {}
       clearTimeout(glindaBubbleTimer);
 
       if (sparklesRunning) {
@@ -8221,8 +8509,8 @@
     // =========================================================================
     // 1B. FAIRY DUST CURSOR TRAIL & BUTTON CLICK SPARKLE BURST
     // =========================================================================
-    const dustSymbols = ['✦', '✧', '⋆', '•'];
-    const dustColors = ['#f9a8d4', '#f472b6', '#fbcfe8', '#fde047', '#fda4af'];
+    const dustSymbols = ['✦', '✧', '⋆', '✶'];
+    const dustColors = ['#f9a8d4', '#f472b6', '#fbcfe8', '#fde047', '#fef08a', '#e9d5ff', '#fda4af'];
     let lastDustTime = 0;
     let lastDustX = 0;
     let lastDustY = 0;
@@ -8230,34 +8518,61 @@
     window.addEventListener('mousemove', (e) => {
       if (!sparklesRunning) return;
       const now = performance.now();
-      if (now - lastDustTime < 52) return;
+      if (now - lastDustTime < 32) return;
       const dist = Math.hypot(e.clientX - lastDustX, e.clientY - lastDustY);
-      if (dist < 10) return;
+      if (dist < 6) return;
 
       lastDustTime = now;
       lastDustX = e.clientX;
       lastDustY = e.clientY;
 
+      // 1) Delicate pastel star sparkle from the wand tip
       const dust = document.createElement('span');
       dust.className = 'fairy-cursor-dust';
       dust.textContent = dustSymbols[Math.floor(Math.random() * dustSymbols.length)];
-      const size = Math.floor(Math.random() * 6) + 9; // 9px to 14px
+      const size = Math.floor(Math.random() * 5) + 8; // 8px to 12px (delicate!)
+      const ox = (Math.random() * 8 - 4);
+      const oy = (Math.random() * 8 - 4);
       const dx = (Math.random() * 18 - 9).toFixed(1) + 'px';
-      const dy = (Math.random() * 14 + 4).toFixed(1) + 'px';
-      const dx2 = (Math.random() * 26 - 13).toFixed(1) + 'px';
-      const dy2 = (Math.random() * 22 + 10).toFixed(1) + 'px';
+      const dy = (Math.random() * 14 + 5).toFixed(1) + 'px';
+      const dx2 = (Math.random() * 28 - 14).toFixed(1) + 'px';
+      const dy2 = (Math.random() * 24 + 12).toFixed(1) + 'px';
+      const durMs = 780 + Math.floor(Math.random() * 180);
 
-      dust.style.left = `${e.clientX}px`;
-      dust.style.top = `${e.clientY}px`;
+      dust.style.left = `${(e.clientX + ox).toFixed(1)}px`;
+      dust.style.top = `${(e.clientY + oy).toFixed(1)}px`;
       dust.style.fontSize = `${size}px`;
       dust.style.color = dustColors[Math.floor(Math.random() * dustColors.length)];
       dust.style.setProperty('--dx', dx);
       dust.style.setProperty('--dy', dy);
       dust.style.setProperty('--dx2', dx2);
       dust.style.setProperty('--dy2', dy2);
+      dust.style.setProperty('--dust-dur', `${(durMs / 1000).toFixed(2)}s`);
 
       document.body.appendChild(dust);
-      setTimeout(() => dust.remove(), 760);
+      setTimeout(() => dust.remove(), durMs + 40);
+
+      // 2) Two ultra-delicate fairy dust motes drifting softly behind the wand
+      for (let m = 0; m < 2; m++) {
+        const mote = document.createElement('span');
+        mote.className = 'fairy-dust-mote';
+        const mSize = (2.4 + Math.random() * 2.2).toFixed(1);
+        const mColor = dustColors[Math.floor(Math.random() * dustColors.length)];
+        const mDur = 720 + Math.floor(Math.random() * 260);
+        mote.style.left = `${(e.clientX + (Math.random() * 14 - 7)).toFixed(1)}px`;
+        mote.style.top = `${(e.clientY + (Math.random() * 14 - 7)).toFixed(1)}px`;
+        mote.style.width = `${mSize}px`;
+        mote.style.height = `${mSize}px`;
+        mote.style.backgroundColor = mColor;
+        mote.style.boxShadow = `0 0 6px ${mColor}`;
+        mote.style.setProperty('--dx', `${(Math.random() * 22 - 11).toFixed(1)}px`);
+        mote.style.setProperty('--dy', `${(Math.random() * 16 + 4).toFixed(1)}px`);
+        mote.style.setProperty('--dx2', `${(Math.random() * 34 - 17).toFixed(1)}px`);
+        mote.style.setProperty('--dy2', `${(Math.random() * 28 + 12).toFixed(1)}px`);
+        mote.style.setProperty('--dust-dur', `${(mDur / 1000).toFixed(2)}s`);
+        document.body.appendChild(mote);
+        setTimeout(() => mote.remove(), mDur + 40);
+      }
     }, { passive: true });
 
     // Magical wide-area sparkle burst when clicking buttons or interactive elements
@@ -8458,6 +8773,11 @@
     }
 
     // Deep-link / refresh hash routing for all slide tabs AND internal section anchors!
+    const lobesSectionHashes = new Set([
+      '#section-lobes-intro',
+      '#section-crossings',
+      '#section-clinical'
+    ]);
     const nervousSectionHashes = new Set([
       '#section-cns-pns',
       '#section-pathways',
@@ -8498,6 +8818,12 @@
         }
       } else {
         switchTab('lobes');
+        if (lobesSectionHashes.has(h)) {
+          const targetEl = document.getElementById(h.slice(1));
+          if (targetEl) {
+            requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
+          }
+        }
       }
     }
 
@@ -8762,6 +9088,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     const vpFlowBlue2 = document.getElementById('vp-flow-anim-blue-2');
     const vpFlowRed1 = document.getElementById('vp-flow-anim-red-1');
     const vpFlowRed2 = document.getElementById('vp-flow-anim-red-2');
+    const vpChiasmBlue = document.getElementById('vp-chiasm-blue');
+    const vpChiasmRed = document.getElementById('vp-chiasm-red');
     const btnVpBlue = document.getElementById('btn-vp-blue');
     const btnVpRed = document.getElementById('btn-vp-red');
     const btnVpBoth = document.getElementById('btn-vp-both');
@@ -8799,6 +9127,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       vpFlowBlue2.classList.add('hidden');
       vpFlowRed1.classList.add('hidden');
       vpFlowRed2.classList.add('hidden');
+      if (vpChiasmBlue) vpChiasmBlue.setAttribute('opacity', '0');
+      if (vpChiasmRed) vpChiasmRed.setAttribute('opacity', '0');
       vpStatusBar.innerHTML = '💡 לחצו על <span class="text-blue-700">המיספרה שמאל / שדה הראייה הימני</span> או על <span class="text-rose-700">המיספרה ימין / שדה הראייה השמאלי</span> כדי לראות כיצד כל שדה ראייה נקלט בשתי העיניים וזורם להמיספרה הנגדית!';
     }
 
@@ -8812,6 +9142,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       vpFlowBlue2.classList.add('hidden');
       vpFlowRed1.classList.add('hidden');
       vpFlowRed2.classList.add('hidden');
+      if (vpChiasmBlue) vpChiasmBlue.setAttribute('opacity', '0');
+      if (vpChiasmRed) vpChiasmRed.setAttribute('opacity', '0');
       vpSvg.classList.add('vp-uniform');
 
       vpStatusBar.innerHTML = '✨ מאפס את הדגם לצבע בסיס אחיד ומתחיל זרימה משדה הראייה אל ההמיספרה...';
@@ -8823,11 +9155,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           vpSvg.classList.add('vp-focus-blue');
           vpFlowBlue1.classList.remove('hidden');
           vpFlowBlue2.classList.remove('hidden');
+          if (vpChiasmBlue) vpChiasmBlue.setAttribute('opacity', '1');
           vpStatusBar.innerHTML = '🔵 <strong>שדה הראייה הימני ← המיספרה שמאל:</strong> האור משדה הראייה הימני נקלט גם בעין ימין וגם בעין שמאל, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר כחול אל האונה האוקסיפיטלית בהמיספרה שמאל!';
         } else {
           vpSvg.classList.add('vp-focus-red');
           vpFlowRed1.classList.remove('hidden');
           vpFlowRed2.classList.remove('hidden');
+          if (vpChiasmRed) vpChiasmRed.setAttribute('opacity', '1');
           vpStatusBar.innerHTML = '🔴 <strong>שדה הראייה השמאלי ← המיספרה ימין:</strong> האור משדה הראייה השמאלי נקלט גם בעין שמאל וגם בעין ימין, עובר דרך תצלובת העצבים (הסיבים הפנימיים מצטלבים והחיצוניים ממשיכים ישר) וזורם בזוהר אדום אל האונה האוקסיפיטלית בהמיספרה ימין!';
         }
       }, 380);
@@ -9137,7 +9471,27 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     if (btnReflexFaster) btnReflexFaster.addEventListener('click', () => updateReflexSpeed(1));
     syncReflexSpeedButtons();
 
+    const reflexStripPills = Array.from(document.querySelectorAll('.reflex-strip-pill'));
+
     function setReflexStepState(activeStepNum) {
+      reflexStripPills.forEach(pill => {
+        const s = Number(pill.getAttribute('data-strip-step'));
+        const isCurrent = (activeStepNum !== null && s === activeStepNum);
+        const isPast = (activeStepNum !== null && s < activeStepNum);
+        pill.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+        if (isCurrent) {
+          pill.className = 'reflex-strip-pill px-2.5 py-0.5 rounded-full text-xs ns-bold bg-[#a83c69] text-white border border-[#8e2d56] shadow-xs transition cursor-pointer';
+        } else if (isPast) {
+          pill.className = 'reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#fff0f6] text-[#7a1f47] border border-[#e7bfd1] transition cursor-pointer';
+        } else if (s === 4) {
+          pill.className = 'reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#eefbf4] text-[#18543d] border border-[#b7e4cc] transition cursor-pointer';
+        } else if (s === 5) {
+          pill.className = 'reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#fdf8ee] text-[#6b4a1b] border border-[#e6cca0] transition cursor-pointer';
+        } else {
+          pill.className = 'reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer';
+        }
+      });
+
       reflexStepRows.forEach((row, idx) => {
         if (!row) return;
         const step = idx + 1;
@@ -9298,6 +9652,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       row.addEventListener('click', () => {
         if (isReflexAnimating) return;
         previewReflexStep(idx + 1);
+      });
+    });
+
+    reflexStripPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        if (isReflexAnimating) return;
+        previewReflexStep(Number(pill.getAttribute('data-strip-step')));
       });
     });
 
@@ -11504,27 +11865,35 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       }
 
+      let showAllOrNoneExtraMsg = false;
+
       function syncVoteWidgetFromT(t) {
         if (t < 13 || t >= 95) {
           keepVoteFireMsg = false;
+          showAllOrNoneExtraMsg = false;
           voteLevel = 0;
           setVoteVisual(40, '#8b5cf6', 'במצב מנוחה: הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול (מסרים ישנים דועכים בהדרגה).');
         } else if (t < 35) {
           keepVoteFireMsg = false;
+          showAllOrNoneExtraMsg = false;
           voteLevel = 1;
           setVoteVisual(55, '#8b5cf6', 'גירוי מתחת לסף: מסר מעורר קירב את המתח אל הסף, אך לא חצה אותו — ולכן הגירוי נכבה וחוזר למנוחה.');
         } else if (t < 47.5) {
           keepVoteFireMsg = false;
+          showAllOrNoneExtraMsg = false;
           voteLevel = 2;
           setVoteVisual(70, '#7c3aed', 'מסרים מעוררים מצטברים ומקרבים את המתח אל קו הסף (עדיין מתחת לסף).');
         } else if (t < 76.5) {
           voteLevel = 3;
-          const msg = keepVoteFireMsg
-            ? 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — חוק "הכול או כלום" הופעל ונוצר פוטנציאל פעולה מלא!'
-            : 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — פוטנציאל הפעולה הופעל!';
-          setVoteVisual(89, '#10b981', msg);
+          const msg = showAllOrNoneExtraMsg
+            ? '✦ חוק "הכול או כלום": גם מסר מעורר חזק עוד יותר לא מגביה את הקפיצה — גובה פוטנציאל הפעולה תמיד זהה!'
+            : (keepVoteFireMsg
+              ? 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — חוק "הכול או כלום" הופעל ונוצר פוטנציאל פעולה מלא!'
+              : 'הסף נחצה! הנקודה עברה את קו הסף אל האזור הירוק — פוטנציאל הפעולה הופעל!');
+          setVoteVisual(showAllOrNoneExtraMsg ? 93 : 89, '#10b981', msg);
         } else {
           keepVoteFireMsg = false;
+          showAllOrNoneExtraMsg = false;
           voteLevel = -1;
           setVoteVisual(26, '#be185d', 'היפרפולריזציה: המתח ירד זמנית מתחת למנוחה (רחוק יותר מהסף) ומתאזן בהדרגה חזרה למנוחה.');
         }
@@ -11853,9 +12222,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (btnVoteExcite) {
         btnVoteExcite.addEventListener('click', () => {
           voteLastClickTs = performance.now();
+          // All-or-None fixed-height demonstration: extra excitatory input while firing does NOT raise the spike peak!
+          if (apPlaying && keepVoteFireMsg && apCurrentT >= 47.5 && apCurrentT < 76.5) {
+            showAllOrNoneExtraMsg = true;
+            setVoteVisual(93, '#10b981', '✦ חוק "הכול או כלום": גם מסר מעורר חזק עוד יותר לא מגביה את הקפיצה — גובה פוטנציאל הפעולה תמיד זהה!');
+            if (apAnnPeak) {
+              apAnnPeak.style.transition = 'filter 0.22s ease';
+              apAnnPeak.style.filter = 'drop-shadow(0 0 6px rgba(245, 158, 11, 0.75))';
+              setTimeout(() => { if (apAnnPeak) apAnnPeak.style.filter = ''; }, 700);
+            }
+            return;
+          }
           if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH) {
             stopApPlay();
             stopVoteDecay();
+            showAllOrNoneExtraMsg = false;
             voteLevel = 0;
             inhibitLevel = 0;
           }
@@ -11908,6 +12289,44 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           switchTab('lobes', true);
         });
       }
+
+      // Subtle Slide 3 -> Slide 4 pedagogical bridge links
+      document.querySelectorAll('[data-bridge-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-bridge-tab');
+          const secId = btn.getAttribute('data-bridge-section');
+          if (secId) history.replaceState(null, '', '#' + secId);
+          switchTab(tab, false);
+          if (secId) {
+            const targetEl = document.getElementById(secId);
+            if (targetEl) {
+              requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            }
+          }
+        });
+      });
+
+      // Unified keyboard (Enter / Space) accessibility for interactive SVG groups in Slides 1–2 (Slides 3–4 already bind keydown)
+      const interactiveSvgSelectors = [
+        '#lobes-brain-svg .lobe-group',
+        '#d1-left-hem', '#d1-right-hem', '#d1-right-body', '#d1-left-body',
+        '#d2-left-hem', '#d2-right-hem', '#d2-left-nostril', '#d2-right-nostril',
+        '#vp-object-left-field', '#vp-object-right-field',
+        '#flower-group', '#cup-group'
+      ];
+      document.querySelectorAll(interactiveSvgSelectors.join(', ')).forEach(el => {
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+        if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+        if (!el.dataset.kbdBound) {
+          el.dataset.kbdBound = '1';
+          el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+            }
+          });
+        }
+      });
 
       const btnBackToSplitFromHelpers = document.getElementById('btn-back-to-split-from-helpers');
       if (btnBackToSplitFromHelpers) {
