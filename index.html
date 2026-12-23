@@ -11538,6 +11538,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         const startY = sub.yLane;
         const duration = sub.outcome === 'pass-transporter' ? 2550 : 1850;
         const t0 = performance.now();
+        let gateClosedAfterPass = false;
 
         function step(now) {
           const p = Math.min(1, (now - t0) / duration);
@@ -11612,6 +11613,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
           bbbTokenLayer.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
 
+          // Close the boom barrier arm smoothly right after a passing substance clears the barrier into the brain side!
+          if (sub.outcome !== 'block' && !gateClosedAfterPass && x < 455) {
+            gateClosedAfterPass = true;
+            if (bbbGateArm) bbbGateArm.style.transform = 'rotate(0deg)';
+          }
+
           if (p >= 0.78 && bbbResultStamp && bbbStampBg && bbbStampText) {
             const isPass = sub.outcome !== 'block';
             bbbStampBg.setAttribute('fill', isPass ? '#d1fae5' : '#ffe4e6');
@@ -11625,6 +11632,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (p < 1) {
             bbbAnimRaf = requestAnimationFrame(step);
           } else {
+            if (bbbGateArm) bbbGateArm.style.transform = 'rotate(0deg)';
             bbbAnimRaf = null;
           }
         }
