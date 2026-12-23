@@ -1198,6 +1198,7 @@
       .fairy-sparkle,
       .brain-sparkle-star,
       .pocket-kitten-head,
+      .crown-gem-glint,
       .animate-pulse,
       .animate-ping {
         animation: none !important;
@@ -1413,24 +1414,25 @@
       color: #831843;
       box-shadow: 0 4px 16px rgba(244, 114, 182, 0.38), 0 0 10px rgba(255, 255, 255, 0.85) inset;
     }
-    @keyframes pink-check-twinkle {
-      0%, 100% { box-shadow: 0 0 6px rgba(244, 114, 182, 0.42), 0 1px 3px rgba(219, 39, 119, 0.16); }
-      50%      { box-shadow: 0 0 12px rgba(236, 72, 153, 0.72), 0 0 6px rgba(255, 255, 255, 0.95) inset; }
+    @keyframes crown-gem-glint-anim {
+      0%, 62%, 100% { opacity: 0.15; transform: scale(0.75); }
+      78%           { opacity: 0.95; transform: scale(1.12); }
+    }
+    .crown-gem-glint {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: crown-gem-glint-anim 4.6s ease-in-out infinite;
     }
     .explored-star-badge {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
+      width: 24px;
       height: 22px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #fff5fa 0%, #fbcfe8 65%, #f9a8d4 100%);
-      border: 1.5px solid #f472b6;
-      color: #db2777;
       line-height: 1;
       flex-shrink: 0;
-      animation: star-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), pink-check-twinkle 2.8s ease-in-out 0.4s infinite;
+      animation: star-pop-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
     @keyframes star-pop-in {
       from { transform: scale(0.2) rotate(-45deg); opacity: 0; }
@@ -1655,8 +1657,8 @@
         <span class="text-pink-400">✦</span>
       </div>
 
-      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (clears anchor buttons with zero overlap!) -->
-      <svg class="hidden sm:block absolute left-1 md:left-3 top-2 md:top-2.5 w-24 h-28 md:w-32 md:h-36 pointer-events-none z-10" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
+      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (floats high & clear above anchor buttons!) -->
+      <svg class="hidden sm:block absolute left-1 md:left-3 -top-1 md:top-0 w-24 h-28 md:w-32 md:h-36 pointer-events-none z-10" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
         <defs>
           <linearGradient id="f1-wing" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
@@ -1849,7 +1851,7 @@
           </p>
         </div>
         <span id="progress-lobes" class="discovery-pill self-center" aria-live="polite">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg>
           <span>נחקרו 0 מתוך 4 אונות</span>
         </span>
       </div>
@@ -4213,7 +4215,7 @@
             <span>בקשות לפעולה (לחצו לבדיקת תגובת הדמות):</span>
           </h3>
           <span id="progress-split" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg>
             <span>נחקרו 0 מתוך 6 ניסויים</span>
           </span>
         </div>
@@ -5947,7 +5949,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-organelles" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg>
             <span>נחקרו 1 מתוך 6 אברונים</span>
           </span>
         </div>
@@ -7022,7 +7024,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-glia" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg>
             <span>נחקרו 1 מתוך 4 תאי גלייה</span>
           </span>
         </div>
@@ -7951,7 +7953,7 @@
         </p>
         <div class="mt-2">
           <span id="progress-bbb" class="discovery-pill" aria-live="polite">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.6"/><path d="M8.2 12.4l2.5 2.6 5.2-5.5" stroke="#db2777" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg>
             <span>נבדקו 1 מתוך 6 חומרים</span>
           </span>
         </div>
@@ -9421,7 +9423,7 @@
       const slot = document.querySelector(selector);
       if (!slot || slot.dataset.starred === '1') return;
       slot.dataset.starred = '1';
-      slot.innerHTML = '<span class="explored-star-badge" title="נחקר!"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.4l3.5 3.6 7.5-8" stroke="#db2777" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      slot.innerHTML = '<span class="explored-star-badge" title="נחקר!"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18L2.2 8.8l5.5 3.6L12 5.4l4.3 7 5.5-3.6L20.5 18q-8.5 1.7-17 0z" fill="#fde68a" stroke="#d97706" stroke-width="1.35" stroke-linejoin="round"/><circle cx="2.2" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="12" cy="4.9" r="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="21.8" cy="8.3" r="1.35" fill="#fbcfe8" stroke="#db2777" stroke-width="0.7"/><circle cx="7.4" cy="15.2" r="1.15" fill="#c084fc"/><circle cx="16.6" cy="15.2" r="1.15" fill="#93c5fd"/><circle cx="12" cy="14.6" r="1.7" fill="#f472b6"/><path class="crown-gem-glint" d="M12 11.4l.65 1.85 1.85.65-1.85.65L12 16.4l-.65-1.85-1.85-.65 1.85-.65z" fill="#ffffff"/></svg></span>';
     }
 
     window.llafTrackDiscovery = function(groupKey, itemKey) {
