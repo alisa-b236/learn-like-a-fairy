@@ -1197,6 +1197,7 @@
       .bbb-rbc-float,
       .fairy-sparkle,
       .brain-sparkle-star,
+      .pocket-kitten-head,
       .animate-pulse,
       .animate-ping {
         animation: none !important;
@@ -1481,6 +1482,22 @@
         height: 40px;
       }
     }
+    /* Pocket Kitten gentle cozy peek animation & click heart */
+    @keyframes pocket-kitten-peek {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-1.8px); }
+    }
+    .pocket-kitten-head {
+      animation: pocket-kitten-peek 3.8s ease-in-out infinite;
+    }
+    @keyframes kitten-heart-rise {
+      0%   { opacity: 0; transform: translate(0, 4px) scale(0.5); }
+      25%  { opacity: 1; transform: translate(0, -6px) scale(1.1); }
+      100% { opacity: 0; transform: translate(3px, -26px) scale(0.85); }
+    }
+    .kitten-heart-pop {
+      animation: kitten-heart-rise 1.2s ease-out forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-start p-2 sm:p-4 text-slate-800 relative">
@@ -1638,8 +1655,8 @@
         <span class="text-pink-400">✦</span>
       </div>
 
-      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (fills spacious left hero area!) -->
-      <svg class="hidden sm:block absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-28 h-32 md:w-36 md:h-40 pointer-events-none z-10" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
+      <!-- Prominent Left-Side Blossom Brain Fairy on Desktop/Tablet (clears anchor buttons with zero overlap!) -->
+      <svg class="hidden sm:block absolute left-1 md:left-3 top-2 md:top-2.5 w-24 h-28 md:w-32 md:h-36 pointer-events-none z-10" viewBox="0 0 185 205" fill="none" role="img" aria-label="פיית האונות הפסטלית">
         <defs>
           <linearGradient id="f1-wing" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
@@ -1675,21 +1692,24 @@
           <path d="M 60 94 C 50 106, 52 122, 64 130 C 70 124, 72 112, 70 100 Z" fill="url(#f1-hair)" stroke="#d28a42" stroke-width="1"/>
           <path d="M 124 94 C 134 106, 132 122, 120 130 C 114 124, 112 112, 114 100 Z" fill="url(#f1-hair)" stroke="#d28a42" stroke-width="1"/>
 
-          <!-- Neck, Graceful Legs & Cute Little Pastel Pink Fairy Heels -->
+          <!-- Neck, Graceful Symmetrical Legs & Front-Facing Pastel Pink Ballerina Slippers -->
           <rect x="88" y="84" width="8" height="12" rx="4" fill="#ffe6d5"/>
-          <path d="M 85 146 C 80 162, 74 173, 68 180" stroke="#f9d8c2" stroke-width="5.6" stroke-linecap="round"/>
-          <path d="M 98 146 C 100 162, 96 173, 92 183" stroke="#f9d8c2" stroke-width="5.6" stroke-linecap="round"/>
-          <!-- Left Dainty Pink Fairy Heel -->
-          <g transform="translate(67, 181) rotate(-14)">
-            <path d="M 4 -2 C 5 2, 4 5, 1 6 L -9 5 C -12 4.5, -12 1.5, -8 0.5 L -2 -0.5 C 0 1.5, 2.5 1, 4 -2 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M 3.5 5.5 L 5.2 10.5 L 3.1 10.8 L 1.6 6 Z" fill="#ec4899" stroke="#be185d" stroke-width="0.9" stroke-linejoin="round"/>
-            <circle cx="-4.5" cy="1.5" r="1.3" fill="#fef08a"/>
+          <path d="M 85 148 C 84 162, 83 172, 82 182" stroke="#f9d8c2" stroke-width="5.6" stroke-linecap="round"/>
+          <path d="M 99 148 C 100 162, 101 172, 102 182" stroke="#f9d8c2" stroke-width="5.6" stroke-linecap="round"/>
+          <!-- Delicate Criss-Cross Satin Ballet Ribbons Around Ankles -->
+          <path d="M 79.4 174 L 84.8 178.5 M 84.8 174 L 79.4 178.5 M 79.6 179 L 84.6 181.5" stroke="#ec4899" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M 99.2 174 L 104.6 178.5 M 104.6 174 L 99.2 178.5 M 99.4 179 L 104.4 181.5" stroke="#ec4899" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Left Front-Facing Ballerina Slipper -->
+          <g transform="translate(82, 187)">
+            <path d="M -4.2 -5.5 C -5.4 -1, -4.8 6.8, 0 7.4 C 4.8 6.8, 5.4 -1, 4.2 -5.5 C 2.4 -4.2, -2.4 -4.2, -4.2 -5.5 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="-3.4" rx="2.5" ry="2.2" fill="#ffebdc"/>
+            <circle cx="0" cy="-0.4" r="1.1" fill="#fff5fa" stroke="#ec4899" stroke-width="0.6"/>
           </g>
-          <!-- Right Dainty Pink Fairy Heel -->
-          <g transform="translate(92, 184) rotate(-8)">
-            <path d="M 4 -2 C 5 2, 4 5, 1 6 L -9 5 C -12 4.5, -12 1.5, -8 0.5 L -2 -0.5 C 0 1.5, 2.5 1, 4 -2 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.15" stroke-linejoin="round"/>
-            <path d="M 3.5 5.5 L 5.2 10.5 L 3.1 10.8 L 1.6 6 Z" fill="#ec4899" stroke="#be185d" stroke-width="0.9" stroke-linejoin="round"/>
-            <circle cx="-4.5" cy="1.5" r="1.3" fill="#fef08a"/>
+          <!-- Right Front-Facing Ballerina Slipper -->
+          <g transform="translate(102, 187)">
+            <path d="M -4.2 -5.5 C -5.4 -1, -4.8 6.8, 0 7.4 C 4.8 6.8, 5.4 -1, 4.2 -5.5 C 2.4 -4.2, -2.4 -4.2, -4.2 -5.5 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.2" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="-3.4" rx="2.5" ry="2.2" fill="#ffebdc"/>
+            <circle cx="0" cy="-0.4" r="1.1" fill="#fff5fa" stroke="#ec4899" stroke-width="0.6"/>
           </g>
 
           <!-- 4-Lobe Pastel Petal Dress (Blue, Mint, Yellow, Pink!) -->
@@ -3868,10 +3888,57 @@
           <path d="M 395,435 Q 420,446 435,442" fill="none" stroke="#389c76" stroke-width="1.4" stroke-linecap="round" opacity="0.25"/>
           <path d="M 505,435 Q 480,446 465,442" fill="none" stroke="#389c76" stroke-width="1.4" stroke-linecap="round" opacity="0.25"/>
 
-          <!-- Stylish Chest Pocket -->
-          <path d="M 482,452 L 518,452 L 518,484 Q 500,494 482,484 Z" 
-                fill="#ccf5df" fill-opacity="0.65" stroke="#389c76" stroke-width="1.5" stroke-linejoin="round"/>
-          <line x1="482" y1="459" x2="518" y2="459" stroke="#389c76" stroke-width="1.3" opacity="0.68"/>
+          <!-- Stylish Chest Pocket with Adorable Peeking Pastel Kitten! -->
+          <g id="pocket-kitten-group" class="cursor-pointer" role="button" tabindex="0" aria-label="חתלתול קטן מציץ מהכיס">
+            <!-- Tiny Floating Heart (pops right above the pocket kitten on click!) -->
+            <g transform="translate(500, 422)" pointer-events="none">
+              <g id="pocket-kitten-heart" opacity="0">
+                <path d="M 0,4 C -4,0 -7,-3.2 -4.6,-6 C -2.8,-8 0,-6.2 0,-4.4 C 0,-6.2 2.8,-8 4.6,-6 C 7,-3.2 4,0 0,4 Z" fill="#f472b6" stroke="#db2777" stroke-width="0.8"/>
+              </g>
+            </g>
+
+            <!-- Kitten Head & Ears (tucked behind the top rim of the pocket!) -->
+            <g class="pocket-kitten-head">
+              <!-- Pointy Kitten Ears -->
+              <path d="M 488.5,442 L 486.2,429.5 Q 486.8,427.8 488.8,428.8 L 496.5,436 Z" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.35" stroke-linejoin="round"/>
+              <path d="M 489.2,439.5 L 487.9,432 L 494,436.4 Z" fill="#fbcfe8"/>
+              <path d="M 511.5,442 L 513.8,429.5 Q 513.2,427.8 511.2,428.8 L 503.5,436 Z" fill="#fffaf3" stroke="#9c6c56" stroke-width="1.35" stroke-linejoin="round"/>
+              <path d="M 510.8,439.5 L 512.1,432 L 506,436.4 Z" fill="#fbcfe8"/>
+              <!-- Fluffy Round Kitten Head -->
+              <ellipse cx="500" cy="445.5" rx="13.5" ry="11.2" fill="#fffdf8" stroke="#9c6c56" stroke-width="1.35"/>
+              <!-- Tiny Soft Pastel Peach Forehead Stripes -->
+              <path d="M 500,435.2 L 500,438.4 M 496.8,435.8 L 497.5,438.5 M 503.2,435.8 L 502.5,438.5" stroke="#f0b68a" stroke-width="1.25" stroke-linecap="round"/>
+              <!-- Sparkling Kitty Eyes -->
+              <circle cx="495.2" cy="443.6" r="2.1" fill="#4e2e24"/>
+              <circle cx="494.6" cy="442.9" r="0.8" fill="#ffffff"/>
+              <circle cx="504.8" cy="443.6" r="2.1" fill="#4e2e24"/>
+              <circle cx="504.2" cy="442.9" r="0.8" fill="#ffffff"/>
+              <!-- Tiny Rosy Cheek Blush -->
+              <ellipse cx="491.3" cy="446.4" rx="2.1" ry="1.2" fill="#f9a8d4" opacity="0.72"/>
+              <ellipse cx="508.7" cy="446.4" rx="2.1" ry="1.2" fill="#f9a8d4" opacity="0.72"/>
+              <!-- Tiny Pink Triangle Nose & :3 Kitty Smile -->
+              <polygon points="498.6,445.6 501.4,445.6 500,447.3" fill="#f472b6"/>
+              <path d="M 497.5,448.2 Q 498.8,449.6 500,448 Q 501.2,449.6 502.5,448.2" fill="none" stroke="#9c6c56" stroke-width="1" stroke-linecap="round"/>
+              <!-- Delicate Tiny Whiskers -->
+              <path d="M 488.5,445.3 L 483.8,444.5 M 488.5,447.3 L 484,448.2" stroke="#b38873" stroke-width="0.9" stroke-linecap="round"/>
+              <path d="M 511.5,445.3 L 516.2,444.5 M 511.5,447.3 L 516,448.2" stroke="#b38873" stroke-width="0.9" stroke-linecap="round"/>
+            </g>
+
+            <!-- Chest Pocket Front (hides kitten's lower body cleanly inside!) -->
+            <path d="M 482,452 L 518,452 L 518,484 Q 500,494 482,484 Z" 
+                  fill="#c9f4dd" fill-opacity="0.94" stroke="#389c76" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="482" y1="459" x2="518" y2="459" stroke="#389c76" stroke-width="1.3" opacity="0.68"/>
+
+            <!-- Two Tiny Kitty Paws Resting Right Over the Pocket Edge! -->
+            <g>
+              <ellipse cx="490.2" cy="453" rx="4.2" ry="3.1" fill="#fffdf8" stroke="#9c6c56" stroke-width="1.2"/>
+              <line x1="489" y1="452.2" x2="489" y2="454.8" stroke="#c89f8b" stroke-width="0.85" stroke-linecap="round"/>
+              <line x1="491.4" y1="452.2" x2="491.4" y2="454.8" stroke="#c89f8b" stroke-width="0.85" stroke-linecap="round"/>
+              <ellipse cx="509.8" cy="453" rx="4.2" ry="3.1" fill="#fffdf8" stroke="#9c6c56" stroke-width="1.2"/>
+              <line x1="508.6" y1="452.2" x2="508.6" y2="454.8" stroke="#c89f8b" stroke-width="0.85" stroke-linecap="round"/>
+              <line x1="511" y1="452.2" x2="511" y2="454.8" stroke="#c89f8b" stroke-width="0.85" stroke-linecap="round"/>
+            </g>
+          </g>
         </g>
 
         <!-- HEAD & FACE (Warm healthy pastel tone & rich soft matte brown eyebrows) -->
@@ -8863,6 +8930,26 @@
 
     // Reset button listener
     document.getElementById('btn-reset').addEventListener('click', resetToDefaultState);
+
+    // Cute Easter Egg: Clicking the tiny pocket kitten pops a pastel pink heart!
+    const pocketKittenGroup = document.getElementById('pocket-kitten-group');
+    const pocketKittenHeart = document.getElementById('pocket-kitten-heart');
+    if (pocketKittenGroup && pocketKittenHeart) {
+      const petPocketKitten = (e) => {
+        e.stopPropagation();
+        if (window.playFairyChime) window.playFairyChime('soft');
+        pocketKittenHeart.classList.remove('kitten-heart-pop');
+        void pocketKittenHeart.offsetWidth;
+        pocketKittenHeart.classList.add('kitten-heart-pop');
+      };
+      pocketKittenGroup.addEventListener('click', petPocketKitten);
+      pocketKittenGroup.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          petPocketKitten(e);
+        }
+      });
+    }
 
     // Scenario 1 (Option A): להרים ביד ימין את מה שראה בצד שמאל (פרח) — נחסם בניתוק הקורפוס קולוסום!
     function runScenario1() {
