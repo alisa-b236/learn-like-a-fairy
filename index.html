@@ -65,6 +65,14 @@
       color: #4e2737 !important;
     }
 
+    @keyframes split-step-in {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .split-step-item {
+      animation: split-step-in 0.28s ease-out forwards;
+    }
+
     /* Pulse Glow Animations for Hemispheres - Pastel style */
     @keyframes pulse-glow-blue {
       0%, 100% {
@@ -3531,6 +3539,8 @@
           ✕ לא יצליח
         </button>
       </div>
+      <!-- Cumulative Step-by-Step Trail (Each stage appears underneath the previous so all steps remain readable!) -->
+      <ol id="split-steps-log" class="hidden w-full max-w-2xl mt-2.5 pt-2 border-t border-pink-200/70 space-y-1.5 text-right" aria-label="שלבי המסלול במוח החצוי"></ol>
     </div>
 
     <!-- CONTROLS & UTILITIES BAR -->
@@ -8021,16 +8031,108 @@
       if (sbDot1) sbDot1.setAttribute('opacity', '0');
       if (sbDot2) sbDot2.setAttribute('opacity', '0');
 
-      // Clear active scenario highlight on all 6 buttons & hide guess prompt
+      // Clear active scenario highlight on all 6 buttons & hide guess prompt & cumulative steps log
       setActiveSplitBtn(null);
       if (typeof clearSplitGuessUI === 'function') clearSplitGuessUI();
+      if (typeof clearSplitStepsLog === 'function') clearSplitStepsLog();
 
       // Reset status box to clean initial neutral message in pastel theme
       statusPanel.className = 'w-full bg-pink-50/80 border border-pink-200 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
       statusTitle.textContent = 'מצב ניטרלי: לפניכם אדם שמוחו חצוי, משמאלו פרח ומימינו ספל קפה';
       statusTitle.className = 'text-sm sm:text-lg font-bold text-slate-800 leading-snug';
+      statusSubtitle.classList.remove('hidden');
       statusSubtitle.textContent = 'בקשו מהאדם לבצע פעולות בעזרת הכפתורים למטה (או לחצו ישירות על הפרח/הספל) כדי לצפות בתגובתו';
       statusSubtitle.className = 'text-xs sm:text-sm text-slate-600 mt-0.5 font-medium leading-snug';
+    }
+
+    const splitStepsLog = document.getElementById('split-steps-log');
+
+    function clearSplitStepsLog() {
+      if (!splitStepsLog) return;
+      splitStepsLog.innerHTML = '';
+      splitStepsLog.classList.add('hidden');
+    }
+
+    function beginSplitStepRun(headerText) {
+      clearSplitStepsLog();
+      statusTitle.textContent = headerText || 'עוקבים אחרי המסלול במוח החצוי...';
+      statusTitle.className = 'text-sm sm:text-base font-bold text-slate-700 leading-snug';
+      statusSubtitle.textContent = '';
+      statusSubtitle.classList.add('hidden');
+    }
+
+    function appendSplitStep(stepNum, headline, detail, accent = 'rose') {
+      if (!splitStepsLog) return;
+      splitStepsLog.classList.remove('hidden');
+
+      // Soften previously active step rows while keeping them 100% readable!
+      splitStepsLog.querySelectorAll('li').forEach(prev => {
+        prev.classList.remove('bg-white', 'border-pink-300', 'border-blue-300', 'border-purple-300', 'shadow-xs');
+        prev.classList.add('bg-white/75', 'border-pink-200/70');
+      });
+
+      const badgeMap = {
+        blue: 'bg-blue-100 text-blue-900 border-blue-200',
+        rose: 'bg-rose-100 text-rose-900 border-rose-200',
+        purple: 'bg-purple-100 text-purple-900 border-purple-200'
+      };
+      const borderMap = {
+        blue: 'border-blue-300',
+        rose: 'border-pink-300',
+        purple: 'border-purple-300'
+      };
+
+      const li = document.createElement('li');
+      li.className = `split-step-item flex items-start gap-2 px-2.5 py-1.5 rounded-lg bg-white border ${borderMap[accent] || borderMap.rose} shadow-xs text-right`;
+
+      const badge = document.createElement('span');
+      badge.className = `shrink-0 px-2 py-0.5 rounded-md border text-xs font-bold ${badgeMap[accent] || badgeMap.rose}`;
+      badge.textContent = `שלב ${stepNum}`;
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'min-w-0 flex-1 leading-snug';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'font-bold text-xs sm:text-sm text-slate-800';
+      titleEl.textContent = headline;
+
+      textWrap.appendChild(titleEl);
+      if (detail) {
+        const sep = document.createElement('span');
+        sep.className = 'text-slate-400 mx-1';
+        sep.textContent = '—';
+        const detailEl = document.createElement('span');
+        detailEl.className = 'text-xs sm:text-sm text-slate-600';
+        detailEl.textContent = detail;
+        textWrap.appendChild(sep);
+        textWrap.appendChild(detailEl);
+      }
+
+      li.appendChild(badge);
+      li.appendChild(textWrap);
+      splitStepsLog.appendChild(li);
+    }
+
+    function finishSplitStepRun(theme, titleText, subtitleText) {
+      if (splitStepsLog) {
+        splitStepsLog.querySelectorAll('li').forEach(prev => {
+          prev.classList.remove('border-pink-300', 'border-blue-300', 'border-purple-300', 'shadow-xs');
+          prev.classList.add('bg-white/85', 'border-pink-200/70');
+        });
+      }
+      const isBlue = theme === 'blue';
+      statusPanel.className = isBlue
+        ? 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm'
+        : 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
+      statusTitle.textContent = titleText;
+      statusTitle.className = isBlue
+        ? 'text-sm sm:text-lg font-bold text-blue-900 leading-snug'
+        : 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
+      statusSubtitle.classList.remove('hidden');
+      statusSubtitle.textContent = subtitleText;
+      statusSubtitle.className = isBlue
+        ? 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug'
+        : 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
     }
 
     const splitActionButtons = ['btn-act-1', 'btn-act-2', 'btn-act-3', 'btn-act-4', 'btn-act-5', 'btn-act-6']
@@ -8064,29 +8166,31 @@
 
     // Scenario 1 (Option A): להרים ביד ימין את מה שראה בצד שמאל (פרח) — נחסם בניתוק הקורפוס קולוסום!
     function runScenario1() {
-      statusTitle.textContent = 'שלב 1: הפרח בשדה הראייה השמאלי נקלט בשתי העיניים...';
-      statusSubtitle.textContent = 'קרני האור מהשדה השמאלי מגיעות אל שתי העיניים';
+      beginSplitStepRun('עוקבים אחרי המסלול: הרמת הפרח משמאל ביד ימין');
+      appendSplitStep(1, 'הפרח בשדה הראייה השמאלי נקלט בשתי העיניים', 'קרני האור מהצד השמאלי מגיעות אל שתי העיניים', 'rose');
 
       // Stage 1: Flower -> BOTH eyes
-      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 540, '#ef4444', () => {
-        statusTitle.textContent = 'שלב 2: המידע עובר משתי העיניים אל המיספרה ימין...';
-        statusSubtitle.textContent = 'דרך תצלובת העצבים, כל שדה הראייה השמאלי מתעבד בהמיספרה ימין';
+      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 680, '#ef4444', () => {
+        scheduleSplitTimer(240, () => {
+          appendSplitStep(2, 'המידע עובר משתי העיניים אל המיספרה ימין', 'דרך תצלובת העצבים, כל שדה הראייה השמאלי מתעבד בהמיספרה ימין', 'rose');
 
-        // Stage 2: BOTH eyes -> Right Hemisphere
-        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 560, '#ef4444', () => {
-          hemisphereRight.classList.add('glow-red');
-          statusTitle.textContent = 'שלב 3: ניסיון העברת המידע להמיספרה שמאל (השולטת ביד ימין)...';
-          statusSubtitle.textContent = 'הקורפוס קולוסום מנותק — האות נחסם ולא מגיע להמיספרה שמאל!';
+          // Stage 2: BOTH eyes -> Right Hemisphere
+          animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 680, '#ef4444', () => {
+            hemisphereRight.classList.add('glow-red');
+            scheduleSplitTimer(240, () => {
+              appendSplitStep(3, 'ניסיון העברת המידע להמיספרה שמאל (השולטת ביד ימין)', 'הקורפוס קולוסום מנותק — האות נחסם ולא מגיע להמיספרה שמאל!', 'purple');
 
-          // Stage 3: Blocked transfer attempt at severed Corpus Callosum
-          animateArrows(['arrow-callosum-block-r2l'], 420, '#9333ea', () => {
-            if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
-            scheduleSplitTimer(220, () => {
-              statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-              statusTitle.textContent = 'האדם אינו מצליח להרים ביד ימין את הפרח שראה בצד שמאל';
-              statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-              statusSubtitle.textContent = '*הפרח נקלט בהמיספרה ימין, אך בשל ניתוק הקורפוס קולוסום המידע אינו עובר להמיספרה שמאל השולטת ביד ימין — ולכן היד נשארת ללא תנועה';
-              statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
+              // Stage 3: Blocked transfer attempt at severed Corpus Callosum
+              animateArrows(['arrow-callosum-block-r2l'], 520, '#9333ea', () => {
+                if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
+                scheduleSplitTimer(280, () => {
+                  finishSplitStepRun(
+                    'rose',
+                    'מסקנה: האדם אינו מצליח להרים ביד ימין את הפרח שראה בצד שמאל',
+                    '*הפרח נקלט בהמיספרה ימין, אך בשל ניתוק הקורפוס קולוסום המידע אינו עובר להמיספרה שמאל השולטת ביד ימין — ולכן היד נשארת ללא תנועה'
+                  );
+                });
+              });
             });
           });
         });
@@ -8098,28 +8202,28 @@
       // Stage 1: Flower smoothly lifts to left nostril (detached label fades out so it NEVER sits on chest!)
       if (flowerLabel) flowerLabel.style.opacity = '0';
       flowerGroup.style.transform = 'translate(285px, -140px) scale(0.85)';
-      statusTitle.textContent = 'שלב 1: הפרח מוגש אל עבר נחיר שמאל...';
-      statusSubtitle.textContent = 'הריח נשאף אל נחיר שמאל';
+      beginSplitStepRun('עוקבים אחרי המסלול: הרחת הפרח בנחיר שמאל');
+      appendSplitStep(1, 'הפרח מוגש אל עבר נחיר שמאל', 'הריח נשאף אל נחיר שמאל', 'blue');
 
       // Stage 2: ONLY AFTER flower reaches nostril, scent arrow rises from flower -> nostril -> Left Hemisphere!
-      scheduleSplitTimer(740, () => {
-        statusTitle.textContent = 'שלב 2: גירוי הריח עולה מנחיר שמאל אל המיספרה שמאל...';
-        statusSubtitle.textContent = 'חוש הריח הוא איפסילטרלי — עובר ישירות ללא הצלבה';
+      scheduleSplitTimer(780, () => {
+        appendSplitStep(2, 'גירוי הריח עולה מנחיר שמאל אל המיספרה שמאל', 'חוש הריח הוא איפסילטרלי — עובר ישירות באותו צד ללא הצלבה', 'blue');
 
-        animateArrows(['arrow-flower-to-lnostril'], 260, '#3b82f6', () => {
-          animateArrows(['arrow-lnostril-to-lhem'], 560, '#3b82f6', () => {
+        animateArrows(['arrow-flower-to-lnostril'], 300, '#3b82f6', () => {
+          animateArrows(['arrow-lnostril-to-lhem'], 660, '#3b82f6', () => {
             // Stage 3: ONLY AFTER signal arrives, Left Hemisphere glows & character speaks!
             hemisphereLeft.classList.add('glow-blue');
-            scheduleSplitTimer(220, () => {
+            appendSplitStep(3, 'המיספרה שמאל מעבדת את הריח ומפעילה דיבור', 'מרכז הדיבור נמצא בהמיספרה שמאל — אין צורך במעבר בקורפוס קולוסום', 'blue');
+            scheduleSplitTimer(280, () => {
               speechTextRight.textContent = 'אני מריח פרח';
               speechBubbleRight.style.opacity = '1';
               speechBubbleRight.style.transform = 'translate(0, 0)';
 
-              statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-              statusTitle.textContent = 'האדם מזהה ומדווח בדיבור: ״אני מריח פרח״';
-              statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
-              statusSubtitle.textContent = '*ההמיספרה השמאלית קיבלה את הריח ישירות מנחיר שמאל והיא שולטת ביכולת הדיבור';
-              statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug';
+              finishSplitStepRun(
+                'blue',
+                'מסקנה: האדם מזהה ומדווח בדיבור: ״אני מריח פרח״',
+                '*ההמיספרה השמאלית קיבלה את הריח ישירות מנחיר שמאל והיא שולטת ביכולת הדיבור'
+              );
             });
           });
         });
@@ -8128,28 +8232,30 @@
 
     // Scenario 3: להגיד מה הוא רואה בצד ימין (שדה ראייה ימני -> שתי העיניים -> המיספרה שמאל -> דיבור!)
     function runScenario3() {
-      statusTitle.textContent = 'שלב 1: הספל בשדה הראייה הימני נקלט בשתי העיניים...';
-      statusSubtitle.textContent = 'קרני האור מהשדה הימני מגיעות אל שתי העיניים';
+      beginSplitStepRun('עוקבים אחרי המסלול: ראייה בצד ימין ודיווח מילולי');
+      appendSplitStep(1, 'הספל בשדה הראייה הימני נקלט בשתי העיניים', 'קרני האור מהצד הימני מגיעות אל שתי העיניים', 'blue');
 
       // Stage 1: Cup -> BOTH eyes
-      animateArrows(['arrow-cup-to-reye', 'arrow-cup-to-leye'], 540, '#3b82f6', () => {
-        statusTitle.textContent = 'שלב 2: המידע עובר משתי העיניים אל המיספרה שמאל...';
-        statusSubtitle.textContent = 'דרך תצלובת העצבים, כל שדה הראייה הימני מעובד בהמיספרה שמאל';
+      animateArrows(['arrow-cup-to-reye', 'arrow-cup-to-leye'], 680, '#3b82f6', () => {
+        scheduleSplitTimer(240, () => {
+          appendSplitStep(2, 'המידע עובר משתי העיניים אל המיספרה שמאל', 'דרך תצלובת העצבים, כל שדה הראייה הימני מעובד בהמיספרה שמאל', 'blue');
 
-        // Stage 2: BOTH eyes -> Left Hemisphere
-        animateArrows(['arrow-reye-to-lhem', 'arrow-leye-to-lhem'], 560, '#3b82f6', () => {
-          // Stage 3: ONLY AFTER signal arrives, Left Hemisphere glows & character speaks!
-          hemisphereLeft.classList.add('glow-blue');
-          scheduleSplitTimer(220, () => {
-            speechTextLeft.textContent = 'אני רואה ספל קפה';
-            speechBubbleLeft.style.opacity = '1';
-            speechBubbleLeft.style.transform = 'translate(0, 0)';
+          // Stage 2: BOTH eyes -> Left Hemisphere
+          animateArrows(['arrow-reye-to-lhem', 'arrow-leye-to-lhem'], 680, '#3b82f6', () => {
+            // Stage 3: ONLY AFTER signal arrives, Left Hemisphere glows & character speaks!
+            hemisphereLeft.classList.add('glow-blue');
+            appendSplitStep(3, 'המיספרה שמאל מזהה את הספל ומפעילה דיבור', 'המידע הגיע ישירות להמיספרה שבה נמצאת יכולת הדיבור', 'blue');
+            scheduleSplitTimer(280, () => {
+              speechTextLeft.textContent = 'אני רואה ספל קפה';
+              speechBubbleLeft.style.opacity = '1';
+              speechBubbleLeft.style.transform = 'translate(0, 0)';
 
-            statusPanel.className = 'w-full bg-blue-50/90 border border-blue-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-            statusTitle.textContent = 'האדם מזהה ומדווח בדיבור: ״אני רואה ספל קפה״';
-            statusTitle.className = 'text-sm sm:text-lg font-bold text-blue-900 leading-snug';
-            statusSubtitle.textContent = '*מידע משדה הראייה הימני מגיע משתי העיניים להמיספרה שמאל, השולטת ביכולת הדיבור';
-            statusSubtitle.className = 'text-xs sm:text-sm text-blue-700 mt-0.5 font-semibold leading-snug';
+              finishSplitStepRun(
+                'blue',
+                'מסקנה: האדם מזהה ומדווח בדיבור: ״אני רואה ספל קפה״',
+                '*מידע משדה הראייה הימני מגיע משתי העיניים להמיספרה שמאל, השולטת ביכולת הדיבור'
+              );
+            });
           });
         });
       });
@@ -8157,26 +8263,28 @@
 
     // Scenario 4: להרים את הפרח שנמצא בצד שמאל ביד שמאל (שדה שמאלי -> שתי עיניים -> המיספרה ימין -> פקודה מוטורית -> יד שמאל!)
     function runScenario4() {
-      statusTitle.textContent = 'שלב 1: הפרח בשדה הראייה השמאלי נקלט בשתי העיניים...';
-      statusSubtitle.textContent = 'המידע החזותי מהצד השמאלי מגיע אל המיספרה ימין';
+      beginSplitStepRun('עוקבים אחרי המסלול: הרמת הפרח משמאל ביד שמאל');
+      appendSplitStep(1, 'הפרח בשדה הראייה השמאלי נקלט בשתי העיניים ועובר להמיספרה ימין', 'המידע החזותי מהצד השמאלי מגיע דרך תצלובת העצבים אל המיספרה ימין', 'rose');
 
       // Stage 1: Flower -> BOTH eyes -> Right Hemisphere
-      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 480, '#ef4444', () => {
-        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 480, '#ef4444', () => {
+      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 580, '#ef4444', () => {
+        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 580, '#ef4444', () => {
           // Stage 2: Right Hemisphere glows & sends motor command down to Left Arm!
           hemisphereRight.classList.add('glow-red');
-          statusTitle.textContent = 'שלב 2: המיספרה ימין שולחת פקודה מוטורית ליד שמאל...';
-          statusSubtitle.textContent = 'אין צורך במעבר בקורפוס קולוסום — המיספרה ימין גם רואה את הפרח וגם שולטת ביד שמאל';
+          scheduleSplitTimer(240, () => {
+            appendSplitStep(2, 'המיספרה ימין שולחת פקודה מוטורית ישירה ליד שמאל', 'אין צורך בקורפוס קולוסום — המיספרה ימין גם רואה את הפרח וגם שולטת ביד שמאל', 'rose');
 
-          animateArrows(['arrow-rhem-to-larm'], 620, '#ef4444', () => {
-            // Stage 3: ONLY AFTER motor command reaches the left arm does the arm lift to grasp the flower!
-            armLeftGroup.style.transform = 'rotate(56deg)';
-            scheduleSplitTimer(380, () => {
-              statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-              statusTitle.textContent = 'האדם הצליח לתפוס את החפץ (פרח) ביד שמאל';
-              statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-              statusSubtitle.textContent = '*המיספרה ימין קלטה את הפרח בשדה השמאלי ושלחה ישירות פקודה מוטורית ליד שמאל';
-              statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-semibold leading-snug';
+            animateArrows(['arrow-rhem-to-larm'], 700, '#ef4444', () => {
+              // Stage 3: ONLY AFTER motor command reaches the left arm does the arm lift to grasp the flower!
+              armLeftGroup.style.transform = 'rotate(56deg)';
+              appendSplitStep(3, 'הפקודה מגיעה ליד שמאל והיד תופסת את הפרח', 'הפעולה המוטורית הושלמה בתוך המיספרה ימין בלבד', 'rose');
+              scheduleSplitTimer(380, () => {
+                finishSplitStepRun(
+                  'rose',
+                  'מסקנה: האדם הצליח לתפוס את החפץ (פרח) ביד שמאל',
+                  '*המיספרה ימין קלטה את הפרח בשדה השמאלי ושלחה ישירות פקודה מוטורית ליד שמאל'
+                );
+              });
             });
           });
         });
@@ -8188,29 +8296,29 @@
       // Stage 1: Coffee cup smoothly lifts to right nostril (detached label fades out so it NEVER sits on collar!)
       if (cupLabel) cupLabel.style.opacity = '0';
       cupGroup.style.transform = 'translate(-285px, -145px) scale(0.85)';
-      statusTitle.textContent = 'שלב 1: ספל הקפה מוגש אל עבר נחיר ימין...';
-      statusSubtitle.textContent = 'הריח נשאף אל נחיר ימין';
+      beginSplitStepRun('עוקבים אחרי המסלול: הרחת הקפה בנחיר ימין');
+      appendSplitStep(1, 'ספל הקפה מוגש אל עבר נחיר ימין', 'הריח נשאף אל נחיר ימין', 'rose');
 
       // Stage 2: ONLY AFTER cup arrives under nostril, scent arrow rises from cup -> nostril -> Right Hemisphere!
-      scheduleSplitTimer(740, () => {
-        statusTitle.textContent = 'שלב 2: גירוי הריח עולה מנחיר ימין אל המיספרה ימין...';
-        statusSubtitle.textContent = 'חוש הריח הוא איפסילטרלי — עובר ישירות להמיספרה ימין';
+      scheduleSplitTimer(780, () => {
+        appendSplitStep(2, 'גירוי הריח עולה מנחיר ימין אל המיספרה ימין', 'חוש הריח הוא איפסילטרלי — עובר ישירות להמיספרה ימין', 'rose');
 
-        animateArrows(['arrow-cup-to-rnostril'], 260, '#ef4444', () => {
-          animateArrows(['arrow-rnostril-to-rhem'], 560, '#ef4444', () => {
+        animateArrows(['arrow-cup-to-rnostril'], 300, '#ef4444', () => {
+          animateArrows(['arrow-rnostril-to-rhem'], 660, '#ef4444', () => {
             // Stage 3: Right Hemisphere glows, transfer to Left Hemisphere speech center is BLOCKED!
             hemisphereRight.classList.add('glow-red');
-            statusTitle.textContent = 'שלב 3: ניסיון העברת המידע להמיספרה שמאל (הדיבור)...';
-            statusSubtitle.textContent = 'הקורפוס קולוסום מנותק — המידע לא מגיע לאזור הדיבור';
+            scheduleSplitTimer(240, () => {
+              appendSplitStep(3, 'ניסיון העברת המידע להמיספרה שמאל (הדיבור)', 'הקורפוס קולוסום מנותק — המידע לא מגיע לאזור הדיבור!', 'purple');
 
-            animateArrows(['arrow-callosum-block-r2l'], 400, '#9333ea', () => {
-              if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
-              scheduleSplitTimer(220, () => {
-                statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-                statusTitle.textContent = 'האדם לא מצליח להגיד מה הוא מריח (למרות שיש ריח ברור של קפה)';
-                statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-                statusSubtitle.textContent = '*הריח נקלט היטב בהמיספרה ימין, אך בשל הנתק בקורפוס קולוסום אינו עובר להמיספרה שמאל השולטת בדיבור';
-                statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
+              animateArrows(['arrow-callosum-block-r2l'], 520, '#9333ea', () => {
+                if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
+                scheduleSplitTimer(280, () => {
+                  finishSplitStepRun(
+                    'rose',
+                    'מסקנה: האדם לא מצליח להגיד מה הוא מריח (למרות שיש ריח ברור של קפה)',
+                    '*הריח נקלט היטב בהמיספרה ימין, אך בשל הנתק בקורפוס קולוסום אינו עובר להמיספרה שמאל השולטת בדיבור'
+                  );
+                });
               });
             });
           });
@@ -8220,29 +8328,31 @@
 
     // Scenario 6: להגיד מה הוא רואה בצד שמאל (שדה שמאלי -> שתי עיניים -> המיספרה ימין -> נחסם בקורפוס קולוסום!)
     function runScenario6() {
-      statusTitle.textContent = 'שלב 1: הפרח בשדה הראייה השמאלי נקלט בשתי העיניים...';
-      statusSubtitle.textContent = 'קרני האור מהשדה השמאלי מגיעות אל שתי העיניים';
+      beginSplitStepRun('עוקבים אחרי המסלול: ראייה בצד שמאל ודיווח מילולי');
+      appendSplitStep(1, 'הפרח בשדה הראייה השמאלי נקלט בשתי העיניים', 'קרני האור מהצד השמאלי מגיעות אל שתי העיניים', 'rose');
 
       // Stage 1: Flower -> BOTH eyes
-      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 540, '#ef4444', () => {
-        statusTitle.textContent = 'שלב 2: המידע עובר משתי העיניים אל המיספרה ימין...';
-        statusSubtitle.textContent = 'דרך תצלובת העצבים, כל שדה הראייה השמאלי מעובד בהמיספרה ימין';
+      animateArrows(['arrow-flower-to-leye', 'arrow-flower-to-reye'], 680, '#ef4444', () => {
+        scheduleSplitTimer(240, () => {
+          appendSplitStep(2, 'המידע עובר משתי העיניים אל המיספרה ימין', 'דרך תצלובת העצבים, כל שדה הראייה השמאלי מעובד בהמיספרה ימין', 'rose');
 
-        // Stage 2: BOTH eyes -> Right Hemisphere
-        animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 560, '#ef4444', () => {
-          // Stage 3: Right Hemisphere glows, transfer to Left Hemisphere speech center is BLOCKED!
-          hemisphereRight.classList.add('glow-red');
-          statusTitle.textContent = 'שלב 3: ניסיון העברת המידע להמיספרה שמאל (הדיבור)...';
-          statusSubtitle.textContent = 'הקורפוס קולוסום מנותק — האות נחסם ואינו מגיע לאזור הדיבור';
+          // Stage 2: BOTH eyes -> Right Hemisphere
+          animateArrows(['arrow-leye-to-rhem', 'arrow-reye-to-rhem'], 680, '#ef4444', () => {
+            // Stage 3: Right Hemisphere glows, transfer to Left Hemisphere speech center is BLOCKED!
+            hemisphereRight.classList.add('glow-red');
+            scheduleSplitTimer(240, () => {
+              appendSplitStep(3, 'ניסיון העברת המידע להמיספרה שמאל (הדיבור)', 'הקורפוס קולוסום מנותק — האות נחסם ואינו מגיע לאזור הדיבור!', 'purple');
 
-          animateArrows(['arrow-callosum-block-r2l'], 400, '#9333ea', () => {
-            if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
-            scheduleSplitTimer(220, () => {
-              statusPanel.className = 'w-full bg-rose-50/90 border border-rose-300 rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 mt-2.5 text-center transition-all min-h-[70px] sm:min-h-[78px] flex flex-col justify-center items-center shadow-sm';
-              statusTitle.textContent = 'האדם לא מצליח להגיד מה הוא רואה בצד שמאל (פרח)';
-              statusTitle.className = 'text-sm sm:text-lg font-bold text-rose-900 leading-snug';
-              statusSubtitle.textContent = '*הגירוי נקלט בהמיספרה הימנית, אך בשל הנתק בקורפוס קולוסום לא מגיע להמיספרה השמאלית השולטת בדיבור';
-              statusSubtitle.className = 'text-xs sm:text-sm text-rose-700 mt-0.5 font-medium leading-snug';
+              animateArrows(['arrow-callosum-block-r2l'], 520, '#9333ea', () => {
+                if (callosumBlockBadge) callosumBlockBadge.setAttribute('opacity', '1');
+                scheduleSplitTimer(280, () => {
+                  finishSplitStepRun(
+                    'rose',
+                    'מסקנה: האדם לא מצליח להגיד מה הוא רואה בצד שמאל (פרח)',
+                    '*הגירוי נקלט בהמיספרה הימנית, אך בשל הנתק בקורפוס קולוסום לא מגיע להמיספרה השמאלית השולטת בדיבור'
+                  );
+                });
+              });
             });
           });
         });
