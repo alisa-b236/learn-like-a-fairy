@@ -9626,110 +9626,253 @@
       </div>
 
       <!-- Scenic Pastel Dam & River SVG -->
-      <div class="w-full rounded-2xl bg-[#f4fbff] border-2 border-[#c7e6fb] p-2 sm:p-3 overflow-hidden mb-3.5">
-        <svg id="ap-dam-svg" class="w-full h-auto block select-none" viewBox="0 0 840 300" fill="none" role="img" aria-label="הדמיית סכר: תלולית האקסון כנקודת התחלה, הסכר הוא הממברנה שמחזיקה מתח בין נוזל תוך-תאי לנוזל חוץ-תאי, והמים הזורמים בנהר הם פוטנציאל הפעולה לאורך האקסון">
+      <div class="w-full rounded-2xl bg-[#f2faff] border-2 border-[#bae6fd] p-2 sm:p-3 overflow-hidden mb-3.5 shadow-2xs">
+        <svg id="ap-dam-svg" class="w-full h-auto block select-none" viewBox="0 0 840 310" fill="none" role="img" aria-label="הדמיית סכר: תלולית האקסון כנקודת התחלה, הסכר הוא הממברנה שמחזיקה מתח בין נוזל תוך-תאי לנוזל חוץ-תאי, והמים הזורמים בנהר הם פוטנציאל הפעולה לאורך האקסון">
           <defs>
-            <linearGradient id="dam-sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff8fc"/>
-              <stop offset="100%" stop-color="#f0f9ff"/>
+            <!-- Soft dreamy pastel sky -->
+            <linearGradient id="dam-sky-grad" x1="0" y1="10" x2="0" y2="295" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff9fd"/>
+              <stop offset="52%" stop-color="#f0f9ff"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
             </linearGradient>
-            <linearGradient id="dam-water-hi" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.78"/>
-              <stop offset="48%" stop-color="#bae6fd" stop-opacity="0.80"/>
-              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.74"/>
+
+            <!-- Soft golden-cream Axon Hillock gradient -->
+            <linearGradient id="dam-hillock-grad" x1="560" y1="88" x2="780" y2="270" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="55%" stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#fcd34d" stop-opacity="0.72"/>
             </linearGradient>
-            <linearGradient id="dam-surge-grad" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.78"/>
-              <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.74"/>
-              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.68"/>
+
+            <!-- Unified translucent sky-blue & turquoise water gradient (shared by reservoir & surge for ZERO seam!) -->
+            <linearGradient id="dam-water-hi" x1="0" y1="118" x2="0" y2="276" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e0f7ff" stop-opacity="0.76"/>
+              <stop offset="32%" stop-color="#93e4fe" stop-opacity="0.76"/>
+              <stop offset="72%" stop-color="#38bdf8" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.74"/>
             </linearGradient>
-            <clipPath id="dam-downstream-clip">
-              <rect x="20" y="130" width="534" height="136"/>
+
+            <!-- Secondary deeper translucent aqua wave accent (ZERO purple/pink!) -->
+            <linearGradient id="dam-water-deep" x1="0" y1="150" x2="0" y2="276" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.42"/>
+              <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.46"/>
+              <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.42"/>
+            </linearGradient>
+
+            <!-- Calm resting downstream shallow water -->
+            <linearGradient id="dam-calm-grad" x1="0" y1="242" x2="0" y2="276" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.74"/>
+              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.72"/>
+            </linearGradient>
+
+            <!-- Architectural pastel-stone dam wall gradient -->
+            <linearGradient id="dam-wall-grad" x1="514" y1="110" x2="550" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ede9fe"/>
+              <stop offset="30%" stop-color="#ddd6fe"/>
+              <stop offset="78%" stop-color="#c4b5fd"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+
+            <!-- Dam base housing gradient -->
+            <linearGradient id="dam-base-grad" x1="496" y1="250" x2="568" y2="294" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ede9fe"/>
+              <stop offset="55%" stop-color="#ddd6fe"/>
+              <stop offset="100%" stop-color="#c4b5fd"/>
+            </linearGradient>
+
+            <!-- Riverbed sandy pastel gradient -->
+            <linearGradient id="dam-bed-grad" x1="0" y1="268" x2="0" y2="298" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="50%" stop-color="#d5ece7"/>
+              <stop offset="100%" stop-color="#c9e4de"/>
+            </linearGradient>
+
+            <!-- Clip for inner rounded scene frame -->
+            <clipPath id="dam-scene-clip">
+              <rect x="10" y="10" width="820" height="290" rx="16"/>
             </clipPath>
+
+            <!-- Clip for downstream surge meeting reservoir seamlessly at x=550 -->
+            <clipPath id="dam-downstream-clip">
+              <rect x="14" y="114" width="536" height="162"/>
+            </clipPath>
+
+            <!-- Clip for dam wall sliding cleanly DOWN into the lower dam base slot at y=252 -->
             <clipPath id="dam-gate-clip">
-              <rect x="514" y="106" width="44" height="142"/>
+              <rect x="506" y="102" width="52" height="150"/>
             </clipPath>
           </defs>
 
-          <!-- Sky Backdrop -->
-          <rect x="10" y="10" width="820" height="280" rx="16" fill="url(#dam-sky-grad)" stroke="#bae6fd" stroke-width="1.6"/>
+          <!-- Main Framed Pastel Landscape -->
+          <g clip-path="url(#dam-scene-clip)">
+            <!-- Sky Backdrop -->
+            <rect x="10" y="10" width="820" height="290" fill="url(#dam-sky-grad)"/>
 
-          <!-- Soft pastel hills in background -->
-          <path d="M 10 200 Q 150 135 310 185 T 610 170 Q 740 135 830 175 L 830 290 L 10 290 Z" fill="#ecfdf5" opacity="0.65"/>
-
-          <!-- Axon Hillock (תלולית האקסון) on the Right Side -->
-          <path d="M 650 100 C 705 92, 765 96, 828 110 L 828 265 L 540 265 L 540 135 C 585 130, 620 106, 650 100 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" opacity="0.72"/>
-          <rect x="634" y="24" width="182" height="38" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
-          <text x="725" y="40" text-anchor="middle" class="ap-svg-xs" fill="#92400e">תלולית האקסון</text>
-          <text x="725" y="56" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#b45309" style="font-size:12px !important;">נקודת ההתחלה של האקסון</text>
-
-          <!-- Trigger Spark at Axon Hillock (hidden at rest, flashes ONLY when dam opens!) -->
-          <g id="dam-hillock-spark" opacity="0" transform="translate(650 112)">
-            <path d="M 0 -18 L 4 -4 L 18 0 L 4 4 L 0 18 L -4 4 L -18 0 L -4 -4 Z" fill="#fde047" stroke="#d97706" stroke-width="1.3"/>
-          </g>
-
-          <!-- UPSTREAM RESERVOIR WATER (Light Translucent Sky-Turquoise) -->
-          <path id="dam-reservoir-water" d="M 550 124 Q 620 118 690 124 T 828 124 L 828 262 L 550 262 Z" fill="url(#dam-water-hi)"/>
-          <rect x="568" y="136" width="242" height="44" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#7dd3fc" stroke-width="1.3"/>
-          <text x="689" y="154" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">המים = פוטנציאל הפעולה</text>
-          <text x="689" y="172" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#0c4a6e" style="font-size:12px !important;">נוזל תוך-תאי מול נוזל חוץ-תאי</text>
-
-          <!-- RIVERBED / AXON CHANNEL (Downstream on the Left) -->
-          <rect x="18" y="232" width="504" height="34" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
-          <rect x="20" y="246" width="498" height="18" rx="8" fill="#bae6fd" opacity="0.62"/>
-
-          <!-- SURGING ACTION POTENTIAL WAVE (Light Translucent Sky-Turquoise — ZERO purple/pink!) -->
-          <g clip-path="url(#dam-downstream-clip)">
-            <g id="dam-surge-group" opacity="0">
-              <path id="dam-surge-wave" d="M 550 180 L 550 264 L 550 264 Z" fill="url(#dam-surge-grad)"/>
-              <path id="dam-surge-streak-1" d="M 520 214 L 520 214" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
-              <path id="dam-surge-streak-2" d="M 520 236 L 520 236" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
-              <g id="dam-flow-arrow" transform="translate(500 214)" opacity="0">
-                <path d="M 20 0 L -14 0" stroke="#0369a1" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M -4 -9 L -16 0 L -4 9" stroke="#0369a1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              </g>
+            <!-- Soft Decorative Fluffy Clouds (subtle, far from labels) -->
+            <g opacity="0.72">
+              <path d="M 314 58 C 314 50, 324 46, 332 49 C 336 42, 350 42, 355 49 C 364 48, 372 54, 370 61 C 370 64, 366 66, 360 66 L 320 66 C 315 66, 314 62, 314 58 Z" fill="#ffffff"/>
+              <path d="M 382 88 C 382 83, 389 80, 395 82 C 398 77, 408 77, 412 82 C 418 82, 423 86, 421 91 C 421 93, 418 94, 414 94 L 387 94 C 383 94, 382 91, 382 88 Z" fill="#ffffff" opacity="0.85"/>
             </g>
-          </g>
 
-          <!-- River = Axon Label Pill (Downstream Left) -->
-          <rect x="30" y="138" width="248" height="40" rx="14" fill="#ffffff" fill-opacity="0.94" stroke="#7dd3fc" stroke-width="1.5"/>
-          <text x="154" y="155" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">הנהר = האקסון</text>
-          <text id="dam-river-sub" x="154" y="172" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#475569" style="font-size:12px !important;">שקט במנוחה — מחכה לפתיחת הסכר</text>
+            <!-- Soft Distant Rolling Pastel Hills -->
+            <path d="M 10 218 Q 125 152 260 198 T 520 182 Q 620 156 830 188 L 830 300 L 10 300 Z" fill="#e6f7f0" opacity="0.75"/>
+            <path d="M 10 236 Q 165 186 335 224 T 640 206 L 830 220 L 830 300 L 10 300 Z" fill="#d7f3e8" opacity="0.65"/>
 
-          <!-- THE DAM STRUCTURE = THE MEMBRANE (בסיס הסכר למטה והחומה יורדת לתוכו!) -->
-          <g id="dam-wall-group">
-            <!-- Gentle pointer from label down to dam wall -->
-            <line x1="536" y1="62" x2="536" y2="108" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <!-- AXON HILLOCK (תלולית האקסון) — Smooth Organic Golden Hillside Behind Reservoir -->
+            <path d="M 526 278 C 546 218, 566 154, 608 118 C 638 92, 670 86, 718 86 C 760 86, 796 94, 830 106 L 830 278 Z" fill="url(#dam-hillock-grad)" stroke="#f59e0b" stroke-opacity="0.52" stroke-width="1.8"/>
+            <!-- Soft warm highlight along the hillock ridge -->
+            <path d="M 606 122 C 634 98, 666 91, 714 91 C 752 91, 786 98, 816 108" stroke="#fffbeb" stroke-width="3.5" stroke-linecap="round" opacity="0.82"/>
 
-            <!-- Sliding Dam Wall clipped cleanly above the lower dam base (sinks DOWN into base when opened!) -->
+            <!-- Riverbed & Gentle Shore Floor -->
+            <path d="M 10 270 L 830 270 L 830 300 L 10 300 Z" fill="url(#dam-bed-grad)"/>
+            <line x1="10" y1="271" x2="830" y2="271" stroke="#a5d8e8" stroke-width="1.4" opacity="0.8"/>
+
+            <!-- Cute Smooth Pastel Pebbles Along Riverbed -->
+            <g opacity="0.62">
+              <ellipse cx="62" cy="283" rx="11" ry="4.5" fill="#bae6fd"/>
+              <ellipse cx="80" cy="286" rx="6.5" ry="3" fill="#a7f3d0"/>
+              <ellipse cx="188" cy="284" rx="10" ry="4" fill="#cbd5e1"/>
+              <ellipse cx="294" cy="286" rx="12" ry="4.2" fill="#bae6fd"/>
+              <ellipse cx="312" cy="283" rx="6" ry="2.8" fill="#fde68a"/>
+              <ellipse cx="424" cy="284" rx="11" ry="4.2" fill="#a7f3d0"/>
+              <ellipse cx="622" cy="284" rx="12" ry="4.5" fill="#fde68a"/>
+              <ellipse cx="734" cy="285" rx="10" ry="4" fill="#bae6fd"/>
+            </g>
+
+            <!-- CALM DOWNSTREAM SHALLOW RIVER AT REST (Left of Dam) -->
+            <g id="dam-calm-river">
+              <path d="M 12 248 Q 92 244 172 248 T 332 248 T 492 248 L 516 248 L 516 274 L 12 274 Z" fill="url(#dam-calm-grad)"/>
+              <path d="M 16 248 Q 92 244 172 248 T 332 248 T 492 248 L 514 248" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+              <line x1="64" y1="259" x2="128" y2="259" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <line x1="230" y1="262" x2="306" y2="262" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+              <line x1="382" y1="258" x2="446" y2="258" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+            </g>
+
+            <!-- UPSTREAM RESERVOIR WATER (Translucent Sky-Blue & Turquoise, Flush to Dam Wall at x=550) -->
+            <g id="dam-reservoir-group">
+              <path id="dam-reservoir-water" d="M 550 124 Q 618 119 688 124 T 830 124 L 830 274 L 550 274 Z" fill="url(#dam-water-hi)"/>
+              <!-- Deeper translucent underwater shimmer layer -->
+              <path id="dam-reservoir-deep" d="M 550 198 Q 625 190 700 198 T 830 196 L 830 274 L 550 274 Z" fill="url(#dam-water-deep)"/>
+              <!-- Soft translucent diagonal light rays & water shimmer inside reservoir -->
+              <g id="dam-reservoir-shimmer" opacity="0.45">
+                <path d="M 594 134 L 568 256 L 584 256 L 610 134 Z" fill="#ffffff" opacity="0.45"/>
+                <path d="M 756 134 L 728 256 L 748 256 L 776 134 Z" fill="#ffffff" opacity="0.38"/>
+                <circle cx="586" cy="242" r="3" fill="#ffffff" opacity="0.72"/>
+                <circle cx="602" cy="226" r="2.2" fill="#e0f2fe" opacity="0.68"/>
+                <circle cx="776" cy="238" r="2.8" fill="#ffffff" opacity="0.7"/>
+                <circle cx="792" cy="218" r="2" fill="#e0f2fe" opacity="0.65"/>
+              </g>
+              <!-- Crisp glistening white-ice surface crest -->
+              <path id="dam-reservoir-crest" d="M 550 124 Q 618 119 688 124 T 830 124" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.92"/>
+              <path id="dam-reservoir-ripple" d="M 574 139 Q 616 135 658 139 M 736 139 Q 774 135 812 139" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+            </g>
+
+            <!-- THE SLIDING DAM WALL (הסכר = הממברנה — Sinks Smoothly DOWN Into בסיס הסכר!) -->
             <g clip-path="url(#dam-gate-clip)">
               <g id="dam-gate" transform="translate(0 0)">
-                <rect x="520" y="112" width="32" height="136" rx="6" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.2"/>
-                <line x1="526" y1="136" x2="546" y2="136" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <line x1="526" y1="160" x2="546" y2="160" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <line x1="526" y1="184" x2="546" y2="184" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <line x1="526" y1="208" x2="546" y2="208" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <circle id="dam-gate-lock" cx="536" cy="172" r="7.5" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+                <!-- Main architectural dam wall slab -->
+                <rect x="514" y="110" width="36" height="142" rx="7" fill="url(#dam-wall-grad)" stroke="#6d28d9" stroke-width="2.1"/>
+                <!-- Subtle vertical left specular sheen -->
+                <rect x="518" y="114" width="5" height="134" rx="2.5" fill="#ffffff" opacity="0.45"/>
+                <!-- Reinforced horizontal sluice ribs & cute rivets -->
+                <line x1="519" y1="132" x2="545" y2="132" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                <line x1="519" y1="154" x2="545" y2="154" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                <line x1="519" y1="196" x2="545" y2="196" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                <line x1="519" y1="218" x2="545" y2="218" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="522" cy="121" r="1.8" fill="#7c3aed" opacity="0.75"/>
+                <circle cx="542" cy="121" r="1.8" fill="#7c3aed" opacity="0.75"/>
+                <circle cx="522" cy="233" r="1.8" fill="#7c3aed" opacity="0.75"/>
+                <circle cx="542" cy="233" r="1.8" fill="#7c3aed" opacity="0.75"/>
+                <!-- Center Sluice Lock Dial -->
+                <circle cx="532" cy="175" r="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+                <circle id="dam-gate-lock" cx="532" cy="175" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
               </g>
             </g>
 
-            <!-- Lower Dam Base Housing (בסיס הסכר למטה — מקבל לתוכו את החומה!) -->
-            <rect x="506" y="246" width="60" height="36" rx="9" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.2"/>
-            <rect x="514" y="244" width="44" height="8" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.6"/>
-            <text x="536" y="270" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:11.5px !important;">בסיס הסכר</text>
+            <!-- SURGING ACTION POTENTIAL WATERFALL & RIVER WAVE (Seamless from x=550 — ZERO purple/pink!) -->
+            <g clip-path="url(#dam-downstream-clip)">
+              <g id="dam-surge-group" opacity="0">
+                <!-- Primary translucent sky-turquoise cascading water body -->
+                <path id="dam-surge-wave" d="M 550 180 L 550 274 L 550 274 Z" fill="url(#dam-water-hi)"/>
+                <!-- Layered translucent lower aqua swell -->
+                <path id="dam-surge-deep" d="M 550 218 L 550 274 L 550 274 Z" fill="url(#dam-water-deep)"/>
+                <!-- Sparkling white-ice cascading crest outline -->
+                <path id="dam-surge-crest" d="M 550 180 L 550 180" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.94"/>
+                <!-- Flowing curved motion ribbons inside the rushing river -->
+                <path id="dam-surge-streak-1" d="M 520 216 L 520 216" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/>
+                <path id="dam-surge-streak-2" d="M 520 238 L 520 238" stroke="#e0f7ff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+                <path id="dam-surge-streak-3" d="M 520 256 L 520 256" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
 
-            <rect x="444" y="24" width="174" height="38" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
-            <text x="531" y="40" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">הסכר = הממברנה</text>
-            <text x="531" y="56" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#6d28d9" style="font-size:12px !important;">רוב הדרמה קורה כאן!</text>
+                <!-- Cute Fluffy White-Cyan Waterfall Splash Foam & Droplets (appears ONLY when dam opens!) -->
+                <g id="dam-splash-foam" opacity="0">
+                  <ellipse cx="504" cy="214" rx="16" ry="7" fill="#ffffff" opacity="0.85"/>
+                  <ellipse cx="486" cy="222" rx="13" ry="6" fill="#e0f7ff" opacity="0.82"/>
+                  <ellipse cx="518" cy="204" rx="11" ry="5" fill="#ffffff" opacity="0.78"/>
+                  <circle cx="496" cy="196" r="3.2" fill="#ffffff" opacity="0.92"/>
+                  <circle cx="480" cy="204" r="2.6" fill="#e0f7ff" opacity="0.88"/>
+                  <circle cx="512" cy="188" r="2.4" fill="#ffffff" opacity="0.88"/>
+                  <circle cx="468" cy="214" r="2.2" fill="#ffffff" opacity="0.82"/>
+                </g>
+
+                <!-- Crisp Sky-Blue Directional Flow Arrow -->
+                <g id="dam-flow-arrow" transform="translate(500 226)" opacity="0">
+                  <circle cx="4" cy="0" r="18" fill="#ffffff" fill-opacity="0.72"/>
+                  <path d="M 14 0 L -8 0" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M 0 -7.5 L -10 0 L 0 7.5" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- LOWER DAM BASE HOUSING (בסיס הסכר למטה — מקבל לתוכו את החומה!) -->
+            <g id="dam-base-group">
+              <!-- Recessed dark-lavender gate slot lip -->
+              <rect x="506" y="246" width="52" height="10" rx="5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="1.6"/>
+              <rect x="512" y="249" width="40" height="4" rx="2" fill="#4c1d95" opacity="0.45"/>
+              <!-- Sturdy beveled pastel stone foundation -->
+              <path d="M 502 254 L 562 254 L 568 286 C 568 290, 565 292, 560 292 L 504 292 C 499 292, 496 290, 496 286 Z" fill="url(#dam-base-grad)" stroke="#7c3aed" stroke-width="2.1" stroke-linejoin="round"/>
+              <line x1="505" y1="260" x2="559" y2="260" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <circle cx="505" cy="276" r="2" fill="#8b5cf6" opacity="0.65"/>
+              <circle cx="559" cy="276" r="2" fill="#8b5cf6" opacity="0.65"/>
+              <text x="532" y="279" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:11.5px !important;">בסיס הסכר</text>
+            </g>
+
+            <!-- Trigger Spark at Axon Hillock (hidden at rest, flashes ONLY when dam opens!) -->
+            <g id="dam-hillock-spark" opacity="0" transform="translate(658 98)">
+              <path d="M 0 -18 L 4.5 -4.5 L 18 0 L 4.5 4.5 L 0 18 L -4.5 4.5 L -18 0 L -4.5 -4.5 Z" fill="#fde047" stroke="#d97706" stroke-width="1.4"/>
+            </g>
+
+            <!-- === CLEAN FLOATING LABELS (Zero overlap with water or dam!) === -->
+            <!-- Dam Pointer & Top Label -->
+            <line x1="532" y1="60" x2="532" y2="106" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <rect x="444" y="20" width="176" height="40" rx="14" fill="#f5f3ff" fill-opacity="0.96" stroke="#8b5cf6" stroke-width="1.7"/>
+            <text x="532" y="37" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">הסכר = הממברנה</text>
+            <text x="532" y="53" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#6d28d9" style="font-size:12px !important;">רוב הדרמה קורה כאן!</text>
+
+            <!-- Axon Hillock Label (Top Right) -->
+            <rect x="634" y="20" width="184" height="40" rx="14" fill="#fffbeb" fill-opacity="0.96" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="726" y="37" text-anchor="middle" class="ap-svg-xs" fill="#92400e">תלולית האקסון</text>
+            <text x="726" y="53" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#b45309" style="font-size:12px !important;">נקודת ההתחלה של האקסון</text>
+
+            <!-- Reservoir Water Label (Frosted Glass Pill Over Water) -->
+            <rect x="578" y="158" width="228" height="44" rx="13" fill="#ffffff" fill-opacity="0.86" stroke="#7dd3fc" stroke-width="1.4"/>
+            <text x="692" y="176" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">המים = פוטנציאל הפעולה</text>
+            <text x="692" y="194" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#0c4a6e" style="font-size:12px !important;">נוזל תוך-תאי מול נוזל חוץ-תאי</text>
+
+            <!-- River = Axon Label Pill (Cleanly Above Wave Space on Left) -->
+            <rect x="24" y="102" width="256" height="42" rx="14" fill="#ffffff" fill-opacity="0.94" stroke="#7dd3fc" stroke-width="1.5"/>
+            <text x="152" y="120" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">הנהר = האקסון</text>
+            <text id="dam-river-sub" x="152" y="137" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#475569" style="font-size:12px !important;">שקט במנוחה — מחכה לפתיחת הסכר</text>
+
+            <!-- Tension / Polarization Gauge (Top Left) -->
+            <g id="dam-tension-gauge" transform="translate(24 20)">
+              <rect x="0" y="0" width="234" height="58" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#c4b5fd" stroke-width="1.6"/>
+              <text id="dam-gauge-title" x="117" y="21" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מתח הסכר: גבוה (פולריזציה)</text>
+              <rect x="18" y="32" width="198" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+              <rect id="dam-gauge-bar" x="20" y="34" width="182" height="10" rx="5" fill="#8b5cf6"/>
+            </g>
           </g>
 
-          <!-- TENSION / POLARIZATION GAUGE (Top Left of Scene) -->
-          <g id="dam-tension-gauge" transform="translate(26 24)">
-            <rect x="0" y="0" width="234" height="58" rx="14" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.6"/>
-            <text id="dam-gauge-title" x="117" y="21" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מתח הסכר: גבוה (פולריזציה)</text>
-            <rect x="18" y="32" width="198" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-            <rect id="dam-gauge-bar" x="20" y="34" width="182" height="10" rx="5" fill="#8b5cf6"/>
-          </g>
+          <!-- Crisp Outer Frame Border -->
+          <rect x="10" y="10" width="820" height="290" rx="16" stroke="#93c5fd" stroke-width="1.6" fill="none"/>
         </svg>
       </div>
 
@@ -15215,10 +15358,18 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const damGateLock = document.getElementById('dam-gate-lock');
       const damHillockSpark = document.getElementById('dam-hillock-spark');
       const damReservoirWater = document.getElementById('dam-reservoir-water');
+      const damReservoirDeep = document.getElementById('dam-reservoir-deep');
+      const damReservoirCrest = document.getElementById('dam-reservoir-crest');
+      const damReservoirRipple = document.getElementById('dam-reservoir-ripple');
+      const damCalmRiver = document.getElementById('dam-calm-river');
       const damSurgeGroup = document.getElementById('dam-surge-group');
       const damSurgeWave = document.getElementById('dam-surge-wave');
+      const damSurgeDeep = document.getElementById('dam-surge-deep');
+      const damSurgeCrest = document.getElementById('dam-surge-crest');
       const damSurgeStreak1 = document.getElementById('dam-surge-streak-1');
       const damSurgeStreak2 = document.getElementById('dam-surge-streak-2');
+      const damSurgeStreak3 = document.getElementById('dam-surge-streak-3');
+      const damSplashFoam = document.getElementById('dam-splash-foam');
       const damFlowArrow = document.getElementById('dam-flow-arrow');
       const damRiverSub = document.getElementById('dam-river-sub');
       const damGaugeTitle = document.getElementById('dam-gauge-title');
@@ -15259,8 +15410,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (damGate) damGate.setAttribute('transform', 'translate(0 0)');
         if (damGateLock) damGateLock.setAttribute('fill', '#ffffff');
         if (damHillockSpark) damHillockSpark.setAttribute('opacity', '0');
-        if (damReservoirWater) damReservoirWater.setAttribute('d', 'M 550 124 Q 620 118 690 124 T 828 124 L 828 262 L 550 262 Z');
+        if (damReservoirWater) damReservoirWater.setAttribute('d', 'M 550 124 Q 618 119 688 124 T 830 124 L 830 274 L 550 274 Z');
+        if (damReservoirDeep) damReservoirDeep.setAttribute('d', 'M 550 198 Q 625 190 700 198 T 830 196 L 830 274 L 550 274 Z');
+        if (damReservoirCrest) damReservoirCrest.setAttribute('d', 'M 550 124 Q 618 119 688 124 T 830 124');
+        if (damReservoirRipple) damReservoirRipple.setAttribute('opacity', '0.65');
+        if (damCalmRiver) damCalmRiver.setAttribute('opacity', '1');
         if (damSurgeGroup) damSurgeGroup.setAttribute('opacity', '0');
+        if (damSplashFoam) damSplashFoam.setAttribute('opacity', '0');
         if (damFlowArrow) damFlowArrow.setAttribute('opacity', '0');
         if (damRiverSub) damRiverSub.textContent = 'שקט במנוחה — מחכה לפתיחת הסכר';
         if (damGaugeTitle) damGaugeTitle.textContent = 'מתח הסכר: גבוה (פולריזציה)';
@@ -15314,17 +15470,17 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         function tick(now) {
           const p = Math.min(1, (now - startTs) / duration);
 
-          // Step 1 (0 -> 0.22): Spark triggers at Axon Hillock BEFORE gate rises
+          // Step 1 (0 -> 0.22): Spark triggers at Axon Hillock BEFORE dam wall sinks
           const sparkOp = smoothstep(0, 0.08, p) * (1 - smoothstep(0.16, 0.28, p));
           if (damHillockSpark) {
             damHillockSpark.setAttribute('opacity', sparkOp.toFixed(2));
-            const sScale = 0.7 + sparkOp * 0.55;
-            damHillockSpark.setAttribute('transform', `translate(650 112) scale(${sScale.toFixed(2)})`);
+            const sScale = 0.72 + sparkOp * 0.55;
+            damHillockSpark.setAttribute('transform', `translate(658 98) scale(${sScale.toFixed(2)})`);
           }
 
           // Step 2 (0.12 -> 0.42): Dam wall slides smoothly DOWN into the lower dam base & tension drops!
           const gateP = smoothstep(0.12, 0.42, p);
-          if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 124).toFixed(1)})`);
+          if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 132).toFixed(1)})`);
           if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
 
           const tensionW = 182 - gateP * 144;
@@ -15336,35 +15492,85 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             damGaugeTitle.textContent = 'נפרץ המתח! (דפולריזציה)';
           }
 
-          // Step 3 (0.34 -> 1.0): ONLY AFTER gate lowers into the base, light translucent sky-turquoise water flows OVER & down the axon river!
-          if (p >= 0.34) {
-            const surgeP = smoothstep(0.34, 1.0, p);
-            const frontX = 550 - surgeP * 530; // continuous flow from reservoir (x=550) over lowered dam to x=20
-            const waveTopY = 178 + (1 - surgeP) * 14;
-            const resY = 124 + surgeP * 28;
+          // Step 3 (0.32 -> 1.0): Seamless cascading waterfall & layered sky-turquoise wave flows over lowered dam!
+          if (p >= 0.32) {
+            const surgeP = smoothstep(0.32, 1.0, p);
+            const frontX = 550 - surgeP * 536; // seamless from reservoir x=550 all the way to x=14
+            const resY = 124 + surgeP * 32; // reservoir gently lowers from 124 to 156 as it pours out
+            const crestY = resY + 26 + (1 - surgeP) * 14; // graceful cascade curve over the lowered dam
+            const frontY = Math.min(246, crestY + 18);
+
+            // Update upstream reservoir water & crest so right & left meet at exact (550, resY) — ZERO SEAM!
             if (damReservoirWater) {
-              damReservoirWater.setAttribute('d', `M 550 ${resY.toFixed(1)} Q 620 ${(resY - 4).toFixed(1)} 690 ${resY.toFixed(1)} T 828 ${resY.toFixed(1)} L 828 262 L 550 262 Z`);
+              damReservoirWater.setAttribute('d', `M 550 ${resY.toFixed(1)} Q 618 ${(resY - 4).toFixed(1)} 688 ${resY.toFixed(1)} T 830 ${resY.toFixed(1)} L 830 274 L 550 274 Z`);
             }
-            if (damSurgeGroup) damSurgeGroup.setAttribute('opacity', Math.min(1, surgeP * 2.5).toFixed(2));
-            const midX = (550 + frontX) * 0.5;
+            if (damReservoirDeep) {
+              const deepResY = resY + 62;
+              damReservoirDeep.setAttribute('d', `M 550 ${deepResY.toFixed(1)} Q 625 ${(deepResY - 6).toFixed(1)} 700 ${deepResY.toFixed(1)} T 830 ${(deepResY - 2).toFixed(1)} L 830 274 L 550 274 Z`);
+            }
+            if (damReservoirCrest) {
+              damReservoirCrest.setAttribute('d', `M 550 ${resY.toFixed(1)} Q 618 ${(resY - 4).toFixed(1)} 688 ${resY.toFixed(1)} T 830 ${resY.toFixed(1)}`);
+            }
+            if (damReservoirRipple) {
+              damReservoirRipple.setAttribute('opacity', Math.max(0.25, 0.65 - surgeP * 0.35).toFixed(2));
+            }
+            if (damCalmRiver) {
+              damCalmRiver.setAttribute('opacity', Math.max(0.15, 1 - surgeP * 1.15).toFixed(2));
+            }
+            if (damSurgeGroup) damSurgeGroup.setAttribute('opacity', Math.min(1, surgeP * 2.8).toFixed(2));
+
+            // Smooth S-curve waterfall lip from (550, resY) cascading down into rolling axon wave
+            const lipX = Math.max(frontX, 502);
+            const midX = (lipX + frontX) * 0.5;
+            const waveCurve = `M 550 ${resY.toFixed(1)} C 524 ${resY.toFixed(1)}, 516 ${(crestY - 4).toFixed(1)}, ${lipX.toFixed(1)} ${crestY.toFixed(1)} Q ${((lipX + midX) * 0.5).toFixed(1)} ${(crestY - 8).toFixed(1)}, ${midX.toFixed(1)} ${(crestY + 4).toFixed(1)} T ${frontX.toFixed(1)} ${frontY.toFixed(1)}`;
             if (damSurgeWave) {
-              damSurgeWave.setAttribute(
+              damSurgeWave.setAttribute('d', `${waveCurve} L ${frontX.toFixed(1)} 274 L 550 274 Z`);
+            }
+            if (damSurgeCrest) {
+              damSurgeCrest.setAttribute('d', waveCurve);
+            }
+            if (damSurgeDeep) {
+              const deepStartY = resY + 62;
+              const deepWaveY = crestY + 34;
+              damSurgeDeep.setAttribute(
                 'd',
-                `M 550 ${Math.max(resY, waveTopY - 6).toFixed(1)} Q ${(midX + 42).toFixed(1)} ${(waveTopY - 10).toFixed(1)} ${midX.toFixed(1)} ${(waveTopY + 6).toFixed(1)} T ${frontX.toFixed(1)} ${(waveTopY + 20).toFixed(1)} L ${frontX.toFixed(1)} 264 L 550 264 Z`
+                `M 550 ${deepStartY.toFixed(1)} C 522 ${deepStartY.toFixed(1)}, 512 ${deepWaveY.toFixed(1)}, ${lipX.toFixed(1)} ${deepWaveY.toFixed(1)} Q ${midX.toFixed(1)} ${(deepWaveY - 7).toFixed(1)}, ${frontX.toFixed(1)} ${Math.min(266, deepWaveY + 12).toFixed(1)} L ${frontX.toFixed(1)} 274 L 550 274 Z`
               );
             }
-            const s1Start = Math.min(510, frontX + 120);
-            const s1End = Math.max(frontX + 26, s1Start - 75);
-            if (damSurgeStreak1) damSurgeStreak1.setAttribute('d', `M ${s1Start.toFixed(1)} 214 L ${s1End.toFixed(1)} 214`);
-            const s2Start = Math.min(495, frontX + 165);
-            const s2End = Math.max(frontX + 40, s2Start - 68);
-            if (damSurgeStreak2) damSurgeStreak2.setAttribute('d', `M ${s2Start.toFixed(1)} 236 L ${s2End.toFixed(1)} 236`);
+
+            // Fluffy waterfall splash foam & droplets near the dam cascade
+            if (damSplashFoam) {
+              const foamOp = Math.min(0.95, surgeP * 2.6);
+              const bobY = Math.sin(surgeP * Math.PI * 5) * 2.5;
+              damSplashFoam.setAttribute('opacity', foamOp.toFixed(2));
+              damSplashFoam.setAttribute('transform', `translate(0 ${bobY.toFixed(1)})`);
+            }
+
+            // Curved glistening flow ribbons gliding down the rushing river
+            const s1Start = Math.min(486, frontX + 160);
+            const s1End = Math.max(frontX + 26, s1Start - 95);
+            if (damSurgeStreak1) {
+              const s1Mid = (s1Start + s1End) * 0.5;
+              damSurgeStreak1.setAttribute('d', `M ${s1Start.toFixed(1)} 214 Q ${s1Mid.toFixed(1)} 209 ${s1End.toFixed(1)} 214`);
+            }
+            const s2Start = Math.min(468, frontX + 240);
+            const s2End = Math.max(frontX + 46, s2Start - 88);
+            if (damSurgeStreak2) {
+              const s2Mid = (s2Start + s2End) * 0.5;
+              damSurgeStreak2.setAttribute('d', `M ${s2Start.toFixed(1)} 238 Q ${s2Mid.toFixed(1)} 243 ${s2End.toFixed(1)} 238`);
+            }
+            const s3Start = Math.min(440, frontX + 320);
+            const s3End = Math.max(frontX + 76, s3Start - 78);
+            if (damSurgeStreak3) {
+              const s3Mid = (s3Start + s3End) * 0.5;
+              damSurgeStreak3.setAttribute('d', `M ${s3Start.toFixed(1)} 256 Q ${s3Mid.toFixed(1)} 252 ${s3End.toFixed(1)} 256`);
+            }
 
             if (damFlowArrow) {
-              damFlowArrow.setAttribute('opacity', (surgeP > 0.12 ? 1 : 0).toString());
-              damFlowArrow.setAttribute('transform', `translate(${Math.max(46, frontX + 36).toFixed(1)} 222)`);
+              damFlowArrow.setAttribute('opacity', (surgeP > 0.14 ? 1 : 0).toString());
+              damFlowArrow.setAttribute('transform', `translate(${Math.max(50, frontX + 44).toFixed(1)} 228)`);
             }
-            if (damRiverSub && surgeP > 0.25) {
+            if (damRiverSub && surgeP > 0.22) {
               damRiverSub.textContent = 'פוטנציאל הפעולה זורם לאורך האקסון!';
             }
           }
