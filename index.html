@@ -1143,13 +1143,23 @@
     #view-action-potential svg text.nh-svg-sub,
     #view-action-potential svg text.ap-svg-sub { font-weight: 600 !important; }
 
-    /* Interactive ion selector cards & clickable Vitaminchik bottle in Slide 5 */
+    /* Interactive ion selector cards, Hofont mini hints & clickable forces demos in Slide 5 */
     .ap-ion-tab-btn.ap-ion-active {
       box-shadow: 0 4px 14px rgba(236, 72, 153, 0.22);
       transform: translateY(-1px);
     }
+    #view-action-potential .ap-mini-hint {
+      font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-weight: 400 !important;
+      font-synthesis: none !important;
+      font-size: 13px !important;
+      line-height: 1.3 !important;
+    }
     #diff-bottle:hover {
       filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.48));
+    }
+    #ap-elec-svg:hover {
+      filter: drop-shadow(0 0 7px rgba(139, 92, 246, 0.25));
     }
 
     /* Interactive Glia Helper Nodes */
@@ -8999,7 +9009,7 @@
               <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ffe4ef] text-[#831843] border border-[#f9a8d4] text-sm">
                 דיפוזיה
               </span>
-              <span class="text-xs text-[#9f1239] ap-sub-bold">
+              <span class="ap-mini-hint text-[#9f1239]">
                 לחצו על בקבוק הפטל
               </span>
             </div>
@@ -9158,80 +9168,95 @@
           </div>
         </div>
 
-        <!-- 1B: ELECTROSTATIC PRESSURE (קטיון ואניון — מגנטים) -->
+        <!-- 1B: ELECTROSTATIC PRESSURE (2 קטיונים + ו־2 אניונים − — לחיצה ישירה על היונים!) -->
         <div class="rounded-2xl bg-[#f6f4ff] border-2 border-[#d8cef8] p-3.5 sm:p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
               <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ede9fe] text-[#4c2e7a] border border-[#c4b5fd] text-sm">
                 לחץ אלקטרוסטטי
               </span>
-              <div class="flex items-center gap-1.5">
-                <button id="btn-elec-attract" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-gradient-to-r from-[#ede9fe] to-[#ddd6fe] hover:from-[#ddd6fe] hover:to-[#c4b5fd] text-[#4c2e7a] border border-[#a78bfa] text-sm cursor-pointer transition shadow-2xs">
-                  ▶ משיכה (<span class="ap-chem">+ / −</span>)
-                </button>
-                <button id="btn-elec-repel" type="button" class="min-h-[36px] px-2.5 py-1 rounded-xl bg-white hover:bg-[#f5f3ff] text-[#5b21b6] border border-[#d8b4fe] text-sm cursor-pointer transition">
-                  דחייה (<span class="ap-chem">+ / +</span>)
-                </button>
-                <button id="btn-elec-reset" type="button" class="min-h-[36px] px-2.5 py-1 rounded-xl bg-white hover:bg-[#f5f3ff] text-[#4c2e7a] border border-[#d8b4fe] text-sm cursor-pointer transition">
-                  איפוס
-                </button>
-              </div>
+              <span class="ap-mini-hint text-[#4c2e7a]">
+                לחצו על היונים
+              </span>
             </div>
 
-            <!-- Cute Pastel Magnet Ions SVG -->
+            <!-- Clickable 4-Ion Electrostatic SVG (Opposites attract in center, Likes repel outward!) -->
             <div class="rounded-xl bg-white/95 border border-[#e3d9fb] p-2 mb-3 overflow-hidden">
-              <svg id="ap-elec-svg" class="w-full h-auto block select-none" viewBox="0 0 360 225" fill="none" role="img" aria-label="הדמיית לחץ אלקטרוסטטי: קטיון חיובי ואניון שלילי נמשכים זה לזה כמו שני מגנטים">
+              <svg id="ap-elec-svg" class="ap-interactive w-full h-auto block select-none cursor-pointer" viewBox="0 0 360 225" fill="none" role="button" tabindex="0" aria-label="לחצו על היונים כדי לראות משיכה בין קטיון לאניון ודחייה בין מטענים זהים">
                 <!-- Soft horizontal track -->
-                <rect x="22" y="102" width="316" height="18" rx="9" fill="#f5f3ff" stroke="#e4dcff" stroke-width="1.3"/>
+                <rect x="8" y="102" width="344" height="18" rx="9" fill="#f5f3ff" stroke="#e4dcff" stroke-width="1.3"/>
 
-                <!-- Force Lines: Attraction (hidden at initial resting state!) -->
+                <!-- Center Attraction Lines & Cute Pink Heart (hidden at initial rest!) -->
                 <g id="elec-attract-lines" opacity="0">
-                  <path d="M 136 104 Q 180 86 224 104" stroke="#ec4899" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>
-                  <path d="M 136 118 Q 180 136 224 118" stroke="#ec4899" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>
-                  <path id="elec-heart-spark" d="M 180 78 C 180 74, 174 71, 171 75 C 168 79, 173 85, 180 89 C 187 85, 192 79, 189 75 C 186 71, 180 74, 180 78 Z" fill="#f472b6" stroke="#db2777" stroke-width="1.1"/>
-                  <path d="M 148 111 L 166 111" stroke="#db2777" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M 161 106 L 168 111 L 161 116" stroke="#db2777" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <path d="M 212 111 L 194 111" stroke="#db2777" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M 199 106 L 192 111 L 199 116" stroke="#db2777" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 150 86 Q 180 72 210 86" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                  <path id="elec-heart-spark" d="M 180 65 C 180 61.5, 174.5 59, 172 62.5 C 169.5 66, 174 71.5, 180 75 C 186 71.5, 190.5 66, 188 62.5 C 185.5 59, 180 61.5, 180 65 Z" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
+                  <text x="180" y="160" text-anchor="middle" class="ap-svg-xs" fill="#be185d" style="font-size:12px !important;">משיכה (+ ↔ −)</text>
                 </g>
 
-                <!-- Force Lines: Repulsion (hidden at initial resting state!) -->
+                <!-- Outer Repulsion Arrows on Left (+ ⇿ +) & Right (− ⇿ −) (hidden at initial rest!) -->
                 <g id="elec-repel-lines" opacity="0">
-                  <path d="M 173 95 L 167 127" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
-                  <path d="M 187 95 L 193 127" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
-                  <path d="M 155 111 L 128 111" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M 134 106 L 126 111 L 134 116" stroke="#d97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <path d="M 205 111 L 232 111" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
-                  <path d="M 226 106 L 234 111 L 226 116" stroke="#d97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <!-- Left repulsion between the two Cations (+) -->
+                  <path d="M 92 111 L 72 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 77 106.5 L 70 111 L 77 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 96 111 L 116 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 111 106.5 L 118 111 L 111 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="94" y="160" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
+
+                  <!-- Right repulsion between the two Anions (−) -->
+                  <path d="M 264 111 L 244 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 249 106.5 L 242 111 L 249 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 268 111 L 288 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 283 106.5 L 290 111 L 283 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="266" y="160" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
                 </g>
 
-                <!-- LEFT MAGNET-ION: Cation (+) -->
-                <g id="elec-ion-left" transform="translate(94 111)">
-                  <rect x="-40" y="-36" width="80" height="72" rx="22" fill="#ffe4ef" stroke="#f472b6" stroke-width="2.2"/>
-                  <rect x="28" y="-26" width="12" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
-                  <circle cx="-16" cy="-22" r="2.3" fill="#831843"/>
-                  <circle cx="8" cy="-22" r="2.3" fill="#831843"/>
-                  <path d="M -9 -17 Q -4 -13.5 1 -17" stroke="#be185d" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                  <text x="-4" y="8" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xl" fill="#be185d" style="font-size:24px !important;">+</text>
-                  <text x="-4" y="27" text-anchor="middle" class="ap-svg-xs" fill="#9d174d">קטיון (+)</text>
+                <!-- OUTER LEFT CATION (+) -->
+                <g id="elec-cat-outer" transform="translate(64 111)">
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#f472b6" stroke-width="2"/>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#831843"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#831843"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#be185d" style="font-size:21px !important;">+</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">קטיון</text>
                 </g>
 
-                <!-- RIGHT MAGNET-ION: Anion (-) by default; flips to Cation (+) in Repel mode -->
-                <g id="elec-ion-right" transform="translate(266 111)">
-                  <rect id="elec-right-body" x="-40" y="-36" width="80" height="72" rx="22" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2.2"/>
-                  <rect x="-40" y="-26" width="12" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
-                  <circle cx="-8" cy="-22" r="2.3" fill="#1e3a8a"/>
-                  <circle cx="16" cy="-22" r="2.3" fill="#1e3a8a"/>
-                  <path id="elec-right-mouth" d="M -1 -17 Q 4 -13.5 9 -17" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                  <text id="elec-right-sign" x="4" y="8" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xl" fill="#1d4ed8" style="font-size:24px !important;">−</text>
-                  <text id="elec-right-label" x="4" y="27" text-anchor="middle" class="ap-svg-xs" fill="#1e40af">אניון (−)</text>
+                <!-- INNER LEFT CATION (+) -->
+                <g id="elec-cat-inner" transform="translate(128 111)">
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#ec4899" stroke-width="2.1"/>
+                  <rect x="19" y="-20" width="8" height="40" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <circle cx="-10" cy="-16" r="1.9" fill="#831843"/>
+                  <circle cx="5" cy="-16" r="1.9" fill="#831843"/>
+                  <path d="M -6 -12 Q -2.5 -9 1 -12" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="-3" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#be185d" style="font-size:21px !important;">+</text>
+                  <text x="-3" y="22" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">קטיון</text>
+                </g>
+
+                <!-- INNER RIGHT ANION (−) -->
+                <g id="elec-an-inner" transform="translate(232 111)">
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#3b82f6" stroke-width="2.1"/>
+                  <rect x="-27" y="-20" width="8" height="40" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <circle cx="-5" cy="-16" r="1.9" fill="#1e3a8a"/>
+                  <circle cx="10" cy="-16" r="1.9" fill="#1e3a8a"/>
+                  <path d="M -1 -12 Q 2.5 -9 6 -12" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="3" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
+                  <text x="3" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
+                </g>
+
+                <!-- OUTER RIGHT ANION (−) -->
+                <g id="elec-an-outer" transform="translate(296 111)">
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2"/>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
                 </g>
 
                 <!-- Top & Bottom Clean Labels -->
-                <rect x="64" y="14" width="232" height="26" rx="13" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
-                <text id="elec-banner-txt" x="180" y="32" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">כמו שני מגנטים — לחצו להפעלה</text>
+                <rect x="18" y="12" width="324" height="26" rx="13" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+                <text id="elec-banner-txt" x="180" y="30" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">כמו מגנטים — לחצו על היונים</text>
 
-                <text x="180" y="200" text-anchor="middle" class="ap-svg-xs" fill="#6b3d50">מינוס (−) נמשך לפלוס (+) · ופלוס (+) נמשך למינוס (−)</text>
+                <text x="180" y="200" text-anchor="middle" class="ap-svg-xs" fill="#6b3d50">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
               </svg>
             </div>
           </div>
@@ -14886,12 +14911,17 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       let diffRaf = null;
       let diffRunning = false;
+      let diffResetTimer = null;
 
       function stopDiffusion() {
         diffRunning = false;
         if (diffRaf) {
           cancelAnimationFrame(diffRaf);
           diffRaf = null;
+        }
+        if (diffResetTimer) {
+          clearTimeout(diffResetTimer);
+          diffResetTimer = null;
         }
       }
 
@@ -15018,6 +15048,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           } else {
             diffRunning = false;
             diffRaf = null;
+            // Auto-reset cleanly back to clear water after 4 seconds
+            diffResetTimer = setTimeout(() => {
+              diffResetTimer = null;
+              resetDiffusion();
+            }, 4000);
           }
         }
         diffRaf = requestAnimationFrame(tick);
@@ -15035,17 +15070,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       resetDiffusion();
 
       // -----------------------------------------------------------------------
-      // PART 1B: ELECTROSTATIC PRESSURE (קטיון + ואניון − כמו שני מגנטים)
+      // PART 1B: ELECTROSTATIC PRESSURE (4 יונים: מנוגדים נמשכים במרכז, זהים נדחים לצדדים!)
       // -----------------------------------------------------------------------
-      const btnElecAttract = document.getElementById('btn-elec-attract');
-      const btnElecRepel = document.getElementById('btn-elec-repel');
-      const btnElecReset = document.getElementById('btn-elec-reset');
-      const elecIonLeft = document.getElementById('elec-ion-left');
-      const elecIonRight = document.getElementById('elec-ion-right');
-      const elecRightBody = document.getElementById('elec-right-body');
-      const elecRightSign = document.getElementById('elec-right-sign');
-      const elecRightLabel = document.getElementById('elec-right-label');
-      const elecRightMouth = document.getElementById('elec-right-mouth');
+      const elecSvg = document.getElementById('ap-elec-svg');
+      const elecCatOuter = document.getElementById('elec-cat-outer');
+      const elecCatInner = document.getElementById('elec-cat-inner');
+      const elecAnInner = document.getElementById('elec-an-inner');
+      const elecAnOuter = document.getElementById('elec-an-outer');
       const elecAttractLines = document.getElementById('elec-attract-lines');
       const elecRepelLines = document.getElementById('elec-repel-lines');
       const elecBannerTxt = document.getElementById('elec-banner-txt');
@@ -15053,6 +15084,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       let elecRaf = null;
       let elecRunning = false;
+      let elecResetTimer = null;
 
       function stopElec() {
         elecRunning = false;
@@ -15060,104 +15092,79 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           cancelAnimationFrame(elecRaf);
           elecRaf = null;
         }
-      }
-
-      function styleRightIon(isPositive) {
-        if (!elecRightBody) return;
-        if (isPositive) {
-          elecRightBody.setAttribute('fill', '#ffe4ef');
-          elecRightBody.setAttribute('stroke', '#f472b6');
-          if (elecRightSign) {
-            elecRightSign.textContent = '+';
-            elecRightSign.setAttribute('fill', '#be185d');
-          }
-          if (elecRightLabel) {
-            elecRightLabel.textContent = 'קטיון (+)';
-            elecRightLabel.setAttribute('fill', '#9d174d');
-          }
-          if (elecRightMouth) elecRightMouth.setAttribute('stroke', '#be185d');
-        } else {
-          elecRightBody.setAttribute('fill', '#e0f2fe');
-          elecRightBody.setAttribute('stroke', '#60a5fa');
-          if (elecRightSign) {
-            elecRightSign.textContent = '−';
-            elecRightSign.setAttribute('fill', '#1d4ed8');
-          }
-          if (elecRightLabel) {
-            elecRightLabel.textContent = 'אניון (−)';
-            elecRightLabel.setAttribute('fill', '#1e40af');
-          }
-          if (elecRightMouth) elecRightMouth.setAttribute('stroke', '#1d4ed8');
+        if (elecResetTimer) {
+          clearTimeout(elecResetTimer);
+          elecResetTimer = null;
         }
       }
 
       function resetElec() {
         stopElec();
-        styleRightIon(false);
-        if (elecIonLeft) elecIonLeft.setAttribute('transform', 'translate(94 111)');
-        if (elecIonRight) elecIonRight.setAttribute('transform', 'translate(266 111)');
+        if (elecCatOuter) elecCatOuter.setAttribute('transform', 'translate(64 111)');
+        if (elecCatInner) elecCatInner.setAttribute('transform', 'translate(128 111)');
+        if (elecAnInner) elecAnInner.setAttribute('transform', 'translate(232 111)');
+        if (elecAnOuter) elecAnOuter.setAttribute('transform', 'translate(296 111)');
         if (elecAttractLines) elecAttractLines.setAttribute('opacity', '0');
         if (elecRepelLines) elecRepelLines.setAttribute('opacity', '0');
-        if (elecBannerTxt) elecBannerTxt.textContent = 'כמו שני מגנטים — לחצו להפעלה';
+        if (elecBannerTxt) elecBannerTxt.textContent = 'כמו מגנטים — לחצו על היונים';
         if (elecStatusText) {
           elecStatusText.innerHTML = '<strong>לחץ אלקטרוסטטי:</strong> קטיון (<strong>+</strong>) ואניון (<strong>−</strong>) נמשכים זה לזה כמו שני מגנטים — <strong>מטענים מנוגדים נמשכים</strong>, ומטענים זהים דוחים זה את זה.';
         }
       }
 
-      function runElec(mode) {
-        stopElec();
+      function runElec() {
+        resetElec();
         elecRunning = true;
-        const isRepel = mode === 'repel';
-        styleRightIon(isRepel);
-
-        const startL = isRepel ? 128 : 94;
-        const endL   = isRepel ? 64  : 140;
-        const startR = isRepel ? 232 : 266;
-        const endR   = isRepel ? 296 : 220;
-
-        if (elecIonLeft) elecIonLeft.setAttribute('transform', `translate(${startL} 111)`);
-        if (elecIonRight) elecIonRight.setAttribute('transform', `translate(${startR} 111)`);
-        if (elecAttractLines) elecAttractLines.setAttribute('opacity', '0');
-        if (elecRepelLines) elecRepelLines.setAttribute('opacity', '0');
-        if (elecBannerTxt) {
-          elecBannerTxt.textContent = isRepel ? 'מטענים זהים (+ ו־+) דוחים זה את זה!' : 'מטענים מנוגדים (+ ו־−) נמשכים זה לזה!';
-        }
+        if (elecBannerTxt) elecBannerTxt.textContent = 'מנוגדים נמשכים במרכז · זהים מתרחקים לצדדים!';
         if (elecStatusText) {
-          elecStatusText.innerHTML = isRepel
-            ? '<strong>דחייה אלקטרוסטטית:</strong> שני קטיונים (<strong>+</strong> ו־<strong>+</strong>) בעלי אותו מטען <strong>דוחים זה את זה</strong> ומתרחקים!'
-            : '<strong>משיכה אלקטרוסטטית:</strong> קטיון (<strong>+</strong>) ואניון (<strong>−</strong>) נמשכים זה לזה כמו שני מגנטים — <strong>מינוס נמשך לפלוס ופלוס נמשך למינוס!</strong>';
+          elecStatusText.innerHTML = '<strong>משיכה ודחייה יחד:</strong> הקטיון (<strong>+</strong>) והאניון (<strong>−</strong>) <strong>נמשכים</strong> זה לזה במרכז, ובאותו זמן <strong>מתרחקים</strong> מהיונים בעלי אותו מטען!';
         }
-        if (window.playFairyChime) window.playFairyChime(isRepel ? 'click' : 'success');
+        if (window.playFairyChime) window.playFairyChime('success');
 
-        const duration = 1500;
+        const duration = 1400;
         const startTs = performance.now();
         function tick(now) {
           if (!elecRunning) return;
           const p = Math.min(1, (now - startTs) / duration);
-          const lineOp = smoothstep(0, 0.25, p);
-          const move = smoothstep(0.18, 0.92, p);
-          const lx = startL + (endL - startL) * move;
-          const rx = startR + (endR - startR) * move;
-          if (elecIonLeft) elecIonLeft.setAttribute('transform', `translate(${lx.toFixed(1)} 111)`);
-          if (elecIonRight) elecIonRight.setAttribute('transform', `translate(${rx.toFixed(1)} 111)`);
-          if (isRepel) {
-            if (elecRepelLines) elecRepelLines.setAttribute('opacity', lineOp.toFixed(2));
-          } else {
-            if (elecAttractLines) elecAttractLines.setAttribute('opacity', lineOp.toFixed(2));
-          }
+          const lineOp = smoothstep(0.08, 0.38, p);
+          const move = smoothstep(0.10, 0.92, p);
+
+          const xCatOut = 64  + (36  - 64)  * move; // + repels left away from inner +
+          const xCatIn  = 128 + (152 - 128) * move; // + attracts right toward inner -
+          const xAnIn   = 232 + (208 - 232) * move; // - attracts left toward inner +
+          const xAnOut  = 296 + (324 - 296) * move; // - repels right away from inner -
+
+          if (elecCatOuter) elecCatOuter.setAttribute('transform', `translate(${xCatOut.toFixed(1)} 111)`);
+          if (elecCatInner) elecCatInner.setAttribute('transform', `translate(${xCatIn.toFixed(1)} 111)`);
+          if (elecAnInner) elecAnInner.setAttribute('transform', `translate(${xAnIn.toFixed(1)} 111)`);
+          if (elecAnOuter) elecAnOuter.setAttribute('transform', `translate(${xAnOut.toFixed(1)} 111)`);
+          if (elecAttractLines) elecAttractLines.setAttribute('opacity', lineOp.toFixed(2));
+          if (elecRepelLines) elecRepelLines.setAttribute('opacity', lineOp.toFixed(2));
+
           if (p < 1) {
             elecRaf = requestAnimationFrame(tick);
           } else {
             elecRunning = false;
             elecRaf = null;
+            // Auto-reset cleanly back to resting state after 4 seconds
+            elecResetTimer = setTimeout(() => {
+              elecResetTimer = null;
+              resetElec();
+            }, 4000);
           }
         }
         elecRaf = requestAnimationFrame(tick);
       }
 
-      if (btnElecAttract) btnElecAttract.addEventListener('click', () => runElec('attract'));
-      if (btnElecRepel) btnElecRepel.addEventListener('click', () => runElec('repel'));
-      if (btnElecReset) btnElecReset.addEventListener('click', resetElec);
+      if (elecSvg) {
+        elecSvg.addEventListener('click', runElec);
+        elecSvg.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            runElec();
+          }
+        });
+      }
       resetElec();
 
       // -----------------------------------------------------------------------
