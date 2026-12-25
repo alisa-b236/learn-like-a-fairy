@@ -1143,10 +1143,37 @@
     #view-action-potential svg text.nh-svg-sub,
     #view-action-potential svg text.ap-svg-sub { font-weight: 600 !important; }
 
-    /* Interactive ion selector cards, Hofont mini hints & clickable forces demos in Slide 5 */
+    /* Interactive ion selector cards, Hofont mini hints, pink heading markers & quiz in Slide 5 */
+    #view-action-potential .ap-heading-marker {
+      display: inline-block;
+      padding: 0.22rem 1.05rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fff0f6 0%, #fce7f3 52%, #fff5f9 100%);
+      border: 1px solid #f9a8d4;
+      box-shadow: 0 2px 8px rgba(249, 168, 212, 0.30), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
     .ap-ion-tab-btn.ap-ion-active {
       box-shadow: 0 4px 14px rgba(236, 72, 153, 0.22);
       transform: translateY(-1px);
+    }
+    .ap-banana-ion-hit {
+      cursor: pointer;
+      transition: opacity 0.22s ease, filter 0.2s ease;
+    }
+    .ap-banana-ion-hit:hover {
+      filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.45));
+    }
+    .ap-cheat-card {
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .ap-cheat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(139, 92, 246, 0.12);
+    }
+    .ap-cheat-card.ap-cheat-active {
+      box-shadow: 0 0 0 2.5px #f472b6, 0 6px 16px rgba(236, 72, 153, 0.16);
+      transform: translateY(-2px);
     }
     #view-action-potential .ap-mini-hint {
       font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
@@ -1160,6 +1187,28 @@
     }
     #ap-elec-svg:hover {
       filter: drop-shadow(0 0 7px rgba(139, 92, 246, 0.25));
+    }
+    #ap-dam-svg:hover #dam-gate {
+      filter: drop-shadow(0 0 7px rgba(124, 58, 237, 0.45));
+    }
+    /* Clean readable body font for Self-Check Quiz answer options */
+    #view-action-potential button.ap-quiz-opt,
+    #view-action-potential button.ap-quiz-opt span {
+      font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-weight: 500 !important;
+    }
+    #ap-quiz-details[open] .ap-quiz-chevron {
+      transform: rotate(180deg);
+    }
+    #ap-quiz-details summary::-webkit-details-marker {
+      display: none;
+    }
+    @media (max-width: 639px) {
+      #view-action-potential .ap-meter-labels,
+      #view-action-potential .ap-meter-labels span {
+        font-size: 11.5px !important;
+        line-height: 1.2 !important;
+      }
     }
 
     /* Interactive Glia Helper Nodes */
@@ -8990,7 +9039,7 @@
     <section id="section-ap-forces" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
       <div class="mb-4 text-center">
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          מעשה בשני כוחות
+          <span class="ap-heading-marker">מעשה בשני כוחות</span>
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
           לפני שפוגשים את היונים בנוירון, מכירים את שני הכוחות שמזיזים אותם — לחצו להפעיל כל הדמיה
@@ -9176,38 +9225,35 @@
               </span>
             </div>
 
-            <!-- Clickable 4-Ion Electrostatic SVG (Opposites attract in center, Likes repel outward!) -->
+            <!-- Clickable 4-Ion Electrostatic SVG (Clean white backdrop — NO purple banner & NO purple track bar!) -->
             <div class="rounded-xl bg-white/95 border border-[#e3d9fb] p-2 mb-3 overflow-hidden">
-              <svg id="ap-elec-svg" class="ap-interactive w-full h-auto block select-none cursor-pointer" viewBox="0 0 360 225" fill="none" role="button" tabindex="0" aria-label="לחצו על היונים כדי לראות משיכה בין קטיון לאניון ודחייה בין מטענים זהים">
-                <!-- Soft horizontal track -->
-                <rect x="8" y="102" width="344" height="18" rx="9" fill="#f5f3ff" stroke="#e4dcff" stroke-width="1.3"/>
-
+              <svg id="ap-elec-svg" class="ap-interactive w-full h-auto block select-none cursor-pointer" viewBox="0 0 360 212" fill="none" role="button" tabindex="0" aria-label="לחצו על היונים כדי לראות משיכה בין קטיון לאניון ודחייה בין מטענים זהים">
                 <!-- Center Attraction Lines & Cute Pink Heart (hidden at initial rest!) -->
                 <g id="elec-attract-lines" opacity="0">
-                  <path d="M 150 86 Q 180 72 210 86" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
-                  <path id="elec-heart-spark" d="M 180 65 C 180 61.5, 174.5 59, 172 62.5 C 169.5 66, 174 71.5, 180 75 C 186 71.5, 190.5 66, 188 62.5 C 185.5 59, 180 61.5, 180 65 Z" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
-                  <text x="180" y="160" text-anchor="middle" class="ap-svg-xs" fill="#be185d" style="font-size:12px !important;">משיכה (+ ↔ −)</text>
+                  <path d="M 150 74 Q 180 60 210 74" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                  <path id="elec-heart-spark" d="M 180 51 C 180 47.5, 174.5 45, 172 48.5 C 169.5 52, 174 57.5, 180 61 C 186 57.5, 190.5 52, 188 48.5 C 185.5 45, 180 47.5, 180 51 Z" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
+                  <text x="180" y="150" text-anchor="middle" class="ap-svg-xs" fill="#be185d" style="font-size:12px !important;">משיכה (+ ↔ −)</text>
                 </g>
 
                 <!-- Outer Repulsion Arrows on Left (+ ⇿ +) & Right (− ⇿ −) (hidden at initial rest!) -->
                 <g id="elec-repel-lines" opacity="0">
                   <!-- Left repulsion between the two Cations (+) -->
-                  <path d="M 92 111 L 72 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 77 106.5 L 70 111 L 77 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <path d="M 96 111 L 116 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 111 106.5 L 118 111 L 111 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="94" y="160" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
+                  <path d="M 92 99 L 72 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 77 94.5 L 70 99 L 77 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 96 99 L 116 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 111 94.5 L 118 99 L 111 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="94" y="150" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
 
                   <!-- Right repulsion between the two Anions (−) -->
-                  <path d="M 264 111 L 244 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 249 106.5 L 242 111 L 249 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <path d="M 268 111 L 288 111" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 283 106.5 L 290 111 L 283 115.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="266" y="160" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
+                  <path d="M 264 99 L 244 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 249 94.5 L 242 99 L 249 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 268 99 L 288 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 283 94.5 L 290 99 L 283 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="266" y="150" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
                 </g>
 
                 <!-- OUTER LEFT CATION (+) -->
-                <g id="elec-cat-outer" transform="translate(64 111)">
+                <g id="elec-cat-outer" transform="translate(64 99)">
                   <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#f472b6" stroke-width="2"/>
                   <circle cx="-8" cy="-16" r="1.9" fill="#831843"/>
                   <circle cx="8" cy="-16" r="1.9" fill="#831843"/>
@@ -9217,7 +9263,7 @@
                 </g>
 
                 <!-- INNER LEFT CATION (+) -->
-                <g id="elec-cat-inner" transform="translate(128 111)">
+                <g id="elec-cat-inner" transform="translate(128 99)">
                   <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#ec4899" stroke-width="2.1"/>
                   <rect x="19" y="-20" width="8" height="40" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
                   <circle cx="-10" cy="-16" r="1.9" fill="#831843"/>
@@ -9228,7 +9274,7 @@
                 </g>
 
                 <!-- INNER RIGHT ANION (−) -->
-                <g id="elec-an-inner" transform="translate(232 111)">
+                <g id="elec-an-inner" transform="translate(232 99)">
                   <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#3b82f6" stroke-width="2.1"/>
                   <rect x="-27" y="-20" width="8" height="40" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
                   <circle cx="-5" cy="-16" r="1.9" fill="#1e3a8a"/>
@@ -9239,7 +9285,7 @@
                 </g>
 
                 <!-- OUTER RIGHT ANION (−) -->
-                <g id="elec-an-outer" transform="translate(296 111)">
+                <g id="elec-an-outer" transform="translate(296 99)">
                   <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2"/>
                   <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
                   <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
@@ -9248,11 +9294,8 @@
                   <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
                 </g>
 
-                <!-- Top & Bottom Clean Labels -->
-                <rect x="18" y="12" width="324" height="26" rx="13" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
-                <text id="elec-banner-txt" x="180" y="30" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">כמו מגנטים — לחצו על היונים</text>
-
-                <text x="180" y="200" text-anchor="middle" class="ap-svg-xs" fill="#6b3d50">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
+                <!-- Bottom Clean Summary Label -->
+                <text x="180" y="190" text-anchor="middle" class="ap-svg-xs" fill="#6b3d50">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
               </svg>
             </div>
           </div>
@@ -9272,7 +9315,7 @@
     <section id="section-ap-ions" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
       <div class="mb-4 text-center">
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          היונים
+          <span class="ap-heading-marker">היונים</span>
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
           <strong>יון</strong> = אטום בעל טעינה <strong>חיובית (+)</strong> או <strong>שלילית (−)</strong>. ככה זוכרים אותם בקלות לתמיד:
@@ -9343,22 +9386,22 @@
 
       <!-- BANANA IN THE SEA INTERACTIVE VISUAL (קומפקטי: בננה צפה בים + מלחייה + קליפה) -->
       <div class="max-w-2xl mx-auto rounded-2xl bg-[#f5fbff] border-2 border-[#c7e6fb] p-2.5 sm:p-3.5 mb-4">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-2.5">
-          <div class="text-center sm:text-right">
+        <div class="flex flex-col items-center text-center gap-2 mb-2.5">
+          <div>
             <h3 class="text-sm sm:text-base text-[#0c4a6e] ap-bold">🍌 בננה צפה בים — כיווני הכוחות במנוחה</h3>
-            <p class="text-xs sm:text-sm text-[#475569]">לחצו על יון לראות את הדיפוזיה והלחץ האלקטרוסטטי</p>
+            <p class="text-xs sm:text-sm text-[#475569]">לחצו על יון (בכפתורים, בציור או בכרטיסיות למטה) לראות את הדיפוזיה והלחץ האלקטרוסטטי</p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="בחירת יון להצגת כיווני הכוחות">
-            <button type="button" data-banana-ion="all" class="ap-ion-tab-btn ap-ion-active min-h-[34px] px-2.5 py-0.5 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] text-[#6e1f43] border-2 border-[#f472b6] text-xs sm:text-sm cursor-pointer transition">
+            <button type="button" data-banana-ion="all" class="ap-ion-tab-btn ap-ion-active min-h-[34px] px-3 py-0.5 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] text-[#6e1f43] border-2 border-[#f472b6] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
               מבט כללי
             </button>
-            <button type="button" data-banana-ion="k" class="ap-ion-tab-btn min-h-[34px] px-2.5 py-0.5 rounded-xl bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] text-xs sm:text-sm cursor-pointer transition">
+            <button type="button" data-banana-ion="k" class="ap-ion-tab-btn min-h-[34px] px-3 py-0.5 rounded-xl bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
               אשלגן <span class="ap-chem">K⁺</span>
             </button>
-            <button type="button" data-banana-ion="cl" class="ap-ion-tab-btn min-h-[34px] px-2.5 py-0.5 rounded-xl bg-white hover:bg-[#ecfdf5] text-[#065f46] border border-[#6ee7b7] text-xs sm:text-sm cursor-pointer transition">
+            <button type="button" data-banana-ion="cl" class="ap-ion-tab-btn min-h-[34px] px-3 py-0.5 rounded-xl bg-white hover:bg-[#ecfdf5] text-[#065f46] border border-[#6ee7b7] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
               כלור <span class="ap-chem">Cl⁻</span>
             </button>
-            <button type="button" data-banana-ion="na" class="ap-ion-tab-btn min-h-[34px] px-2.5 py-0.5 rounded-xl bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] text-xs sm:text-sm cursor-pointer transition">
+            <button type="button" data-banana-ion="na" class="ap-ion-tab-btn min-h-[34px] px-3 py-0.5 rounded-xl bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
               נתרן <span class="ap-chem">Na⁺</span>
             </button>
           </div>
@@ -9418,8 +9461,8 @@
               <circle cx="138" cy="21" r="1.3" fill="#ffffff" stroke="#93c5fd" stroke-width="0.6"/>
             </g>
 
-            <!-- Extracellular Na+ & Cl- Ions resting calmly in the sea -->
-            <g id="banana-sea-na" dir="ltr">
+            <!-- Extracellular Na+ & Cl- Ions resting calmly in the sea (directly clickable!) -->
+            <g id="banana-sea-na" class="ap-banana-ion-hit" dir="ltr" role="button" tabindex="0" aria-label="הצגת כיווני הכוחות על נתרן Na+">
               <g transform="translate(74 96)">
                 <circle r="15.5" fill="#ffd8a8" stroke="#d97706" stroke-width="1.9"/>
                 <text y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#7c2d12">Na⁺</text>
@@ -9438,7 +9481,7 @@
               </g>
             </g>
 
-            <g id="banana-sea-cl" dir="ltr">
+            <g id="banana-sea-cl" class="ap-banana-ion-hit" dir="ltr" role="button" tabindex="0" aria-label="הצגת כיווני הכוחות על כלור Cl-">
               <g transform="translate(686 110)">
                 <circle r="15.5" fill="#a7f3d0" stroke="#059669" stroke-width="1.9"/>
                 <text y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#064e3b">Cl⁻</text>
@@ -9481,8 +9524,8 @@
               <rect x="342" y="64" width="76" height="24" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
               <text x="380" y="81" text-anchor="middle" class="ap-svg-xs" fill="#92400e">קליפה</text>
 
-              <!-- K+ Ions neatly tucked inside the curved banana belly -->
-              <g id="banana-inside-k" dir="ltr">
+              <!-- K+ Ions neatly tucked inside the curved banana belly (directly clickable!) -->
+              <g id="banana-inside-k" class="ap-banana-ion-hit" dir="ltr" role="button" tabindex="0" aria-label="הצגת כיווני הכוחות על אשלגן K+">
                 <g transform="translate(290 134)">
                   <circle r="15" fill="#bae6fd" stroke="#2563eb" stroke-width="1.9"/>
                   <text y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#1e3a8a">K⁺</text>
@@ -9554,9 +9597,9 @@
         </div>
       </div>
 
-      <!-- Compact 3-Card Cheat Sheet of Force Directions (Always Scannable!) -->
+      <!-- Compact 3-Card Cheat Sheet of Force Directions (Clickable & Synced with Banana!) -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
-        <div class="rounded-xl bg-[#eff6ff] border border-[#bfdbfe] p-3 text-right">
+        <div data-banana-card="k" role="button" tabindex="0" class="ap-cheat-card rounded-xl bg-[#eff6ff] border border-[#bfdbfe] p-3 text-right">
           <div class="flex items-center justify-between mb-1">
             <span class="ap-chem text-base text-[#1e40af]">K⁺</span>
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#1e40af] border border-[#93c5fd]">אשלגן (קטיון +)</span>
@@ -9567,7 +9610,7 @@
           </p>
         </div>
 
-        <div class="rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] p-3 text-right">
+        <div data-banana-card="cl" role="button" tabindex="0" class="ap-cheat-card rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] p-3 text-right">
           <div class="flex items-center justify-between mb-1">
             <span class="ap-chem text-base text-[#065f46]">Cl⁻</span>
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#065f46] border border-[#6ee7b7]">כלור (אניון −)</span>
@@ -9578,7 +9621,7 @@
           </p>
         </div>
 
-        <div class="rounded-xl bg-[#fffbeb] border border-[#fde68a] p-3 text-right">
+        <div data-banana-card="na" role="button" tabindex="0" class="ap-cheat-card rounded-xl bg-[#fffbeb] border border-[#fde68a] p-3 text-right">
           <div class="flex items-center justify-between mb-1">
             <span class="ap-chem text-base text-[#92400e]">Na⁺</span>
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#92400e] border border-[#fcd34d]">נתרן (קטיון +)</span>
@@ -9603,31 +9646,30 @@
     <!-- ======================================================================= -->
     <section id="section-ap-dam" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
       <div class="mb-4 text-center">
-        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
-          <span class="text-[#d96b94]">✦</span>
-          <span>הדימוי שמסביר את הכול</span>
-        </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          הדמיית הסכר: ממתח מנוחה לפריצת הדחף
+          <span class="ap-heading-marker">הדמיית הסכר: ממתח מנוחה לפריצת הדחף</span>
         </h2>
-        <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
+        <p class="text-sm text-[#7a495d] mt-1.5 max-w-2xl mx-auto">
           הסכר הוא <strong>הממברנה</strong> (שם קורה רוב האקשן!) — הוא מחזיק את המתח בין הנוזל התוך-תאי לנוזל החוץ-תאי
         </p>
       </div>
 
-      <!-- Dam Interactive Controls -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-3.5">
-        <button id="btn-dam-closed" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#ede9fe] to-[#ddd6fe] text-[#4c2e7a] border-2 border-[#a78bfa] text-sm cursor-pointer transition shadow-xs">
-          🔒 סכר סגור — פוטנציאל מנוחה (פולריזציה)
-        </button>
-        <button id="btn-dam-open" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#fff0f6] text-[#9d174d] border-2 border-[#f9a8d4] text-sm cursor-pointer transition shadow-xs">
-          🌊 פתיחת הסכר — דפולריזציה (פוטנציאל פעולה!)
-        </button>
+      <!-- Dam Interactive Controls + Subtle Hofont Direct-Click Hint -->
+      <div class="flex flex-col items-center gap-1.5 mb-3">
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btn-dam-closed" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#ede9fe] to-[#ddd6fe] text-[#4c2e7a] border-2 border-[#a78bfa] text-sm cursor-pointer transition shadow-xs">
+            🔒 סכר סגור — פוטנציאל מנוחה (פולריזציה)
+          </button>
+          <button id="btn-dam-open" type="button" class="min-h-[42px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#fff0f6] text-[#9d174d] border-2 border-[#f9a8d4] text-sm cursor-pointer transition shadow-xs">
+            🌊 פתיחת הסכר — דפולריזציה (פוטנציאל פעולה!)
+          </button>
+        </div>
+        <span class="ap-mini-hint text-[#6d28d9]">אפשר גם ללחוץ ישירות על הסכר לפתיחה / סגירה</span>
       </div>
 
-      <!-- Scenic Pastel Dam & River SVG -->
+      <!-- Scenic Pastel Dam & River SVG (Directly Clickable!) -->
       <div class="w-full rounded-2xl bg-[#f2faff] border-2 border-[#bae6fd] p-2 sm:p-3 overflow-hidden mb-3.5 shadow-2xs">
-        <svg id="ap-dam-svg" class="w-full h-auto block select-none" viewBox="0 0 840 310" fill="none" role="img" aria-label="הדמיית סכר: תלולית האקסון כנקודת התחלה, הסכר הוא הממברנה שמחזיקה מתח בין נוזל תוך-תאי לנוזל חוץ-תאי, והמים הזורמים בנהר הם פוטנציאל הפעולה לאורך האקסון">
+        <svg id="ap-dam-svg" class="w-full h-auto block select-none cursor-pointer" viewBox="0 0 840 310" fill="none" role="button" tabindex="0" aria-label="הדמיית סכר לחיצה: לחצו לפתיחה או סגירה של הסכר (הממברנה) ולצפייה במים הזורמים בנהר (האקסון)">
           <defs>
             <!-- Soft dreamy pastel sky -->
             <linearGradient id="dam-sky-grad" x1="0" y1="10" x2="0" y2="295" gradientUnits="userSpaceOnUse">
@@ -9862,12 +9904,12 @@
             <text x="152" y="120" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">הנהר = האקסון</text>
             <text id="dam-river-sub" x="152" y="137" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#475569" style="font-size:12px !important;">שקט במנוחה — מחכה לפתיחת הסכר</text>
 
-            <!-- Tension / Polarization Gauge (Top Left) -->
+            <!-- Tension / Polarization Gauge (Top Left — Compact mV Bridge to Graph!) -->
             <g id="dam-tension-gauge" transform="translate(24 20)">
-              <rect x="0" y="0" width="234" height="58" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#c4b5fd" stroke-width="1.6"/>
-              <text id="dam-gauge-title" x="117" y="21" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מתח הסכר: גבוה (פולריזציה)</text>
-              <rect x="18" y="32" width="198" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-              <rect id="dam-gauge-bar" x="20" y="34" width="182" height="10" rx="5" fill="#8b5cf6"/>
+              <rect x="0" y="0" width="246" height="58" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#c4b5fd" stroke-width="1.6"/>
+              <text id="dam-gauge-title" x="123" y="21" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מתח הסכר: ⁦-70 mV⁩ (פולריזציה)</text>
+              <rect x="20" y="32" width="206" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+              <rect id="dam-gauge-bar" x="22" y="34" width="188" height="10" rx="5" fill="#8b5cf6"/>
             </g>
           </g>
 
@@ -9920,14 +9962,10 @@
     <!-- ======================================================================= -->
     <section id="section-action-potential" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
       <div class="mb-4 text-center">
-        <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
-          <span class="text-[#d96b94]">✦</span>
-          <span>הגרף, מספרי ה-mV ותנועת היונים</span>
-        </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          פוטנציאל פעולה - הגרף והיונים יחד
+          <span class="ap-heading-marker">פוטנציאל פעולה - הגרף והיונים יחד</span>
         </h2>
-        <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
+        <p class="text-sm text-[#7a495d] mt-1.5 max-w-2xl mx-auto">
           שקללו מסרים מעוררים ומעכבים (עם <span class="ap-chem">Cl⁻</span>), או הזיזו את הסליידר כדי לראות את המתח ב־<span class="ap-chem">mV</span> ואת תעלות הממברנה יחד
         </p>
       </div>
@@ -9954,10 +9992,10 @@
 
         <!-- Visual Vote-Weighing Balance Meter with Explicit mV markers! -->
         <div class="bg-white/95 rounded-xl border border-[#e5dcff] p-3">
-          <div class="relative h-5 text-xs nh-bold text-[#6b3d50] mb-1.5" dir="ltr">
-            <span class="absolute left-1 top-0 text-[#9d174d]">עיכוב (-80 mV)</span>
-            <span class="absolute left-[40%] -translate-x-1/2 top-0 text-[#4c2e7a]">מנוחה (-70 mV)</span>
-            <span class="absolute left-[80%] -translate-x-1/2 top-0 text-[#be185d] whitespace-nowrap">סף (-55 mV) ✦</span>
+          <div class="ap-meter-labels flex items-center justify-between sm:block sm:relative sm:h-5 text-xs nh-bold text-[#6b3d50] mb-1.5 gap-1" dir="ltr">
+            <span class="sm:absolute sm:left-1 sm:top-0 text-[#9d174d] whitespace-nowrap">עיכוב (<span class="ap-chem">-80</span><span class="hidden sm:inline"> mV</span>)</span>
+            <span class="sm:absolute sm:left-[40%] sm:-translate-x-1/2 sm:top-0 text-[#4c2e7a] whitespace-nowrap">מנוחה (<span class="ap-chem">-70</span><span class="hidden sm:inline"> mV</span>)</span>
+            <span class="sm:absolute sm:left-[80%] sm:-translate-x-1/2 sm:top-0 text-[#be185d] whitespace-nowrap">סף (<span class="ap-chem">-55</span><span class="hidden sm:inline"> mV</span>) ✦</span>
           </div>
           <div class="relative h-5 rounded-full border border-[#d8b4fe] overflow-hidden" dir="ltr" style="background: linear-gradient(90deg, #ffe4ef 0%, #f9e6f3 39.5%, #f3eeff 40.5%, #ede9fe 79.5%, #bbf7d0 80.5%, #86efac 100%);">
             <div class="absolute top-0 bottom-0 left-[40%] -translate-x-1/2 w-0.5 bg-[#8b5cf6]/80"></div>
@@ -10115,8 +10153,8 @@
         <svg id="ap-ions-svg" class="w-full h-auto block select-none" viewBox="0 0 860 196" fill="none" role="img" aria-label="תרשים ממברנת הנוירון המציג תנועת יוני נתרן (Na+) פנימה, אשלגן (K+) החוצה וכלור (Cl-) בסנכרון עם גרף המתח">
           <!-- Extracellular band (Top) -->
           <rect x="10" y="8" width="840" height="60" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.4"/>
-          <rect x="698" y="16" width="144" height="24" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-          <text id="ap-outside-polarity" x="770" y="32.5" text-anchor="middle" class="ap-svg-xs" fill="#1e40af">חוץ התא (+)</text>
+          <rect id="ap-outside-pill" x="668" y="16" width="174" height="24" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+          <text id="ap-outside-polarity" x="755" y="32.5" text-anchor="middle" class="ap-svg-xs" fill="#1e40af">חוץ התא (+)</text>
 
           <!-- Membrane lipid bilayer band (Middle — explicitly labeled "ממברנת הנוירון"!) -->
           <rect x="10" y="74" width="840" height="46" rx="12" fill="#e9dfff" stroke="#c4b5fd" stroke-width="2"/>
@@ -10124,7 +10162,7 @@
 
           <!-- Intracellular band (Bottom) -->
           <rect x="10" y="126" width="840" height="62" rx="14" fill="#fff5f9" stroke="#fbcfe8" stroke-width="1.4"/>
-          <rect x="664" y="146" width="178" height="28" rx="14" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
+          <rect id="ap-inside-pill" x="664" y="146" width="178" height="28" rx="14" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>
           <text id="ap-inside-polarity" x="753" y="164.5" text-anchor="middle" class="ap-svg-xs" fill="#831843">פנים: שלילי (-70 mV)</text>
 
           <!-- CHANNEL 1: VOLTAGE-GATED Na+ CHANNEL (x=172) -->
@@ -10281,6 +10319,82 @@
           פנים הנוירון שלילי יותר מחוץ התא (<span class="ap-chem">-70 mV</span> — מצב פולריזציה). תעלות הממברנה סגורות, רוב ה־<span class="ap-chem">Na⁺</span> וה־<span class="ap-chem">Cl⁻</span> בחוץ ורוב ה־<span class="ap-chem">K⁺</span> בפנים.
         </p>
       </div>
+    </section>
+
+    <!-- COMPACT COLLAPSIBLE 30-SECOND SELF-CHECK MINI QUIZ (Active Recall!) -->
+    <section id="section-ap-quiz" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-5 mb-4">
+      <details id="ap-quiz-details" class="group">
+        <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="ap-heading-marker hofont-title text-base sm:text-lg text-[#5c2438]">
+              ✦ בחנו את עצמכם ב־30 שניות
+            </span>
+            <span class="text-xs sm:text-sm text-[#7a495d]">3 שאלות קצרות של קליק אחד</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="ap-quiz-score" class="ap-short-label px-2.5 py-0.5 rounded-full text-xs bg-[#fff0f6] text-[#9d174d] border border-[#f9a8d4]">
+              0 / 3
+            </span>
+            <span class="ap-quiz-chevron inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#fdf2f8] border border-[#f5c8dc] text-[#9d174d] transition-transform duration-200" aria-hidden="true">⌄</span>
+          </div>
+        </summary>
+
+        <div class="mt-4 pt-3.5 border-t border-pink-100">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-right">
+            <!-- Q1 -->
+            <div class="ap-quiz-card rounded-2xl bg-[#fffbf5] border border-[#fde68a] p-3 flex flex-col justify-between" data-quiz-q="0" data-answer="both">
+              <div>
+                <p class="text-sm text-[#5c2438] ap-bold mb-2 leading-snug">
+                  1. איזה כוח דוחף את <span class="ap-chem">Na⁺</span> אל תוך התא במנוחה?
+                </p>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" data-opt="diff" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#fffbeb] border border-[#fcd34d] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">רק דיפוזיה</button>
+                  <button type="button" data-opt="elec" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#fffbeb] border border-[#fcd34d] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">רק לחץ אלקטרוסטטי</button>
+                  <button type="button" data-opt="both" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#fffbeb] border border-[#fcd34d] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">שני הכוחות יחד!</button>
+                </div>
+              </div>
+              <p class="ap-quiz-fb text-xs mt-2 min-h-[1.25rem] leading-snug text-[#7a495d]"></p>
+            </div>
+
+            <!-- Q2 -->
+            <div class="ap-quiz-card rounded-2xl bg-[#f8f5ff] border border-[#ddd6fe] p-3 flex flex-col justify-between" data-quiz-q="1" data-answer="depol">
+              <div>
+                <p class="text-sm text-[#5c2438] ap-bold mb-2 leading-snug">
+                  2. איך נקראת הקפיצה כלפי מעלה אחרי חציית <span class="ap-chem">-55 mV</span>?
+                </p>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" data-opt="pol" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f3ff] border border-[#c4b5fd] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">פולריזציה</button>
+                  <button type="button" data-opt="depol" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f3ff] border border-[#c4b5fd] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">דפולריזציה (פוטנציאל פעולה)</button>
+                  <button type="button" data-opt="hyper" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#f5f3ff] border border-[#c4b5fd] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">היפר-פולריזציה</button>
+                </div>
+              </div>
+              <p class="ap-quiz-fb text-xs mt-2 min-h-[1.25rem] leading-snug text-[#7a495d]"></p>
+            </div>
+
+            <!-- Q3 -->
+            <div class="ap-quiz-card rounded-2xl bg-[#f0fdf7] border border-[#a7f3d0] p-3 flex flex-col justify-between" data-quiz-q="2" data-answer="cl">
+              <div>
+                <p class="text-sm text-[#5c2438] ap-bold mb-2 leading-snug">
+                  3. איזה יון נכנס במסר מעכב ומרחיק מהסף?
+                </p>
+                <div class="flex flex-col gap-1.5">
+                  <button type="button" data-opt="k" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#ecfdf5] border border-[#6ee7b7] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">אשלגן (<span class="ap-chem">K⁺</span>)</button>
+                  <button type="button" data-opt="na" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#ecfdf5] border border-[#6ee7b7] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">נתרן (<span class="ap-chem">Na⁺</span>)</button>
+                  <button type="button" data-opt="cl" class="ap-quiz-opt text-right px-3 py-1.5 rounded-xl bg-white hover:bg-[#ecfdf5] border border-[#6ee7b7] text-xs sm:text-sm text-[#5c3344] cursor-pointer transition">כלור (<span class="ap-chem">Cl⁻</span>)</button>
+                </div>
+              </div>
+              <p class="ap-quiz-fb text-xs mt-2 min-h-[1.25rem] leading-snug text-[#7a495d]"></p>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p id="ap-quiz-banner" class="text-xs sm:text-sm text-[#065f46] ap-bold"></p>
+            <button id="btn-ap-quiz-reset" type="button" class="hidden min-h-[34px] px-3 py-1 rounded-xl bg-white hover:bg-[#fff0f6] text-[#831843] border border-[#f5c8dc] text-xs cursor-pointer transition">
+              איפוס חידון
+            </button>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Bottom Navigation Bar for Slide 5 -->
@@ -15214,7 +15328,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const elecAnOuter = document.getElementById('elec-an-outer');
       const elecAttractLines = document.getElementById('elec-attract-lines');
       const elecRepelLines = document.getElementById('elec-repel-lines');
-      const elecBannerTxt = document.getElementById('elec-banner-txt');
       const elecStatusText = document.getElementById('elec-status-text');
 
       let elecRaf = null;
@@ -15235,13 +15348,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function resetElec() {
         stopElec();
-        if (elecCatOuter) elecCatOuter.setAttribute('transform', 'translate(64 111)');
-        if (elecCatInner) elecCatInner.setAttribute('transform', 'translate(128 111)');
-        if (elecAnInner) elecAnInner.setAttribute('transform', 'translate(232 111)');
-        if (elecAnOuter) elecAnOuter.setAttribute('transform', 'translate(296 111)');
+        if (elecCatOuter) elecCatOuter.setAttribute('transform', 'translate(64 99)');
+        if (elecCatInner) elecCatInner.setAttribute('transform', 'translate(128 99)');
+        if (elecAnInner) elecAnInner.setAttribute('transform', 'translate(232 99)');
+        if (elecAnOuter) elecAnOuter.setAttribute('transform', 'translate(296 99)');
         if (elecAttractLines) elecAttractLines.setAttribute('opacity', '0');
         if (elecRepelLines) elecRepelLines.setAttribute('opacity', '0');
-        if (elecBannerTxt) elecBannerTxt.textContent = 'כמו מגנטים — לחצו על היונים';
         if (elecStatusText) {
           elecStatusText.innerHTML = '<strong>לחץ אלקטרוסטטי:</strong> קטיון (<strong>+</strong>) ואניון (<strong>−</strong>) נמשכים זה לזה כמו שני מגנטים — <strong>מטענים מנוגדים נמשכים</strong>, ומטענים זהים דוחים זה את זה.';
         }
@@ -15250,7 +15362,6 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       function runElec() {
         resetElec();
         elecRunning = true;
-        if (elecBannerTxt) elecBannerTxt.textContent = 'מנוגדים נמשכים במרכז · זהים מתרחקים לצדדים!';
         if (elecStatusText) {
           elecStatusText.innerHTML = '<strong>משיכה ודחייה יחד:</strong> הקטיון (<strong>+</strong>) והאניון (<strong>−</strong>) <strong>נמשכים</strong> זה לזה במרכז, ובאותו זמן <strong>מתרחקים</strong> מהיונים בעלי אותו מטען!';
         }
@@ -15269,10 +15380,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           const xAnIn   = 232 + (208 - 232) * move; // - attracts left toward inner +
           const xAnOut  = 296 + (324 - 296) * move; // - repels right away from inner -
 
-          if (elecCatOuter) elecCatOuter.setAttribute('transform', `translate(${xCatOut.toFixed(1)} 111)`);
-          if (elecCatInner) elecCatInner.setAttribute('transform', `translate(${xCatIn.toFixed(1)} 111)`);
-          if (elecAnInner) elecAnInner.setAttribute('transform', `translate(${xAnIn.toFixed(1)} 111)`);
-          if (elecAnOuter) elecAnOuter.setAttribute('transform', `translate(${xAnOut.toFixed(1)} 111)`);
+          if (elecCatOuter) elecCatOuter.setAttribute('transform', `translate(${xCatOut.toFixed(1)} 99)`);
+          if (elecCatInner) elecCatInner.setAttribute('transform', `translate(${xCatIn.toFixed(1)} 99)`);
+          if (elecAnInner) elecAnInner.setAttribute('transform', `translate(${xAnIn.toFixed(1)} 99)`);
+          if (elecAnOuter) elecAnOuter.setAttribute('transform', `translate(${xAnOut.toFixed(1)} 99)`);
           if (elecAttractLines) elecAttractLines.setAttribute('opacity', lineOp.toFixed(2));
           if (elecRepelLines) elecRepelLines.setAttribute('opacity', lineOp.toFixed(2));
 
@@ -15306,6 +15417,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       // PART 2: BANANA IN THE SEA — INTERACTIVE FORCE DIRECTIONS
       // -----------------------------------------------------------------------
       const bananaButtons = document.querySelectorAll('[data-banana-ion]');
+      const bananaCards = document.querySelectorAll('[data-banana-card]');
       const bananaForcesK = document.getElementById('banana-forces-k');
       const bananaForcesCl = document.getElementById('banana-forces-cl');
       const bananaForcesNa = document.getElementById('banana-forces-na');
@@ -15313,9 +15425,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const bananaSeaCl = document.getElementById('banana-sea-cl');
       const bananaInsideK = document.getElementById('banana-inside-k');
       const bananaInfoText = document.getElementById('banana-info-text');
+      let currentBananaIon = 'all';
 
       const bananaInfoMap = {
-        all: '<strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. בחרו יון למעלה כדי לראות את כיווני הכוחות עליו!',
+        all: '<strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. בחרו יון למעלה (או לחצו ישירות על יון בציור) כדי לראות את כיווני הכוחות עליו!',
         k: '<strong>אשלגן (<span class="ap-chem">K⁺</span> — קטיון +):</strong> <strong>דיפוזיה החוצה</strong> (כי יש הרבה אשלגן בתוך הבננה ומעט בחוץ), אבל <strong>לחץ אלקטרוסטטי פנימה</strong> (כי הוא חיובי ונמשך אל פנים התא השלילי). שני הכוחות מושכים לכיוונים מנוגדים!',
         cl: '<strong>כלור (<span class="ap-chem">Cl⁻</span> — אניון −):</strong> <strong>דיפוזיה פנימה</strong> (הכלור שבחוץ רוצה להיכנס כי יש הרבה ממנו בים המלוח), אבל <strong>לחץ אלקטרוסטטי החוצה</strong> (הכלור שבפנים רוצה לצאת כי בחוץ חיובי יותר יחסית לפנים במנוחה).',
         na: '<strong>נתרן (<span class="ap-chem">Na⁺</span> — קטיון +):</strong> <strong>שני הכוחות פנימה!</strong> גם <strong>דיפוזיה פנימה</strong> (יש המון נתרן בים שבחוץ ומעט בפנים) וגם <strong>לחץ אלקטרוסטטי פנימה</strong> (הוא חיובי ונמשך לפנים התא השלילי). לכן ברגע שהשער נפתח, <span class="ap-chem">Na⁺</span> שוטף פנימה בעוצמה!'
@@ -15323,12 +15436,18 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function selectBananaIon(ionKey) {
         const key = bananaInfoMap[ionKey] ? ionKey : 'all';
+        currentBananaIon = key;
         bananaButtons.forEach(btn => {
           const isAct = btn.getAttribute('data-banana-ion') === key;
           btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
           btn.classList.toggle('ap-ion-active', isAct);
           btn.classList.toggle('ring-2', isAct);
           btn.classList.toggle('ring-[#f472b6]', isAct);
+        });
+        bananaCards.forEach(card => {
+          const isAct = card.getAttribute('data-banana-card') === key;
+          card.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+          card.classList.toggle('ap-cheat-active', isAct);
         });
         if (bananaForcesK) bananaForcesK.setAttribute('opacity', key === 'k' ? '1' : '0');
         if (bananaForcesCl) bananaForcesCl.setAttribute('opacity', key === 'cl' ? '1' : '0');
@@ -15341,10 +15460,42 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (bananaInfoText) bananaInfoText.innerHTML = bananaInfoMap[key];
       }
 
+      function toggleBananaIon(ionKey) {
+        selectBananaIon(currentBananaIon === ionKey ? 'all' : ionKey);
+        if (window.playFairyChime) window.playFairyChime('click');
+      }
+
       bananaButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           selectBananaIon(btn.getAttribute('data-banana-ion'));
           if (window.playFairyChime) window.playFairyChime('click');
+        });
+      });
+
+      // Directly clickable ions inside the Banana SVG & synced 3 cheat-sheet cards!
+      [
+        [bananaInsideK, 'k'],
+        [bananaSeaCl, 'cl'],
+        [bananaSeaNa, 'na']
+      ].forEach(([el, key]) => {
+        if (!el) return;
+        el.addEventListener('click', () => toggleBananaIon(key));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleBananaIon(key);
+          }
+        });
+      });
+
+      bananaCards.forEach(card => {
+        const key = card.getAttribute('data-banana-card');
+        card.addEventListener('click', () => toggleBananaIon(key));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleBananaIon(key);
+          }
         });
       });
       selectBananaIon('all');
@@ -15354,6 +15505,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       // -----------------------------------------------------------------------
       const btnDamClosed = document.getElementById('btn-dam-closed');
       const btnDamOpen = document.getElementById('btn-dam-open');
+      const damSvg = document.getElementById('ap-dam-svg');
       const damGate = document.getElementById('dam-gate');
       const damGateLock = document.getElementById('dam-gate-lock');
       const damHillockSpark = document.getElementById('dam-hillock-spark');
@@ -15419,9 +15571,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (damSplashFoam) damSplashFoam.setAttribute('opacity', '0');
         if (damFlowArrow) damFlowArrow.setAttribute('opacity', '0');
         if (damRiverSub) damRiverSub.textContent = 'שקט במנוחה — מחכה לפתיחת הסכר';
-        if (damGaugeTitle) damGaugeTitle.textContent = 'מתח הסכר: גבוה (פולריזציה)';
+        if (damGaugeTitle) damGaugeTitle.textContent = 'מתח הסכר: ⁦-70 mV⁩ (פולריזציה)';
         if (damGaugeBar) {
-          damGaugeBar.setAttribute('width', '182');
+          damGaugeBar.setAttribute('width', '188');
           damGaugeBar.setAttribute('fill', '#8b5cf6');
         }
         if (damInfoPanel) {
@@ -15483,13 +15635,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 132).toFixed(1)})`);
           if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
 
-          const tensionW = 182 - gateP * 144;
+          const tensionW = 188 - gateP * 150;
           if (damGaugeBar) {
             damGaugeBar.setAttribute('width', tensionW.toFixed(1));
             damGaugeBar.setAttribute('fill', gateP > 0.45 ? '#38bdf8' : '#8b5cf6');
           }
           if (damGaugeTitle && gateP > 0.45) {
-            damGaugeTitle.textContent = 'נפרץ המתח! (דפולריזציה)';
+            damGaugeTitle.textContent = 'חצה ⁦-55 mV⁩! (דפולריזציה)';
           }
 
           // Step 3 (0.32 -> 1.0): Seamless cascading waterfall & layered sky-turquoise wave flows over lowered dam!
@@ -15586,6 +15738,19 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       if (btnDamClosed) btnDamClosed.addEventListener('click', setDamResting);
       if (btnDamOpen) btnDamOpen.addEventListener('click', animateDamOpen);
+      if (damSvg) {
+        const toggleDamDirect = () => {
+          if (damIsOpen) setDamResting();
+          else animateDamOpen();
+        };
+        damSvg.addEventListener('click', toggleDamDirect);
+        damSvg.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleDamDirect();
+          }
+        });
+      }
       setDamResting();
 
       // -----------------------------------------------------------------------
@@ -15750,6 +15915,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const apCl2 = document.getElementById('ap-cl-2');
       const apInsidePolarity = document.getElementById('ap-inside-polarity');
       const apOutsidePolarity = document.getElementById('ap-outside-polarity');
+      const apInsidePill = document.getElementById('ap-inside-pill');
+      const apOutsidePill = document.getElementById('ap-outside-pill');
 
       // Explanation panel elements
       const apInfoPanel = document.getElementById('ap-info-panel');
@@ -16106,6 +16273,20 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (apClState) apClState.textContent = info.clState;
         if (apInsidePolarity) apInsidePolarity.textContent = info.polarity;
         if (apOutsidePolarity) apOutsidePolarity.textContent = info.outPolarity;
+        // Highlight polarity flip visually when interior turns positive (outside becomes relatively negative!)
+        const isFlipped = cy < Y_ZERO;
+        if (apOutsidePill && apOutsidePolarity) {
+          apOutsidePill.setAttribute('fill', isFlipped ? '#ffe4ef' : '#ffffff');
+          apOutsidePill.setAttribute('stroke', isFlipped ? '#ec4899' : '#93c5fd');
+          apOutsidePill.setAttribute('stroke-width', isFlipped ? '2' : '1.3');
+          apOutsidePolarity.setAttribute('fill', isFlipped ? '#9d174d' : '#1e40af');
+        }
+        if (apInsidePill && apInsidePolarity) {
+          apInsidePill.setAttribute('fill', isFlipped ? '#fef3c7' : '#ffffff');
+          apInsidePill.setAttribute('stroke', isFlipped ? '#f59e0b' : '#f9a8d4');
+          apInsidePill.setAttribute('stroke-width', isFlipped ? '2' : '1.4');
+          apInsidePolarity.setAttribute('fill', isFlipped ? '#92400e' : '#831843');
+        }
       }
 
       // Play / Pause loop for Action Potential slider
@@ -16305,7 +16486,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         } else if (voteLevel < VOTE_THRESH) {
           inhibitLevel = 0;
           keepVoteFireMsg = false;
-          setVoteVisual(pct, '#7c3aed', 'מסר מעורר קירב את המתח אל הסף (-55 mV), אך עדיין מתחת לסף — אם לא יגיעו מסרים נוספים בזמן, המתח דועך חזרה ל־-70 mV.');
+          const remaining = Math.max(1, Math.ceil(VOTE_THRESH - voteLevel));
+          const stepMsg = remaining === 1
+            ? 'כמעט שם — עוד מסר מעורר אחד לפריצת הסף (-55 mV)! אם לא יגיע בזמן, המתח דועך חזרה ל־-70 mV.'
+            : `עוד ${remaining} מסרים מעוררים עד הסף (-55 mV) — אם לא מגיעים מסרים נוספים בזמן, המתח דועך חזרה ל־-70 mV.`;
+          setVoteVisual(pct, '#7c3aed', stepMsg);
           stopApPlay();
           updateActionPotential(21, 'vote');
           if (enableDecay) startVoteDecay();
@@ -16373,6 +16558,99 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       // Initialize Action Potential cleanly at resting state (-70 mV)
       updateActionPotential(6);
+
+      // -----------------------------------------------------------------------
+      // PART 5: COMPACT 30-SECOND SELF-CHECK MINI-QUIZ (ACTIVE RECALL)
+      // -----------------------------------------------------------------------
+      const apQuizCards = document.querySelectorAll('.ap-quiz-card');
+      const apQuizScore = document.getElementById('ap-quiz-score');
+      const apQuizBanner = document.getElementById('ap-quiz-banner');
+      const btnApQuizReset = document.getElementById('btn-ap-quiz-reset');
+      const apQuizCorrectMsg = [
+        '✓ בול! גם דיפוזיה וגם לחץ אלקטרוסטטי מושכים ⁦Na⁺⁩ פנימה.',
+        '✓ מדויק! חציית ⁦-55 mV⁩ מזניקה את הקפיצה למעלה — דפולריזציה.',
+        '✓ נכון מאוד! ⁦Cl⁻⁩ שלילי נכנס ומוריד את המתח מתחת ל־⁦-70 mV⁩.'
+      ];
+      const apQuizHintMsg = [
+        'כמעט — נזכרים בבננה בים: גם ריכוז וגם מטען מושכים ⁦Na⁺⁩ לאותו כיוון!',
+        'כמעט — רמז: פולריזציה היא המנוחה, והיפר היא הירידה ל־⁦-80 mV⁩.',
+        'כמעט — רמז: איזה יון הוא אניון שלילי (−) שנכנס במסר מעכב?'
+      ];
+      const apQuizSolved = [false, false, false];
+
+      function updateApQuizHeader() {
+        const count = apQuizSolved.filter(Boolean).length;
+        if (apQuizScore) {
+          apQuizScore.textContent = `${count} / 3`;
+          apQuizScore.style.backgroundColor = count === 3 ? '#d1fae5' : '#fff0f6';
+          apQuizScore.style.color = count === 3 ? '#065f46' : '#9d174d';
+          apQuizScore.style.borderColor = count === 3 ? '#34d399' : '#f9a8d4';
+        }
+        if (apQuizBanner) {
+          apQuizBanner.textContent = count === 3 ? '✦ 3/3! שלטתם בפוטנציאל הפעולה בצורה מושלמת!' : '';
+        }
+      }
+
+      function resetApQuiz() {
+        apQuizSolved.fill(false);
+        apQuizCards.forEach(card => {
+          const fb = card.querySelector('.ap-quiz-fb');
+          if (fb) {
+            fb.textContent = '';
+            fb.style.color = '#7a495d';
+          }
+          card.querySelectorAll('.ap-quiz-opt').forEach(btn => {
+            btn.style.backgroundColor = '#ffffff';
+            btn.style.borderColor = '';
+            btn.style.color = '#5c3344';
+          });
+        });
+        if (btnApQuizReset) btnApQuizReset.classList.add('hidden');
+        updateApQuizHeader();
+      }
+
+      apQuizCards.forEach(card => {
+        const qIdx = Number(card.getAttribute('data-quiz-q'));
+        const answer = card.getAttribute('data-answer');
+        const fb = card.querySelector('.ap-quiz-fb');
+        const opts = card.querySelectorAll('.ap-quiz-opt');
+
+        opts.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.getAttribute('data-opt');
+            if (btnApQuizReset) btnApQuizReset.classList.remove('hidden');
+            opts.forEach(o => {
+              o.style.backgroundColor = '#ffffff';
+              o.style.borderColor = '';
+              o.style.color = '#5c3344';
+            });
+            if (chosen === answer) {
+              apQuizSolved[qIdx] = true;
+              btn.style.backgroundColor = '#d1fae5';
+              btn.style.borderColor = '#10b981';
+              btn.style.color = '#065f46';
+              if (fb) {
+                fb.textContent = apQuizCorrectMsg[qIdx];
+                fb.style.color = '#065f46';
+              }
+              if (window.playFairyChime) window.playFairyChime('success');
+            } else {
+              btn.style.backgroundColor = '#ffe4ef';
+              btn.style.borderColor = '#f472b6';
+              btn.style.color = '#9d174d';
+              if (fb) {
+                fb.textContent = apQuizHintMsg[qIdx];
+                fb.style.color = '#9d174d';
+              }
+              if (window.playFairyChime) window.playFairyChime('click');
+            }
+            updateApQuizHeader();
+          });
+        });
+      });
+
+      if (btnApQuizReset) btnApQuizReset.addEventListener('click', resetApQuiz);
+      updateApQuizHeader();
 
       // -----------------------------------------------------------------------
       // SLIDE 5 BOTTOM NAVIGATION BUTTONS & LIFECYCLE
