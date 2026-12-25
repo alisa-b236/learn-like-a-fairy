@@ -15618,120 +15618,185 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
 
         const startTs = performance.now();
-        const duration = 2600;
+        const openDuration = 2800; // smooth, unhurried opening & surge
+
+        function easeOutCubic(x) {
+          const c = Math.max(0, Math.min(1, x));
+          return 1 - Math.pow(1 - c, 3);
+        }
+
+        // Build a silky multi-point traveling wave path from x=550 down to frontX with rounded leading wave nose
+        function buildRiverWave(resY, crestY, frontX, phase, surgeP) {
+          const span = 550 - frontX;
+          if (span < 2) {
+            return {
+              curve: `M 550 ${resY.toFixed(1)}`,
+              fill: `M 550 ${resY.toFixed(1)} L 550 274 Z`,
+              deep: `M 550 ${(resY + 62).toFixed(1)} L 550 274 Z`
+            };
+          }
+          const steps = Math.max(8, Math.min(26, Math.round(span / 20)));
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps; // 0 at dam (x=550), 1 at leading front (x=frontX)
+            const x = 550 - u * span;
+            // Smooth S-curve waterfall drop right past x=550 -> x=495
+            const cascadeT = smoothstep(550, 488, x); // 0 at 550, 1 at <=488
+            const baseY = resY + (crestY - resY) * cascadeT;
+            // Traveling liquid ripple moving right-to-left (+phase moves left)
+            const waveAmp = (2.6 + (1 - surgeP) * 2.2) * Math.sin(Math.min(1, u * 4) * Math.PI * 0.5);
+            const ripple = Math.sin(x * 0.036 + phase) * waveAmp + Math.sin(x * 0.072 + phase * 1.45) * (waveAmp * 0.35);
+            // Smooth rounded leading wave front (NO vertical cut!) when surge hasn't hit left edge yet
+            let noseDrop = 0;
+            if (frontX > 18 && u > 0.78) {
+              const nu = (u - 0.78) / 0.22;
+              noseDrop = nu * nu * Math.max(0, 248 - baseY);
+            }
+            const y = Math.min(256, baseY + ripple + noseDrop);
+            pts.push({ x, y });
+          }
+
+          // Smooth quadratic midpoint spline through all sampled points
+          let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+          for (let i = 1; i < pts.length - 1; i++) {
+            const mx = (pts[i].x + pts[i + 1].x) * 0.5;
+            const my = (pts[i].y + pts[i + 1].y) * 0.5;
+            d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}, ${mx.toFixed(1)} ${my.toFixed(1)}`;
+          }
+          const last = pts[pts.length - 1];
+          d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+
+          // Gently curve the leading toe down into riverbed y=274
+          const toeX = Math.max(10, last.x - (frontX > 18 ? 16 : 0));
+          const fill = `${d} Q ${toeX.toFixed(1)} ${(last.y + 14).toFixed(1)}, ${toeX.toFixed(1)} 274 L 550 274 Z`;
+
+          // Deeper translucent aqua wave layer offset softly below surface
+          let deep = `M 550 ${(resY + 62).toFixed(1)}`;
+          for (let i = 1; i < pts.length - 1; i += 2) {
+            const p1 = pts[i];
+            const p2 = pts[Math.min(pts.length - 1, i + 1)];
+            const dy1 = Math.min(268, p1.y + 42 + Math.sin(p1.x * 0.028 + phase * 0.85) * 3);
+            const dy2 = Math.min(268, p2.y + 42 + Math.sin(p2.x * 0.028 + phase * 0.85) * 3);
+            deep += ` Q ${p1.x.toFixed(1)} ${dy1.toFixed(1)}, ${((p1.x + p2.x) * 0.5).toFixed(1)} ${((dy1 + dy2) * 0.5).toFixed(1)}`;
+          }
+          deep += ` L ${toeX.toFixed(1)} 274 L 550 274 Z`;
+          return { curve: d, fill, deep };
+        }
+
         function tick(now) {
-          const p = Math.min(1, (now - startTs) / duration);
+          if (!damIsOpen) {
+            damRaf = null;
+            return;
+          }
+          const elapsed = now - startTs;
+          const p = Math.min(1, elapsed / openDuration);
+          const flowSec = elapsed / 1000;
+          const phase = flowSec * 4.4; // silky right-to-left traveling wave phase
 
           // Step 1 (0 -> 0.22): Spark triggers at Axon Hillock BEFORE dam wall sinks
-          const sparkOp = smoothstep(0, 0.08, p) * (1 - smoothstep(0.16, 0.28, p));
+          const sparkOp = smoothstep(0, 0.07, p) * (1 - smoothstep(0.15, 0.25, p));
           if (damHillockSpark) {
             damHillockSpark.setAttribute('opacity', sparkOp.toFixed(2));
             const sScale = 0.72 + sparkOp * 0.55;
             damHillockSpark.setAttribute('transform', `translate(658 98) scale(${sScale.toFixed(2)})`);
           }
 
-          // Step 2 (0.12 -> 0.42): Dam wall slides smoothly DOWN into the lower dam base & tension drops!
-          const gateP = smoothstep(0.12, 0.42, p);
+          // Step 2 (0.08 -> 0.42): Dam wall slides smoothly DOWN into בסיס הסכר & tension drops!
+          const gateP = smoothstep(0.08, 0.42, p);
           if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 132).toFixed(1)})`);
           if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
 
           const tensionW = 188 - gateP * 150;
           if (damGaugeBar) {
             damGaugeBar.setAttribute('width', tensionW.toFixed(1));
-            damGaugeBar.setAttribute('fill', gateP > 0.45 ? '#38bdf8' : '#8b5cf6');
+            damGaugeBar.setAttribute('fill', gateP > 0.42 ? '#38bdf8' : '#8b5cf6');
           }
-          if (damGaugeTitle && gateP > 0.45) {
+          if (damGaugeTitle && gateP > 0.42) {
             damGaugeTitle.textContent = 'חצה ⁦-55 mV⁩! (דפולריזציה)';
           }
 
-          // Step 3 (0.32 -> 1.0): Seamless cascading waterfall & layered sky-turquoise wave flows over lowered dam!
-          if (p >= 0.32) {
-            const surgeP = smoothstep(0.32, 1.0, p);
-            const frontX = 550 - surgeP * 536; // seamless from reservoir x=550 all the way to x=14
-            const resY = 124 + surgeP * 32; // reservoir gently lowers from 124 to 156 as it pours out
-            const crestY = resY + 26 + (1 - surgeP) * 14; // graceful cascade curve over the lowered dam
-            const frontY = Math.min(246, crestY + 18);
+          // Step 3 (from p=0.20 onward, continuously!): The moment the dam lip drops below reservoir level,
+          // translucent sky-turquoise water spills naturally over the crest and flows smoothly & continuously!
+          if (p >= 0.20) {
+            const rawSurge = Math.min(1, (p - 0.20) / 0.80);
+            const surgeP = easeOutCubic(rawSurge);
+            const frontX = 550 - surgeP * 540; // flows seamlessly all the way to x=10
+            const resY = 124 + smoothstep(0, 1, rawSurge) * 30; // gently settles from 124 to 154
+            const crestY = resY + 28 + (1 - surgeP) * 10;
 
-            // Update upstream reservoir water & crest so right & left meet at exact (550, resY) — ZERO SEAM!
-            if (damReservoirWater) {
-              damReservoirWater.setAttribute('d', `M 550 ${resY.toFixed(1)} Q 618 ${(resY - 4).toFixed(1)} 688 ${resY.toFixed(1)} T 830 ${resY.toFixed(1)} L 830 274 L 550 274 Z`);
-            }
+            // Matching surface ripple on reservoir right side (meets x=550 at exact resY + continuous wave!)
+            const rWave1 = Math.sin(618 * 0.036 + phase) * 2.8;
+            const rWave2 = Math.sin(688 * 0.036 + phase) * 2.4;
+            const rWave3 = Math.sin(760 * 0.036 + phase) * 2.2;
+            const resSurface = `M 550 ${resY.toFixed(1)} Q 618 ${(resY + rWave1).toFixed(1)} 688 ${(resY + rWave2).toFixed(1)} Q 760 ${(resY + rWave3).toFixed(1)} 830 ${(resY + rWave2 * 0.5).toFixed(1)}`;
+            if (damReservoirWater) damReservoirWater.setAttribute('d', `${resSurface} L 830 274 L 550 274 Z`);
+            if (damReservoirCrest) damReservoirCrest.setAttribute('d', resSurface);
             if (damReservoirDeep) {
               const deepResY = resY + 62;
-              damReservoirDeep.setAttribute('d', `M 550 ${deepResY.toFixed(1)} Q 625 ${(deepResY - 6).toFixed(1)} 700 ${deepResY.toFixed(1)} T 830 ${(deepResY - 2).toFixed(1)} L 830 274 L 550 274 Z`);
-            }
-            if (damReservoirCrest) {
-              damReservoirCrest.setAttribute('d', `M 550 ${resY.toFixed(1)} Q 618 ${(resY - 4).toFixed(1)} 688 ${resY.toFixed(1)} T 830 ${resY.toFixed(1)}`);
+              damReservoirDeep.setAttribute('d', `M 550 ${deepResY.toFixed(1)} Q 625 ${(deepResY - 4 + rWave1 * 0.7).toFixed(1)} 700 ${(deepResY + rWave2 * 0.7).toFixed(1)} T 830 ${(deepResY - 2).toFixed(1)} L 830 274 L 550 274 Z`);
             }
             if (damReservoirRipple) {
-              damReservoirRipple.setAttribute('opacity', Math.max(0.25, 0.65 - surgeP * 0.35).toFixed(2));
+              damReservoirRipple.setAttribute('opacity', Math.max(0.28, 0.65 - surgeP * 0.32).toFixed(2));
             }
             if (damCalmRiver) {
-              damCalmRiver.setAttribute('opacity', Math.max(0.15, 1 - surgeP * 1.15).toFixed(2));
+              damCalmRiver.setAttribute('opacity', Math.max(0.08, 1 - surgeP * 1.15).toFixed(2));
             }
-            if (damSurgeGroup) damSurgeGroup.setAttribute('opacity', Math.min(1, surgeP * 2.8).toFixed(2));
-
-            // Smooth S-curve waterfall lip from (550, resY) cascading down into rolling axon wave
-            const lipX = Math.max(frontX, 502);
-            const midX = (lipX + frontX) * 0.5;
-            const waveCurve = `M 550 ${resY.toFixed(1)} C 524 ${resY.toFixed(1)}, 516 ${(crestY - 4).toFixed(1)}, ${lipX.toFixed(1)} ${crestY.toFixed(1)} Q ${((lipX + midX) * 0.5).toFixed(1)} ${(crestY - 8).toFixed(1)}, ${midX.toFixed(1)} ${(crestY + 4).toFixed(1)} T ${frontX.toFixed(1)} ${frontY.toFixed(1)}`;
-            if (damSurgeWave) {
-              damSurgeWave.setAttribute('d', `${waveCurve} L ${frontX.toFixed(1)} 274 L 550 274 Z`);
-            }
-            if (damSurgeCrest) {
-              damSurgeCrest.setAttribute('d', waveCurve);
-            }
-            if (damSurgeDeep) {
-              const deepStartY = resY + 62;
-              const deepWaveY = crestY + 34;
-              damSurgeDeep.setAttribute(
-                'd',
-                `M 550 ${deepStartY.toFixed(1)} C 522 ${deepStartY.toFixed(1)}, 512 ${deepWaveY.toFixed(1)}, ${lipX.toFixed(1)} ${deepWaveY.toFixed(1)} Q ${midX.toFixed(1)} ${(deepWaveY - 7).toFixed(1)}, ${frontX.toFixed(1)} ${Math.min(266, deepWaveY + 12).toFixed(1)} L ${frontX.toFixed(1)} 274 L 550 274 Z`
-              );
+            if (damSurgeGroup) {
+              damSurgeGroup.setAttribute('opacity', smoothstep(0, 0.14, rawSurge).toFixed(2));
             }
 
-            // Fluffy waterfall splash foam & droplets near the dam cascade
+            // Silky multi-point traveling river wave with rounded advancing front
+            const river = buildRiverWave(resY, crestY, frontX, phase, surgeP);
+            if (damSurgeWave) damSurgeWave.setAttribute('d', river.fill);
+            if (damSurgeCrest) damSurgeCrest.setAttribute('d', river.curve);
+            if (damSurgeDeep) damSurgeDeep.setAttribute('d', river.deep);
+
+            // Soft gentle splash foam & sparkling droplets bobbing naturally at the cascade foot
             if (damSplashFoam) {
-              const foamOp = Math.min(0.95, surgeP * 2.6);
-              const bobY = Math.sin(surgeP * Math.PI * 5) * 2.5;
+              const foamOp = smoothstep(0.05, 0.25, rawSurge) * (0.82 + Math.sin(flowSec * 4.2) * 0.12);
+              const bobY = Math.sin(flowSec * 5.0) * 2.2;
+              const bobX = Math.cos(flowSec * 3.6) * 1.6;
               damSplashFoam.setAttribute('opacity', foamOp.toFixed(2));
-              damSplashFoam.setAttribute('transform', `translate(0 ${bobY.toFixed(1)})`);
+              damSplashFoam.setAttribute('transform', `translate(${bobX.toFixed(1)} ${bobY.toFixed(1)})`);
             }
 
-            // Curved glistening flow ribbons gliding down the rushing river
-            const s1Start = Math.min(486, frontX + 160);
-            const s1End = Math.max(frontX + 26, s1Start - 95);
-            if (damSurgeStreak1) {
-              const s1Mid = (s1Start + s1End) * 0.5;
-              damSurgeStreak1.setAttribute('d', `M ${s1Start.toFixed(1)} 214 Q ${s1Mid.toFixed(1)} 209 ${s1End.toFixed(1)} 214`);
-            }
-            const s2Start = Math.min(468, frontX + 240);
-            const s2End = Math.max(frontX + 46, s2Start - 88);
-            if (damSurgeStreak2) {
-              const s2Mid = (s2Start + s2End) * 0.5;
-              damSurgeStreak2.setAttribute('d', `M ${s2Start.toFixed(1)} 238 Q ${s2Mid.toFixed(1)} 243 ${s2End.toFixed(1)} 238`);
-            }
-            const s3Start = Math.min(440, frontX + 320);
-            const s3End = Math.max(frontX + 76, s3Start - 78);
-            if (damSurgeStreak3) {
-              const s3Mid = (s3Start + s3End) * 0.5;
-              damSurgeStreak3.setAttribute('d', `M ${s3Start.toFixed(1)} 256 Q ${s3Mid.toFixed(1)} 252 ${s3End.toFixed(1)} 256`);
-            }
+            // Continuously gliding curved water ribbons flowing right-to-left along the axon river
+            const riverLen = Math.max(40, 495 - Math.max(14, frontX));
+            const glideRibbon = (el, offsetFrac, yBase, len, speed, amp) => {
+              if (!el) return;
+              const travel = ((flowSec * speed + offsetFrac) % 1);
+              const headX = 504 - travel * (riverLen + len);
+              const tailX = headX + len;
+              const visStart = Math.min(500, tailX);
+              const visEnd = Math.max(Math.max(16, frontX + 18), headX);
+              if (visStart - visEnd < 12) {
+                el.setAttribute('opacity', '0');
+                return;
+              }
+              const midX = (visStart + visEnd) * 0.5;
+              const waveY = Math.sin(flowSec * 4 + offsetFrac * 6) * amp;
+              const fadeEdge = smoothstep(14, 70, visEnd) * smoothstep(506, 460, visStart);
+              el.setAttribute('opacity', (0.78 * Math.max(0.25, fadeEdge) * smoothstep(0.12, 0.35, rawSurge)).toFixed(2));
+              el.setAttribute('d', `M ${visStart.toFixed(1)} ${yBase.toFixed(1)} Q ${midX.toFixed(1)} ${(yBase + waveY).toFixed(1)} ${visEnd.toFixed(1)} ${yBase.toFixed(1)}`);
+            };
+            glideRibbon(damSurgeStreak1, 0.05, 212, 92, 0.42, -4.5);
+            glideRibbon(damSurgeStreak2, 0.42, 236, 86, 0.36, 4.2);
+            glideRibbon(damSurgeStreak3, 0.74, 255, 76, 0.31, -3.5);
 
+            // Smoothly fading & gently gliding directional arrow
             if (damFlowArrow) {
-              damFlowArrow.setAttribute('opacity', (surgeP > 0.14 ? 1 : 0).toString());
-              damFlowArrow.setAttribute('transform', `translate(${Math.max(50, frontX + 44).toFixed(1)} 228)`);
+              const arrowOp = smoothstep(0.10, 0.26, rawSurge);
+              const arrowX = Math.max(52, frontX + 46) + (rawSurge >= 1 ? Math.sin(flowSec * 2.6) * 6 : 0);
+              const arrowY = 228 + Math.sin(flowSec * 3.8) * 1.8;
+              damFlowArrow.setAttribute('opacity', arrowOp.toFixed(2));
+              damFlowArrow.setAttribute('transform', `translate(${arrowX.toFixed(1)} ${arrowY.toFixed(1)})`);
             }
-            if (damRiverSub && surgeP > 0.22) {
+            if (damRiverSub && rawSurge > 0.18) {
               damRiverSub.textContent = 'פוטנציאל הפעולה זורם לאורך האקסון!';
             }
           }
 
-          if (p < 1) {
-            damRaf = requestAnimationFrame(tick);
-          } else {
-            damRaf = null;
-          }
+          damRaf = requestAnimationFrame(tick);
         }
         damRaf = requestAnimationFrame(tick);
       }
