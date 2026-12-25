@@ -1143,10 +1143,13 @@
     #view-action-potential svg text.nh-svg-sub,
     #view-action-potential svg text.ap-svg-sub { font-weight: 600 !important; }
 
-    /* Interactive ion selector cards in Slide 5 */
+    /* Interactive ion selector cards & clickable Vitaminchik bottle in Slide 5 */
     .ap-ion-tab-btn.ap-ion-active {
       box-shadow: 0 4px 14px rgba(236, 72, 153, 0.22);
       transform: translateY(-1px);
+    }
+    #diff-bottle:hover {
+      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.48));
     }
 
     /* Interactive Glia Helper Nodes */
@@ -8960,7 +8963,7 @@
           מעשה בשני כוחות
         </a>
         <a href="#section-ap-ions" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          היונים והמנמוניקות
+          היונים
         </a>
         <a href="#section-ap-dam" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
           הדמיית הסכר
@@ -8978,7 +8981,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>שלב א׳ · שני הכוחות הפיזיקליים</span>
+          <span>שני הכוחות הפיזיקליים</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           מעשה בשני כוחות
@@ -8994,29 +8997,24 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
               <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ffe4ef] text-[#831843] border border-[#f9a8d4] text-sm">
-                א׳ · דיפוזיה
+                דיפוזיה
               </span>
-              <div class="flex items-center gap-1.5">
-                <button id="btn-diff-play" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] hover:from-[#fbcfe8] hover:to-[#f9a8d4] text-[#6e1f43] border border-[#f472b6] text-sm cursor-pointer transition shadow-2xs">
-                  ▶ טפטוף פטל
-                </button>
-                <button id="btn-diff-reset" type="button" class="min-h-[36px] px-2.5 py-1 rounded-xl bg-white hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] text-sm cursor-pointer transition">
-                  איפוס
-                </button>
-              </div>
+              <span class="text-xs text-[#9f1239] ap-sub-bold">
+                לחצו על בקבוק הפטל
+              </span>
             </div>
 
-            <!-- Glass of Water + Vitaminchik Raspberry Dropper SVG -->
+            <!-- Glass of Water + Clickable Vitaminchik Raspberry Bottle SVG -->
             <div class="rounded-xl bg-white/95 border border-[#f4d4e3] p-2 mb-3 overflow-hidden">
-              <svg id="ap-diffusion-svg" class="w-full h-auto block select-none" viewBox="0 -38 360 263" fill="none" role="img" aria-label="הדמיית דיפוזיה: טיפת ויטמינצ'יק פטל מתפשטת במים מריכוז גבוה לריכוז נמוך">
+              <svg id="ap-diffusion-svg" class="w-full h-auto block select-none" viewBox="0 -38 360 263" fill="none" role="img" aria-label="הדמיית דיפוזיה: לחצו על בקבוק ויטמינצ'יק פטל כדי לטפטף טיפה למים ולראות התפשטות מריכוז גבוה לריכוז נמוך">
                 <defs>
                   <clipPath id="diff-water-clip">
                     <path d="M 96 86 L 264 86 L 252 198 C 251 205, 245 208, 238 208 L 122 208 C 115 208, 109 205, 108 198 Z"/>
                   </clipPath>
                   <radialGradient id="diff-cloud-grad" cx="50%" cy="22%" r="65%">
-                    <stop offset="0%" stop-color="#f43f8e" stop-opacity="0.72"/>
-                    <stop offset="55%" stop-color="#f472b6" stop-opacity="0.34"/>
-                    <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#dc2626" stop-opacity="0.72"/>
+                    <stop offset="55%" stop-color="#ef4444" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#fecdd3" stop-opacity="0"/>
                   </radialGradient>
                   <linearGradient id="vit-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#dc2626"/>
@@ -9026,9 +9024,9 @@
                   </linearGradient>
                 </defs>
 
-                <!-- Cute Illustrated Vitaminchik Raspberry Bottle (Hourglass ribs, green arc, yellow logo & mini cartoon lion!) -->
-                <g id="diff-bottle">
-                  <g transform="translate(180 54) rotate(-52)">
+                <!-- Cute Clickable Vitaminchik Raspberry Bottle (Click directly on the bottle to drip!) -->
+                <g id="diff-bottle" class="ap-interactive cursor-pointer" role="button" tabindex="0" aria-label="לחצו על בקבוק הפטל לטפטוף למים" style="transition: filter 0.2s ease;">
+                  <g id="diff-bottle-tilt" transform="translate(180 54) rotate(-52)">
                     <!-- Red Ribbed Cap (at pouring mouth) -->
                     <rect x="-8" y="-10" width="16" height="10" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.3"/>
                     <line x1="-4" y1="-9" x2="-4" y2="-1" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
@@ -9093,48 +9091,48 @@
                   <text x="297" y="4.5" text-anchor="middle" class="ap-svg-xs" fill="#9f1239" style="font-size:12.5px !important;">ויטמינצ'יק פטל</text>
                 </g>
 
-                <!-- Single Raspberry Drop (starts cleanly attached to dropper tip; falls ONLY on Play!) -->
-                <g id="diff-drop" transform="translate(180 61)" opacity="1">
-                  <path d="M 0 -7 C 4.5 -1, 6.5 3.5, 6.5 6.5 C 6.5 10.2, 3.6 13, 0 13 C -3.6 13, -6.5 10.2, -6.5 6.5 C -6.5 3.5, -4.5 -1, 0 -7 Z" fill="#e11d74" stroke="#9d174d" stroke-width="1.2"/>
-                  <circle cx="-2" cy="5.5" r="1.6" fill="#ffe4ef" opacity="0.85"/>
+                <!-- Single Ruby-Red Raspberry Drop (HIDDEN before clicking the bottle — opacity="0"!) -->
+                <g id="diff-drop" transform="translate(180 58)" opacity="0">
+                  <path d="M 0 -7 C 4.5 -1, 6.5 3.5, 6.5 6.5 C 6.5 10.2, 3.6 13, 0 13 C -3.6 13, -6.5 10.2, -6.5 6.5 C -6.5 3.5, -4.5 -1, 0 -7 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2"/>
+                  <circle cx="-2" cy="5.5" r="1.6" fill="#ffe4e6" opacity="0.88"/>
                 </g>
 
                 <!-- Clear Glass Water Background -->
                 <g clip-path="url(#diff-water-clip)">
                   <rect x="90" y="84" width="180" height="130" fill="#e0f2fe"/>
-                  <!-- Uniform final pastel raspberry tint (fades in ONLY as diffusion spreads) -->
-                  <rect id="diff-even-tint" x="90" y="84" width="180" height="130" fill="#f9a8d4" opacity="0"/>
+                  <!-- Uniform final pastel berry-red tint (fades in ONLY as diffusion spreads) -->
+                  <rect id="diff-even-tint" x="90" y="84" width="180" height="130" fill="#fda4af" opacity="0"/>
                   <!-- Expanding local raspberry plume (opacity 0 at initial state!) -->
                   <ellipse id="diff-plume" cx="180" cy="100" rx="16" ry="12" fill="url(#diff-cloud-grad)" opacity="0"/>
                   <!-- Surface splash ripple (opacity 0 at initial state!) -->
-                  <ellipse id="diff-ripple" cx="180" cy="91" rx="8" ry="2.5" stroke="#ec4899" stroke-width="1.8" fill="none" opacity="0"/>
+                  <ellipse id="diff-ripple" cx="180" cy="91" rx="8" ry="2.5" stroke="#dc2626" stroke-width="1.8" fill="none" opacity="0"/>
 
-                  <!-- 14 Raspberry Syrup Particles (hidden until droplet enters the water!) -->
+                  <!-- 14 Ruby-Red Raspberry Syrup Particles (hidden until droplet enters the water!) -->
                   <g id="diff-particles" opacity="0">
-                    <circle class="diff-dot" data-tx="126" data-ty="112" cx="180" cy="102" r="4.8" fill="#e11d74"/>
-                    <circle class="diff-dot" data-tx="154" data-ty="106" cx="176" cy="105" r="4.4" fill="#f43f8e"/>
-                    <circle class="diff-dot" data-tx="208" data-ty="108" cx="184" cy="104" r="4.6" fill="#e11d74"/>
-                    <circle class="diff-dot" data-tx="236" data-ty="116" cx="182" cy="108" r="4.3" fill="#ec4899"/>
-                    <circle class="diff-dot" data-tx="118" data-ty="148" cx="174" cy="107" r="4.6" fill="#ec4899"/>
-                    <circle class="diff-dot" data-tx="156" data-ty="142" cx="179" cy="109" r="4.5" fill="#e11d74"/>
-                    <circle class="diff-dot" data-tx="196" data-ty="140" cx="185" cy="107" r="4.7" fill="#f43f8e"/>
-                    <circle class="diff-dot" data-tx="234" data-ty="150" cx="181" cy="103" r="4.5" fill="#e11d74"/>
-                    <circle class="diff-dot" data-tx="132" data-ty="184" cx="177" cy="110" r="4.4" fill="#f43f8e"/>
-                    <circle class="diff-dot" data-tx="168" data-ty="178" cx="180" cy="106" r="4.6" fill="#ec4899"/>
-                    <circle class="diff-dot" data-tx="206" data-ty="182" cx="183" cy="110" r="4.4" fill="#e11d74"/>
-                    <circle class="diff-dot" data-tx="232" data-ty="188" cx="178" cy="104" r="4.5" fill="#f43f8e"/>
-                    <circle class="diff-dot" data-tx="148" data-ty="196" cx="182" cy="107" r="4.2" fill="#e11d74"/>
-                    <circle class="diff-dot" data-tx="192" data-ty="195" cx="176" cy="103" r="4.3" fill="#ec4899"/>
+                    <circle class="diff-dot" data-tx="126" data-ty="112" cx="180" cy="102" r="4.8" fill="#dc2626"/>
+                    <circle class="diff-dot" data-tx="154" data-ty="106" cx="176" cy="105" r="4.4" fill="#ef4444"/>
+                    <circle class="diff-dot" data-tx="208" data-ty="108" cx="184" cy="104" r="4.6" fill="#dc2626"/>
+                    <circle class="diff-dot" data-tx="236" data-ty="116" cx="182" cy="108" r="4.3" fill="#e11d48"/>
+                    <circle class="diff-dot" data-tx="118" data-ty="148" cx="174" cy="107" r="4.6" fill="#e11d48"/>
+                    <circle class="diff-dot" data-tx="156" data-ty="142" cx="179" cy="109" r="4.5" fill="#dc2626"/>
+                    <circle class="diff-dot" data-tx="196" data-ty="140" cx="185" cy="107" r="4.7" fill="#ef4444"/>
+                    <circle class="diff-dot" data-tx="234" data-ty="150" cx="181" cy="103" r="4.5" fill="#dc2626"/>
+                    <circle class="diff-dot" data-tx="132" data-ty="184" cx="177" cy="110" r="4.4" fill="#ef4444"/>
+                    <circle class="diff-dot" data-tx="168" data-ty="178" cx="180" cy="106" r="4.6" fill="#e11d48"/>
+                    <circle class="diff-dot" data-tx="206" data-ty="182" cx="183" cy="110" r="4.4" fill="#dc2626"/>
+                    <circle class="diff-dot" data-tx="232" data-ty="188" cx="178" cy="104" r="4.5" fill="#ef4444"/>
+                    <circle class="diff-dot" data-tx="148" data-ty="196" cx="182" cy="107" r="4.2" fill="#dc2626"/>
+                    <circle class="diff-dot" data-tx="192" data-ty="195" cx="176" cy="103" r="4.3" fill="#e11d48"/>
                   </g>
 
                   <!-- Diffusion Outward Arrows (appear ONLY while high->low spread is actively happening!) -->
                   <g id="diff-arrows" opacity="0">
-                    <path d="M 160 116 L 130 144" stroke="#be185d" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M 131 135 L 128 146 L 139 143" stroke="#be185d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <path d="M 200 116 L 230 144" stroke="#be185d" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M 229 135 L 232 146 L 221 143" stroke="#be185d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <path d="M 180 124 L 180 166" stroke="#be185d" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M 173 158 L 180 169 L 187 158" stroke="#be185d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 160 116 L 130 144" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M 131 135 L 128 146 L 139 143" stroke="#be123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 200 116 L 230 144" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M 229 135 L 232 146 L 221 143" stroke="#be123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 180 124 L 180 166" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M 173 158 L 180 169 L 187 158" stroke="#be123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                   </g>
                 </g>
 
@@ -9165,7 +9163,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
               <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ede9fe] text-[#4c2e7a] border border-[#c4b5fd] text-sm">
-                ב׳ · לחץ אלקטרוסטטי
+                לחץ אלקטרוסטטי
               </span>
               <div class="flex items-center gap-1.5">
                 <button id="btn-elec-attract" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-gradient-to-r from-[#ede9fe] to-[#ddd6fe] hover:from-[#ddd6fe] hover:to-[#c4b5fd] text-[#4c2e7a] border border-[#a78bfa] text-sm cursor-pointer transition shadow-2xs">
@@ -9254,10 +9252,10 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>שלב ב׳ · הכירו את היונים</span>
+          <span>הכירו את היונים</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          היונים והמנמוניקות של אליסה
+          היונים
         </h2>
         <p class="text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
           <strong>יון</strong> = אטום בעל טעינה <strong>חיובית (+)</strong> או <strong>שלילית (−)</strong>. ככה זוכרים אותם בקלות לתמיד:
@@ -9590,7 +9588,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>שלב ג׳ · הדימוי שמסביר את הכול</span>
+          <span>הדימוי שמסביר את הכול</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           הדמיית הסכר: ממתח מנוחה לפריצת הדחף
@@ -9764,7 +9762,7 @@
       <div class="mb-4 text-center">
         <span class="inline-flex items-center gap-1.5 fairy-pill-badge text-[#6e1f43] text-sm px-3.5 py-1 rounded-full mb-1.5">
           <span class="text-[#d96b94]">✦</span>
-          <span>שלב ד׳ · הגרף, מספרי ה-mV ותנועת היונים</span>
+          <span>הגרף, מספרי ה-mV ותנועת היונים</span>
         </span>
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
           ממנוחה (<span class="ap-chem">-70 mV</span>) לפוטנציאל פעולה — הגרף והיונים יחד
@@ -14863,10 +14861,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       // -----------------------------------------------------------------------
-      // PART 1A: DIFFUSION (ויטמינצ'יק פטל במים)
+      // PART 1A: DIFFUSION (ויטמינצ'יק פטל במים — לחיצה ישירה על הבקבוק!)
       // -----------------------------------------------------------------------
-      const btnDiffPlay = document.getElementById('btn-diff-play');
-      const btnDiffReset = document.getElementById('btn-diff-reset');
+      const diffBottle = document.getElementById('diff-bottle');
+      const diffBottleTilt = document.getElementById('diff-bottle-tilt');
       const diffDrop = document.getElementById('diff-drop');
       const diffPlume = document.getElementById('diff-plume');
       const diffEvenTint = document.getElementById('diff-even-tint');
@@ -14899,9 +14897,10 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function resetDiffusion() {
         stopDiffusion();
+        if (diffBottleTilt) diffBottleTilt.setAttribute('transform', 'translate(180 54) rotate(-52)');
         if (diffDrop) {
-          diffDrop.setAttribute('transform', 'translate(180 61)');
-          diffDrop.setAttribute('opacity', '1');
+          diffDrop.setAttribute('transform', 'translate(180 58)');
+          diffDrop.setAttribute('opacity', '0');
         }
         if (diffPlume) {
           diffPlume.setAttribute('opacity', '0');
@@ -14940,11 +14939,17 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (!diffRunning) return;
           const p = Math.min(1, (now - startTs) / duration);
 
-          // Phase 1 (0 -> 0.22): Raspberry drop falls from nozzle (y=61) cleanly into water surface (y=94)
+          // Gentle bottle pour tilt right on click (0 -> 0.20)
+          if (diffBottleTilt) {
+            const tiltDip = Math.sin(Math.min(1, p / 0.20) * Math.PI) * 8;
+            diffBottleTilt.setAttribute('transform', `translate(180 ${(54 + tiltDip * 0.25).toFixed(1)}) rotate(${(-52 - tiltDip).toFixed(1)})`);
+          }
+
+          // Phase 1 (0 -> 0.24): Ruby-red raspberry drop emerges from cap & falls cleanly into water surface (y=94)
           if (p < 0.24) {
-            const fp = smoothstep(0, 0.22, p);
-            const dropY = 61 + fp * 33;
-            const dropOp = p > 0.19 ? (1 - smoothstep(0.19, 0.24, p)) : 1;
+            const fp = smoothstep(0.02, 0.22, p);
+            const dropY = 58 + fp * 36;
+            const dropOp = smoothstep(0, 0.05, p) * (p > 0.19 ? (1 - smoothstep(0.19, 0.24, p)) : 1);
             if (diffDrop) {
               diffDrop.setAttribute('transform', `translate(180 ${dropY.toFixed(1)})`);
               diffDrop.setAttribute('opacity', dropOp.toFixed(2));
@@ -14986,7 +14991,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             }
 
             if (diffEvenTint) {
-              diffEvenTint.setAttribute('opacity', (smoothstep(0.45, 0.95, p) * 0.48).toFixed(2));
+              diffEvenTint.setAttribute('opacity', (smoothstep(0.45, 0.95, p) * 0.46).toFixed(2));
             }
 
             const arrowOp = smoothstep(0.28, 0.36, p) * (1 - smoothstep(0.72, 0.86, p));
@@ -15000,7 +15005,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
           if (diffStatusText) {
             if (p < 0.24) {
-              diffStatusText.innerHTML = '<strong>שלב 1:</strong> טיפת ויטמינצ\'יק פטל נופלת למים הצלולים...';
+              diffStatusText.innerHTML = 'טיפת ויטמינצ\'יק פטל נופלת למים הצלולים...';
             } else if (p < 0.85) {
               diffStatusText.innerHTML = '<strong>דיפוזיה בפעולה:</strong> למעלה יש <strong>ריכוז גבוה</strong> ובשאר הכוס <strong>ריכוז נמוך</strong> — הפטל מתפשט מעצמו לכל הכיוונים!';
             } else {
@@ -15018,8 +15023,15 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         diffRaf = requestAnimationFrame(tick);
       }
 
-      if (btnDiffPlay) btnDiffPlay.addEventListener('click', runDiffusion);
-      if (btnDiffReset) btnDiffReset.addEventListener('click', resetDiffusion);
+      if (diffBottle) {
+        diffBottle.addEventListener('click', runDiffusion);
+        diffBottle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            runDiffusion();
+          }
+        });
+      }
       resetDiffusion();
 
       // -----------------------------------------------------------------------
