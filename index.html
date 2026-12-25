@@ -9008,7 +9008,7 @@
 
             <!-- Glass of Water + Vitaminchik Raspberry Dropper SVG -->
             <div class="rounded-xl bg-white/95 border border-[#f4d4e3] p-2 mb-3 overflow-hidden">
-              <svg id="ap-diffusion-svg" class="w-full h-auto block select-none" viewBox="0 0 360 225" fill="none" role="img" aria-label="הדמיית דיפוזיה: טיפת ויטמינצ'יק פטל מתפשטת במים מריכוז גבוה לריכוז נמוך">
+              <svg id="ap-diffusion-svg" class="w-full h-auto block select-none" viewBox="0 -14 360 239" fill="none" role="img" aria-label="הדמיית דיפוזיה: טיפת ויטמינצ'יק פטל מתפשטת במים מריכוז גבוה לריכוז נמוך">
                 <defs>
                   <clipPath id="diff-water-clip">
                     <path d="M 96 86 L 264 86 L 252 198 C 251 205, 245 208, 238 208 L 122 208 C 115 208, 109 205, 108 198 Z"/>
@@ -9020,12 +9020,35 @@
                   </radialGradient>
                 </defs>
 
-                <!-- Cute Mini Vitaminchik Raspberry Bottle/Dropper Poised Above Rim -->
-                <g id="diff-bottle" transform="translate(180 10)">
-                  <rect x="-34" y="0" width="68" height="32" rx="10" fill="#ffe4ef" stroke="#ec4899" stroke-width="1.8"/>
-                  <rect x="-28" y="6" width="56" height="19" rx="6" fill="#f43f8e" opacity="0.9"/>
-                  <text x="0" y="19.5" text-anchor="middle" class="ap-svg-xs" fill="#ffffff" style="font-size:11.5px !important;">ויטמינצ'יק</text>
-                  <path d="M -7 32 L 7 32 L 3.5 46 L -3.5 46 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Iconic Tilted Vitaminchik Raspberry Syrup Bottle Pouring Above Glass -->
+                <g id="diff-bottle">
+                  <g transform="translate(180 56) rotate(-56)">
+                    <!-- Flip-top raspberry pouring cap -->
+                    <path d="M -6 -1 L 6 -1 L 8 -11 L -8 -11 Z" fill="#db2777" stroke="#9d174d" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Narrow bottle neck -->
+                    <path d="M -7 -11 L 7 -11 L 9 -22 L -9 -22 Z" fill="#fff1f7" stroke="#ec4899" stroke-width="1.4"/>
+                    <!-- Classic curvy Vitaminchik bottle silhouette (shoulders, pinched waist, rounded base) -->
+                    <path d="M -9 -22 C -18 -26, -22 -34, -21 -46 C -19 -54, -18 -60, -21 -69 C -23 -78, -18 -86, -10 -87 L 10 -87 C 18 -86, 23 -78, 21 -69 C 18 -60, 19 -54, 21 -46 C 22 -34, 18 -26, 9 -22 Z" fill="#fff5f8" stroke="#ec4899" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Deep raspberry syrup filling inside the curvy bottle -->
+                    <path d="M -8 -22 C -16 -26, -19 -34, -18 -46 C -16 -54, -15 -60, -18 -68 C -19 -73, -17 -77, -14 -79 L 14 -79 C 17 -77, 19 -73, 18 -68 C 15 -60, 16 -54, 18 -46 C 19 -34, 16 -26, 8 -22 Z" fill="#e11d74" opacity="0.88"/>
+                    <!-- Classic white-and-lemon Vitaminchik front label band with tiny raspberry cluster -->
+                    <rect x="-17" y="-65" width="34" height="27" rx="5" fill="#ffffff" stroke="#fde047" stroke-width="1.4"/>
+                    <!-- Cute mini raspberry fruit on label -->
+                    <circle cx="0" cy="-54" r="3.2" fill="#e11d74"/>
+                    <circle cx="-3.5" cy="-51" r="3" fill="#f43f8e"/>
+                    <circle cx="3.5" cy="-51" r="3" fill="#f43f8e"/>
+                    <circle cx="-2" cy="-47" r="2.8" fill="#be185d"/>
+                    <circle cx="2" cy="-47" r="2.8" fill="#be185d"/>
+                    <circle cx="0" cy="-44.5" r="2.5" fill="#e11d74"/>
+                    <!-- Two tiny green raspberry leaves -->
+                    <path d="M 0 -57 C -4 -61, -7 -60, -5 -57 Z" fill="#4ade80"/>
+                    <path d="M 0 -57 C 4 -61, 7 -60, 5 -57 Z" fill="#22c55e"/>
+                    <!-- Glossy bottle glass highlight -->
+                    <path d="M -13 -32 C -14 -44, -12 -58, -14 -72" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" fill="none"/>
+                  </g>
+                  <!-- Clean horizontal label pill beside the bottle (never rotated) -->
+                  <rect x="248" y="6" width="104" height="24" rx="12" fill="#fff0f6" stroke="#f472b6" stroke-width="1.4"/>
+                  <text x="300" y="22.5" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:12.5px !important;">ויטמינצ'יק פטל</text>
                 </g>
 
                 <!-- Single Raspberry Drop (starts cleanly attached to dropper tip; falls ONLY on Play!) -->
@@ -9199,11 +9222,11 @@
         </p>
       </div>
 
-      <!-- Mnemonics Row: Anion (Crying Onion) & Cation (Cute Positive Cat) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-5">
+      <!-- Compact Mnemonics Row: Anion (Crying Onion) & Cation (Cute Positive Cat) — NO emojis -->
+      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
         <!-- Anion Card: Crying Onion -->
-        <div class="rounded-2xl bg-[#f0f9ff] border-2 border-[#bae6fd] p-3.5 sm:p-4 flex items-center gap-3.5">
-          <svg class="w-20 h-20 sm:w-24 sm:h-24 shrink-0" viewBox="0 0 100 100" fill="none" role="img" aria-label="איור חמוד של בצל בוכה — מנמוניקה לאניון שלילי">
+        <div class="rounded-xl bg-[#f0f9ff] border border-[#bae6fd] p-2.5 sm:p-3 flex items-center gap-2.5">
+          <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0" viewBox="0 0 100 100" fill="none" role="img" aria-label="איור חמוד של בצל בוכה — מנמוניקה לאניון שלילי">
             <path d="M 50 22 C 48 12, 42 8, 39 10 C 42 15, 45 19, 48 24" fill="#86efac" stroke="#16a34a" stroke-width="1.4" stroke-linejoin="round"/>
             <path d="M 50 22 C 53 11, 59 7, 62 10 C 59 15, 55 19, 52 24" fill="#a7f3d0" stroke="#16a34a" stroke-width="1.4" stroke-linejoin="round"/>
             <path d="M 50 22 C 68 30, 82 46, 80 65 C 78 82, 66 90, 50 90 C 34 90, 22 82, 20 65 C 18 46, 32 30, 50 22 Z" fill="#f3e8ff" stroke="#a855f7" stroke-width="2.2"/>
@@ -9219,23 +9242,19 @@
             <circle cx="80" cy="24" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
             <text x="80" y="30" text-anchor="middle" direction="ltr" class="ap-svg-lg" fill="#1e40af" style="font-size:20px !important;">−</text>
           </svg>
-          <div class="text-right flex-1">
-            <div class="flex items-center gap-2 flex-wrap mb-1">
-              <span class="ap-short-label px-2.5 py-0.5 rounded-full bg-white text-[#1e40af] border border-[#93c5fd] text-sm">אניון (−)</span>
-              <span class="text-xs ap-bold text-[#1e3a8a]">מטען שלילי</span>
-            </div>
-            <p class="text-sm text-[#475569] leading-relaxed">
-              <strong>מנמוניקה:</strong> <span class="ap-chem text-[#6d28d9]">onion</span> — בצל בוכה 🧅 (עצוב = <strong>שלילי −</strong>).
+          <div class="text-right flex-1 min-w-0">
+            <p class="text-sm text-[#1e3a8a] leading-snug">
+              <strong>אניון</strong> כמו <span class="ap-chem text-[#6d28d9]">onion</span> — בצל ← בוכי ← <strong>שלילי (−)</strong>
             </p>
-            <p class="text-sm text-[#1e40af] mt-1">
-              <strong>האניון אצלנו:</strong> כלור (<span class="ap-chem">Cl⁻</span>)
+            <p class="text-xs sm:text-sm text-[#1e40af] mt-1">
+              כלור (<span class="ap-chem">Cl⁻</span>)
             </p>
           </div>
         </div>
 
         <!-- Cation Card: Cute Positive Cat -->
-        <div class="rounded-2xl bg-[#fff4f8] border-2 border-[#fbcfe8] p-3.5 sm:p-4 flex items-center gap-3.5">
-          <svg class="w-20 h-20 sm:w-24 sm:h-24 shrink-0" viewBox="0 0 100 100" fill="none" role="img" aria-label="איור חמוד של חתול מחייך — מנמוניקה לקטיון חיובי">
+        <div class="rounded-xl bg-[#fff4f8] border border-[#fbcfe8] p-2.5 sm:p-3 flex items-center gap-2.5">
+          <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0" viewBox="0 0 100 100" fill="none" role="img" aria-label="איור חמוד של חתול מחייך — מנמוניקה לקטיון חיובי">
             <path d="M 24 44 L 22 18 L 42 32 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
             <path d="M 76 44 L 78 18 L 58 32 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
             <path d="M 27 38 L 26 24 L 37 32 Z" fill="#fbcfe8"/>
@@ -9254,16 +9273,12 @@
             <circle cx="80" cy="24" r="13" fill="#ffe4ef" stroke="#db2777" stroke-width="2"/>
             <text x="80" y="30" text-anchor="middle" direction="ltr" class="ap-svg-lg" fill="#9d174d" style="font-size:20px !important;">+</text>
           </svg>
-          <div class="text-right flex-1">
-            <div class="flex items-center gap-2 flex-wrap mb-1">
-              <span class="ap-short-label px-2.5 py-0.5 rounded-full bg-white text-[#9d174d] border border-[#f9a8d4] text-sm">קטיון (+)</span>
-              <span class="text-xs ap-bold text-[#831843]">מטען חיובי</span>
-            </div>
-            <p class="text-sm text-[#5c3344] leading-relaxed">
-              <strong>מנמוניקה:</strong> <span class="ap-chem text-[#db2777]">cat</span> — חתול חמוד וחיובי 🐱 (שמח = <strong>חיובי +</strong>).
+          <div class="text-right flex-1 min-w-0">
+            <p class="text-sm text-[#831843] leading-snug">
+              <strong>קטיון</strong> כמו <span class="ap-chem text-[#db2777]">cat</span> — חתול ← חמוד ← <strong>חיובי (+)</strong>
             </p>
-            <p class="text-sm text-[#9d174d] mt-1">
-              <strong>הקטיונים אצלנו:</strong> נתרן (<span class="ap-chem">Na⁺</span>) ואשלגן (<span class="ap-chem">K⁺</span>)
+            <p class="text-xs sm:text-sm text-[#9d174d] mt-1">
+              נתרן (<span class="ap-chem">Na⁺</span>) ואשלגן (<span class="ap-chem">K⁺</span>)
             </p>
           </div>
         </div>
@@ -9562,19 +9577,20 @@
               <stop offset="100%" stop-color="#f0f9ff"/>
             </linearGradient>
             <linearGradient id="dam-water-hi" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#7dd3fc"/>
-              <stop offset="100%" stop-color="#38bdf8"/>
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.78"/>
+              <stop offset="48%" stop-color="#bae6fd" stop-opacity="0.80"/>
+              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.74"/>
             </linearGradient>
             <linearGradient id="dam-surge-grad" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="55%" stop-color="#a78bfa"/>
-              <stop offset="100%" stop-color="#f472b6"/>
+              <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.78"/>
+              <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.74"/>
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.68"/>
             </linearGradient>
             <clipPath id="dam-downstream-clip">
-              <rect x="20" y="140" width="500" height="126"/>
+              <rect x="20" y="130" width="534" height="136"/>
             </clipPath>
             <clipPath id="dam-gate-clip">
-              <rect x="514" y="92" width="44" height="174"/>
+              <rect x="514" y="106" width="44" height="142"/>
             </clipPath>
           </defs>
 
@@ -9595,49 +9611,55 @@
             <path d="M 0 -18 L 4 -4 L 18 0 L 4 4 L 0 18 L -4 4 L -18 0 L -4 -4 Z" fill="#fde047" stroke="#d97706" stroke-width="1.3"/>
           </g>
 
-          <!-- UPSTREAM RESERVOIR WATER (Behind the Dam = Stored Potential Energy) -->
-          <path id="dam-reservoir-water" d="M 550 124 Q 620 118 690 124 T 828 124 L 828 262 L 550 262 Z" fill="url(#dam-water-hi)" opacity="0.88"/>
+          <!-- UPSTREAM RESERVOIR WATER (Light Translucent Sky-Turquoise) -->
+          <path id="dam-reservoir-water" d="M 550 124 Q 620 118 690 124 T 828 124 L 828 262 L 550 262 Z" fill="url(#dam-water-hi)"/>
           <rect x="568" y="136" width="242" height="44" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#7dd3fc" stroke-width="1.3"/>
           <text x="689" y="154" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">המים = פוטנציאל הפעולה</text>
           <text x="689" y="172" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#0c4a6e" style="font-size:12px !important;">נוזל תוך-תאי מול נוזל חוץ-תאי</text>
 
           <!-- RIVERBED / AXON CHANNEL (Downstream on the Left) -->
-          <rect x="18" y="230" width="510" height="36" rx="10" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5"/>
-          <rect x="20" y="244" width="504" height="20" rx="8" fill="#bae6fd" opacity="0.82"/>
+          <rect x="18" y="232" width="504" height="34" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+          <rect x="20" y="246" width="498" height="18" rx="8" fill="#bae6fd" opacity="0.62"/>
 
-          <!-- SURGING ACTION POTENTIAL WAVE (opacity 0 at rest — flows along river ONLY AFTER dam opens!) -->
+          <!-- SURGING ACTION POTENTIAL WAVE (Light Translucent Sky-Turquoise — ZERO purple/pink!) -->
           <g clip-path="url(#dam-downstream-clip)">
             <g id="dam-surge-group" opacity="0">
-              <path id="dam-surge-wave" d="M 522 180 L 522 264 L 522 264 Z" fill="url(#dam-surge-grad)" opacity="0.9"/>
-              <path id="dam-surge-streak-1" d="M 520 214 L 520 214" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-              <path id="dam-surge-streak-2" d="M 520 236 L 520 236" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+              <path id="dam-surge-wave" d="M 550 180 L 550 264 L 550 264 Z" fill="url(#dam-surge-grad)"/>
+              <path id="dam-surge-streak-1" d="M 520 214 L 520 214" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+              <path id="dam-surge-streak-2" d="M 520 236 L 520 236" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
               <g id="dam-flow-arrow" transform="translate(500 214)" opacity="0">
-                <path d="M 20 0 L -14 0" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M -4 -9 L -16 0 L -4 9" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M 20 0 L -14 0" stroke="#0369a1" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M -4 -9 L -16 0 L -4 9" stroke="#0369a1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
               </g>
             </g>
           </g>
 
           <!-- River = Axon Label Pill (Downstream Left) -->
-          <rect x="30" y="138" width="248" height="40" rx="14" fill="#ffffff" fill-opacity="0.94" stroke="#a78bfa" stroke-width="1.5"/>
-          <text x="154" y="155" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">הנהר = האקסון</text>
-          <text id="dam-river-sub" x="154" y="172" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#6b3d50" style="font-size:12px !important;">שקט במנוחה — מחכה לפתיחת הסכר</text>
+          <rect x="30" y="138" width="248" height="40" rx="14" fill="#ffffff" fill-opacity="0.94" stroke="#7dd3fc" stroke-width="1.5"/>
+          <text x="154" y="155" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">הנהר = האקסון</text>
+          <text id="dam-river-sub" x="154" y="172" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#475569" style="font-size:12px !important;">שקט במנוחה — מחכה לפתיחת הסכר</text>
 
-          <!-- THE DAM STRUCTURE = THE MEMBRANE (הסכר = הממברנה) -->
+          <!-- THE DAM STRUCTURE = THE MEMBRANE (בסיס הסכר למטה והחומה יורדת לתוכו!) -->
           <g id="dam-wall-group">
-            <!-- Sliding Sluice Gate clipped cleanly inside the tower & riverbed -->
+            <!-- Gentle pointer from label down to dam wall -->
+            <line x1="536" y1="62" x2="536" y2="108" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+            <!-- Sliding Dam Wall clipped cleanly above the lower dam base (sinks DOWN into base when opened!) -->
             <g clip-path="url(#dam-gate-clip)">
               <g id="dam-gate" transform="translate(0 0)">
-                <rect x="520" y="132" width="32" height="132" rx="6" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.2"/>
-                <line x1="526" y1="154" x2="546" y2="154" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <line x1="526" y1="178" x2="546" y2="178" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <line x1="526" y1="202" x2="546" y2="202" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <line x1="526" y1="226" x2="546" y2="226" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
-                <circle id="dam-gate-lock" cx="536" cy="190" r="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+                <rect x="520" y="112" width="32" height="136" rx="6" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.2"/>
+                <line x1="526" y1="136" x2="546" y2="136" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+                <line x1="526" y1="160" x2="546" y2="160" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+                <line x1="526" y1="184" x2="546" y2="184" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+                <line x1="526" y1="208" x2="546" y2="208" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+                <circle id="dam-gate-lock" cx="536" cy="172" r="7.5" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
               </g>
             </g>
-            <rect x="514" y="88" width="44" height="46" rx="8" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.2"/>
-            <rect x="508" y="80" width="56" height="14" rx="7" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.8"/>
+
+            <!-- Lower Dam Base Housing (בסיס הסכר למטה — מקבל לתוכו את החומה!) -->
+            <rect x="506" y="246" width="60" height="36" rx="9" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.2"/>
+            <rect x="514" y="244" width="44" height="8" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.6"/>
+            <text x="536" y="270" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:11.5px !important;">בסיס הסכר</text>
 
             <rect x="444" y="24" width="174" height="38" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
             <text x="531" y="40" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">הסכר = הממברנה</text>
@@ -15247,35 +15269,35 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             damHillockSpark.setAttribute('transform', `translate(650 112) scale(${sScale.toFixed(2)})`);
           }
 
-          // Step 2 (0.12 -> 0.42): Dam sluice gate slides smoothly UP & tension drops!
+          // Step 2 (0.12 -> 0.42): Dam wall slides smoothly DOWN into the lower dam base & tension drops!
           const gateP = smoothstep(0.12, 0.42, p);
-          if (damGate) damGate.setAttribute('transform', `translate(0 ${(-gateP * 82).toFixed(1)})`);
+          if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 124).toFixed(1)})`);
           if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
 
           const tensionW = 182 - gateP * 144;
           if (damGaugeBar) {
             damGaugeBar.setAttribute('width', tensionW.toFixed(1));
-            damGaugeBar.setAttribute('fill', gateP > 0.45 ? '#ec4899' : '#8b5cf6');
+            damGaugeBar.setAttribute('fill', gateP > 0.45 ? '#38bdf8' : '#8b5cf6');
           }
           if (damGaugeTitle && gateP > 0.45) {
             damGaugeTitle.textContent = 'נפרץ המתח! (דפולריזציה)';
           }
 
-          // Step 3 (0.34 -> 1.0): ONLY AFTER gate opens, water surges down the axon river!
+          // Step 3 (0.34 -> 1.0): ONLY AFTER gate lowers into the base, light translucent sky-turquoise water flows OVER & down the axon river!
           if (p >= 0.34) {
             const surgeP = smoothstep(0.34, 1.0, p);
-            const frontX = 522 - surgeP * 502; // flows from x=522 all the way to x=20
-            const waveTopY = 186 + (1 - surgeP) * 14;
-            const resY = 124 + surgeP * 24;
+            const frontX = 550 - surgeP * 530; // continuous flow from reservoir (x=550) over lowered dam to x=20
+            const waveTopY = 178 + (1 - surgeP) * 14;
+            const resY = 124 + surgeP * 28;
             if (damReservoirWater) {
               damReservoirWater.setAttribute('d', `M 550 ${resY.toFixed(1)} Q 620 ${(resY - 4).toFixed(1)} 690 ${resY.toFixed(1)} T 828 ${resY.toFixed(1)} L 828 262 L 550 262 Z`);
             }
             if (damSurgeGroup) damSurgeGroup.setAttribute('opacity', Math.min(1, surgeP * 2.5).toFixed(2));
-            const midX = (522 + frontX) * 0.5;
+            const midX = (550 + frontX) * 0.5;
             if (damSurgeWave) {
               damSurgeWave.setAttribute(
                 'd',
-                `M 522 ${waveTopY.toFixed(1)} Q ${(midX + 40).toFixed(1)} ${(waveTopY - 12).toFixed(1)} ${midX.toFixed(1)} ${(waveTopY + 4).toFixed(1)} T ${frontX.toFixed(1)} ${(waveTopY + 18).toFixed(1)} L ${frontX.toFixed(1)} 264 L 522 264 Z`
+                `M 550 ${Math.max(resY, waveTopY - 6).toFixed(1)} Q ${(midX + 42).toFixed(1)} ${(waveTopY - 10).toFixed(1)} ${midX.toFixed(1)} ${(waveTopY + 6).toFixed(1)} T ${frontX.toFixed(1)} ${(waveTopY + 20).toFixed(1)} L ${frontX.toFixed(1)} 264 L 550 264 Z`
               );
             }
             const s1Start = Math.min(510, frontX + 120);
