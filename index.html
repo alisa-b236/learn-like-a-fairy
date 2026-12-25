@@ -562,6 +562,59 @@
       animation: click-sparkle-burst var(--dur, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
       will-change: transform, opacity;
     }
+    .fairy-click-sparkle-mobile {
+      filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.6)) drop-shadow(0 0 7px rgba(253, 224, 71, 0.45));
+    }
+    @keyframes click-sparkle-subtle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+      }
+      22% {
+        opacity: 0.62;
+        transform: translate(calc(-50% + var(--bx) * 0.45), calc(-50% + var(--by) * 0.45)) scale(0.95) rotate(40deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by) + 8px)) scale(0.25) rotate(130deg);
+      }
+    }
+    .fairy-click-sparkle-subtle {
+      filter: drop-shadow(0 0 3px rgba(244, 114, 182, 0.38));
+      animation: click-sparkle-subtle var(--dur, 0.54s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+    }
+    @keyframes touch-dust-fade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
+      }
+      22% {
+        opacity: 0.58;
+        transform: translate(calc(-50% + var(--dx, 4px)), calc(-50% + var(--dy, 5px))) scale(0.95) rotate(35deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx2, 8px)), calc(-50% + var(--dy2, 16px))) scale(0.25) rotate(90deg);
+      }
+    }
+    .fairy-touch-dust {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 9998;
+      animation: touch-dust-fade var(--dust-dur, 0.66s) ease-out forwards;
+      text-shadow: 0 0 4px rgba(244, 114, 182, 0.45);
+      will-change: transform, opacity;
+    }
+    .fairy-touch-mote {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      z-index: 9997;
+      border-radius: 9999px;
+      animation: touch-dust-fade var(--dust-dur, 0.68s) ease-out forwards;
+      will-change: transform, opacity;
+    }
 
     /* Pearl-Blush Header Frame around the Main Title */
     .fairy-header-card {
@@ -1307,15 +1360,17 @@
       left: 50%;
       transform: translateX(-50%) translateY(-6px);
       z-index: 80;
+      max-width: calc(100vw - 24px);
       padding: 7px 14px;
       border-radius: 9999px;
       background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(255,238,247,0.96));
       border: 1.5px solid #f9a8d4;
       box-shadow: 0 8px 24px -4px rgba(236, 72, 153, 0.28);
       color: #6e1f43;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      white-space: nowrap;
+      text-align: center;
+      white-space: normal;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease, transform 0.3s ease;
@@ -10269,17 +10324,24 @@
     floatingFairyBtn.addEventListener('click', toggleFairySparkles);
 
     // =========================================================================
-    // 1B. FAIRY DUST CURSOR TRAIL & BUTTON CLICK SPARKLE BURST
+    // 1B. FAIRY DUST CURSOR/TOUCH TRAIL & BUTTON CLICK SPARKLE BURST
     // =========================================================================
+    const isMobileTouchExperience = () =>
+      isMobileGlindaViewport() ||
+      (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
     const dustSymbols = ['✦', '✧', '⋆', '✶'];
     const dustColors = ['#f9a8d4', '#f472b6', '#fbcfe8', '#fde047', '#fef08a', '#e9d5ff', '#fda4af'];
     let lastDustTime = 0;
     let lastDustX = 0;
     let lastDustY = 0;
+    let lastTouchEventTime = 0;
 
     window.addEventListener('mousemove', (e) => {
       if (!sparklesRunning) return;
       const now = performance.now();
+      // Ignore synthetic mousemove events fired right after touch interactions
+      if (now - lastTouchEventTime < 800) return;
       if (now - lastDustTime < 32) return;
       const dist = Math.hypot(e.clientX - lastDustX, e.clientY - lastDustY);
       if (dist < 6) return;
@@ -10337,19 +10399,155 @@
       }
     }, { passive: true });
 
-    // Magical wide-area sparkle burst when clicking buttons or interactive elements
+    // Ultra-delicate mobile finger-scroll fairy dust trail (ON when sparklesRunning, completely OFF when paused)
+    let lastTouchDustTime = 0;
+    let lastTouchDustX = 0;
+    let lastTouchDustY = 0;
+
+    window.addEventListener('touchstart', (e) => {
+      lastTouchEventTime = performance.now();
+      if (e.touches && e.touches.length === 1) {
+        lastTouchDustX = e.touches[0].clientX;
+        lastTouchDustY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      lastTouchEventTime = performance.now();
+      if (!sparklesRunning || prefersReducedMotion) return;
+      if (!e.touches || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      const now = performance.now();
+      if (now - lastTouchDustTime < 52) return;
+      const dist = Math.hypot(touch.clientX - lastTouchDustX, touch.clientY - lastTouchDustY);
+      if (dist < 16) return;
+
+      lastTouchDustTime = now;
+      lastTouchDustX = touch.clientX;
+      lastTouchDustY = touch.clientY;
+
+      // 1) Whisper-delicate tiny star drifting behind the scrolling fingertip
+      const tDust = document.createElement('span');
+      tDust.className = 'fairy-touch-dust';
+      tDust.textContent = dustSymbols[Math.floor(Math.random() * 3)]; // ✦, ✧, ⋆
+      const tSize = Math.floor(Math.random() * 3) + 7; // 7px to 9px (ultra-gentle!)
+      const tDur = 580 + Math.floor(Math.random() * 160);
+      tDust.style.left = `${(touch.clientX + (Math.random() * 10 - 5)).toFixed(1)}px`;
+      tDust.style.top = `${(touch.clientY + (Math.random() * 10 - 5)).toFixed(1)}px`;
+      tDust.style.fontSize = `${tSize}px`;
+      tDust.style.color = dustColors[Math.floor(Math.random() * dustColors.length)];
+      tDust.style.setProperty('--dx', `${(Math.random() * 14 - 7).toFixed(1)}px`);
+      tDust.style.setProperty('--dy', `${(Math.random() * 10 + 4).toFixed(1)}px`);
+      tDust.style.setProperty('--dx2', `${(Math.random() * 22 - 11).toFixed(1)}px`);
+      tDust.style.setProperty('--dy2', `${(Math.random() * 18 + 10).toFixed(1)}px`);
+      tDust.style.setProperty('--dust-dur', `${(tDur / 1000).toFixed(2)}s`);
+      document.body.appendChild(tDust);
+      setTimeout(() => tDust.remove(), tDur + 40);
+
+      // 2) One tiny glowing pastel dust mote accompanying the star
+      const tMote = document.createElement('span');
+      tMote.className = 'fairy-touch-mote';
+      const mSize = (2.1 + Math.random() * 1.4).toFixed(1);
+      const mColor = dustColors[Math.floor(Math.random() * dustColors.length)];
+      const mDur = 560 + Math.floor(Math.random() * 180);
+      tMote.style.left = `${(touch.clientX + (Math.random() * 16 - 8)).toFixed(1)}px`;
+      tMote.style.top = `${(touch.clientY + (Math.random() * 16 - 8)).toFixed(1)}px`;
+      tMote.style.width = `${mSize}px`;
+      tMote.style.height = `${mSize}px`;
+      tMote.style.backgroundColor = mColor;
+      tMote.style.boxShadow = `0 0 4px ${mColor}`;
+      tMote.style.setProperty('--dx', `${(Math.random() * 16 - 8).toFixed(1)}px`);
+      tMote.style.setProperty('--dy', `${(Math.random() * 12 + 3).toFixed(1)}px`);
+      tMote.style.setProperty('--dx2', `${(Math.random() * 24 - 12).toFixed(1)}px`);
+      tMote.style.setProperty('--dy2', `${(Math.random() * 20 + 8).toFixed(1)}px`);
+      tMote.style.setProperty('--dust-dur', `${(mDur / 1000).toFixed(2)}s`);
+      document.body.appendChild(tMote);
+      setTimeout(() => tMote.remove(), mDur + 40);
+    }, { passive: true });
+
+    // Magical sparkle burst when clicking buttons or interactive elements
+    // Desktop: full 28-sparkle burst when ON, off when OFF.
+    // Mobile: toned-down gentle 11-sparkle burst when ON; ultra-subtle 4-sparkle tap cue when OFF!
     const magicBurstSymbols = ['✦', '✧', '⋆', '✶', '✨', '•'];
+    const subtleMobileSymbols = ['✦', '✧', '⋆', '•'];
     const magicBurstColors = ['#f472b6', '#f9a8d4', '#fde047', '#fbcfe8', '#c084fc', '#60a5fa', '#fb7185', '#fef08a'];
 
     document.addEventListener('click', (e) => {
       const target = e.target.closest('button, .lobe-card, .lobe-group, .cursor-pointer');
-      if (!target || target.id === 'signature-toggle' || target.id === 'floating-fairy-btn' || !sparklesRunning) return;
+      if (!target || target.id === 'signature-toggle' || target.id === 'floating-fairy-btn') return;
+
+      const mobileMode = isMobileTouchExperience();
+      if (!sparklesRunning) {
+        // Desktop OFF: no click burst. Mobile OFF: ultra-minimal subtle tap confirmation (4 tiny sparkles)
+        if (!mobileMode || prefersReducedMotion) return;
+      }
 
       const rect = target.getBoundingClientRect();
       const originX = e.clientX || (rect.left + rect.width / 2);
       const originY = e.clientY || (rect.top + rect.height / 2);
-      const burstCount = 28;
 
+      if (mobileMode && !sparklesRunning) {
+        // Mobile OFF — ultra-delicate minimal confirmation (4 tiny sparkles)
+        const subtleCount = 4;
+        for (let i = 0; i < subtleCount; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'fairy-click-sparkle fairy-click-sparkle-subtle';
+          sp.textContent = subtleMobileSymbols[i % subtleMobileSymbols.length];
+
+          const radius = 16 + Math.random() * 16;
+          const angle = (Math.PI * 2 * i) / subtleCount + (Math.random() * 0.5 - 0.25);
+          const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.28, 22);
+          const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.28, 10);
+          const durMs = 460 + Math.floor(Math.random() * 150);
+
+          sp.style.left = `${(originX + startOffsetX).toFixed(1)}px`;
+          sp.style.top = `${(originY + startOffsetY).toFixed(1)}px`;
+          sp.style.fontSize = `${Math.floor(Math.random() * 3) + 8}px`; // 8px to 10px
+          sp.style.color = magicBurstColors[i % magicBurstColors.length];
+          sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
+          sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
+          sp.style.setProperty('--dur', `${(durMs / 1000).toFixed(2)}s`);
+          sp.style.setProperty('--delay', `${(Math.random() * 0.04).toFixed(2)}s`);
+
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), durMs + 80);
+        }
+        return;
+      }
+
+      if (mobileMode && sparklesRunning) {
+        // Mobile ON — lighter, gentler burst (11 refined sparkles)
+        const mobileCount = 11;
+        for (let i = 0; i < mobileCount; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'fairy-click-sparkle fairy-click-sparkle-mobile';
+          sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
+
+          const ring = i % 2; // 0: inner, 1: soft outer
+          const baseRadius = ring === 0 ? 22 : 46;
+          const radius = baseRadius + Math.random() * 30;
+          const angle = (Math.PI * 2 * i) / mobileCount + (Math.random() * 0.45 - 0.22);
+          const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.4, 42);
+          const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.4, 18);
+          const durMs = 680 + Math.floor(Math.random() * 220);
+
+          sp.style.left = `${(originX + startOffsetX).toFixed(1)}px`;
+          sp.style.top = `${(originY + startOffsetY).toFixed(1)}px`;
+          sp.style.fontSize = `${Math.floor(Math.random() * 6) + 9}px`; // 9px to 14px
+          sp.style.color = magicBurstColors[i % magicBurstColors.length];
+          sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
+          sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
+          sp.style.setProperty('--dur', `${(durMs / 1000).toFixed(2)}s`);
+          sp.style.setProperty('--delay', `${(Math.random() * 0.08).toFixed(2)}s`);
+
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), durMs + 120);
+        }
+        return;
+      }
+
+      // Desktop ON — full magical wide-area burst (28 sparkles)
+      const burstCount = 28;
       for (let i = 0; i < burstCount; i++) {
         const sp = document.createElement('span');
         sp.className = 'fairy-click-sparkle';
@@ -10408,34 +10606,37 @@
       const rect = fairyEl.getBoundingClientRect();
       const originX = rect.left + rect.width * 0.5;
       const originY = rect.top + rect.height * 0.48;
-      const burstCount = 26;
+      const mobileMode = isMobileTouchExperience();
+      const burstCount = mobileMode ? 16 : 26;
       const theme = fairyTicklePalettes[fairyEl.dataset.fairyPalette] || { colors: magicBurstColors, glow: '' };
 
       for (let i = 0; i < burstCount; i++) {
         const sp = document.createElement('span');
-        sp.className = 'fairy-click-sparkle';
+        sp.className = mobileMode ? 'fairy-click-sparkle fairy-click-sparkle-mobile' : 'fairy-click-sparkle';
         sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
 
         const ring = i % 3;
-        const baseRadius = ring === 0 ? 28 : (ring === 1 ? 64 : 108);
-        const radius = baseRadius + Math.random() * 38;
+        const baseRadius = mobileMode
+          ? (ring === 0 ? 20 : (ring === 1 ? 42 : 68))
+          : (ring === 0 ? 28 : (ring === 1 ? 64 : 108));
+        const radius = baseRadius + Math.random() * (mobileMode ? 24 : 38);
         const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.4 - 0.2);
 
-        const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.7, 68);
-        const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.6, 58);
+        const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.7, mobileMode ? 44 : 68);
+        const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.6, mobileMode ? 40 : 58);
 
         sp.style.left = `${originX + startOffsetX}px`;
         sp.style.top = `${originY + startOffsetY}px`;
-        sp.style.fontSize = `${Math.floor(Math.random() * 11) + 12}px`;
+        sp.style.fontSize = `${Math.floor(Math.random() * (mobileMode ? 7 : 11)) + (mobileMode ? 10 : 12)}px`;
         sp.style.color = theme.colors[i % theme.colors.length];
         if (theme.glow) sp.style.filter = theme.glow;
         sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
         sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
-        sp.style.setProperty('--dur', `${(0.75 + Math.random() * 0.45).toFixed(2)}s`);
+        sp.style.setProperty('--dur', `${(0.72 + Math.random() * 0.4).toFixed(2)}s`);
         sp.style.setProperty('--delay', `${(Math.random() * 0.1).toFixed(2)}s`);
 
         document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 1350);
+        setTimeout(() => sp.remove(), 1300);
       }
     }
 
