@@ -534,19 +534,27 @@
     @keyframes click-sparkle-burst {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
       }
-      18% {
-        opacity: 1;
-        transform: translate(calc(-50% + var(--bx) * 0.32), calc(-50% + var(--by) * 0.32)) scale(1.25) rotate(45deg);
+      12% {
+        opacity: var(--peak-op, 0.94);
+        transform: translate(calc(-50% + var(--bx) * 0.26), calc(-50% + var(--by) * 0.26)) scale(1.15) rotate(32deg);
       }
-      68% {
-        opacity: 0.95;
-        transform: translate(calc(-50% + var(--bx) * 0.86), calc(-50% + var(--by) * 0.86)) scale(1.05) rotate(130deg);
+      38% {
+        opacity: calc(var(--peak-op, 0.94) * 0.78);
+        transform: translate(calc(-50% + var(--bx) * 0.58), calc(-50% + var(--by) * 0.58 + 5px)) scale(0.98) rotate(82deg);
+      }
+      66% {
+        opacity: calc(var(--peak-op, 0.94) * 0.44);
+        transform: translate(calc(-50% + var(--bx) * 0.84), calc(-50% + var(--by) * 0.84 + 13px)) scale(0.74) rotate(138deg);
+      }
+      86% {
+        opacity: calc(var(--peak-op, 0.94) * 0.16);
+        transform: translate(calc(-50% + var(--bx) * 0.96), calc(-50% + var(--by) * 0.96 + 20px)) scale(0.48) rotate(178deg);
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by) + 18px)) scale(0.2) rotate(210deg);
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by) + 26px)) scale(0.22) rotate(212deg);
       }
     }
     .fairy-click-sparkle {
@@ -554,37 +562,37 @@
       pointer-events: none;
       user-select: none;
       z-index: 9999;
-      filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.85)) drop-shadow(0 0 12px rgba(253, 224, 71, 0.75));
-      animation: click-sparkle-burst var(--dur, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+      filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.65));
+      animation: click-sparkle-burst var(--dur, 1.85s) cubic-bezier(0.14, 0.78, 0.26, 1) var(--delay, 0s) forwards;
       will-change: transform, opacity;
     }
     .fairy-click-sparkle-mobile {
-      filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.6)) drop-shadow(0 0 7px rgba(253, 224, 71, 0.45));
+      filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.52));
     }
     @keyframes fairy-tickle-graceful {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.32) rotate(0deg);
       }
-      14% {
-        opacity: var(--peak-op, 0.94);
-        transform: translate(calc(-50% + var(--bx) * 0.24), calc(-50% + var(--by) * 0.24)) scale(1.12) rotate(32deg);
+      11% {
+        opacity: var(--peak-op, 0.95);
+        transform: translate(calc(-50% + var(--bx) * 0.22), calc(-50% + var(--by) * 0.22)) scale(1.16) rotate(28deg);
       }
-      38% {
-        opacity: calc(var(--peak-op, 0.94) * 0.72);
-        transform: translate(calc(-50% + var(--bx) * 0.56), calc(-50% + var(--by) * 0.56 + 4px)) scale(0.95) rotate(84deg);
+      34% {
+        opacity: calc(var(--peak-op, 0.95) * 0.8);
+        transform: translate(calc(-50% + var(--bx) * 0.54), calc(-50% + var(--by) * 0.54 + 5px)) scale(0.98) rotate(78deg);
       }
-      66% {
-        opacity: calc(var(--peak-op, 0.94) * 0.34);
-        transform: translate(calc(-50% + var(--bx) * 0.84), calc(-50% + var(--by) * 0.84 + 10px)) scale(0.68) rotate(138deg);
+      60% {
+        opacity: calc(var(--peak-op, 0.95) * 0.48);
+        transform: translate(calc(-50% + var(--bx) * 0.8), calc(-50% + var(--by) * 0.8 + 13px)) scale(0.76) rotate(134deg);
       }
-      88% {
-        opacity: calc(var(--peak-op, 0.94) * 0.1);
-        transform: translate(calc(-50% + var(--bx) * 0.96), calc(-50% + var(--by) * 0.96 + 15px)) scale(0.42) rotate(172deg);
+      82% {
+        opacity: calc(var(--peak-op, 0.95) * 0.2);
+        transform: translate(calc(-50% + var(--bx) * 0.94), calc(-50% + var(--by) * 0.94 + 21px)) scale(0.5) rotate(176deg);
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by) + 19px)) scale(0.22) rotate(196deg);
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by) + 28px)) scale(0.2) rotate(214deg);
       }
     }
     .fairy-tickle-sparkle {
@@ -592,7 +600,7 @@
       pointer-events: none;
       user-select: none;
       z-index: 9999;
-      animation: fairy-tickle-graceful var(--dur, 1.25s) cubic-bezier(0.14, 0.78, 0.28, 1) var(--delay, 0s) forwards;
+      animation: fairy-tickle-graceful var(--dur, 2.1s) cubic-bezier(0.12, 0.8, 0.24, 1) var(--delay, 0s) forwards;
       will-change: transform, opacity;
     }
     @keyframes touch-dust-fade {
@@ -1473,41 +1481,168 @@
       scroll-margin-top: var(--anchor-scroll-margin, 126px);
     }
 
-    /* Sticky frosted top tab navigation */
+    /* Sticky frosted top tab navigation (Desktop >= 768px; on mobile < 768px controlled by single-row toggle bar) */
     #main-tabs-nav {
       position: sticky;
-      top: 6px;
+      top: 4px;
       z-index: 45;
-      background: rgba(255, 252, 254, 0.86) !important;
+      background: rgba(255, 252, 254, 0.9) !important;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow:
-        0 8px 24px -6px rgba(236, 114, 174, 0.22),
+        0 6px 20px -6px rgba(236, 114, 174, 0.2),
         0 0 0 1px rgba(251, 207, 232, 0.9),
         0 1px 0 rgba(255, 255, 255, 0.95) inset;
     }
 
-    /* Compact Sticky Internal Slide Navigation Bar (Desktop & Mobile) */
+    /* Unified Single-Row Mobile Sticky Bar (< 768px): Slides toggle button + current slide subnav in ONE row */
+    #mobile-sticky-nav {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      #mobile-sticky-nav {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 4px;
+        z-index: 48;
+        width: 100%;
+        max-width: 64rem;
+        margin-bottom: 8px;
+        padding: 4px 6px;
+        border-radius: 13px;
+        background: rgba(255, 252, 254, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(244, 182, 210, 0.9);
+        box-shadow:
+          0 5px 16px -5px rgba(236, 114, 174, 0.24),
+          0 1px 0 rgba(255, 255, 255, 0.95) inset;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #btn-mobile-slides-toggle {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 30px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #ffe4ef 0%, #fbcfe8 100%);
+        border: 1px solid #f472b6;
+        color: #6e1f43;
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 0.8rem !important;
+        line-height: 1.15 !important;
+        white-space: nowrap;
+        box-shadow: 0 1px 4px rgba(236, 72, 153, 0.16);
+        transition: background-color 0.18s ease, transform 0.15s ease;
+      }
+      #btn-mobile-slides-toggle[aria-expanded="true"] {
+        background: linear-gradient(135deg, #be185d 0%, #db2777 100%);
+        border-color: #9d174d;
+        color: #ffffff;
+      }
+      #btn-mobile-slides-toggle .mobile-nav-chev {
+        transition: transform 0.2s ease;
+      }
+      #btn-mobile-slides-toggle[aria-expanded="true"] .mobile-nav-chev {
+        transform: rotate(180deg);
+      }
+      .mobile-sticky-divider {
+        width: 1px;
+        height: 20px;
+        background: rgba(242, 198, 216, 0.9);
+        flex-shrink: 0;
+      }
+      #mobile-subnav-slot {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      #mobile-subnav-slot::-webkit-scrollbar {
+        display: none;
+      }
+      #mobile-subnav-slot a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 28px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(242, 198, 216, 0.85);
+        color: #6e1f43;
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 0.78rem !important;
+        line-height: 1.15 !important;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      }
+      #mobile-subnav-slot .mobile-subnav-slide-title {
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 0.82rem;
+        color: #6e1f43;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0 4px;
+      }
+      /* Hide duplicate per-slide sticky subnav on mobile — unified into #mobile-sticky-nav! */
+      .slide-subnav {
+        display: none !important;
+      }
+      /* Collapse #main-tabs-nav into an on-demand sticky drawer under #mobile-sticky-nav */
+      #main-tabs-nav {
+        display: none !important;
+        position: sticky !important;
+        top: 48px !important;
+        z-index: 47 !important;
+        margin-top: -4px !important;
+        margin-bottom: 10px !important;
+        padding: 6px !important;
+        border-radius: 14px !important;
+        background: rgba(255, 252, 254, 0.98) !important;
+        box-shadow: 0 14px 32px -8px rgba(131, 24, 67, 0.25), 0 0 0 1.5px rgba(244, 182, 210, 0.95) !important;
+      }
+      #main-tabs-nav.mobile-nav-open {
+        display: grid !important;
+      }
+    }
+
+    /* Compact Sticky Internal Slide Navigation Bar (Desktop >= 768px) */
     .slide-subnav {
       position: -webkit-sticky;
       position: sticky;
-      top: var(--sticky-subnav-top, 70px);
+      top: var(--sticky-subnav-top, 54px);
       z-index: 40;
       width: 100%;
-      margin: -2px 0 12px;
-      padding: 5px 8px;
-      border-radius: 14px;
-      background: rgba(255, 251, 253, 0.92);
+      margin: -2px 0 10px;
+      padding: 3px 6px;
+      border-radius: 12px;
+      background: rgba(255, 251, 253, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(242, 198, 216, 0.9);
       box-shadow:
-        0 6px 18px -6px rgba(236, 114, 174, 0.2),
+        0 5px 14px -6px rgba(236, 114, 174, 0.2),
         0 1px 0 rgba(255, 255, 255, 0.95) inset;
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
@@ -1529,37 +1664,47 @@
     #view-action-potential .slide-subnav a {
       flex: 0 0 auto;
       white-space: nowrap;
-      min-height: 30px;
-      padding: 4px 12px;
+      min-height: 26px;
+      padding: 3px 10px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid rgba(242, 198, 216, 0.88);
       color: #6e1f43;
       font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
       font-weight: 400 !important;
       font-synthesis: none !important;
-      font-size: 0.94rem !important;
-      line-height: 1.25 !important;
+      font-size: 0.88rem !important;
+      line-height: 1.2 !important;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
-    .slide-subnav--many a {
-      padding: 4px 9.5px;
-      font-size: 0.88rem !important;
+    .slide-subnav--many a,
+    #view-nervous .slide-subnav--many a {
+      padding: 3px 8.5px;
+      font-size: 0.84rem !important;
     }
-    .slide-subnav a:hover {
+    .slide-subnav a:hover,
+    #view-lobes .slide-subnav a:hover,
+    #view-nervous .slide-subnav a:hover,
+    #view-helpers .slide-subnav a:hover,
+    #view-action-potential .slide-subnav a:hover {
       background: #fff0f6;
       border-color: #f472b6;
       color: #831843;
     }
-    .slide-subnav a.subnav-active {
-      background: linear-gradient(135deg, #ffe4ef 0%, #fbcfe8 100%);
-      border-color: #ec4899;
-      color: #6e1f43;
-      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.22);
+    .slide-subnav a.subnav-active,
+    #view-lobes .slide-subnav a.subnav-active,
+    #view-nervous .slide-subnav a.subnav-active,
+    #view-helpers .slide-subnav a.subnav-active,
+    #view-action-potential .slide-subnav a.subnav-active,
+    #mobile-subnav-slot a.subnav-active {
+      background: linear-gradient(135deg, #be185d 0%, #db2777 100%) !important;
+      border-color: #9d174d !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 10px rgba(190, 24, 93, 0.3) !important;
     }
 
     /* Reflex Arc Quick-Preview Modal Overlay (Slide 5) */
@@ -1647,9 +1792,88 @@
       border: none !important;
       box-shadow: none !important;
       background: transparent !important;
-      padding: 4px 2px !important;
+      padding: 2px 2px !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
+    }
+    #reflex-modal-body #section-reflex > .mb-4 {
+      margin-bottom: 8px !important;
+    }
+    #reflex-modal-body #section-reflex h2 {
+      font-size: 1.15rem !important;
+    }
+    #reflex-modal-body #reflex-svg {
+      max-height: 40vh;
+      width: auto;
+      max-width: 100%;
+    }
+    #reflex-modal-body #reflex-svg-mobile {
+      max-height: 52dvh;
+      width: auto;
+      max-width: 100%;
+    }
+    .reflex-modal-context-box {
+      background: linear-gradient(135deg, #fff6fb 0%, #f6f3ff 100%);
+      border: 1px solid #ecc6da;
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+    .reflex-modal-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 8px;
+      color: #831843;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .reflex-modal-divider::before,
+    .reflex-modal-divider::after {
+      content: '';
+      flex: 1 1 auto;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #e8a8c6, transparent);
+    }
+
+    /* Cell Circle Two-Forces Interactive Module (Slide 5) */
+    @keyframes cell-aura-pulse {
+      0%, 100% { opacity: 0.42; transform: scale(0.95); }
+      50%      { opacity: 0.85; transform: scale(1.1); }
+    }
+    .cell-force-aura {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cell-aura-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes cell-arrow-nudge {
+      0%, 100% { opacity: 0.88; }
+      50%      { opacity: 1; }
+    }
+    .cell-force-arrow-anim {
+      animation: cell-arrow-nudge 1.8s ease-in-out infinite;
+    }
+    .cell-ion-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .cell-ion-btn:hover {
+      transform: translateY(-1px);
+    }
+    .cell-ion-btn.cell-ion-selected {
+      box-shadow: 0 4px 14px -4px rgba(139, 92, 246, 0.34);
+    }
+    .cell-force-toggle-btn {
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .cell-all-ion-group {
+      transition: opacity 0.22s ease;
+      cursor: pointer;
+    }
+
+    /* Pause off-screen simulation CSS animations until sections enter viewport (IntersectionObserver) */
+    .sim-offscreen,
+    .sim-offscreen * {
+      animation-play-state: paused !important;
     }
 
     /* Consistent Pastel Inline SVG Icon Helper */
@@ -2057,11 +2281,11 @@
       body {
         padding: 8px 10px 18px !important;
       }
-      /* Gentler, sparser background sparkles on phones */
+      /* Lighter, sparser background sparkles on small screens (max 8 ambient sparkles) */
       #sparkles-layer {
-        opacity: 0.34;
+        opacity: 0.28;
       }
-      #sparkles-layer .fairy-sparkle:nth-child(even) {
+      #sparkles-layer .fairy-sparkle:nth-child(n+9) {
         display: none;
       }
 
@@ -2075,23 +2299,10 @@
         box-shadow: 0 1px 5px rgba(244, 114, 182, 0.1);
       }
 
-      /* Non-sticky top tab nav on mobile (frees ~90px), while compact internal .slide-subnav stays sticky at top */
+      /* Unified single-row sticky bar on mobile frees ~10% vertical space */
       section[id],
       header[id] {
         scroll-margin-top: var(--anchor-scroll-margin, 56px);
-      }
-      #main-tabs-nav {
-        position: static !important;
-        margin-bottom: 10px !important;
-        padding: 5px !important;
-        gap: 5px !important;
-        border-radius: 14px !important;
-        background: rgba(255, 253, 254, 0.94) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        box-shadow:
-          0 3px 12px -4px rgba(236, 114, 174, 0.14),
-          0 0 0 1px rgba(249, 206, 226, 0.78) !important;
       }
       #main-tabs-nav button {
         padding: 7px 6px !important;
@@ -2352,32 +2563,49 @@
     </div>
   </div>
 
-  <!-- Top Navigation Tabs (Sticky Frosted Pearl Princess Bar) -->
-  <nav id="main-tabs-nav" role="tablist" aria-label="ניווט בין סליידים" class="w-full max-w-5xl mb-3 bg-white/90 border border-pink-200/90 rounded-2xl p-1.5 sm:p-2 shadow-md shadow-pink-100/60 grid grid-cols-2 md:grid-cols-5 items-stretch gap-1.5 sm:gap-2">
-    <button id="tab-btn-lobes" type="button" role="tab" aria-selected="true" aria-current="page" class="py-2 px-2 sm:py-2.5 sm:px-2.5 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-r from-[#ffe4ef] via-[#fbcfe8] to-[#ffe4ef] text-pink-950 border border-pink-300 shadow-sm">
-      <span class="text-pink-500 text-xs sm:text-sm shrink-0">✦</span>
+  <!-- Unified Single-Row Mobile Sticky Nav (< 768px): Slides Dropdown Toggle + Active Slide Sections -->
+  <div id="mobile-sticky-nav" aria-label="סרגל ניווט מרוכז למובייל">
+    <button id="btn-mobile-slides-toggle" type="button" aria-expanded="false" aria-controls="main-tabs-nav" aria-label="פתיחה או סגירה של תפריט הסליידים">
+      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+      <span>סליידים</span>
+      <svg class="mobile-nav-chev w-3 h-3 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 7.5L10 12.5L15 7.5"/>
+      </svg>
+    </button>
+    <span class="mobile-sticky-divider" aria-hidden="true"></span>
+    <nav id="mobile-subnav-slot" aria-label="ניווט פנימי בסלייד הנוכחי"></nav>
+  </div>
+
+  <!-- Top Navigation Tabs (Compact Sticky Frosted Bar on Desktop; On-Demand Drawer on Mobile) -->
+  <nav id="main-tabs-nav" role="tablist" aria-label="ניווט בין סליידים" class="w-full max-w-5xl mb-2.5 bg-white/90 border border-pink-200/90 rounded-2xl p-1 sm:p-1.5 shadow-md shadow-pink-100/60 grid grid-cols-2 md:grid-cols-5 items-stretch gap-1 sm:gap-1.5">
+    <button id="tab-btn-lobes" type="button" role="tab" aria-selected="true" aria-current="page" class="py-1.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 text-center bg-gradient-to-r from-[#ffe4ef] via-[#fbcfe8] to-[#ffe4ef] text-pink-950 border border-pink-300 shadow-sm">
+      <span class="text-pink-500 text-xs shrink-0">✦</span>
       <span>המיספרות ואונות המוח</span>
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
+      <span class="text-pink-400 text-xs shrink-0">✧</span>
     </button>
-    <button id="tab-btn-split" type="button" role="tab" aria-selected="false" class="py-2 px-2 sm:py-2.5 sm:px-2.5 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
+    <button id="tab-btn-split" type="button" role="tab" aria-selected="false" class="py-1.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs shrink-0">✧</span>
       <span>הדמיית מוח חצוי</span>
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
+      <span class="text-pink-400 text-xs shrink-0">✦</span>
     </button>
-    <button id="tab-btn-nervous" type="button" role="tab" aria-selected="false" class="py-2 px-2 sm:py-2.5 sm:px-2.5 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
+    <button id="tab-btn-nervous" type="button" role="tab" aria-selected="false" class="py-1.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs shrink-0">✧</span>
       <span>מערכת העצבים</span>
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
+      <span class="text-pink-400 text-xs shrink-0">✦</span>
     </button>
-    <button id="tab-btn-helpers" type="button" role="tab" aria-selected="false" class="py-2 px-2 sm:py-2.5 sm:px-2.5 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
+    <button id="tab-btn-helpers" type="button" role="tab" aria-selected="false" class="py-1.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs shrink-0">✧</span>
       <span>צוות התמיכה של הנוירון</span>
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
+      <span class="text-pink-400 text-xs shrink-0">✦</span>
     </button>
-    <button id="tab-btn-action-potential" type="button" role="tab" aria-selected="false" class="col-span-2 md:col-span-1 py-2 px-2 sm:py-2.5 sm:px-2.5 rounded-xl font-extrabold text-xs sm:text-sm md:text-base transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✧</span>
+    <button id="tab-btn-action-potential" type="button" role="tab" aria-selected="false" class="col-span-2 md:col-span-1 py-1.5 px-2 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 text-center bg-white hover:bg-pink-50/70 text-slate-600 hover:text-pink-900 border border-transparent hover:border-pink-200">
+      <span class="text-pink-400 text-xs shrink-0">✧</span>
       <span>פוטנציאל פעולה</span>
-      <span class="text-pink-400 text-xs sm:text-sm shrink-0">✦</span>
+      <span class="text-pink-400 text-xs shrink-0">✦</span>
     </button>
   </nav>
 
@@ -4400,7 +4628,7 @@
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight fairy-baby-pink-title py-0.5">
         הדמיית מוח חצוי
       </h1>
-      <!-- Slide 2 Unique Fairy: Split-Brain Fairy (Strictly Sky-Blue & Rose-Pink, Clear Pigtails, Enlarged Flower & Teacup) -->
+      <!-- Slide 2 Unique Fairy — Intentional Exception (חריג מכוון): פיית המוח החצוי שונה בכוונה — חצי כחול וחצי ורוד עם פרח וספל קפה, מותאמת בדיוק לניסוי המוח החצוי בסלייד זה -->
       <svg data-fairy-palette="split" class="header-fairy-interactive w-[4.5rem] h-[5.25rem] sm:w-20 sm:h-[5.5rem] md:w-24 md:h-[6.5rem] shrink-0" viewBox="0 0 190 205" fill="none" role="button" tabindex="0" title="לחצי עליי! ✨" aria-label="פיית המוח החצוי בכחול וורוד עם פרח וספל — לחצי עליי לנצנצים">
         <defs>
           <linearGradient id="f2-wing-l" x1="15%" y1="10%" x2="85%" y2="95%">
@@ -5563,7 +5791,7 @@
       </div>
 
       <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl mx-auto font-medium leading-relaxed">
-        מערכת העצבים המרכזית וההיקפית, נתיבי <span dir="ltr" style="unicode-bidi:isolate">Afferent</span> ו־<span dir="ltr" style="unicode-bidi:isolate">Efferent</span>, קשת הרפלקס, מבנה הנוירון והסומה, סימולציית הסינפסה וסינתזת חלבונים
+        מערכת העצבים המרכזית וההיקפית, נתיבי <span dir="ltr" style="unicode-bidi:isolate">Afferent</span> ו־ <span dir="ltr" style="unicode-bidi:isolate">Efferent</span>, קשת הרפלקס, מבנה הנוירון והסומה, סימולציית הסינפסה וסינתזת חלבונים
       </p>
     </header>
 
@@ -5830,7 +6058,7 @@
             </div>
 
             <div class="bg-[#fffef6] border border-[#f5e4a4] rounded-xl p-3 text-sm text-[#5c3344] leading-relaxed">
-              כל העצבים והנוירונים היוצאים מחוליות עמוד השדרה והגולגולת אל שאר הגוף. אחראית על <strong>קלט וביצוע</strong> (נתיבי <span dir="ltr" style="unicode-bidi:isolate">Afferent</span> ו־<span dir="ltr" style="unicode-bidi:isolate">Efferent</span>).
+              כל העצבים והנוירונים היוצאים מחוליות עמוד השדרה והגולגולת אל שאר הגוף. אחראית על <strong>קלט וביצוע</strong> (נתיבי <span dir="ltr" style="unicode-bidi:isolate">Afferent</span> ו־ <span dir="ltr" style="unicode-bidi:isolate">Efferent</span>).
             </div>
 
             <!-- Two Sub-branches Emerging Directly from PNS (Tablet 2-col: arrows | Mobile & Desktop stacked: clear pill) -->
@@ -6176,10 +6404,14 @@
               <text x="32" y="112" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
             </g>
 
-            <!-- Natural Pointing Hand with Distinct Curled Fingers (Starts slightly back before play; advances to touch pot!) -->
-            <g id="reflex-hand-group" style="transform-box: fill-box; transform-origin: left center; transform: translate(-16px, 0px);">
+            <!-- Natural Pointing Hand with Distinct Curled Fingers (Starts slightly back; advances to touch pot; snaps clearly away on reflex!) -->
+            <g id="reflex-hand-group" transform="translate(-14, 0)">
               <!-- Rosy-red contact glow halo at fingertip (hidden until the exact moment of pot contact!) -->
               <circle id="reflex-pain-shimmer" cx="710" cy="157" r="10.5" fill="#fb7185" opacity="0" style="transform-box: fill-box; transform-origin: center; transition: opacity 0.16s ease;"/>
+              <!-- Subtle motion recoil lines shown briefly as the hand pulls away! -->
+              <g id="reflex-recoil-lines" opacity="0" style="transition: opacity 0.18s ease;">
+                <path d="M 716 146 L 732 142 M 718 156 L 736 156 M 716 166 L 731 170" stroke="#db2777" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
               <!-- 1. Wrist, Palm Back & Extended Pointing Index Finger -->
               <path d="
                 M 616 149
@@ -6444,10 +6676,14 @@
               <text x="29" y="102" text-anchor="middle" class="ns-svg-sm" fill="#8a4722">סיר לוהט</text>
             </g>
 
-            <!-- Natural Pointing Hand with Distinct Curled Fingers on Mobile (Starts slightly back; advances to touch pot!) -->
-            <g id="reflex-hand-group-m" style="transform-box: fill-box; transform-origin: left center; transform: translate(-20px, 0px);">
+            <!-- Natural Pointing Hand with Distinct Curled Fingers on Mobile (Starts slightly back; advances to touch pot; snaps away on reflex!) -->
+            <g id="reflex-hand-group-m" transform="translate(-18, 0)">
               <!-- Rosy-red contact glow halo at fingertip (hidden until the exact moment of pot contact!) -->
               <circle id="reflex-pain-shimmer-m" cx="253" cy="95" r="11.5" fill="#fb7185" opacity="0" style="transform-box: fill-box; transform-origin: center; transition: opacity 0.16s ease;"/>
+              <!-- Subtle motion recoil lines shown briefly as the hand pulls away! -->
+              <g id="reflex-recoil-lines-m" opacity="0" style="transition: opacity 0.18s ease;">
+                <path d="M 258 84 L 272 80 M 260 94 L 276 94 M 258 104 L 271 108" stroke="#db2777" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
               <!-- 1. Wrist, Palm Back & Extended Pointing Index Finger -->
               <path d="
                 M 114 85
@@ -6635,36 +6871,47 @@
         </div>
 
         <!-- ================================================================= -->
-        <!-- ROW-BY-ROW STEP EXPLANATION (QUALITATIVE — ZERO ms TIMESTAMPS!)   -->
+        <!-- ROW-BY-ROW STEP EXPLANATION (QUALITATIVE — COLLAPSIBLE, NO STEP NUMBERS) -->
         <!-- ================================================================= -->
-        <div class="w-full bg-white rounded-2xl border border-[#f2c6d8] p-3.5 sm:p-5 shadow-2xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5d8e5] pb-2.5 mb-2.5">
-            <h4 class="text-[#5c2438] text-sm sm:text-base">
-              שלבי התהליך:
-            </h4>
-            <span id="reflex-badge-timer" class="px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs">
-              מוכן להפעלה
-            </span>
-          </div>
-
-          <!-- Ultra-slim 5-step bypass overview strip (highlights fast spinal pull-back BEFORE delayed brain report!) -->
-          <div id="reflex-bypass-strip" class="flex flex-wrap items-center justify-center gap-1.5 mb-3 pb-2.5 border-b border-[#f8e3ec]" aria-label="תקציר רצף מעקף הרפלקס">
-            <button type="button" data-strip-step="1" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">1 מגע</button>
-            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
-            <button type="button" data-strip-step="2" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">2 נכנס</button>
-            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
-            <button type="button" data-strip-step="3" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">3 חוט שדרה</button>
-            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
-            <button type="button" data-strip-step="4" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#eefbf4] text-[#18543d] border border-[#b7e4cc] transition cursor-pointer">4 משיכת יד ⚡</button>
-            <span class="text-[#d9a8be] text-xs px-0.5" aria-hidden="true">|</span>
-            <button type="button" data-strip-step="5" class="reflex-strip-pill px-2 py-0.5 rounded-full text-xs ns-bold bg-[#fdf8ee] text-[#6b4a1b] border border-[#e6cca0] transition cursor-pointer">5 דיווח למוח 💡</button>
-          </div>
-
-          <div class="space-y-2.5" id="reflex-steps-container">
-            <button type="button" id="reflex-step-row-1" data-step="1" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
-              <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 1
+        <div class="w-full bg-white rounded-2xl border border-[#f2c6d8] p-3 sm:p-4 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5d8e5] pb-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <h4 class="text-[#5c2438] text-sm sm:text-base">
+                שלבי התהליך:
+              </h4>
+              <span id="reflex-badge-timer" class="px-2.5 py-0.5 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs">
+                מוכן להפעלה
               </span>
+            </div>
+            <button id="btn-toggle-reflex-steps" type="button" aria-expanded="true" aria-controls="reflex-steps-container" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#fff5fa] hover:bg-[#ffe4ef] text-[#7a1f47] border border-[#ecc4d6] text-xs ns-bold cursor-pointer transition">
+              <span id="reflex-steps-toggle-label">הסתרת פירוט השלבים</span>
+              <svg id="reflex-steps-toggle-icon" class="w-3.5 h-3.5 transition-transform duration-200 rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Ultra-slim 5-step bypass overview strip (NO numbers!) -->
+          <div id="reflex-bypass-strip" class="flex flex-wrap items-center justify-center gap-1.5 mb-2.5 pb-2 border-b border-[#f8e3ec]" aria-label="תקציר רצף מעקף הרפלקס">
+            <button type="button" data-strip-step="1" class="reflex-strip-pill px-2.5 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">מגע</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="2" class="reflex-strip-pill px-2.5 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">נכנס</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="3" class="reflex-strip-pill px-2.5 py-0.5 rounded-full text-xs ns-bold bg-[#f8f6f7] text-[#6b4f5b] border border-[#e5d8de] transition cursor-pointer">חוט שדרה</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="4" class="reflex-strip-pill px-2.5 py-0.5 rounded-full text-xs ns-bold bg-[#eefbf4] text-[#18543d] border border-[#b7e4cc] transition cursor-pointer">משיכת יד</button>
+            <span class="text-[#cfa4b7] text-xs" aria-hidden="true">←</span>
+            <button type="button" data-strip-step="5" class="reflex-strip-pill px-2.5 py-0.5 rounded-full text-xs ns-bold bg-[#fdf8ee] text-[#6b4a1b] border border-[#e6cca0] transition cursor-pointer">דיווח למוח</button>
+          </div>
+
+          <!-- Compact 1-line active step preview shown when the detailed list is collapsed -->
+          <div id="reflex-collapsed-preview" class="hidden rounded-xl bg-[#fff8fb] border border-[#f2d0df] px-3 py-2 text-right text-xs sm:text-sm text-[#5c3344] leading-snug">
+            לחצו על <strong>הפעל רפלקס</strong> או על אחד השלבים למעלה — או פתחו את <strong>פירוט השלבים</strong> להסבר המלא.
+          </div>
+
+          <div class="space-y-2" id="reflex-steps-container">
+            <button type="button" id="reflex-step-row-1" data-step="1" aria-pressed="false" class="reflex-step-row w-full text-right p-3 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex items-start gap-2.5 cursor-pointer">
+              <span class="step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#c9bec3] shrink-0 transition-colors" aria-hidden="true"></span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
                   מגע בסיר לוהט (קליטת גירוי מזיק)
@@ -6675,24 +6922,20 @@
               </div>
             </button>
 
-            <button type="button" id="reflex-step-row-2" data-step="2" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
-              <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 2
-              </span>
+            <button type="button" id="reflex-step-row-2" data-step="2" aria-pressed="false" class="reflex-step-row w-full text-right p-3 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex items-start gap-2.5 cursor-pointer">
+              <span class="step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#c9bec3] shrink-0 transition-colors" aria-hidden="true"></span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
-                  נתיב Afferent (A) – נכנס פנימה אל חוט השדרה
+                  נתיב <span dir="ltr" style="unicode-bidi:isolate">Afferent (A)</span> – נכנס פנימה אל חוט השדרה
                 </div>
                 <p class="text-sm text-[#5c5156] leading-relaxed step-desc">
-                  הנוירון התחושתי מעביר את האות פנימה (Arriving) במהירות דרך האקסון המיאליני אל חוט השדרה.
+                  הנוירון התחושתי מעביר את האות פנימה (<span dir="ltr" style="unicode-bidi:isolate">Arriving</span>) במהירות דרך האקסון המיאליני אל חוט השדרה.
                 </p>
               </div>
             </button>
 
-            <button type="button" id="reflex-step-row-3" data-step="3" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
-              <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 3
-              </span>
+            <button type="button" id="reflex-step-row-3" data-step="3" aria-pressed="false" class="reflex-step-row w-full text-right p-3 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex items-start gap-2.5 cursor-pointer">
+              <span class="step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#c9bec3] shrink-0 transition-colors" aria-hidden="true"></span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
                   מעקף קשת הרפלקס בחוט השדרה
@@ -6703,30 +6946,26 @@
               </div>
             </button>
 
-            <button type="button" id="reflex-step-row-4" data-step="4" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
-              <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 4
-              </span>
+            <button type="button" id="reflex-step-row-4" data-step="4" aria-pressed="false" class="reflex-step-row w-full text-right p-3 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex items-start gap-2.5 cursor-pointer">
+              <span class="step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#c9bec3] shrink-0 transition-colors" aria-hidden="true"></span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
-                  נתיב Efferent (E / EXIT) – פקודה יוצאת לשריר ומשיכת היד
+                  נתיב <span dir="ltr" style="unicode-bidi:isolate">Efferent (E / EXIT)</span> – פקודה יוצאת לשריר ומשיכת היד
                 </div>
                 <p class="text-sm text-[#5c5156] leading-relaxed step-desc">
-                  פקודה מוטורית יוצאת החוצה (EXIT) אל שריר הזרוע. השריר מתכווץ והיד נמשכת לאחור בהגנה מהירה.
+                  פקודה מוטורית יוצאת החוצה (<span dir="ltr" style="unicode-bidi:isolate">EXIT</span>) אל שריר הזרוע. השריר מתכווץ והיד נמשכת לאחור בהגנה מהירה.
                 </p>
               </div>
             </button>
 
-            <button type="button" id="reflex-step-row-5" data-step="5" aria-pressed="false" class="reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer">
-              <span class="step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0">
-                שלב 5
-              </span>
+            <button type="button" id="reflex-step-row-5" data-step="5" aria-pressed="false" class="reflex-step-row w-full text-right p-3 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex items-start gap-2.5 cursor-pointer">
+              <span class="step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#c9bec3] shrink-0 transition-colors" aria-hidden="true"></span>
               <div class="flex-1">
                 <div class="ns-bold text-sm text-[#4a4145] mb-0.5 step-title">
                   דיווח מאוחר לקליפת המוח (מודעות)
                 </div>
                 <p class="text-sm text-[#5c5156] leading-relaxed step-desc">
-                  במקביל למעקף המהיר בחוט השדרה, המוח מקבל דיווח מאוחר יותר. רק אז מבינים במודעות: <strong>״איי! זה היה רותח!״</strong> — כשהיד כבר בטוחה.
+                  לאחר שהמעקף המהיר בחוט השדרה כבר הפעיל את השריר והיד נמשכה לאחור, המוח מקבל דיווח מאוחר יותר. רק אז מבינים במודעות: <strong>״איי! זה היה רותח!״</strong> — כשהיד כבר בטוחה.
                 </p>
               </div>
             </button>
@@ -10226,10 +10465,388 @@
       </div>
 
       <!-- Careful Class Note about Polarity Flip & Cl- Repulsion -->
-      <div class="rounded-xl bg-[#fff8fb] border border-[#f5c8dc] p-3 text-right">
+      <div class="rounded-xl bg-[#fff8fb] border border-[#f5c8dc] p-3 text-right mb-5">
         <p class="text-sm text-[#6b3d50] leading-relaxed">
           <strong class="text-[#9d174d]">✦</strong> במנוחה פנים התא שלילי יותר מהחוץ — לכן ה־<span class="ap-chem">Cl⁻</span> השלילי שבפנים <strong>נדחה</strong> ושואף לצאת החוצה כי בחוץ חיובי יותר (וה־<span class="ap-chem">Cl⁻</span> שבחוץ אינו נמשך פנימה חשמלית — אלא נדחף פנימה מדיפוזיה), ואילו <span class="ap-chem">K⁺</span> שואף לצאת מדיפוזיה ולהיכנס חשמלית. <strong>בזמן פוטנציאל פעולה</strong> המאזן מתהפך לרגע: פנים התא הופך חיובי, ולכן <strong>בחוץ שלילי יותר ביחס לפנים</strong>.
         </p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CELL CIRCLE SIM 1: ONE-BY-ONE (יון אחד במוקד + מתג דיפוזיה/אלקטרוסטטי) -->
+      <!-- =================================================================== -->
+      <div id="ap-cell-one-card" class="rounded-2xl bg-gradient-to-b from-[#fcfaff] via-white to-[#fff8fc] border-2 border-[#d8cef8] p-3.5 sm:p-5 mb-4 shadow-xs">
+        <div class="text-center mb-3.5">
+          <span class="ap-short-label inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#f3eeff] text-[#5b21b6] border border-[#c4b5fd] text-xs sm:text-sm mb-1.5">
+            <span>✦</span>
+            <span>עיגול התא — אחד־אחד</span>
+          </span>
+          <h3 class="text-base sm:text-lg text-[#4c2e7a] ap-bold">
+            שני הכוחות על כל יון — יון אחד במוקד
+          </h3>
+          <p class="text-xs sm:text-sm text-[#6b3d50] mt-0.5">
+            בחרו יון בצד והחליפו במתג בין <strong>דיפוזיה</strong> ל<strong>לחץ אלקטרוסטטי</strong> כדי לראות את כיוון החץ וצבע ההילה
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Side Control & Explanation Column (Right in RTL on desktop; Top on mobile) -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <!-- 1. Ion Selector (Cl- Green, K+ Blue, Na+ Orange) -->
+            <div>
+              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">1. בחרו יון להצגה במוקד:</div>
+              <div class="grid grid-cols-3 lg:grid-cols-1 gap-2" role="group" aria-label="בחירת יון בעיגול התא">
+                <button type="button" data-cell-ion="cl" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46] flex flex-col lg:flex-row items-center justify-between gap-1.5 cursor-pointer text-center lg:text-right">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-xs font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
+                    <span class="text-xs sm:text-sm font-bold">כלור</span>
+                  </span>
+                  <span class="text-[11px] sm:text-xs text-[#047857] hidden lg:inline">אניון שלילי (<span dir="ltr">−</span>)</span>
+                </button>
+
+                <button type="button" data-cell-ion="k" aria-pressed="true" class="cell-ion-btn cell-ion-selected w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#2563eb] bg-[#eff6ff] text-[#1e40af] flex flex-col lg:flex-row items-center justify-between gap-1.5 cursor-pointer text-center lg:text-right">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-[#bae6fd] border-2 border-[#2563eb] inline-flex items-center justify-center text-xs font-bold text-[#1e3a8a] shrink-0" dir="ltr">K⁺</span>
+                    <span class="text-xs sm:text-sm font-bold">אשלגן</span>
+                  </span>
+                  <span class="text-[11px] sm:text-xs text-[#1d4ed8] hidden lg:inline">קטיון חיובי (<span dir="ltr">+</span>)</span>
+                </button>
+
+                <button type="button" data-cell-ion="na" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#fed7aa] bg-[#fff7ed] text-[#9a3412] flex flex-col lg:flex-row items-center justify-between gap-1.5 cursor-pointer text-center lg:text-right">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#ea580c] inline-flex items-center justify-center text-xs font-bold text-[#7c2d12] shrink-0" dir="ltr">Na⁺</span>
+                    <span class="text-xs sm:text-sm font-bold">נתרן</span>
+                  </span>
+                  <span class="text-[11px] sm:text-xs text-[#c2410c] hidden lg:inline">קטיון חיובי (<span dir="ltr">+</span>)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Diffusion / Electrostatic Force Switch -->
+            <div>
+              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">2. מתג כוח פעיל (צבע ההילה והחץ):</div>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#f5f1fb] border border-[#ddd4fb]" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
+                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#e11d74] text-white shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#fbcfe8] border border-white shrink-0" aria-hidden="true"></span>
+                  <span>דיפוזיה</span>
+                </button>
+                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#5b21b6] hover:bg-[#ede9fe] cursor-pointer flex items-center justify-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6] border border-[#ddd6fe] shrink-0" aria-hidden="true"></span>
+                  <span>אלקטרוסטטי</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Dynamic Focused Explanation Card -->
+            <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#f9a8d4] p-3 text-right shadow-2xs transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <span id="cell-one-explain-title" class="text-sm font-bold text-[#1e40af]">אשלגן (<span class="ap-chem">K⁺</span>) — דיפוזיה</span>
+                <span id="cell-one-direction-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ffe4ef] text-[#9d174d] border border-[#f9a8d4]">כיוון: החוצה ↑</span>
+              </div>
+              <p id="cell-one-explain-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                בתוך התא יש ריכוז גבוה של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ, ולכן כוח הדיפוזיה דוחף אותו <strong>החוצה</strong> דרך התעלה שבממברנה.
+              </p>
+            </div>
+          </div>
+
+          <!-- Circular Cell SVG Stage (Left in RTL on desktop) -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-white/95 border border-[#e3d9fb] p-2 sm:p-3 overflow-hidden shadow-2xs">
+              <svg id="ap-cell-one-svg" class="w-full max-w-[440px] mx-auto h-auto block select-none" viewBox="0 0 420 356" fill="none" role="img" aria-label="הדמיית עיגול התא עם ממברנה סגולה ותעלות — יון אחד במוקד עם הילה וחץ כיוון לפי הכוח הנבחר">
+                <defs>
+                  <radialGradient id="cell-bg-out-1" cx="50%" cy="50%" r="65%">
+                    <stop offset="0%" stop-color="#f8fbff"/>
+                    <stop offset="100%" stop-color="#eef5ff"/>
+                  </radialGradient>
+                  <radialGradient id="cell-interior-grad-1" cx="50%" cy="45%" r="58%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="72%" stop-color="#faf5ff"/>
+                    <stop offset="100%" stop-color="#f3e8ff"/>
+                  </radialGradient>
+                  <radialGradient id="aura-diff-grad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.72"/>
+                    <stop offset="60%" stop-color="#ec4899" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="aura-elec-grad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.74"/>
+                    <stop offset="60%" stop-color="#6d28d9" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Extracellular Fluid Canvas -->
+                <rect x="6" y="6" width="408" height="344" rx="18" fill="url(#cell-bg-out-1)" stroke="#dbeafe" stroke-width="1.5"/>
+                <text x="402" y="25" text-anchor="start" class="ap-svg-xs" fill="#475569" style="font-size:11.5px !important;">נוזל חוץ-תאי (+)</text>
+
+                <!-- Subtle Positive Extracellular Hints -->
+                <text x="32" y="54" text-anchor="middle" class="ap-svg-sm" fill="#94a3b8" opacity="0.5">+</text>
+                <text x="386" y="84" text-anchor="middle" class="ap-svg-sm" fill="#94a3b8" opacity="0.5">+</text>
+                <text x="38" y="316" text-anchor="middle" class="ap-svg-sm" fill="#94a3b8" opacity="0.5">+</text>
+                <text x="382" y="312" text-anchor="middle" class="ap-svg-sm" fill="#94a3b8" opacity="0.5">+</text>
+
+                <!-- PURPLE CELL MEMBRANE RING (Matches site-wide purple membrane!) -->
+                <circle cx="210" cy="196" r="98" fill="url(#cell-interior-grad-1)"/>
+                <circle cx="210" cy="196" r="98" stroke="#c4b5fd" stroke-width="14" fill="none"/>
+                <circle cx="210" cy="196" r="105" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+                <circle cx="210" cy="196" r="91" stroke="#8b5cf6" stroke-width="1.8" fill="none"/>
+
+                <!-- Interior Negative Charge Label & Subtle Minus Signs (Positioned cleanly below channel center-line) -->
+                <text x="210" y="230" text-anchor="middle" class="ap-svg-xs" fill="#5b21b6" style="font-size:12.5px !important;">פנים התא</text>
+                <text x="210" y="246" text-anchor="middle" class="ap-svg-xs" fill="#7c3aed" style="font-size:11px !important;">שלילי (⁦−70 mV⁩)</text>
+                <text x="166" y="264" text-anchor="middle" class="ap-svg-sm" fill="#a855f7" opacity="0.5">−</text>
+                <text x="254" y="264" text-anchor="middle" class="ap-svg-sm" fill="#a855f7" opacity="0.5">−</text>
+                <text x="210" y="274" text-anchor="middle" class="ap-svg-sm" fill="#a855f7" opacity="0.5">−</text>
+
+                <!-- Membrane Label Tag at Bottom -->
+                <rect x="148" y="312" width="124" height="22" rx="11" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.4"/>
+                <text x="210" y="327" text-anchor="middle" class="ap-svg-xs" fill="#5b21b6" style="font-size:11.5px !important;">ממברנה סגולה ותעלות</text>
+
+                <!-- 3 TRANSMEMBRANE ION CHANNELS -->
+                <!-- Top Channel: K+ (Blue) -->
+                <g id="cell-one-ch-k">
+                  <rect x="195" y="88" width="30" height="20" rx="5" fill="#ffffff"/>
+                  <rect x="193" y="88" width="7" height="20" rx="3.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+                  <rect x="220" y="88" width="7" height="20" rx="3.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+                </g>
+                <!-- Right Channel: Cl- (Green) -->
+                <g id="cell-one-ch-cl">
+                  <rect x="298" y="181" width="20" height="30" rx="5" fill="#ffffff"/>
+                  <rect x="298" y="179" width="20" height="7" rx="3.5" fill="#6ee7b7" stroke="#059669" stroke-width="1.5"/>
+                  <rect x="298" y="206" width="20" height="7" rx="3.5" fill="#6ee7b7" stroke="#059669" stroke-width="1.5"/>
+                </g>
+                <!-- Left Channel: Na+ (Orange) -->
+                <g id="cell-one-ch-na">
+                  <rect x="102" y="181" width="20" height="30" rx="5" fill="#ffffff"/>
+                  <rect x="102" y="179" width="20" height="7" rx="3.5" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+                  <rect x="102" y="206" width="20" height="7" rx="3.5" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+                </g>
+
+                <!-- Subtle Concentration Context Dots (updated dynamically per focused ion) -->
+                <g id="cell-one-context-dots"></g>
+
+                <!-- FOCUSED SINGLE ION + FORCE-COLORED AURA (Positioned dynamically by JS) -->
+                <g id="cell-one-focus-ion" transform="translate(210 138)">
+                  <circle id="cell-one-aura" cx="0" cy="0" r="32" fill="url(#aura-diff-grad)" class="cell-force-aura"/>
+                  <circle id="cell-one-ring" cx="0" cy="0" r="20" fill="none" stroke="#e11d74" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
+                  <circle id="cell-one-ion-bg" cx="0" cy="0" r="16" fill="#bae6fd" stroke="#2563eb" stroke-width="2.4"/>
+                  <text id="cell-one-ion-sym" x="0" y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-sm" fill="#1e3a8a" style="font-size:14px !important;">K⁺</text>
+                </g>
+
+                <!-- LABELED DIRECTION ARROW (Updated dynamically per Ion + Force) -->
+                <g id="cell-one-arrow-layer" class="cell-force-arrow-anim"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CELL CIRCLE SIM 2: "ועכשיו כל זה ביחד" + LEGEND (Side on desktop, below on mobile) -->
+      <!-- =================================================================== -->
+      <div id="ap-cell-all-card" class="rounded-2xl bg-gradient-to-b from-[#fff9fd] via-white to-[#f6f4ff] border-2 border-[#e5c9f5] p-3.5 sm:p-5 shadow-xs">
+        <div class="text-center mb-3.5">
+          <span class="ap-short-label inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#ffe4ef] text-[#831843] border border-[#f9a8d4] text-xs sm:text-sm mb-1.5">
+            <span>✦</span>
+            <span>התמונה המלאה במנוחה</span>
+          </span>
+          <h3 class="text-base sm:text-lg text-[#5c2438] ap-bold">
+            ועכשיו כל זה ביחד
+          </h3>
+          <p class="text-xs sm:text-sm text-[#6b3d50] mt-0.5">
+            שלושת היונים, תעלות הממברנה הסגולה ושני הכוחות יחד — לחצו על יון או שורה במקרא להדגשה
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Combined Circular Cell SVG (Main visual) -->
+          <div class="lg:col-span-8">
+            <div class="rounded-2xl bg-white/95 border border-[#e3d9fb] p-2 sm:p-3 overflow-hidden shadow-2xs">
+              <svg id="ap-cell-all-svg" class="w-full max-w-[520px] mx-auto h-auto block select-none" viewBox="0 0 500 384" fill="none" role="img" aria-label="ועכשיו כל זה ביחד: כל שלושת היונים Cl- ירוק, K+ כחול, Na+ כתום עם ממברנה סגולה, תעלות ושני הכוחות יחד">
+                <defs>
+                  <radialGradient id="cell-bg-out-all" cx="50%" cy="50%" r="65%">
+                    <stop offset="0%" stop-color="#f8fbff"/>
+                    <stop offset="100%" stop-color="#eef5ff"/>
+                  </radialGradient>
+                  <radialGradient id="cell-interior-grad-all" cx="50%" cy="45%" r="58%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="72%" stop-color="#faf5ff"/>
+                    <stop offset="100%" stop-color="#f3e8ff"/>
+                  </radialGradient>
+                  <marker id="cell-arr-diff" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#e11d74"/>
+                  </marker>
+                  <marker id="cell-arr-elec" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#6d28d9"/>
+                  </marker>
+                </defs>
+
+                <!-- Extracellular Background -->
+                <rect x="6" y="6" width="488" height="372" rx="18" fill="url(#cell-bg-out-all)" stroke="#dbeafe" stroke-width="1.5"/>
+                <text x="480" y="25" text-anchor="start" class="ap-svg-xs" fill="#475569" style="font-size:11.5px !important;">נוזל חוץ-תאי (+)</text>
+
+                <!-- PURPLE MEMBRANE RING -->
+                <circle cx="250" cy="208" r="102" fill="url(#cell-interior-grad-all)"/>
+                <circle cx="250" cy="208" r="102" stroke="#c4b5fd" stroke-width="14" fill="none"/>
+                <circle cx="250" cy="208" r="109" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+                <circle cx="250" cy="208" r="95" stroke="#8b5cf6" stroke-width="1.8" fill="none"/>
+
+                <!-- Center Interior Text -->
+                <text x="250" y="218" text-anchor="middle" class="ap-svg-xs" fill="#5b21b6" style="font-size:13px !important;">פנים התא</text>
+                <text x="250" y="235" text-anchor="middle" class="ap-svg-xs" fill="#7c3aed" style="font-size:11px !important;">שלילי במנוחה (⁦−70 mV⁩)</text>
+                <text x="250" y="280" text-anchor="middle" class="ap-svg-sm" fill="#a855f7" opacity="0.55">−</text>
+                <text x="208" y="264" text-anchor="middle" class="ap-svg-sm" fill="#a855f7" opacity="0.55">−</text>
+                <text x="292" y="264" text-anchor="middle" class="ap-svg-sm" fill="#a855f7" opacity="0.55">−</text>
+
+                <!-- Membrane Label Bottom -->
+                <rect x="190" y="330" width="120" height="22" rx="11" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.4"/>
+                <text x="250" y="345" text-anchor="middle" class="ap-svg-xs" fill="#5b21b6" style="font-size:11.5px !important;">ממברנה סגולה</text>
+
+                <!-- 1. TOP GROUP: K+ (BLUE) — Diffusion OUT ↑, Electrostatic IN ↓ -->
+                <g class="cell-all-ion-group" data-cell-all-ion="k" role="button" tabindex="0" aria-label="הדגשת אשלגן K+ במבט המלא">
+                  <!-- Top Channel (Blue) -->
+                  <rect x="230" y="96" width="40" height="20" rx="5" fill="#ffffff"/>
+                  <rect x="228" y="96" width="7" height="20" rx="3.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+                  <rect x="265" y="96" width="7" height="20" rx="3.5" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+
+                  <!-- Extra K+ inside showing high interior concentration -->
+                  <circle cx="208" cy="158" r="9.5" fill="#bae6fd" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+                  <text x="208" y="161.5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#1e3a8a" style="font-size:9.5px !important;">K⁺</text>
+                  <circle cx="292" cy="158" r="9.5" fill="#bae6fd" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+                  <text x="292" y="161.5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#1e3a8a" style="font-size:9.5px !important;">K⁺</text>
+
+                  <!-- Focused K+ with Dual Force Aura -->
+                  <circle cx="250" cy="148" r="24" fill="url(#aura-diff-grad)" class="cell-force-aura" opacity="0.65"/>
+                  <circle cx="250" cy="148" r="18" fill="none" stroke="#6d28d9" stroke-width="1.7" opacity="0.75"/>
+                  <circle cx="250" cy="148" r="15" fill="#bae6fd" stroke="#2563eb" stroke-width="2.2"/>
+                  <text x="250" y="153" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#1e3a8a" style="font-size:13px !important;">K⁺</text>
+
+                  <!-- Diffusion OUT ↑ (Pink dashed) -->
+                  <path d="M 242 126 L 242 66" stroke="#e11d74" stroke-width="3.2" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cell-arr-diff)"/>
+                  <rect x="128" y="42" width="102" height="22" rx="11" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.3"/>
+                  <text x="179" y="57" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">דיפוזיה החוצה</text>
+
+                  <!-- Electrostatic IN ↓ (Violet solid) -->
+                  <path d="M 258 64 L 258 124" stroke="#6d28d9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#cell-arr-elec)"/>
+                  <rect x="270" y="42" width="118" height="22" rx="11" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+                  <text x="329" y="57" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:11px !important;">אלקטרוסטטי פנימה</text>
+                </g>
+
+                <!-- 2. RIGHT GROUP: Cl- (GREEN) — Diffusion IN ←, Electrostatic OUT → -->
+                <g class="cell-all-ion-group" data-cell-all-ion="cl" role="button" tabindex="0" aria-label="הדגשת כלור Cl- במבט המלא">
+                  <!-- Right Channel (Green) -->
+                  <rect x="342" y="188" width="20" height="40" rx="5" fill="#ffffff"/>
+                  <rect x="342" y="186" width="20" height="7" rx="3.5" fill="#6ee7b7" stroke="#059669" stroke-width="1.5"/>
+                  <rect x="342" y="223" width="20" height="7" rx="3.5" fill="#6ee7b7" stroke="#059669" stroke-width="1.5"/>
+
+                  <!-- Extra Cl- outside showing high exterior concentration -->
+                  <circle cx="436" cy="156" r="9.5" fill="#a7f3d0" stroke="#059669" stroke-width="1.3" opacity="0.78"/>
+                  <text x="436" y="159.5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#064e3b" style="font-size:9.5px !important;">Cl⁻</text>
+                  <circle cx="442" cy="264" r="9.5" fill="#a7f3d0" stroke="#059669" stroke-width="1.3" opacity="0.78"/>
+                  <text x="442" y="267.5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#064e3b" style="font-size:9.5px !important;">Cl⁻</text>
+
+                  <!-- Focused Cl- with Dual Force Aura -->
+                  <circle cx="404" cy="208" r="24" fill="url(#aura-diff-grad)" class="cell-force-aura" opacity="0.65"/>
+                  <circle cx="404" cy="208" r="18" fill="none" stroke="#6d28d9" stroke-width="1.7" opacity="0.75"/>
+                  <circle cx="404" cy="208" r="15" fill="#a7f3d0" stroke="#059669" stroke-width="2.2"/>
+                  <text x="404" y="213" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#064e3b" style="font-size:12.5px !important;">Cl⁻</text>
+
+                  <!-- Diffusion IN ← (Pink dashed) -->
+                  <path d="M 384 200 L 322 200" stroke="#e11d74" stroke-width="3.2" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cell-arr-diff)"/>
+                  <rect x="372" y="116" width="106" height="22" rx="11" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.3"/>
+                  <text x="425" y="131" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">דיפוזיה פנימה ←</text>
+
+                  <!-- Electrostatic OUT → (Violet solid) -->
+                  <path d="M 320 216 L 382 216" stroke="#6d28d9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#cell-arr-elec)"/>
+                  <rect x="364" y="286" width="124" height="22" rx="11" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+                  <text x="426" y="301" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:11px !important;">אלקטרוסטטי החוצה →</text>
+                </g>
+
+                <!-- 3. LEFT GROUP: Na+ (ORANGE) — BOTH Diffusion IN → AND Electrostatic IN → -->
+                <g class="cell-all-ion-group" data-cell-all-ion="na" role="button" tabindex="0" aria-label="הדגשת נתרן Na+ במבט המלא">
+                  <!-- Left Channel (Orange) -->
+                  <rect x="138" y="188" width="20" height="40" rx="5" fill="#ffffff"/>
+                  <rect x="138" y="186" width="20" height="7" rx="3.5" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+                  <rect x="138" y="223" width="20" height="7" rx="3.5" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+
+                  <!-- Extra Na+ outside showing high exterior concentration -->
+                  <circle cx="56" cy="156" r="9.5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.3" opacity="0.82"/>
+                  <text x="56" y="159.5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#7c2d12" style="font-size:9.5px !important;">Na⁺</text>
+                  <circle cx="54" cy="264" r="9.5" fill="#fed7aa" stroke="#ea580c" stroke-width="1.3" opacity="0.82"/>
+                  <text x="54" y="267.5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#7c2d12" style="font-size:9.5px !important;">Na⁺</text>
+
+                  <!-- Focused Na+ with Strong Dual Force Aura -->
+                  <circle cx="94" cy="208" r="26" fill="url(#aura-elec-grad)" class="cell-force-aura" opacity="0.72"/>
+                  <circle cx="94" cy="208" r="19" fill="none" stroke="#e11d74" stroke-width="1.9" stroke-dasharray="4 3" opacity="0.9"/>
+                  <circle cx="94" cy="208" r="15" fill="#fed7aa" stroke="#ea580c" stroke-width="2.2"/>
+                  <text x="94" y="213" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#7c2d12" style="font-size:12.5px !important;">Na⁺</text>
+
+                  <!-- BOTH Arrows Pointing IN → -->
+                  <path d="M 114 200 L 178 200" stroke="#e11d74" stroke-width="3.2" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cell-arr-diff)"/>
+                  <path d="M 114 216 L 178 216" stroke="#6d28d9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#cell-arr-elec)"/>
+
+                  <!-- Clear Combined Badge for Na+ -->
+                  <rect x="16" y="116" width="114" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+                  <text x="73" y="131" text-anchor="middle" class="ap-svg-xs" fill="#9a3412" style="font-size:11px !important;">שני הכוחות פנימה →</text>
+                  <rect x="16" y="286" width="122" height="22" rx="11" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.3"/>
+                  <text x="77" y="301" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:11px !important;">דיפוזיה + אלקטרוסטטי</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Legend Panel (Beside on desktop lg:col-span-4; Underneath on mobile!) -->
+          <aside class="lg:col-span-4 rounded-2xl bg-white/95 border border-[#e5d5f7] p-3.5 text-right space-y-3 shadow-2xs" aria-label="מקרא עיגול התא ושני הכוחות">
+            <div class="flex items-center justify-between border-b border-[#f0e4fb] pb-1.5">
+              <h4 class="text-sm font-bold text-[#5b21b6]">מקרא</h4>
+              <button type="button" id="btn-cell-all-reset" class="text-xs text-[#7c3aed] hover:text-[#5b21b6] underline cursor-pointer hidden">הצג הכול</button>
+            </div>
+
+            <!-- Fixed Ion Colors -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-[#6e1f43]">צבעי היונים הקבועים:</div>
+              <button type="button" data-cell-legend="cl" class="cell-legend-row w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-[#ecfdf5] border border-[#a7f3d0] text-xs cursor-pointer transition hover:border-[#059669]">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-[10px] font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
+                  <strong class="text-[#065f46]">כלור (ירוק)</strong>
+                </span>
+                <span class="text-[#047857]">מנוגדים</span>
+              </button>
+
+              <button type="button" data-cell-legend="k" class="cell-legend-row w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-[#eff6ff] border border-[#bfdbfe] text-xs cursor-pointer transition hover:border-[#2563eb]">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-[#bae6fd] border-2 border-[#2563eb] inline-flex items-center justify-center text-[10px] font-bold text-[#1e3a8a] shrink-0" dir="ltr">K⁺</span>
+                  <strong class="text-[#1e40af]">אשלגן (כחול)</strong>
+                </span>
+                <span class="text-[#1d4ed8]">מנוגדים</span>
+              </button>
+
+              <button type="button" data-cell-legend="na" class="cell-legend-row w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-[#fff7ed] border border-[#fed7aa] text-xs cursor-pointer transition hover:border-[#ea580c]">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-[#fed7aa] border-2 border-[#ea580c] inline-flex items-center justify-center text-[9.5px] font-bold text-[#7c2d12] shrink-0" dir="ltr">Na⁺</span>
+                  <strong class="text-[#9a3412]">נתרן (כתום)</strong>
+                </span>
+                <span class="text-[#c2410c] font-bold">שניהם פנימה!</span>
+              </button>
+            </div>
+
+            <!-- Forces & Auras -->
+            <div class="space-y-1.5 pt-2 border-t border-[#f0e4fb]">
+              <div class="text-xs font-bold text-[#6e1f43]">כוחות והילת היון:</div>
+              <div class="flex items-center gap-2 text-xs text-[#6b3d50]">
+                <span class="w-6 h-0 border-t-[3px] border-dashed border-[#e11d74] shrink-0" aria-hidden="true"></span>
+                <span><strong>דיפוזיה</strong> — הילה וחץ ורוד־פטל</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-[#4c2e7a]">
+                <span class="w-6 h-0 border-t-[3px] border-solid border-[#6d28d9] shrink-0" aria-hidden="true"></span>
+                <span><strong>אלקטרוסטטי</strong> — הילה וחץ סגול</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-[#5b21b6]">
+                <span class="w-5 h-3 rounded-full bg-[#c4b5fd] border border-[#7c3aed] shrink-0" aria-hidden="true"></span>
+                <span><strong>ממברנה סגולה</strong> + תעלות מעבר</span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -10604,7 +11221,7 @@
             ✦ לזכירה: <span class="ap-chem">Excitatory</span> ← <span class="ap-chem">EXCITED</span> ← התרגשות ← <strong>מסר מעודד (מעורר)</strong>
           </span>
           <span class="text-[#6b3d50] leading-snug">
-            💡 זוכרים את הסיר החם ב<button id="btn-open-reflex-modal" type="button" aria-haspopup="dialog" aria-controls="reflex-modal" class="underline decoration-pink-400 hover:text-[#9d174d] cursor-pointer mx-0.5" style="font-family: 'Fredoka', 'Assistant', sans-serif !important; font-weight: 700 !important;">קשת הרפלקס</button>? מסר אינהיביטורי מהמוח מעכב את השריר כדי שלא נפיל את הסיר!
+            💡 זוכרים את הסיר החם ב<button id="btn-open-reflex-modal" type="button" aria-haspopup="dialog" aria-controls="reflex-modal" class="underline decoration-pink-400 hover:text-[#9d174d] cursor-pointer mx-0.5" style="font-family: 'Fredoka', 'Assistant', sans-serif !important; font-weight: 700 !important;">קשת הרפלקס</button>? <span class="text-[#c084a4] mx-1" aria-hidden="true">|</span> <strong>מסר מעכב יורד מהמוח</strong> יכול לרסן את השריר כדי שלא נפיל את הסיר!
           </span>
         </div>
 
@@ -11096,7 +11713,22 @@
           </svg>
         </button>
       </div>
-      <div id="reflex-modal-body" class="reflex-modal-body"></div>
+      <div id="reflex-modal-body" class="reflex-modal-body">
+        <!-- Explicit Source Note + Separator between Descending Brain Inhibition and Reflex Arc -->
+        <div class="reflex-modal-context-box text-right">
+          <p class="text-xs sm:text-sm text-[#6e1f43] leading-snug mb-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-[#ffe4ef] border border-[#f9a8d4] text-[#831843] text-xs font-bold ml-1.5">מיקוד מהיר</span>
+            זוהי אותה הדמיה מסלייד <strong>מערכת העצבים</strong>, שנפתחת כאן למיקוד בלי לאבד את המקום.
+          </p>
+          <p class="text-xs sm:text-sm text-[#4c2e7a] leading-snug bg-white/85 rounded-xl border border-[#ddd4fb] px-2.5 py-1.5">
+            <strong>מסר מעכב יורד מהמוח (אינהיביטורי):</strong> כשבוחרים לא להפיל סיר רותח, המוח שולח מסר מעכב יורד שמרסן את השריר — זהו תהליך נפרד מעל קשת הרפלקס האוטומטית.
+          </p>
+        </div>
+        <div class="reflex-modal-divider" role="separator">
+          <span>קשת הרפלקס עצמה (מעקף מהיר בחוט השדרה)</span>
+        </div>
+        <div id="reflex-modal-mount"></div>
+      </div>
     </div>
   </div>
 
@@ -12039,8 +12671,9 @@
 
     function initBackgroundSparkles() {
       const sparkleSymbols = ['✦', '✧', '⋆', '✶', '•'];
-      const sparkleColors = ['#f472b6', '#fb7185', '#c084fc', '#60a5fa', '#facc15', '#f9a8d4'];
-      const count = 34;
+      const sparkleColors = ['#f472b6', '#fb7185', '#c084fc', '#60a5fa', '#f9a8d4'];
+      const isSmallScreen = window.innerWidth <= 639;
+      const count = isSmallScreen ? 8 : 34;
 
       for (let i = 0; i < count; i++) {
         const sp = document.createElement('span');
@@ -12050,11 +12683,15 @@
         // Distribute predominantly along side margins & soft background space
         const onLeftMargin = i % 2 === 0;
         const leftPct = onLeftMargin
-          ? (Math.random() * 16 + 1)
-          : (Math.random() * 16 + 83);
+          ? (Math.random() * 14 + 1)
+          : (Math.random() * 14 + 85);
         const topPct = Math.random() * 94 + 2;
-        const sizePx = Math.floor(Math.random() * 11) + 10;
-        const duration = (Math.random() * 6 + 6).toFixed(2);
+        const sizePx = isSmallScreen
+          ? (Math.floor(Math.random() * 5) + 9)
+          : (Math.floor(Math.random() * 11) + 10);
+        const duration = isSmallScreen
+          ? (Math.random() * 5 + 9).toFixed(2)
+          : (Math.random() * 6 + 6).toFixed(2);
         const delay = (Math.random() * 6).toFixed(2);
 
         sp.style.left = `${leftPct}%`;
@@ -12070,6 +12707,14 @@
     if (!sparklesRunning) {
       sparklesLayer.classList.add('sparkles-paused');
     }
+    document.addEventListener('visibilitychange', () => {
+      if (!sparklesLayer) return;
+      if (document.hidden || !sparklesRunning) {
+        sparklesLayer.classList.add('sparkles-paused');
+      } else {
+        sparklesLayer.classList.remove('sparkles-paused');
+      }
+    });
 
     const floatingFairyWidget = document.getElementById('floating-fairy-widget');
     const floatingFairyBtn = document.getElementById('floating-fairy-btn');
@@ -12412,9 +13057,9 @@
       if (!e.touches || e.touches.length !== 1) return;
       const touch = e.touches[0];
       const now = performance.now();
-      if (now - lastTouchDustTime < 38) return;
+      if (now - lastTouchDustTime < 85) return;
       const dist = Math.hypot(touch.clientX - lastTouchDustX, touch.clientY - lastTouchDustY);
-      if (dist < 11) return;
+      if (dist < 18) return;
 
       lastTouchDustTime = now;
       lastTouchDustX = touch.clientX;
@@ -12424,7 +13069,7 @@
       const tDust = document.createElement('span');
       tDust.className = 'fairy-touch-dust';
       tDust.textContent = dustSymbols[Math.floor(Math.random() * dustSymbols.length)];
-      const tSize = Math.floor(Math.random() * 4) + 10; // 10px to 13px (visible & graceful)
+      const tSize = Math.floor(Math.random() * 4) + 9;
       const tDur = 760 + Math.floor(Math.random() * 200);
       tDust.style.left = `${(touch.clientX + (Math.random() * 20 - 10)).toFixed(1)}px`;
       tDust.style.top = `${(touch.clientY + (Math.random() * 18 - 9)).toFixed(1)}px`;
@@ -12438,215 +13083,103 @@
       document.body.appendChild(tDust);
       setTimeout(() => tDust.remove(), tDur + 50);
 
-      // 2) Two soft shimmering pastel dust motes fanning gently beside the fingertip
-      for (let m = 0; m < 2; m++) {
-        const tMote = document.createElement('span');
-        tMote.className = 'fairy-touch-mote';
-        const mSize = (2.8 + Math.random() * 1.8).toFixed(1); // 2.8px to 4.6px
-        const mColor = dustColors[Math.floor(Math.random() * dustColors.length)];
-        const mDur = 720 + Math.floor(Math.random() * 220);
-        tMote.style.left = `${(touch.clientX + (Math.random() * 28 - 14)).toFixed(1)}px`;
-        tMote.style.top = `${(touch.clientY + (Math.random() * 24 - 12)).toFixed(1)}px`;
-        tMote.style.width = `${mSize}px`;
-        tMote.style.height = `${mSize}px`;
-        tMote.style.backgroundColor = mColor;
-        tMote.style.boxShadow = `0 0 7px ${mColor}`;
-        tMote.style.setProperty('--dx', `${(Math.random() * 26 - 13).toFixed(1)}px`);
-        tMote.style.setProperty('--dy', `${(Math.random() * 16 + 4).toFixed(1)}px`);
-        tMote.style.setProperty('--dx2', `${(Math.random() * 38 - 19).toFixed(1)}px`);
-        tMote.style.setProperty('--dy2', `${(Math.random() * 28 + 10).toFixed(1)}px`);
-        tMote.style.setProperty('--dust-dur', `${(mDur / 1000).toFixed(2)}s`);
-        document.body.appendChild(tMote);
-        setTimeout(() => tMote.remove(), mDur + 50);
-      }
+      // 2) Single soft shimmering pastel dust mote on mobile to keep scrolling feather-light
+      const tMote = document.createElement('span');
+      tMote.className = 'fairy-touch-mote';
+      const mSize = (2.8 + Math.random() * 1.6).toFixed(1);
+      const mColor = dustColors[Math.floor(Math.random() * dustColors.length)];
+      const mDur = 720 + Math.floor(Math.random() * 220);
+      tMote.style.left = `${(touch.clientX + (Math.random() * 24 - 12)).toFixed(1)}px`;
+      tMote.style.top = `${(touch.clientY + (Math.random() * 20 - 10)).toFixed(1)}px`;
+      tMote.style.width = `${mSize}px`;
+      tMote.style.height = `${mSize}px`;
+      tMote.style.backgroundColor = mColor;
+      tMote.style.boxShadow = `0 0 6px ${mColor}`;
+      tMote.style.setProperty('--dx', `${(Math.random() * 22 - 11).toFixed(1)}px`);
+      tMote.style.setProperty('--dy', `${(Math.random() * 14 + 4).toFixed(1)}px`);
+      tMote.style.setProperty('--dx2', `${(Math.random() * 34 - 17).toFixed(1)}px`);
+      tMote.style.setProperty('--dy2', `${(Math.random() * 26 + 10).toFixed(1)}px`);
+      tMote.style.setProperty('--dust-dur', `${(mDur / 1000).toFixed(2)}s`);
+      document.body.appendChild(tMote);
+      setTimeout(() => tMote.remove(), mDur + 50);
     }, { passive: true });
 
-    // Magical sparkle burst when clicking buttons or interactive elements
-    // Desktop: full 28-sparkle burst when ON, completely OFF when paused.
-    // Mobile: toned-down gentle 11-sparkle burst when ON, completely OFF when paused!
-    const magicBurstSymbols = ['✦', '✧', '⋆', '✶', '✨', '•'];
-    const magicBurstColors = ['#f472b6', '#f9a8d4', '#fde047', '#fbcfe8', '#c084fc', '#60a5fa', '#fb7185', '#fef08a'];
+    // Pure monochrome sparkle symbols only (NO '✨' yellow emoji stars!)
+    const magicBurstSymbols = ['✦', '✧', '⋆', '✶', '•'];
 
-    document.addEventListener('click', (e) => {
-      const target = e.target.closest('button, .lobe-card, .lobe-group, .cursor-pointer');
-      if (!target || target.id === 'signature-toggle' || target.id === 'floating-fairy-btn' || !sparklesRunning) return;
-
-      const mobileMode = isMobileTouchExperience();
-      const rect = target.getBoundingClientRect();
-      const originX = e.clientX || (rect.left + rect.width / 2);
-      const originY = e.clientY || (rect.top + rect.height / 2);
-
-      if (mobileMode) {
-        // Mobile ON — lighter, gentler burst (11 refined sparkles)
-        const mobileCount = 11;
-        for (let i = 0; i < mobileCount; i++) {
-          const sp = document.createElement('span');
-          sp.className = 'fairy-click-sparkle fairy-click-sparkle-mobile';
-          sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
-
-          const ring = i % 2; // 0: inner, 1: soft outer
-          const baseRadius = ring === 0 ? 22 : 46;
-          const radius = baseRadius + Math.random() * 30;
-          const angle = (Math.PI * 2 * i) / mobileCount + (Math.random() * 0.45 - 0.22);
-          const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.4, 42);
-          const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.4, 18);
-          const durMs = 680 + Math.floor(Math.random() * 220);
-
-          sp.style.left = `${(originX + startOffsetX).toFixed(1)}px`;
-          sp.style.top = `${(originY + startOffsetY).toFixed(1)}px`;
-          sp.style.fontSize = `${Math.floor(Math.random() * 6) + 9}px`; // 9px to 14px
-          sp.style.color = magicBurstColors[i % magicBurstColors.length];
-          sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
-          sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
-          sp.style.setProperty('--dur', `${(durMs / 1000).toFixed(2)}s`);
-          sp.style.setProperty('--delay', `${(Math.random() * 0.08).toFixed(2)}s`);
-
-          document.body.appendChild(sp);
-          setTimeout(() => sp.remove(), durMs + 120);
-        }
-        return;
-      }
-
-      // Desktop ON — full magical wide-area burst (28 sparkles)
-      const burstCount = 28;
-      for (let i = 0; i < burstCount; i++) {
-        const sp = document.createElement('span');
-        sp.className = 'fairy-click-sparkle';
-        sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
-
-        // Multi-ring radial spread + slight origin scatter across the button so magic fills a wide area
-        const ring = i % 3; // 0: inner, 1: middle, 2: wide outer ring
-        const baseRadius = ring === 0 ? 35 : (ring === 1 ? 85 : 145);
-        const radius = baseRadius + Math.random() * 55;
-        const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.5 - 0.25);
-
-        const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.65, 90);
-        const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.65, 36);
-
-        const bx = `${(Math.cos(angle) * radius).toFixed(1)}px`;
-        const by = `${(Math.sin(angle) * radius).toFixed(1)}px`;
-        const dur = (0.85 + Math.random() * 0.45).toFixed(2) + 's';
-        const delay = (Math.random() * 0.12).toFixed(2) + 's';
-        const sizePx = Math.floor(Math.random() * 12) + 13; // 13px to 24px
-
-        sp.style.left = `${originX + startOffsetX}px`;
-        sp.style.top = `${originY + startOffsetY}px`;
-        sp.style.fontSize = `${sizePx}px`;
-        sp.style.color = magicBurstColors[i % magicBurstColors.length];
-        sp.style.setProperty('--bx', bx);
-        sp.style.setProperty('--by', by);
-        sp.style.setProperty('--dur', dur);
-        sp.style.setProperty('--delay', delay);
-
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 1450);
-      }
-    });
-
-    // Cute Easter Egg: Clicking any Header Fairy tickles her wings & bursts magical sparkles!
-    // Slide 1 (lobes) remains untouched; Slides 2-5 burst ~80% larger dominant-color shades + ~20% tiny pink accents with graceful distance fade.
+    // Per-slide / per-fairy 80/20 palettes: 80% prominent fairy color (2–3 close shades), 20% tiny pink accents, ZERO yellow stars!
     const fairyTicklePalettes = {
       lobes: {
-        legacy: true,
-        colors: ['#f472b6', '#f9a8d4', '#fbcfe8', '#f5d0fe', '#e879f9', '#7dd3fc', '#fde047'],
-        glow: 'drop-shadow(0 0 6px rgba(244, 114, 182, 0.85)) drop-shadow(0 0 11px rgba(232, 121, 249, 0.55))'
+        primaryColors: ['#db2777', '#ec4899', '#f472b6'],
+        pinkAccents: ['#f9a8d4', '#fbcfe8'],
+        primaryGlow: 'drop-shadow(0 0 6px rgba(236, 72, 153, 0.72)) drop-shadow(0 0 11px rgba(244, 114, 182, 0.45))',
+        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.58))'
       },
       split: {
         primaryColors: ['#3b82f6', '#60a5fa', '#93c5fd', '#ec4899', '#f472b6', '#f9a8d4'],
         pinkAccents: ['#f9a8d4', '#fbcfe8'],
-        primaryGlow: 'drop-shadow(0 0 5px rgba(96, 165, 250, 0.72)) drop-shadow(0 0 9px rgba(244, 114, 182, 0.55))',
-        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.65))'
+        primaryGlow: 'drop-shadow(0 0 5px rgba(96, 165, 250, 0.72)) drop-shadow(0 0 10px rgba(244, 114, 182, 0.5))',
+        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.6))'
       },
       nervous: {
-        primaryColors: ['#059669', '#34d399', '#6ee7b7'],
+        primaryColors: ['#059669', '#10b981', '#34d399'],
         pinkAccents: ['#f472b6', '#f9a8d4'],
-        primaryGlow: 'drop-shadow(0 0 6px rgba(52, 211, 153, 0.78)) drop-shadow(0 0 10px rgba(16, 185, 129, 0.45))',
-        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.6))'
+        primaryGlow: 'drop-shadow(0 0 6px rgba(16, 185, 129, 0.75)) drop-shadow(0 0 11px rgba(52, 211, 153, 0.45))',
+        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.58))'
       },
       helpers: {
-        primaryColors: ['#7c3aed', '#a78bfa', '#ddd6fe'],
+        primaryColors: ['#7c3aed', '#8b5cf6', '#a78bfa'],
         pinkAccents: ['#f472b6', '#f9a8d4'],
-        primaryGlow: 'drop-shadow(0 0 6px rgba(167, 139, 250, 0.8)) drop-shadow(0 0 10px rgba(124, 58, 237, 0.45))',
-        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.6))'
+        primaryGlow: 'drop-shadow(0 0 6px rgba(139, 92, 246, 0.78)) drop-shadow(0 0 11px rgba(167, 139, 250, 0.45))',
+        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.58))'
       },
       'action-potential': {
-        primaryColors: ['#0284c7', '#38bdf8', '#bae6fd'],
+        primaryColors: ['#0284c7', '#0ea5e9', '#38bdf8'],
         pinkAccents: ['#f472b6', '#f9a8d4'],
-        primaryGlow: 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.82)) drop-shadow(0 0 10px rgba(2, 132, 199, 0.48))',
-        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.6))'
+        primaryGlow: 'drop-shadow(0 0 6px rgba(14, 165, 233, 0.78)) drop-shadow(0 0 11px rgba(56, 189, 248, 0.48))',
+        pinkGlow: 'drop-shadow(0 0 4px rgba(244, 114, 182, 0.58))'
       }
     };
 
-    function spawnFairyTickleBurst(fairyEl) {
-      const rect = fairyEl.getBoundingClientRect();
-      const originX = rect.left + rect.width * 0.5;
-      const originY = rect.top + rect.height * 0.48;
+    function getActiveSlideSparkleTheme() {
+      const key = currentActiveTab === 'split-brain' ? 'split' : (currentActiveTab || 'lobes');
+      return fairyTicklePalettes[key] || fairyTicklePalettes.lobes;
+    }
+
+    function spawnWideGracefulBurst(originX, originY, rect, theme, opts = {}) {
       const mobileMode = isMobileTouchExperience();
-      const theme = fairyTicklePalettes[fairyEl.dataset.fairyPalette] || { legacy: true, colors: magicBurstColors, glow: '' };
-
-      if (theme.legacy) {
-        const burstCount = mobileMode ? 16 : 26;
-        for (let i = 0; i < burstCount; i++) {
-          const sp = document.createElement('span');
-          sp.className = mobileMode ? 'fairy-click-sparkle fairy-click-sparkle-mobile' : 'fairy-click-sparkle';
-          sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
-
-          const ring = i % 3;
-          const baseRadius = mobileMode
-            ? (ring === 0 ? 20 : (ring === 1 ? 42 : 68))
-            : (ring === 0 ? 28 : (ring === 1 ? 64 : 108));
-          const radius = baseRadius + Math.random() * (mobileMode ? 24 : 38);
-          const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.4 - 0.2);
-
-          const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.7, mobileMode ? 44 : 68);
-          const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.6, mobileMode ? 40 : 58);
-
-          sp.style.left = `${originX + startOffsetX}px`;
-          sp.style.top = `${originY + startOffsetY}px`;
-          sp.style.fontSize = `${Math.floor(Math.random() * (mobileMode ? 7 : 11)) + (mobileMode ? 10 : 12)}px`;
-          sp.style.color = theme.colors[i % theme.colors.length];
-          if (theme.glow) sp.style.filter = theme.glow;
-          sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
-          sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
-          sp.style.setProperty('--dur', `${(0.72 + Math.random() * 0.4).toFixed(2)}s`);
-          sp.style.setProperty('--delay', `${(Math.random() * 0.1).toFixed(2)}s`);
-
-          document.body.appendChild(sp);
-          setTimeout(() => sp.remove(), 1300);
-        }
-        return;
-      }
-
-      // Upgraded 80/20 Fairy Sparkles: ~80% slightly larger signature-color sparkles + ~20% tiny pink sparkles, fading gently with distance
-      const burstCount = mobileMode ? 15 : 20;
-      const pinkEvery = 5; // Exactly 20% pink (3 of 15 on mobile, 4 of 20 on desktop), 80% signature color
+      const burstCount = opts.count || (mobileMode ? 15 : 25);
+      const pinkEvery = 5; // Strict 80% prominent fairy color shades, 20% tiny pink accents
       let primaryIdx = 0;
       let pinkIdx = 0;
 
       for (let i = 0; i < burstCount; i++) {
         const isTinyPink = (i % pinkEvery === 2);
         const sp = document.createElement('span');
-        sp.className = 'fairy-tickle-sparkle';
+        sp.className = opts.isFairy ? 'fairy-tickle-sparkle' : (mobileMode ? 'fairy-click-sparkle fairy-click-sparkle-mobile' : 'fairy-click-sparkle');
         sp.textContent = magicBurstSymbols[i % magicBurstSymbols.length];
 
-        const ring = i % 3; // 0 = near fairy, 1 = mid, 2 = outer soft halo
+        // Wide 3-ring spatial spread so sparkles travel farther & fill more air before fading
+        const ring = i % 3;
         const baseRadius = mobileMode
-          ? (ring === 0 ? 22 : (ring === 1 ? 44 : 66))
-          : (ring === 0 ? 30 : (ring === 1 ? 62 : 94));
-        const radius = baseRadius + Math.random() * (mobileMode ? 14 : 20);
-        const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.34 - 0.17);
+          ? (ring === 0 ? 36 : (ring === 1 ? 78 : 124))
+          : (ring === 0 ? 54 : (ring === 1 ? 114 : 178));
+        const radius = baseRadius + Math.random() * (mobileMode ? 28 : 48);
+        const angle = (Math.PI * 2 * i) / burstCount + (Math.random() * 0.38 - 0.19);
 
-        const startOffsetX = (Math.random() - 0.5) * Math.min(rect.width * 0.58, mobileMode ? 36 : 56);
-        const startOffsetY = (Math.random() - 0.5) * Math.min(rect.height * 0.52, mobileMode ? 34 : 50);
+        const scatterW = Math.min((rect ? rect.width : 80) * 0.65, mobileMode ? 48 : 88);
+        const scatterH = Math.min((rect ? rect.height : 50) * 0.55, mobileMode ? 34 : 56);
+        const startOffsetX = (Math.random() - 0.5) * scatterW;
+        const startOffsetY = (Math.random() - 0.5) * scatterH;
 
         const sizePx = isTinyPink
           ? (mobileMode ? (6 + Math.floor(Math.random() * 3)) : (7 + Math.floor(Math.random() * 3.5)))
-          : (mobileMode ? (13 + Math.floor(Math.random() * 6)) : (15 + Math.floor(Math.random() * 7)));
+          : (mobileMode ? (12 + Math.floor(Math.random() * 6)) : (15 + Math.floor(Math.random() * 8)));
 
-        const peakOpacity = ring === 0 ? 0.94 : (ring === 1 ? 0.78 : 0.6);
+        const peakOpacity = ring === 0 ? 0.95 : (ring === 1 ? 0.84 : 0.72);
 
-        sp.style.left = `${originX + startOffsetX}px`;
-        sp.style.top = `${originY + startOffsetY}px`;
+        sp.style.left = `${(originX + startOffsetX).toFixed(1)}px`;
+        sp.style.top = `${(originY + startOffsetY).toFixed(1)}px`;
         sp.style.fontSize = `${sizePx}px`;
         if (isTinyPink) {
           sp.style.color = theme.pinkAccents[pinkIdx++ % theme.pinkAccents.length];
@@ -12658,14 +13191,42 @@
         sp.style.setProperty('--peak-op', `${peakOpacity}`);
         sp.style.setProperty('--bx', `${(Math.cos(angle) * radius).toFixed(1)}px`);
         sp.style.setProperty('--by', `${(Math.sin(angle) * radius).toFixed(1)}px`);
-        const durSec = (1.05 + ring * 0.16 + Math.random() * 0.25);
-        const delaySec = Math.random() * 0.12;
+
+        // Longer, more graceful fade duration
+        const durSec = (mobileMode ? 1.55 : 1.85) + ring * 0.24 + Math.random() * 0.38;
+        const delaySec = Math.random() * 0.14;
         sp.style.setProperty('--dur', `${durSec.toFixed(2)}s`);
         sp.style.setProperty('--delay', `${delaySec.toFixed(2)}s`);
 
         document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), Math.ceil((durSec + delaySec) * 1000) + 120);
+        setTimeout(() => sp.remove(), Math.ceil((durSec + delaySec) * 1000) + 140);
       }
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, .lobe-card, .lobe-group, .cursor-pointer');
+      if (!target || target.id === 'signature-toggle' || target.id === 'floating-fairy-btn' || !sparklesRunning) return;
+
+      const mobileMode = isMobileTouchExperience();
+      const rect = target.getBoundingClientRect();
+      const originX = e.clientX || (rect.left + rect.width / 2);
+      const originY = e.clientY || (rect.top + rect.height / 2);
+      spawnWideGracefulBurst(originX, originY, rect, getActiveSlideSparkleTheme(), {
+        isFairy: false,
+        count: mobileMode ? 10 : 20
+      });
+    });
+
+    // Cute Easter Egg: Clicking any Header Fairy tickles her wings & bursts wide 80/20 graceful sparkles!
+    function spawnFairyTickleBurst(fairyEl) {
+      const rect = fairyEl.getBoundingClientRect();
+      const originX = rect.left + rect.width * 0.5;
+      const originY = rect.top + rect.height * 0.48;
+      const theme = fairyTicklePalettes[fairyEl.dataset.fairyPalette] || fairyTicklePalettes.lobes;
+      spawnWideGracefulBurst(originX, originY, rect, theme, {
+        isFairy: true,
+        count: isMobileTouchExperience() ? 15 : 25
+      });
     }
 
     document.querySelectorAll('.header-fairy-interactive').forEach((fairyEl) => {
@@ -12734,9 +13295,12 @@
       clearAllTimers();
     };
 
-    function switchTab(tabName, scrollUp = false) {
+    function switchTab(tabName, scrollUp = true) {
       if (window.__reflexModal && window.__reflexModal.isOpen()) {
         window.__reflexModal.close({ skipRestoreScroll: true, skipRestoreFocus: true });
+      }
+      if (typeof window.__closeMobileSlidesMenu === 'function') {
+        window.__closeMobileSlidesMenu();
       }
       const normalizedTab = (tabName === 'split-brain' || tabName === 'nervous' || tabName === 'helpers' || tabName === 'action-potential') ? tabName : 'lobes';
       const previousTab = currentActiveTab;
@@ -12868,41 +13432,45 @@
       }
 
       if (scrollUp) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Reset scroll immediately to top of the new slide so its header & fairy appear right away
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
       }
       if (typeof window.__syncStickySubnav === 'function') {
-        requestAnimationFrame(() => window.__syncStickySubnav());
+        window.__syncStickySubnav(normalizedTab);
+        requestAnimationFrame(() => window.__syncStickySubnav(normalizedTab));
       }
     }
 
     tabBtnLobes.addEventListener('click', () => {
       history.replaceState(null, '', '#lobes');
-      switchTab('lobes');
+      switchTab('lobes', true);
     });
 
     tabBtnSplit.addEventListener('click', () => {
       history.replaceState(null, '', '#split-brain');
-      switchTab('split-brain');
+      switchTab('split-brain', true);
     });
 
     if (tabBtnNervous) {
       tabBtnNervous.addEventListener('click', () => {
         history.replaceState(null, '', '#nervous');
-        switchTab('nervous');
+        switchTab('nervous', true);
       });
     }
 
     if (tabBtnHelpers) {
       tabBtnHelpers.addEventListener('click', () => {
         history.replaceState(null, '', '#neuron-helpers');
-        switchTab('helpers');
+        switchTab('helpers', true);
       });
     }
 
     if (tabBtnActionPotential) {
       tabBtnActionPotential.addEventListener('click', () => {
         history.replaceState(null, '', '#action-potential');
-        switchTab('action-potential');
+        switchTab('action-potential', true);
       });
     }
 
@@ -12975,34 +13543,38 @@
     function applyHashRoute(hashStr) {
       const h = hashStr || '';
       if (h === '#split-brain') {
-        switchTab('split-brain');
+        switchTab('split-brain', true);
       } else if (h === '#nervous' || h === '#nervous-system' || nervousSectionHashes.has(h)) {
-        switchTab('nervous');
-        if (nervousSectionHashes.has(h)) {
+        const hasAnchor = nervousSectionHashes.has(h);
+        switchTab('nervous', !hasAnchor);
+        if (hasAnchor) {
           const targetEl = document.getElementById(h.slice(1));
           if (targetEl) {
             requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
           }
         }
       } else if (h === '#neuron-helpers' || h === '#helpers' || helpersSectionHashes.has(h)) {
-        switchTab('helpers');
-        if (helpersSectionHashes.has(h)) {
+        const hasAnchor = helpersSectionHashes.has(h);
+        switchTab('helpers', !hasAnchor);
+        if (hasAnchor) {
           const targetEl = document.getElementById(h.slice(1));
           if (targetEl) {
             requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
           }
         }
       } else if (h === '#action-potential' || h === '#ap' || actionPotentialSectionHashes.has(h)) {
-        switchTab('action-potential');
-        if (actionPotentialSectionHashes.has(h)) {
+        const hasAnchor = actionPotentialSectionHashes.has(h);
+        switchTab('action-potential', !hasAnchor);
+        if (hasAnchor) {
           const targetEl = document.getElementById(h.slice(1));
           if (targetEl) {
             requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
           }
         }
       } else {
-        switchTab('lobes');
-        if (lobesSectionHashes.has(h)) {
+        const hasAnchor = lobesSectionHashes.has(h);
+        switchTab('lobes', !hasAnchor);
+        if (hasAnchor) {
           const targetEl = document.getElementById(h.slice(1));
           if (targetEl) {
             requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'auto', block: 'start' }));
@@ -13570,6 +14142,53 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     const reflexSpeedLabel = document.getElementById('reflex-speed-label');
     const reflexPainShimmer = document.getElementById('reflex-pain-shimmer');
     const reflexPainShimmerM = document.getElementById('reflex-pain-shimmer-m');
+    const reflexRecoilLines = document.getElementById('reflex-recoil-lines');
+    const reflexRecoilLinesM = document.getElementById('reflex-recoil-lines-m');
+    const btnToggleReflexSteps = document.getElementById('btn-toggle-reflex-steps');
+    const reflexStepsToggleLabel = document.getElementById('reflex-steps-toggle-label');
+    const reflexStepsToggleIcon = document.getElementById('reflex-steps-toggle-icon');
+    const reflexStepsContainer = document.getElementById('reflex-steps-container');
+    const reflexCollapsedPreview = document.getElementById('reflex-collapsed-preview');
+
+    let reflexStepsExpanded = true;
+    let reflexPreModalExpanded = true;
+    let reflexHandAnimRaf = null;
+    let currentDesktopHandState = { x: -14, y: 0, rot: 0 };
+    let currentMobileHandState = { x: -18, y: 0, rot: 0 };
+
+    const reflexCollapsedSummaryMap = {
+      1: '<strong>מגע בסיר לוהט:</strong> קולטני כאב וחום בקצות האצבעות יוצרים דחף חשמלי ראשוני.',
+      2: '<strong>נתיב <span dir="ltr" style="unicode-bidi:isolate">Afferent</span>:</strong> האות התחושתי נכנס במהירות אל חוט השדרה.',
+      3: '<strong>חוט השדרה:</strong> אינטר-נוירון מקשר יוצר מעקף ישיר לנוירון המוטורי ללא המתנה למוח.',
+      4: '<strong>משיכת יד (<span dir="ltr" style="unicode-bidi:isolate">Efferent / EXIT</span>):</strong> פקודה יוצאת לשריר הזרוע והיד נמשכת לאחור מיד.',
+      5: '<strong>דיווח מאוחר למוח:</strong> לאחר משיכת היד, האות מגיע למוח ורק אז מבינים: <strong>״איי! זה היה רותח!״</strong>'
+    };
+
+    function setReflexStepsExpanded(expanded) {
+      reflexStepsExpanded = Boolean(expanded);
+      if (reflexStepsContainer) {
+        reflexStepsContainer.classList.toggle('hidden', !reflexStepsExpanded);
+      }
+      if (reflexCollapsedPreview) {
+        reflexCollapsedPreview.classList.toggle('hidden', reflexStepsExpanded);
+      }
+      if (btnToggleReflexSteps) {
+        btnToggleReflexSteps.setAttribute('aria-expanded', reflexStepsExpanded ? 'true' : 'false');
+      }
+      if (reflexStepsToggleLabel) {
+        reflexStepsToggleLabel.textContent = reflexStepsExpanded ? 'הסתרת פירוט השלבים' : 'הצגת פירוט השלבים';
+      }
+      if (reflexStepsToggleIcon) {
+        reflexStepsToggleIcon.classList.toggle('rotate-180', reflexStepsExpanded);
+      }
+    }
+
+    if (btnToggleReflexSteps) {
+      btnToggleReflexSteps.addEventListener('click', () => {
+        setReflexStepsExpanded(!reflexStepsExpanded);
+        if (window.playFairyChime) window.playFairyChime('click');
+      });
+    }
 
     const reflexSpeedSteps = [0.5, 0.75, 1, 1.25, 1.5, 2];
     let reflexSpeedIdx = 2; // Default 1x (brisk, readable step-by-step pace)
@@ -13596,25 +14215,78 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       });
     }
 
+    function applyHandSvgTransform(el, st, cx, cy) {
+      if (!el) return;
+      el.style.transform = '';
+      el.style.transition = '';
+      el.setAttribute('transform', `translate(${st.x.toFixed(1)}, ${st.y.toFixed(1)}) rotate(${st.rot.toFixed(1)}, ${cx}, ${cy})`);
+    }
+
     function setReflexHandPose(pose, transitionCss) {
       const desktopPoses = {
-        idle: 'translate(-16px, 0px)',
-        touch: 'translate(5px, 0px)',
-        retract: 'translate(-24px, -8px) rotate(-7deg)'
+        idle:    { x: -14, y: 0,   rot: 0 },
+        touch:   { x: 4,   y: 0,   rot: 0 },
+        retract: { x: -46, y: -16, rot: -13 }
       };
       const mobilePoses = {
-        idle: 'translate(-20px, 0px)',
-        touch: 'translate(9px, 0px)',
-        retract: 'translate(-28px, -7px) rotate(-5deg)'
+        idle:    { x: -18, y: 0,   rot: 0 },
+        touch:   { x: 8,   y: 0,   rot: 0 },
+        retract: { x: -64, y: -15, rot: -12 }
       };
-      if (reflexHandGroup) {
-        reflexHandGroup.style.transition = transitionCss || 'transform 0.25s ease';
-        reflexHandGroup.style.transform = desktopPoses[pose] || desktopPoses.idle;
+      const targetD = desktopPoses[pose] || desktopPoses.idle;
+      const targetM = mobilePoses[pose] || mobilePoses.idle;
+
+      if (reflexRecoilLines) reflexRecoilLines.setAttribute('opacity', pose === 'retract' ? '0.9' : '0');
+      if (reflexRecoilLinesM) reflexRecoilLinesM.setAttribute('opacity', pose === 'retract' ? '0.9' : '0');
+
+      if (reflexHandAnimRaf) {
+        cancelAnimationFrame(reflexHandAnimRaf);
+        reflexHandAnimRaf = null;
       }
-      if (reflexHandGroupM) {
-        reflexHandGroupM.style.transition = transitionCss || 'transform 0.25s ease';
-        reflexHandGroupM.style.transform = mobilePoses[pose] || mobilePoses.idle;
+
+      const instant = (transitionCss === 'none') || prefersReducedMotion;
+      if (instant) {
+        currentDesktopHandState = { ...targetD };
+        currentMobileHandState = { ...targetM };
+        applyHandSvgTransform(reflexHandGroup, currentDesktopHandState, 616, 162);
+        applyHandSvgTransform(reflexHandGroupM, currentMobileHandState, 114, 100);
+        return;
       }
+
+      const durMs = pose === 'retract'
+        ? Math.max(120, Math.round(240 / getReflexSpeed()))
+        : Math.max(140, Math.round(340 / getReflexSpeed()));
+      const startD = { ...currentDesktopHandState };
+      const startM = { ...currentMobileHandState };
+      const t0 = performance.now();
+
+      function stepHand(now) {
+        const raw = Math.min(1, (now - t0) / durMs);
+        // Snappy spring-like ease-out when retracting, smooth ease-in-out when approaching
+        const ease = pose === 'retract'
+          ? (1 - Math.pow(1 - raw, 3))
+          : (raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2);
+
+        currentDesktopHandState = {
+          x: startD.x + (targetD.x - startD.x) * ease,
+          y: startD.y + (targetD.y - startD.y) * ease,
+          rot: startD.rot + (targetD.rot - startD.rot) * ease
+        };
+        currentMobileHandState = {
+          x: startM.x + (targetM.x - startM.x) * ease,
+          y: startM.y + (targetM.y - startM.y) * ease,
+          rot: startM.rot + (targetM.rot - startM.rot) * ease
+        };
+        applyHandSvgTransform(reflexHandGroup, currentDesktopHandState, 616, 162);
+        applyHandSvgTransform(reflexHandGroupM, currentMobileHandState, 114, 100);
+
+        if (raw < 1) {
+          reflexHandAnimRaf = requestAnimationFrame(stepHand);
+        } else {
+          reflexHandAnimRaf = null;
+        }
+      }
+      reflexHandAnimRaf = requestAnimationFrame(stepHand);
     }
 
     function scheduleReflexStage(baseDelayMs, fn) {
@@ -13678,29 +14350,35 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       });
 
+      if (reflexCollapsedPreview) {
+        reflexCollapsedPreview.innerHTML = (activeStepNum && reflexCollapsedSummaryMap[activeStepNum])
+          ? reflexCollapsedSummaryMap[activeStepNum]
+          : 'לחצו על <strong>הפעל רפלקס</strong> או על אחד השלבים למעלה — או פתחו את <strong>פירוט השלבים</strong> להסבר המלא.';
+      }
+
       reflexStepRows.forEach((row, idx) => {
         if (!row) return;
         const step = idx + 1;
-        const badge = row.querySelector('.step-badge');
+        const dot   = row.querySelector('.step-dot');
         const title = row.querySelector('.step-title');
         const desc  = row.querySelector('.step-desc');
 
         if (activeStepNum !== null && step === activeStepNum) {
           row.setAttribute('aria-pressed', 'true');
-          row.className = 'reflex-step-row w-full text-right p-3.5 rounded-xl border-2 border-[#a83c69] bg-gradient-to-l from-[#fff0f6] via-[#fce7f3] to-[#fff5f9] text-[#5c1a36] shadow-md transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer';
-          if (badge) badge.className = 'step-badge px-2.5 py-1 rounded-lg bg-[#a83c69] text-white shadow-xs text-xs ns-bold shrink-0';
+          row.className = 'reflex-step-row w-full text-right p-3 rounded-xl border-2 border-[#a83c69] bg-gradient-to-l from-[#fff0f6] via-[#fce7f3] to-[#fff5f9] text-[#5c1a36] shadow-md transition-all duration-300 flex items-start gap-2.5 cursor-pointer';
+          if (dot) dot.className = 'step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#a83c69] ring-4 ring-[#f9a8d4]/60 shrink-0 transition-all';
           if (title) title.className = 'ns-bold text-sm text-[#6e1f43] mb-0.5 step-title';
           if (desc)  desc.className  = 'text-sm text-[#4f2236] leading-relaxed step-desc';
         } else if (activeStepNum !== null && step < activeStepNum) {
           row.setAttribute('aria-pressed', 'false');
-          row.className = 'reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#e7bfd1] bg-white text-[#5c3344] hover:border-[#d985a7] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer';
-          if (badge) badge.className = 'step-badge px-2.5 py-1 rounded-lg bg-[#fae3ee] text-[#7a1f47] text-xs ns-bold shrink-0';
+          row.className = 'reflex-step-row w-full text-right p-3 rounded-xl border border-[#e7bfd1] bg-white text-[#5c3344] hover:border-[#d985a7] transition-all duration-300 flex items-start gap-2.5 cursor-pointer';
+          if (dot) dot.className = 'step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#e39bb8] shrink-0 transition-all';
           if (title) title.className = 'ns-bold text-sm text-[#5c2438] mb-0.5 step-title';
           if (desc)  desc.className  = 'text-sm text-[#6b3d50] leading-relaxed step-desc';
         } else {
           row.setAttribute('aria-pressed', 'false');
-          row.className = 'reflex-step-row w-full text-right p-3.5 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex flex-col sm:flex-row items-start gap-2.5 cursor-pointer';
-          if (badge) badge.className = 'step-badge px-2.5 py-1 rounded-lg bg-[#e9e3e6] text-[#554b4f] text-xs ns-bold shrink-0';
+          row.className = 'reflex-step-row w-full text-right p-3 rounded-xl border border-[#dfd8dc] bg-[#f8f6f7] text-[#554b4f] hover:border-[#d985a7] hover:bg-[#fff4f8] transition-all duration-300 flex items-start gap-2.5 cursor-pointer';
+          if (dot) dot.className = 'step-dot mt-1.5 w-2.5 h-2.5 rounded-full bg-[#c9bec3] shrink-0 transition-all';
           if (title) title.className = 'ns-bold text-sm text-[#4a4145] mb-0.5 step-title';
           if (desc)  desc.className  = 'text-sm text-[#5c5156] leading-relaxed step-desc';
         }
@@ -13994,6 +14672,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const modalEl = document.getElementById('reflex-modal');
       const backdropEl = document.getElementById('reflex-modal-backdrop');
       const bodyEl = document.getElementById('reflex-modal-body');
+      const mountEl = document.getElementById('reflex-modal-mount') || bodyEl;
       const closeBtn = document.getElementById('btn-close-reflex-modal');
       const openBtn = document.getElementById('btn-open-reflex-modal');
       const reflexSection = document.getElementById('section-reflex');
@@ -14004,23 +14683,37 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       let savedScrollY = 0;
       let returnFocusEl = null;
 
+      function resetModalScroll() {
+        bodyEl.scrollTop = 0;
+        if (typeof bodyEl.scrollTo === 'function') {
+          bodyEl.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        }
+      }
+
       function openModal(triggerEl) {
         if (modalOpen) return;
         modalOpen = true;
         savedScrollY = window.scrollY || window.pageYOffset || 0;
         returnFocusEl = triggerEl || document.activeElement;
 
+        // Collapse detailed steps inside modal so it fits comfortably within viewport height
+        reflexPreModalExpanded = reflexStepsExpanded;
+        setReflexStepsExpanded(false);
+
         stopReflexSimulation(true);
-        bodyEl.appendChild(reflexSection);
-        bodyEl.scrollTop = 0;
+        reflexSection.classList.remove('sim-offscreen');
+        mountEl.appendChild(reflexSection);
 
         modalEl.classList.remove('hidden');
         document.documentElement.classList.add('reflex-modal-open');
         document.body.classList.add('reflex-modal-open');
 
-        if (closeBtn) {
-          requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
-        }
+        // Reset internal scroll AFTER modal becomes visible & laid out (and again on next frame)
+        resetModalScroll();
+        requestAnimationFrame(() => {
+          resetModalScroll();
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
+        });
         if (window.playFairyChime) window.playFairyChime('soft');
       }
 
@@ -14029,10 +14722,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         modalOpen = false;
 
         stopReflexSimulation(true);
+        setReflexStepsExpanded(reflexPreModalExpanded);
         if (homePlaceholder.parentNode) {
           homePlaceholder.parentNode.insertBefore(reflexSection, homePlaceholder);
         }
 
+        resetModalScroll();
         modalEl.classList.add('hidden');
         document.documentElement.classList.remove('reflex-modal-open');
         document.body.classList.remove('reflex-modal-open');
@@ -15977,6 +16672,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       });
 
+      let gliaInView = false;
+      const gliaSectionEl = document.getElementById('section-glia-team');
+      if (gliaSectionEl && typeof IntersectionObserver !== 'undefined') {
+        const gliaObserver = new IntersectionObserver((entries) => {
+          gliaInView = entries.some(e => e.isIntersecting);
+          if (gliaInView && currentActiveTab === 'helpers' && activeGliaKey === 'micro' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (!microRaf) startMicroPatrol();
+          } else if (!gliaInView) {
+            stopMicroPatrol();
+          }
+        }, { threshold: 0.05 });
+        gliaObserver.observe(gliaSectionEl);
+      } else {
+        gliaInView = true;
+      }
+
       // Slide 4 lifecycle hooks: stop ALL Slide 4 rAF loops & timers when switching away from Slide 4!
       window.__slideLifecycle.onLeave['helpers'] = () => {
         stopMicroPatrol();
@@ -15988,7 +16699,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       };
       window.__slideLifecycle.onEnter['helpers'] = () => {
-        if (activeGliaKey === 'micro' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (gliaInView && activeGliaKey === 'micro' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           startMicroPatrol();
         }
       };
@@ -16392,6 +17103,291 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       });
       selectBananaIon('all');
+
+      // -----------------------------------------------------------------------
+      // PART 2B: CELL CIRCLE — TWO FORCES (One-by-One + "ועכשיו כל זה ביחד")
+      // -----------------------------------------------------------------------
+      const cellIonBtns = document.querySelectorAll('[data-cell-ion]');
+      const btnCellForceDiff = document.getElementById('btn-cell-force-diff');
+      const btnCellForceElec = document.getElementById('btn-cell-force-elec');
+      const cellOneFocusIon = document.getElementById('cell-one-focus-ion');
+      const cellOneAura = document.getElementById('cell-one-aura');
+      const cellOneRing = document.getElementById('cell-one-ring');
+      const cellOneIonBg = document.getElementById('cell-one-ion-bg');
+      const cellOneIonSym = document.getElementById('cell-one-ion-sym');
+      const cellOneContextDots = document.getElementById('cell-one-context-dots');
+      const cellOneArrowLayer = document.getElementById('cell-one-arrow-layer');
+      const cellOneChK = document.getElementById('cell-one-ch-k');
+      const cellOneChCl = document.getElementById('cell-one-ch-cl');
+      const cellOneChNa = document.getElementById('cell-one-ch-na');
+      const cellOneExplainBox = document.getElementById('cell-one-explain-box');
+      const cellOneExplainTitle = document.getElementById('cell-one-explain-title');
+      const cellOneDirectionPill = document.getElementById('cell-one-direction-pill');
+      const cellOneExplainText = document.getElementById('cell-one-explain-text');
+
+      let cellSelectedIon = 'k'; // 'cl' | 'k' | 'na'
+      let cellSelectedForce = 'diffusion'; // 'diffusion' | 'electrostatic'
+
+      const cellIonConfigs = {
+        cl: {
+          name: 'כלור',
+          sym: 'Cl⁻',
+          fill: '#a7f3d0',
+          stroke: '#059669',
+          text: '#064e3b',
+          titleColor: '#065f46',
+          btnActiveBorder: '#059669',
+          btnIdleBorder: '#a7f3d0',
+          contextDots: [
+            { x: 372, y: 124 }, { x: 384, y: 248 }, { x: 356, y: 282 }, { x: 380, y: 156 }
+          ],
+          forces: {
+            diffusion: {
+              ionPos: [350, 196],
+              dirLabel: 'כיוון: פנימה ←',
+              arrowPath: 'M 328 196 L 270 196',
+              headPath: 'M 280 189 L 267 196 L 280 203',
+              labelBox: { x: 254, y: 118, w: 150, text: 'דיפוזיה: פנימה ←' },
+              explain: 'בנוזל החוץ-תאי יש ריכוז גבוה של כלור (<span class="ap-chem">Cl⁻</span>) ומעט בפנים — לכן כוח הדיפוזיה דוחף את <span class="ap-chem">Cl⁻</span> <strong>פנימה</strong> אל תוך התא דרך התעלה.'
+            },
+            electrostatic: {
+              ionPos: [272, 196],
+              dirLabel: 'כיוון: החוצה →',
+              arrowPath: 'M 294 196 L 354 196',
+              headPath: 'M 344 189 L 357 196 L 344 203',
+              labelBox: { x: 244, y: 118, w: 162, text: 'אלקטרוסטטי: החוצה →' },
+              explain: '<span class="ap-chem">Cl⁻</span> הוא אניון שלילי (<span dir="ltr">−</span>) ופנים התא שלילי במנוחה (<span class="ap-chem">-70 mV</span>) — מטענים זהים דוחים זה את זה, ולכן הלחץ האלקטרוסטטי דוחף את <span class="ap-chem">Cl⁻</span> <strong>החוצה</strong>.'
+            }
+          }
+        },
+        k: {
+          name: 'אשלגן',
+          sym: 'K⁺',
+          fill: '#bae6fd',
+          stroke: '#2563eb',
+          text: '#1e3a8a',
+          titleColor: '#1e40af',
+          btnActiveBorder: '#2563eb',
+          btnIdleBorder: '#bfdbfe',
+          contextDots: [
+            { x: 156, y: 154 }, { x: 264, y: 154 }, { x: 146, y: 196 }, { x: 274, y: 196 }
+          ],
+          forces: {
+            diffusion: {
+              ionPos: [210, 140],
+              dirLabel: 'כיוון: החוצה ↑',
+              arrowPath: 'M 210 118 L 210 56',
+              headPath: 'M 203 66 L 210 53 L 217 66',
+              labelBox: { x: 18, y: 42, w: 154, text: 'דיפוזיה: החוצה ↑' },
+              explain: 'בתוך התא יש שפע של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ — לכן כוח הדיפוזיה דוחף את <span class="ap-chem">K⁺</span> <strong>החוצה</strong> דרך התעלה שבממברנה.'
+            },
+            electrostatic: {
+              ionPos: [210, 56],
+              dirLabel: 'כיוון: פנימה ↓',
+              arrowPath: 'M 210 78 L 210 138',
+              headPath: 'M 203 128 L 210 141 L 217 128',
+              labelBox: { x: 14, y: 42, w: 168, text: 'אלקטרוסטטי: פנימה ↓' },
+              explain: '<span class="ap-chem">K⁺</span> הוא קטיון חיובי (<span dir="ltr">+</span>) ופנים התא שלילי (<span class="ap-chem">-70 mV</span>) — מטענים מנוגדים נמשכים, ולכן הלחץ האלקטרוסטטי מושך את <span class="ap-chem">K⁺</span> <strong>פנימה</strong>.'
+            }
+          }
+        },
+        na: {
+          name: 'נתרן',
+          sym: 'Na⁺',
+          fill: '#fed7aa',
+          stroke: '#ea580c',
+          text: '#7c2d12',
+          titleColor: '#9a3412',
+          btnActiveBorder: '#ea580c',
+          btnIdleBorder: '#fed7aa',
+          contextDots: [
+            { x: 46, y: 124 }, { x: 38, y: 248 }, { x: 64, y: 282 }, { x: 44, y: 158 }
+          ],
+          forces: {
+            diffusion: {
+              ionPos: [70, 196],
+              dirLabel: 'כיוון: פנימה →',
+              arrowPath: 'M 92 196 L 150 196',
+              headPath: 'M 140 189 L 153 196 L 140 203',
+              labelBox: { x: 14, y: 118, w: 152, text: 'דיפוזיה: פנימה →' },
+              explain: 'בנוזל החוץ-תאי יש המון נתרן (<span class="ap-chem">Na⁺</span>) ומעט מאוד בפנים — לכן כוח הדיפוזיה דוחף את <span class="ap-chem">Na⁺</span> <strong>פנימה</strong> אל תוך התא.'
+            },
+            electrostatic: {
+              ionPos: [70, 196],
+              dirLabel: 'כיוון: פנימה →',
+              arrowPath: 'M 92 196 L 150 196',
+              headPath: 'M 140 189 L 153 196 L 140 203',
+              labelBox: { x: 14, y: 118, w: 168, text: 'אלקטרוסטטי: פנימה →' },
+              explain: '<span class="ap-chem">Na⁺</span> הוא קטיון חיובי (<span dir="ltr">+</span>) הנמשך אל פנים התא השלילי (<span class="ap-chem">-70 mV</span>). שימו לב: בנתרן <strong>שני הכוחות דוחפים פנימה!</strong>'
+            }
+          }
+        }
+      };
+
+      function renderCellOneView() {
+        const cfg = cellIonConfigs[cellSelectedIon] || cellIonConfigs.k;
+        const isDiff = (cellSelectedForce === 'diffusion');
+        const fCfg = cfg.forces[cellSelectedForce];
+        const forceColor = isDiff ? '#e11d74' : '#6d28d9';
+        const pillBg = isDiff ? '#ffe4ef' : '#ede9fe';
+        const pillText = isDiff ? '#9d174d' : '#4c1d95';
+        const auraUrl = isDiff ? 'url(#aura-diff-grad)' : 'url(#aura-elec-grad)';
+
+        // Sync Ion buttons
+        cellIonBtns.forEach(btn => {
+          const k = btn.getAttribute('data-cell-ion');
+          const c = cellIonConfigs[k];
+          const isAct = (k === cellSelectedIon);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+          btn.classList.toggle('cell-ion-selected', isAct);
+          if (c) {
+            btn.style.borderColor = isAct ? c.btnActiveBorder : c.btnIdleBorder;
+          }
+        });
+
+        // Sync Force Toggle Switch
+        if (btnCellForceDiff && btnCellForceElec) {
+          btnCellForceDiff.setAttribute('aria-pressed', isDiff ? 'true' : 'false');
+          btnCellForceElec.setAttribute('aria-pressed', !isDiff ? 'true' : 'false');
+          if (isDiff) {
+            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#e11d74] text-white shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#5b21b6] hover:bg-[#ede9fe] cursor-pointer flex items-center justify-center gap-1.5';
+          } else {
+            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#9d174d] hover:bg-[#ffe4ef] cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#6d28d9] text-white shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
+          }
+        }
+
+        // Highlight active channel, soften inactive channels
+        if (cellOneChK) cellOneChK.setAttribute('opacity', cellSelectedIon === 'k' ? '1' : '0.45');
+        if (cellOneChCl) cellOneChCl.setAttribute('opacity', cellSelectedIon === 'cl' ? '1' : '0.45');
+        if (cellOneChNa) cellOneChNa.setAttribute('opacity', cellSelectedIon === 'na' ? '1' : '0.45');
+
+        // Render soft concentration context dots for the selected ion
+        if (cellOneContextDots) {
+          cellOneContextDots.innerHTML = cfg.contextDots.map(pt =>
+            `<g opacity="0.58">
+              <circle cx="${pt.x}" cy="${pt.y}" r="10.5" fill="${cfg.fill}" stroke="${cfg.stroke}" stroke-width="1.3"/>
+              <text x="${pt.x}" y="${pt.y + 3.8}" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="${cfg.text}" style="font-size:10px !important;">${cfg.sym}</text>
+            </g>`
+          ).join('');
+        }
+
+        // Move & style the focused ion + its force-colored aura
+        if (cellOneFocusIon) {
+          cellOneFocusIon.setAttribute('transform', `translate(${fCfg.ionPos[0]} ${fCfg.ionPos[1]})`);
+        }
+        if (cellOneAura) cellOneAura.setAttribute('fill', auraUrl);
+        if (cellOneRing) {
+          cellOneRing.setAttribute('stroke', forceColor);
+          cellOneRing.setAttribute('stroke-dasharray', isDiff ? '4 3' : 'none');
+        }
+        if (cellOneIonBg) {
+          cellOneIonBg.setAttribute('fill', cfg.fill);
+          cellOneIonBg.setAttribute('stroke', cfg.stroke);
+        }
+        if (cellOneIonSym) {
+          cellOneIonSym.textContent = cfg.sym;
+          cellOneIonSym.setAttribute('fill', cfg.text);
+        }
+
+        // Render labeled direction arrow
+        if (cellOneArrowLayer) {
+          const lb = fCfg.labelBox;
+          const dashAttr = isDiff ? ' stroke-dasharray="6 4"' : '';
+          cellOneArrowLayer.innerHTML = `
+            <path d="${fCfg.arrowPath}" stroke="${forceColor}" stroke-width="4" stroke-linecap="round"${dashAttr}/>
+            <path d="${fCfg.headPath}" stroke="${forceColor}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="${lb.x}" y="${lb.y}" width="${lb.w}" height="26" rx="13" fill="${pillBg}" stroke="${forceColor}" stroke-width="1.5"/>
+            <text x="${lb.x + lb.w / 2}" y="${lb.y + 17.5}" text-anchor="middle" class="ap-svg-xs" fill="${pillText}" style="font-size:12px !important;">${lb.text}</text>
+          `;
+        }
+
+        // Update side explanation panel
+        if (cellOneExplainBox) cellOneExplainBox.style.borderColor = isDiff ? '#f9a8d4' : '#c4b5fd';
+        if (cellOneExplainTitle) {
+          cellOneExplainTitle.innerHTML = `${cfg.name} (<span class="ap-chem">${cfg.sym}</span>) — ${isDiff ? 'דיפוזיה' : 'לחץ אלקטרוסטטי'}`;
+          cellOneExplainTitle.style.color = cfg.titleColor;
+        }
+        if (cellOneDirectionPill) {
+          cellOneDirectionPill.textContent = fCfg.dirLabel;
+          cellOneDirectionPill.style.backgroundColor = pillBg;
+          cellOneDirectionPill.style.color = pillText;
+          cellOneDirectionPill.style.borderColor = forceColor;
+        }
+        if (cellOneExplainText) cellOneExplainText.innerHTML = fCfg.explain;
+      }
+
+      cellIonBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          cellSelectedIon = btn.getAttribute('data-cell-ion') || 'k';
+          renderCellOneView();
+          if (window.playFairyChime) window.playFairyChime('click');
+        });
+      });
+      if (btnCellForceDiff) {
+        btnCellForceDiff.addEventListener('click', () => {
+          cellSelectedForce = 'diffusion';
+          renderCellOneView();
+          if (window.playFairyChime) window.playFairyChime('click');
+        });
+      }
+      if (btnCellForceElec) {
+        btnCellForceElec.addEventListener('click', () => {
+          cellSelectedForce = 'electrostatic';
+          renderCellOneView();
+          if (window.playFairyChime) window.playFairyChime('click');
+        });
+      }
+      renderCellOneView();
+
+      // Combined View ("ועכשיו כל זה ביחד"): gentle focus highlight when tapping an ion or legend row
+      const cellAllGroups = document.querySelectorAll('[data-cell-all-ion]');
+      const cellLegendRows = document.querySelectorAll('[data-cell-legend]');
+      const btnCellAllReset = document.getElementById('btn-cell-all-reset');
+      let cellAllFocus = null;
+
+      function syncCellAllFocus(ionKey) {
+        cellAllFocus = (cellAllFocus === ionKey) ? null : ionKey;
+        cellAllGroups.forEach(g => {
+          const k = g.getAttribute('data-cell-all-ion');
+          g.style.opacity = (!cellAllFocus || cellAllFocus === k) ? '1' : '0.26';
+        });
+        cellLegendRows.forEach(r => {
+          const k = r.getAttribute('data-cell-legend');
+          const act = (cellAllFocus === k);
+          r.classList.toggle('ring-2', act);
+          r.classList.toggle('ring-[#8b5cf6]', act);
+        });
+        if (btnCellAllReset) btnCellAllReset.classList.toggle('hidden', !cellAllFocus);
+      }
+
+      cellAllGroups.forEach(g => {
+        const k = g.getAttribute('data-cell-all-ion');
+        g.addEventListener('click', () => {
+          syncCellAllFocus(k);
+          if (window.playFairyChime) window.playFairyChime('click');
+        });
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            syncCellAllFocus(k);
+          }
+        });
+      });
+      cellLegendRows.forEach(r => {
+        const k = r.getAttribute('data-cell-legend');
+        r.addEventListener('click', () => {
+          syncCellAllFocus(k);
+          if (window.playFairyChime) window.playFairyChime('click');
+        });
+      });
+      if (btnCellAllReset) {
+        btnCellAllReset.addEventListener('click', () => {
+          cellAllFocus = null;
+          syncCellAllFocus(null);
+        });
+      }
 
       // -----------------------------------------------------------------------
       // PART 3: DAM SIMULATION (סגור = פולריזציה / פתוח = דפולריזציה / היפר = פסק זמן)
@@ -17827,98 +18823,229 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
     })();
 
     // =========================================================================
-    // STICKY COMPACT INTERNAL SLIDE SUB-NAVIGATION (Desktop & Mobile + Scroll-Spy)
+    // STICKY COMPACT INTERNAL SLIDE SUB-NAVIGATION (Desktop + Single-Row Mobile + Accurate Scroll-Spy)
     // =========================================================================
     (function initStickySubnavs() {
       const mainTabsNav = document.getElementById('main-tabs-nav');
+      const mobileStickyNav = document.getElementById('mobile-sticky-nav');
+      const mobileToggleBtn = document.getElementById('btn-mobile-slides-toggle');
+      const mobileSubnavSlot = document.getElementById('mobile-subnav-slot');
       const subnavs = Array.from(document.querySelectorAll('.slide-subnav'));
       if (!subnavs.length) return;
 
-      let currentAnchorMargin = 126;
-      const lastActiveHrefByNav = new WeakMap();
-      let scrollSpyRaf = null;
+      const slideShortTitles = {
+        'lobes': 'המיספרות ואונות המוח',
+        'split-brain': 'הדמיית מוח חצוי',
+        'nervous': 'מערכת העצבים',
+        'helpers': 'צוות התמיכה של הנוירון',
+        'action-potential': 'פוטנציאל פעולה'
+      };
 
-      function getActiveSubnav() {
-        return subnavs.find(nav => nav.offsetParent !== null) || null;
+      let currentAnchorMargin = 104;
+      let lastActiveHref = null;
+      let lastMirroredTab = null;
+      let scrollSpyRaf = null;
+      let clickLockHref = null;
+      let clickLockTimer = null;
+
+      function isMobileSingleRowMode() {
+        return window.innerWidth <= 767;
+      }
+
+      function setMobileMenuOpen(open) {
+        if (!mainTabsNav || !mobileToggleBtn) return;
+        mainTabsNav.classList.toggle('mobile-nav-open', open);
+        mobileToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      window.__closeMobileSlidesMenu = () => setMobileMenuOpen(false);
+
+      if (mobileToggleBtn) {
+        mobileToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = mainTabsNav && mainTabsNav.classList.contains('mobile-nav-open');
+          setMobileMenuOpen(!isOpen);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!isMobileSingleRowMode() || !mainTabsNav || !mainTabsNav.classList.contains('mobile-nav-open')) return;
+        if (mainTabsNav.contains(e.target) || (mobileStickyNav && mobileStickyNav.contains(e.target))) return;
+        setMobileMenuOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mainTabsNav && mainTabsNav.classList.contains('mobile-nav-open')) {
+          setMobileMenuOpen(false);
+        }
+      });
+
+      function getDesktopSubnavForTab(tabKey) {
+        const key = tabKey || currentActiveTab || 'lobes';
+        return subnavs.find(nav => nav.getAttribute('data-subnav-slide') === key) || null;
+      }
+
+      function scrollToSectionHref(href) {
+        if (!href || href.length < 2) return;
+        const target = document.getElementById(href.slice(1));
+        if (!target) return;
+        setMobileMenuOpen(false);
+        syncStickyNavMetrics();
+        const targetY = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - currentAnchorMargin));
+        history.replaceState(null, '', href);
+
+        clickLockHref = href;
+        clearTimeout(clickLockTimer);
+        clickLockTimer = setTimeout(() => {
+          clickLockHref = null;
+          updateActiveSubnav();
+        }, 720);
+
+        applyActiveHref(href, true);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+
+      function rebuildMobileSubnav(tabKey) {
+        if (!mobileSubnavSlot) return;
+        const key = tabKey || currentActiveTab || 'lobes';
+        if (lastMirroredTab === key) return;
+        lastMirroredTab = key;
+        mobileSubnavSlot.innerHTML = '';
+
+        const srcNav = getDesktopSubnavForTab(key);
+        if (!srcNav) {
+          const span = document.createElement('span');
+          span.className = 'mobile-subnav-slide-title';
+          span.textContent = slideShortTitles[key] || '';
+          mobileSubnavSlot.appendChild(span);
+          return;
+        }
+
+        srcNav.querySelectorAll('a[href^="#"]').forEach(origLink => {
+          const clone = document.createElement('a');
+          clone.href = origLink.getAttribute('href');
+          clone.textContent = origLink.textContent;
+          clone.addEventListener('click', (e) => {
+            e.preventDefault();
+            scrollToSectionHref(clone.getAttribute('href'));
+          });
+          mobileSubnavSlot.appendChild(clone);
+        });
+        mobileSubnavSlot.scrollLeft = 0;
+        lastActiveHref = null;
       }
 
       function syncStickyNavMetrics() {
+        if (isMobileSingleRowMode()) {
+          const barH = mobileStickyNav ? Math.ceil(mobileStickyNav.getBoundingClientRect().height) : 40;
+          currentAnchorMargin = barH + 14;
+          document.documentElement.style.setProperty('--sticky-subnav-top', '4px');
+          document.documentElement.style.setProperty('--anchor-scroll-margin', currentAnchorMargin + 'px');
+          return;
+        }
+        setMobileMenuOpen(false);
         let subnavTop = 4;
         if (mainTabsNav) {
           const cs = window.getComputedStyle(mainTabsNav);
           if (cs.position === 'sticky' || cs.position === '-webkit-sticky') {
-            const topOffset = parseFloat(cs.top) || 6;
-            subnavTop = Math.ceil(mainTabsNav.getBoundingClientRect().height + topOffset + 4);
+            const topOffset = parseFloat(cs.top) || 4;
+            subnavTop = Math.ceil(mainTabsNav.getBoundingClientRect().height + topOffset + 3);
           }
         }
-        const visibleNav = getActiveSubnav();
-        const subnavHeight = visibleNav ? Math.ceil(visibleNav.getBoundingClientRect().height) : 40;
-        currentAnchorMargin = subnavTop + subnavHeight + 12;
+        const desktopNav = getDesktopSubnavForTab(currentActiveTab);
+        const subnavHeight = (desktopNav && desktopNav.offsetParent !== null) ? Math.ceil(desktopNav.getBoundingClientRect().height) : 34;
+        currentAnchorMargin = subnavTop + subnavHeight + 10;
 
         document.documentElement.style.setProperty('--sticky-subnav-top', subnavTop + 'px');
         document.documentElement.style.setProperty('--anchor-scroll-margin', currentAnchorMargin + 'px');
       }
 
-      function setActiveLink(nav, activeLink, allowHorizontalCenter) {
-        const href = activeLink ? activeLink.getAttribute('href') : null;
-        if (lastActiveHrefByNav.get(nav) === href) return;
-        lastActiveHrefByNav.set(nav, href);
-
-        nav.querySelectorAll('a[href^="#"]').forEach(link => {
-          const isMatch = link === activeLink;
-          link.classList.toggle('subnav-active', isMatch);
-          if (isMatch) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-
-        if (allowHorizontalCenter && activeLink && nav.scrollWidth > nav.clientWidth + 4) {
-          const navRect = nav.getBoundingClientRect();
-          const linkRect = activeLink.getBoundingClientRect();
-          const delta = (linkRect.left + linkRect.width / 2) - (navRect.left + navRect.width / 2);
-          if (Math.abs(delta) > 8 && typeof nav.scrollBy === 'function') {
-            nav.scrollBy({ left: delta, behavior: 'smooth' });
-          }
+      function centerActivePillIn(container, activeLink) {
+        if (!container || !activeLink || container.offsetParent === null) return;
+        if (container.scrollWidth <= container.clientWidth + 4) return;
+        const navRect = container.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        const delta = (linkRect.left + linkRect.width / 2) - (navRect.left + navRect.width / 2);
+        if (Math.abs(delta) > 8 && typeof container.scrollBy === 'function') {
+          container.scrollBy({ left: delta, behavior: 'smooth' });
         }
       }
 
+      function applyActiveHref(href, allowCenter) {
+        if (lastActiveHref === href) return;
+        lastActiveHref = href;
+
+        const desktopNav = getDesktopSubnavForTab(currentActiveTab);
+        [desktopNav, mobileSubnavSlot].forEach(container => {
+          if (!container) return;
+          let matchedLink = null;
+          container.querySelectorAll('a[href^="#"]').forEach(link => {
+            const isMatch = link.getAttribute('href') === href;
+            link.classList.toggle('subnav-active', isMatch);
+            if (isMatch) {
+              link.setAttribute('aria-current', 'location');
+              matchedLink = link;
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+          if (allowCenter && matchedLink) {
+            centerActivePillIn(container, matchedLink);
+          }
+        });
+      }
+
       function updateActiveSubnav() {
-        const nav = getActiveSubnav();
-        if (!nav) return;
-        const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+        const desktopNav = getDesktopSubnavForTab(currentActiveTab);
+        if (!desktopNav) return;
+        const links = Array.from(desktopNav.querySelectorAll('a[href^="#"]'));
         if (!links.length) return;
 
-        const threshold = currentAnchorMargin + 28;
-        let chosen = links[0];
-        for (const link of links) {
-          const id = link.getAttribute('href').slice(1);
-          const sec = document.getElementById(id);
-          if (!sec || sec.offsetParent === null) continue;
-          const top = sec.getBoundingClientRect().top;
-          if (top <= threshold) {
-            chosen = link;
+        if (clickLockHref) {
+          applyActiveHref(clickLockHref, false);
+          return;
+        }
+
+        const sections = links.map(link => {
+          const href = link.getAttribute('href');
+          const sec = document.getElementById(href.slice(1));
+          return { href, sec };
+        }).filter(item => item.sec && item.sec.offsetParent !== null);
+
+        if (!sections.length) return;
+
+        // If user reached the bottom of the page, highlight the last section clearly
+        const nearBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 28);
+        if (nearBottom && window.scrollY > 80) {
+          applyActiveHref(sections[sections.length - 1].href, true);
+          return;
+        }
+
+        // Choose the latest section whose top crossed the sticky-nav threshold
+        const threshold = currentAnchorMargin + 36;
+        let chosenHref = sections[0].href;
+        for (const item of sections) {
+          const rect = item.sec.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            chosenHref = item.href;
           }
         }
-        setActiveLink(nav, chosen, true);
+        applyActiveHref(chosenHref, true);
       }
 
       subnavs.forEach(nav => {
         nav.querySelectorAll('a[href^="#"]').forEach(link => {
           link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-            if (!href || href.length < 2) return;
-            const target = document.getElementById(href.slice(1));
-            if (!target) return;
             e.preventDefault();
-            syncStickyNavMetrics();
-            const targetY = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - currentAnchorMargin));
-            history.replaceState(null, '', href);
-            setActiveLink(nav, link, true);
-            window.scrollTo({ top: targetY, behavior: 'smooth' });
+            scrollToSectionHref(link.getAttribute('href'));
           });
         });
       });
 
-      window.__syncStickySubnav = () => {
+      window.__syncStickySubnav = (tabKey) => {
+        clickLockHref = null;
+        lastActiveHref = null;
+        rebuildMobileSubnav(tabKey);
         syncStickyNavMetrics();
         updateActiveSubnav();
       };
@@ -17949,6 +19076,26 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       syncStickyNavMetrics();
+    })();
+
+    // =========================================================================
+    // VIEWPORT SIMULATION PAUSER (Pause off-screen section animations until visible)
+    // =========================================================================
+    (function initViewportSimulationPauser() {
+      if (typeof IntersectionObserver === 'undefined') return;
+      const targets = Array.from(document.querySelectorAll('section[id], header.fairy-header-card'));
+      if (!targets.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle('sim-offscreen', !entry.isIntersecting);
+        });
+      }, { rootMargin: '60px 0px', threshold: 0.01 });
+
+      targets.forEach(el => {
+        el.classList.add('sim-offscreen');
+        observer.observe(el);
+      });
     })();
 
     // Run initial hash route AFTER all slides (1–5) have registered their __slideLifecycle hooks!
