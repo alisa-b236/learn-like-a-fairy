@@ -10315,25 +10315,9 @@
 
       <!-- BANANA IN THE SEA INTERACTIVE VISUAL (קומפקטי: בננה צפה בים + מלחייה + קליפה) -->
       <div class="max-w-2xl mx-auto rounded-2xl bg-[#f5fbff] border-2 border-[#c7e6fb] p-2.5 sm:p-3.5 mb-4">
-        <div class="flex flex-col items-center text-center gap-2 mb-2.5">
-          <div>
-            <h3 class="text-sm sm:text-base text-[#0c4a6e] ap-bold">🍌 בננה צפה בים — כיווני הכוחות במנוחה</h3>
-            <p class="text-xs sm:text-sm text-[#475569]">לחצו על יון (בכפתורים, בציור או בכרטיסיות למטה) לראות את הדיפוזיה והלחץ האלקטרוסטטי</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="בחירת יון להצגת כיווני הכוחות">
-            <button type="button" data-banana-ion="all" class="ap-ion-tab-btn ap-ion-active min-h-[34px] px-3 py-0.5 rounded-xl bg-gradient-to-r from-[#ffe4ef] to-[#fbcfe8] text-[#6e1f43] border-2 border-[#f472b6] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
-              מבט כללי
-            </button>
-            <button type="button" data-banana-ion="k" class="ap-ion-tab-btn min-h-[34px] px-3 py-0.5 rounded-xl bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
-              אשלגן <span class="ap-chem">K⁺</span>
-            </button>
-            <button type="button" data-banana-ion="cl" class="ap-ion-tab-btn min-h-[34px] px-3 py-0.5 rounded-xl bg-white hover:bg-[#ecfdf5] text-[#065f46] border border-[#6ee7b7] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
-              כלור <span class="ap-chem">Cl⁻</span>
-            </button>
-            <button type="button" data-banana-ion="na" class="ap-ion-tab-btn min-h-[34px] px-3 py-0.5 rounded-xl bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] text-xs sm:text-sm cursor-pointer transition whitespace-nowrap">
-              נתרן <span class="ap-chem">Na⁺</span>
-            </button>
-          </div>
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <h3 class="text-sm sm:text-base text-[#0c4a6e] ap-bold">🍌 בננה צפה בים — כיווני הכוחות במנוחה</h3>
+          <span class="ap-mini-hint text-[#0369a1]">לחצו על היונים</span>
         </div>
 
         <!-- Compact Banana Floating in Salty Sea SVG -->
@@ -10527,13 +10511,13 @@
         <!-- Compact Dynamic Selected Ion Explanation -->
         <div id="banana-info-box" class="rounded-xl bg-white/95 border border-[#c7e6fb] p-2.5 text-right">
           <p id="banana-info-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-            <strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. בחרו יון למעלה כדי לראות את כיווני הכוחות עליו!
+            <strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. לחצו על היונים בציור או בכרטיסיות למטה כדי לראות את כיווני הכוחות!
           </p>
         </div>
       </div>
 
       <!-- Compact 3-Card Cheat Sheet of Force Directions (Arrows & Force Colors match everywhere!) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div data-banana-card="k" role="button" tabindex="0" class="ap-cheat-card rounded-xl bg-[#eff6ff] border border-[#bfdbfe] p-3 text-right">
           <div class="flex items-center justify-between mb-1">
             <span class="ap-chem text-base text-[#1e40af]">K⁺</span>
@@ -10566,13 +10550,6 @@
             <strong class="text-[#92680d]">אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span> <span class="text-[#b45309] ap-bold">(שניהם פנימה!)</span>
           </p>
         </div>
-      </div>
-
-      <!-- Careful Class Note about Polarity Flip & Cl- Repulsion -->
-      <div class="rounded-xl bg-[#fff8fb] border border-[#f5c8dc] p-3 text-right">
-        <p class="text-sm text-[#6b3d50] leading-relaxed">
-          <strong class="text-[#9d174d]">✦</strong> במנוחה פנים התא שלילי יותר מהחוץ — לכן ה־<span class="ap-chem">Cl⁻</span> השלילי שבפנים <strong>נדחה</strong> ושואף לצאת החוצה כי בחוץ חיובי יותר (וה־<span class="ap-chem">Cl⁻</span> שבחוץ אינו נמשך פנימה חשמלית — אלא נדחף פנימה מדיפוזיה), ואילו <span class="ap-chem">K⁺</span> שואף לצאת מדיפוזיה ולהיכנס חשמלית. <strong>בזמן פוטנציאל פעולה</strong> המאזן מתהפך לרגע: פנים התא הופך חיובי, ולכן <strong>בחוץ שלילי יותר ביחס לפנים</strong>.
-        </p>
       </div>
     </section>
 
@@ -17000,7 +16977,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       let currentBananaIon = 'all';
 
       const bananaInfoMap = {
-        all: '<strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. בחרו יון למעלה (או לחצו ישירות על יון בציור) כדי לראות את כיווני הכוחות עליו!',
+        all: '<strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. לחצו על היונים בציור או בכרטיסיות למטה כדי לראות את כיווני הכוחות!',
         k: '<strong>אשלגן (<span class="ap-chem">K⁺</span> — קטיון +):</strong> <strong>דיפוזיה החוצה</strong> (כי יש הרבה אשלגן בתוך הבננה ומעט בחוץ), אבל <strong>לחץ אלקטרוסטטי פנימה</strong> (כי הוא חיובי ונמשך אל פנים התא השלילי). שני הכוחות מושכים לכיוונים מנוגדים!',
         cl: '<strong>כלור (<span class="ap-chem">Cl⁻</span> — אניון −):</strong> <strong>דיפוזיה פנימה</strong> (הכלור שבחוץ שואף להיכנס כי יש הרבה ממנו בים המלוח), אבל <strong>לחץ אלקטרוסטטי החוצה</strong> (מכיוון ש־<span class="ap-chem">Cl⁻</span> שלילי ופנים התא שלילי, הכלור שבפנים <strong>נדחה</strong> ושואף לצאת החוצה, והכלור שבחוץ אינו נמשך פנימה חשמלית).',
         na: '<strong>נתרן (<span class="ap-chem">Na⁺</span> — קטיון +):</strong> <strong>שני הכוחות פנימה!</strong> גם <strong>דיפוזיה פנימה</strong> (יש המון נתרן בים שבחוץ ומעט בפנים) וגם <strong>לחץ אלקטרוסטטי פנימה</strong> (הוא חיובי ונמשך לפנים התא השלילי). לכן ברגע שהשער נפתח, <span class="ap-chem">Na⁺</span> שוטף פנימה בעוצמה!'
