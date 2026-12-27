@@ -1213,27 +1213,39 @@
       border: 1px solid #f9a8d4;
       box-shadow: 0 2px 8px rgba(249, 168, 212, 0.30), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
     }
+    .ap-ion-tab-btn {
+      transition: transform 0.34s ease-in-out, box-shadow 0.38s ease-in-out, border-color 0.32s ease-in-out, background-color 0.32s ease-in-out;
+    }
+    .ap-ion-tab-btn:hover {
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.2);
+    }
     .ap-ion-tab-btn.ap-ion-active {
-      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.22);
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.26);
       transform: translateY(-1px);
     }
+    /* Smooth gradual fade-in glow on hover/active for ALL clickable Slide 5 SVG & UI elements.
+       Note: Base filter MUST use drop-shadow(0 0 0px rgba(..., 0)) so CSS interpolates smoothly instead of snapping! */
     .ap-banana-ion-hit {
       cursor: pointer;
-      transition: opacity 0.22s ease, filter 0.2s ease;
+      filter: drop-shadow(0 0 0px rgba(236, 72, 153, 0));
+      transition: opacity 0.42s ease-in-out, filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s ease-in-out;
     }
-    .ap-banana-ion-hit:hover {
-      filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.45));
+    .ap-banana-ion-hit:hover,
+    .ap-banana-ion-hit:focus-visible,
+    .ap-banana-ion-hit:active {
+      filter: drop-shadow(0 0 7px rgba(236, 72, 153, 0.48));
     }
     .ap-cheat-card {
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 0 0 0 rgba(236, 72, 153, 0), 0 0 0 rgba(139, 92, 246, 0);
+      transition: transform 0.42s ease-in-out, box-shadow 0.42s ease-in-out, border-color 0.38s ease-in-out, background-color 0.38s ease-in-out;
     }
     .ap-cheat-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(139, 92, 246, 0.12);
+      box-shadow: 0 0 0 0 rgba(236, 72, 153, 0), 0 8px 18px rgba(139, 92, 246, 0.16);
     }
     .ap-cheat-card.ap-cheat-active {
-      box-shadow: 0 0 0 2.5px #f472b6, 0 6px 16px rgba(236, 72, 153, 0.16);
+      box-shadow: 0 0 0 2.5px #f472b6, 0 8px 20px rgba(236, 72, 153, 0.22);
       transform: translateY(-2px);
     }
     #view-action-potential .ap-mini-hint {
@@ -1243,15 +1255,93 @@
       font-size: 13px !important;
       line-height: 1.3 !important;
     }
+    /* Diffusion Vitaminchik bottle soft gradual glow */
+    #diff-bottle {
+      filter: drop-shadow(0 0 0px rgba(239, 68, 68, 0));
+      transition: filter 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
     #ap-diffusion-svg:hover #diff-bottle,
+    #ap-diffusion-svg:focus-visible #diff-bottle,
+    #ap-diffusion-svg:active #diff-bottle,
     #diff-bottle:hover {
-      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.48));
+      filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.52));
     }
-    #ap-elec-svg:hover {
-      filter: drop-shadow(0 0 7px rgba(139, 92, 246, 0.25));
+    /* Electrostatic 4 ions soft gradual glow */
+    #ap-elec-svg {
+      filter: drop-shadow(0 0 0px rgba(139, 92, 246, 0));
+      transition: filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #ap-dam-svg:hover #dam-gate {
-      filter: drop-shadow(0 0 7px rgba(124, 58, 237, 0.45));
+    #ap-elec-svg:hover,
+    #ap-elec-svg:focus-visible,
+    #ap-elec-svg:active {
+      filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.34));
+    }
+    #elec-cat-outer,
+    #elec-cat-inner,
+    #elec-an-inner,
+    #elec-an-outer {
+      filter: drop-shadow(0 0 0px rgba(139, 92, 246, 0));
+      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #ap-elec-svg:hover #elec-cat-outer,
+    #ap-elec-svg:hover #elec-cat-inner,
+    #ap-elec-svg:active #elec-cat-outer,
+    #ap-elec-svg:active #elec-cat-inner {
+      filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.36));
+    }
+    #ap-elec-svg:hover #elec-an-inner,
+    #ap-elec-svg:hover #elec-an-outer,
+    #ap-elec-svg:active #elec-an-inner,
+    #ap-elec-svg:active #elec-an-outer {
+      filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.36));
+    }
+    /* Dam gate & clickable Dam SVG soft gradual glow */
+    #dam-gate {
+      filter: drop-shadow(0 0 0px rgba(124, 58, 237, 0));
+      transition: filter 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #ap-dam-svg:hover #dam-gate,
+    #ap-dam-svg:focus-visible #dam-gate,
+    #ap-dam-svg:active #dam-gate {
+      filter: drop-shadow(0 0 9px rgba(124, 58, 237, 0.48));
+    }
+    /* Smooth gradual hover/active glow for clickable buttons, cell ions & stage pills in Slide 5 */
+    #view-action-potential button,
+    #view-action-potential .cell-all-ion-group {
+      transition: transform 0.32s ease-in-out, box-shadow 0.4s ease-in-out, background-color 0.32s ease-in-out, border-color 0.32s ease-in-out, opacity 0.4s ease-in-out, filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #view-action-potential .cell-all-ion-group {
+      filter: drop-shadow(0 0 0px rgba(139, 92, 246, 0));
+    }
+    #view-action-potential .cell-all-ion-group:hover,
+    #view-action-potential .cell-all-ion-group:focus-visible,
+    #view-action-potential .cell-all-ion-group:active {
+      filter: drop-shadow(0 0 7px rgba(139, 92, 246, 0.38));
+    }
+    #view-action-potential #ap-cursor-dot .ap-drag-halo {
+      transition: r 0.34s ease-in-out, opacity 0.42s ease-in-out !important;
+    }
+    #view-action-potential #ap-ann-sub,
+    #view-action-potential #ap-ann-inhibit,
+    #view-action-potential #ap-ann-depol,
+    #view-action-potential #ap-ann-peak,
+    #view-action-potential #ap-ann-repol,
+    #view-action-potential #ap-ann-hyper,
+    #view-action-potential #ap-threshold-ring {
+      transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out !important;
+    }
+    #view-action-potential #banana-forces-k,
+    #view-action-potential #banana-forces-cl,
+    #view-action-potential #banana-forces-na {
+      transition: opacity 0.45s ease-in-out !important;
+    }
+    #view-action-potential #cell-one-ch-k,
+    #view-action-potential #cell-one-ch-cl,
+    #view-action-potential #cell-one-ch-na {
+      transition: opacity 0.45s ease-in-out;
+    }
+    #cell-one-explain-box {
+      transition: border-color 0.42s ease-in-out, box-shadow 0.42s ease-in-out, background-color 0.42s ease-in-out;
     }
     /* Clean readable body font for Self-Check Quiz answer options */
     #view-action-potential button.ap-quiz-opt,
@@ -2214,7 +2304,8 @@
       touch-action: manipulation;
     }
     .header-fairy-interactive {
-      transition: filter 0.2s ease;
+      filter: drop-shadow(0 0 0px rgba(244, 114, 182, 0));
+      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       outline: none !important;
     }
     .header-fairy-interactive * {
@@ -11228,14 +11319,14 @@
         <!-- Visual Vote-Weighing Balance Meter with Explicit mV markers! -->
         <div class="bg-white/95 rounded-xl border border-[#e5dcff] p-3">
           <div class="ap-meter-labels flex items-center justify-between sm:block sm:relative sm:h-5 text-xs nh-bold text-[#6b3d50] mb-1.5 gap-1" dir="ltr">
-            <span class="sm:absolute sm:left-1 sm:top-0 text-[#9d174d] whitespace-nowrap">עיכוב (<span class="ap-chem">-80</span><span class="hidden sm:inline"> mV</span>)</span>
+            <span class="sm:absolute sm:left-1 sm:top-0 text-[#9d174d] whitespace-nowrap">↓ עיכוב (<span class="ap-chem">-80</span><span class="hidden sm:inline"> mV</span>)</span>
             <span class="sm:absolute sm:left-[40%] sm:-translate-x-1/2 sm:top-0 text-[#4c2e7a] whitespace-nowrap">מנוחה (<span class="ap-chem">-70</span><span class="hidden sm:inline"> mV</span>)</span>
-            <span class="sm:absolute sm:left-[80%] sm:-translate-x-1/2 sm:top-0 text-[#be185d] whitespace-nowrap">סף (<span class="ap-chem">-55</span><span class="hidden sm:inline"> mV</span>) ✦</span>
+            <span class="sm:absolute sm:left-[80%] sm:-translate-x-1/2 sm:top-0 text-[#be185d] whitespace-nowrap">↑ סף (<span class="ap-chem">-55</span><span class="hidden sm:inline"> mV</span>) ✦</span>
           </div>
           <div class="relative h-5 rounded-full border border-[#d8b4fe] overflow-hidden" dir="ltr" style="background: linear-gradient(90deg, #ffe4ef 0%, #f9e6f3 39.5%, #f3eeff 40.5%, #ede9fe 79.5%, #bbf7d0 80.5%, #86efac 100%);">
             <div class="absolute top-0 bottom-0 left-[40%] -translate-x-1/2 w-0.5 bg-[#8b5cf6]/80"></div>
             <div class="absolute top-0 bottom-0 left-[80%] -translate-x-1/2 w-1 bg-[#ec4899] z-10"></div>
-            <div id="ap-vote-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#8b5cf6] border-2 border-white shadow-md z-20" style="left: 40%; transition: left 0.14s ease-out, background-color 0.2s ease;"></div>
+            <div id="ap-vote-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#8b5cf6] border-2 border-white shadow-md z-20" style="left: 40%; transition: left 0.36s ease-in-out, background-color 0.32s ease-in-out;"></div>
           </div>
           <p id="ap-vote-status" class="mt-2 text-sm text-[#5c3344] text-center sm:text-right leading-relaxed">
             במצב מנוחה (<span class="ap-chem">-70 mV</span> · פולריזציה): הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.
@@ -11263,14 +11354,14 @@
           </div>
         </div>
 
-        <!-- 6 Quick Phase Jump Pills with mV values -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" role="group" aria-label="קפיצה לשלבי פוטנציאל הפעולה">
-          <button type="button" data-ap-t="6" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מנוחה (<span class="ap-chem">-70</span>)</button>
-          <button type="button" data-ap-t="21" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מתחת לסף</button>
-          <button type="button" data-ap-t="48" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#fff0f6] text-[#9d174d] border border-[#f9a8d4] cursor-pointer transition">סף (<span class="ap-chem">-55</span>)</button>
-          <button type="button" data-ap-t="58" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] cursor-pointer transition">דפולריזציה ↑</button>
-          <button type="button" data-ap-t="69" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] cursor-pointer transition">רה-פולריזציה</button>
-          <button type="button" data-ap-t="83" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#f0fdf7] text-[#164e3a] border border-[#95d5b2] cursor-pointer transition">היפר (<span class="ap-chem">-80</span>)</button>
+        <!-- 6 Quick Phase Jump Pills (dir="ltr" so left-to-right matches the time slider & graph below 1:1!) -->
+        <div dir="ltr" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" role="group" aria-label="קפיצה לשלבי פוטנציאל הפעולה משמאל לימין לפי ציר הזמן בגרף">
+          <button type="button" dir="rtl" data-ap-t="6" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מנוחה (<span class="ap-chem">-70</span>)</button>
+          <button type="button" dir="rtl" data-ap-t="21" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#d8b4fe] cursor-pointer transition">מתחת לסף</button>
+          <button type="button" dir="rtl" data-ap-t="48" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#fff0f6] text-[#9d174d] border border-[#f9a8d4] cursor-pointer transition">סף (<span class="ap-chem">-55</span>)</button>
+          <button type="button" dir="rtl" data-ap-t="58" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#fffbeb] text-[#92400e] border border-[#fcd34d] cursor-pointer transition">דפולריזציה ↑</button>
+          <button type="button" dir="rtl" data-ap-t="69" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#eff6ff] text-[#1e40af] border border-[#93c5fd] cursor-pointer transition">רה-פולריזציה ↓</button>
+          <button type="button" dir="rtl" data-ap-t="83" class="btn-ap-stage min-h-[38px] px-2 py-1 rounded-xl text-xs bg-white hover:bg-[#f0fdf7] text-[#164e3a] border border-[#95d5b2] cursor-pointer transition">היפר (<span class="ap-chem">-80</span>) ↓</button>
         </div>
       </div>
 
@@ -11315,17 +11406,17 @@
           <rect x="6" y="6" width="152" height="26" rx="13" fill="#f3eeff" stroke="#c4b5fd" stroke-width="1.4"/>
           <text x="82" y="24" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מתח הממברנה (mV)</text>
 
-          <!-- Horizontal Reference Gridlines with Explicit mV Labels -->
+          <!-- Horizontal Reference Gridlines with Explicit mV & Up/Down Polarity Labels -->
           <line x1="168" y1="50" x2="836" y2="50" stroke="#e9e1f8" stroke-width="1.3"/>
-          <rect x="10" y="38" width="146" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
-          <text x="83" y="55" text-anchor="middle" class="ap-svg-xs" fill="#92400e">שיא (חיובי +)</text>
+          <rect x="6" y="38" width="154" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+          <text x="83" y="55" text-anchor="middle" class="ap-svg-xs" fill="#92400e">↑ שיא (חיובי +)</text>
 
           <line x1="168" y1="122" x2="836" y2="122" stroke="#dfd5f4" stroke-width="1.5"/>
           <rect x="34" y="110" width="102" height="24" rx="12" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.2"/>
           <text x="85" y="127" text-anchor="middle" direction="ltr" class="ap-svg-xs" fill="#6b3d50">0 mV</text>
 
           <line x1="168" y1="186" x2="836" y2="186" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="8 6"/>
-          <rect x="8" y="173" width="150" height="26" rx="13" fill="#fff0f6" stroke="#f472b6" stroke-width="1.5"/>
+          <rect x="6" y="173" width="154" height="26" rx="13" fill="#fff0f6" stroke="#f472b6" stroke-width="1.5"/>
           <text x="83" y="191" text-anchor="middle" class="ap-svg-xs" fill="#9d174d">סף (⁦-55 mV⁩)</text>
 
           <line x1="168" y1="222" x2="836" y2="222" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5 5"/>
@@ -11334,47 +11425,48 @@
 
           <line x1="168" y1="258" x2="836" y2="258" stroke="#e9e1f8" stroke-width="1.3"/>
           <rect x="6" y="246" width="154" height="24" rx="12" fill="#f0fdf7" stroke="#95d5b2" stroke-width="1.3"/>
-          <text x="83" y="263" text-anchor="middle" class="ap-svg-xs" fill="#164e3a">היפר (⁦-80 mV⁩)</text>
+          <text x="83" y="263" text-anchor="middle" class="ap-svg-xs" fill="#164e3a">↓ היפר (⁦-80 mV⁩)</text>
 
           <!-- Axes frame -->
           <line x1="168" y1="38" x2="168" y2="278" stroke="#b794f4" stroke-width="2"/>
           <line x1="168" y1="278" x2="836" y2="278" stroke="#b794f4" stroke-width="2"/>
-          <text x="396" y="304" text-anchor="middle" class="ap-svg-sm" fill="#5c3344">התקדמות הזמן →</text>
+          <text id="ap-time-axis-label" x="370" y="304" text-anchor="middle" class="ap-svg-sm" fill="#5c3344" style="transition: opacity 0.35s ease-in-out;">התקדמות הזמן →</text>
 
-          <!-- Progressive Annotations (ALL start opacity="0" — ZERO spoilers on initial load!) -->
-          <g id="ap-ann-sub" opacity="0" style="transition: opacity 0.25s ease;">
+          <!-- Progressive Annotations (ALL start hidden & float smoothly in with ease-in-out!) -->
+          <g id="ap-ann-sub" opacity="0" style="transform: translateY(6px); transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out;">
             <rect x="218" y="138" width="188" height="26" rx="13" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.4"/>
             <text x="312" y="156" text-anchor="middle" class="ap-svg-xs" fill="#6d28d9">גירוי מתחת לסף (נכבה)</text>
             <line x1="312" y1="164" x2="312" y2="195" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3 3"/>
           </g>
 
-          <g id="ap-ann-inhibit" opacity="0" style="transition: opacity 0.25s ease;">
-            <rect x="172" y="138" width="286" height="26" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-            <text x="315" y="156" text-anchor="middle" class="ap-svg-xs" fill="#065f46">מסר מעכב — כניסת ⁦Cl⁻⁩ (מתחת ל־⁦-70 mV⁩)</text>
-            <line x1="313" y1="164" x2="313" y2="234" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <!-- Inhibition annotation positioned DOWN below the dip so down = more negative is crystal clear! -->
+          <g id="ap-ann-inhibit" opacity="0" style="transform: translateY(6px); transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out;">
+            <line x1="313" y1="252" x2="313" y2="282" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <rect x="172" y="282" width="296" height="28" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="320" y="301" text-anchor="middle" class="ap-svg-xs" fill="#065f46">↓ מסר מעכב — כניסת ⁦Cl⁻⁩ (מתחת ל־⁦-70 mV⁩)</text>
           </g>
 
           <!-- EXPLICIT Depolarization Upward Jump Annotation directly beside the rising stroke! -->
-          <g id="ap-ann-depol" opacity="0" style="transition: opacity 0.25s ease;">
+          <g id="ap-ann-depol" opacity="0" style="transform: translateY(6px); transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out;">
             <rect x="256" y="74" width="234" height="38" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
             <text x="373" y="90" text-anchor="middle" class="ap-svg-xs" fill="#92400e">↑ דפולריזציה (הקפיצה למעלה)</text>
             <text x="373" y="106" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#b45309" style="font-size:12px !important;">חוצים ⁦-55 mV⁩ ← פוטנציאל פעולה!</text>
             <path d="M 490 94 L 528 112" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
           </g>
 
-          <g id="ap-ann-peak" opacity="0" style="transition: opacity 0.25s ease;">
+          <g id="ap-ann-peak" opacity="0" style="transform: translateY(6px); transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out;">
             <rect x="514" y="10" width="136" height="26" rx="13" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
-            <text x="582" y="28" text-anchor="middle" class="ap-svg-xs" fill="#92400e">שיא חיובי (+)</text>
+            <text x="582" y="28" text-anchor="middle" class="ap-svg-xs" fill="#92400e">↑ שיא חיובי (+)</text>
           </g>
 
-          <g id="ap-ann-repol" opacity="0" style="transition: opacity 0.25s ease;">
+          <g id="ap-ann-repol" opacity="0" style="transform: translateY(6px); transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out;">
             <rect x="654" y="88" width="166" height="26" rx="13" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
             <text x="737" y="106" text-anchor="middle" class="ap-svg-xs" fill="#1e40af">חזרה (רה-פולריזציה ↓)</text>
           </g>
 
-          <g id="ap-ann-hyper" opacity="0" style="transition: opacity 0.25s ease;">
+          <g id="ap-ann-hyper" opacity="0" style="transform: translateY(6px); transition: opacity 0.42s ease-in-out, transform 0.42s ease-in-out;">
             <rect x="536" y="282" width="308" height="28" rx="14" fill="#f0fdf7" stroke="#34d399" stroke-width="1.5"/>
-            <text x="690" y="301" text-anchor="middle" class="ap-svg-xs" fill="#065f46">היפר-פולריזציה (⁦-80 mV⁩) · "פסק זמן של התא"</text>
+            <text x="690" y="301" text-anchor="middle" class="ap-svg-xs" fill="#065f46">↓ היפר-פולריזציה (⁦-80 mV⁩) · "פסק זמן של התא"</text>
           </g>
 
           <!-- Threshold Crossing Point Marker (-55 mV, appears ONLY once signal reaches threshold!) -->
@@ -17127,6 +17219,48 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       let cellSelectedIon = 'k'; // 'cl' | 'k' | 'na'
       let cellSelectedForce = 'diffusion'; // 'diffusion' | 'electrostatic'
+      let cellOneFocusPos = { x: 210, y: 140 };
+      let cellOneFocusRaf = null;
+      let cellOneHasBooted = false;
+
+      function easeInOutCubic(u) {
+        return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      }
+
+      function stopCellOneAnim() {
+        if (cellOneFocusRaf) {
+          cancelAnimationFrame(cellOneFocusRaf);
+          cellOneFocusRaf = null;
+        }
+      }
+
+      function animateCellOneIonTo(tx, ty, instant = false) {
+        stopCellOneAnim();
+        if (!cellOneFocusIon) return;
+        if (instant || prefersReducedMotion || (Math.abs(tx - cellOneFocusPos.x) < 0.5 && Math.abs(ty - cellOneFocusPos.y) < 0.5)) {
+          cellOneFocusPos = { x: tx, y: ty };
+          cellOneFocusIon.setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)})`);
+          return;
+        }
+        const sx = cellOneFocusPos.x;
+        const sy = cellOneFocusPos.y;
+        const duration = 560; // Smooth slow-start & slow-end ease-in-out glide!
+        const t0 = performance.now();
+        function step(now) {
+          const raw = Math.min(1, (now - t0) / duration);
+          const e = easeInOutCubic(raw);
+          const cx = sx + (tx - sx) * e;
+          const cy = sy + (ty - sy) * e;
+          cellOneFocusPos = { x: cx, y: cy };
+          cellOneFocusIon.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
+          if (raw < 1) {
+            cellOneFocusRaf = requestAnimationFrame(step);
+          } else {
+            cellOneFocusRaf = null;
+          }
+        }
+        cellOneFocusRaf = requestAnimationFrame(step);
+      }
 
       const cellIonConfigs = {
         cl: {
@@ -17273,10 +17407,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           ).join('');
         }
 
-        // Move & style the focused ion + its force-colored aura
-        if (cellOneFocusIon) {
-          cellOneFocusIon.setAttribute('transform', `translate(${fCfg.ionPos[0]} ${fCfg.ionPos[1]})`);
-        }
+        // Move & style the focused ion + its force-colored aura with smooth ease-in-out glide!
+        animateCellOneIonTo(fCfg.ionPos[0], fCfg.ionPos[1], !cellOneHasBooted);
+        cellOneHasBooted = true;
         if (cellOneAura) cellOneAura.setAttribute('fill', auraUrl);
         if (cellOneRing) {
           cellOneRing.setAttribute('stroke', forceColor);
@@ -17291,16 +17424,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           cellOneIonSym.setAttribute('fill', cfg.text);
         }
 
-        // Render labeled direction arrow
+        // Render labeled direction arrow with soft ease-in-out fade
         if (cellOneArrowLayer) {
           const lb = fCfg.labelBox;
           const dashAttr = isDiff ? ' stroke-dasharray="6 4"' : '';
+          cellOneArrowLayer.style.transition = 'none';
+          cellOneArrowLayer.style.opacity = '0';
           cellOneArrowLayer.innerHTML = `
             <path d="${fCfg.arrowPath}" stroke="${forceColor}" stroke-width="4" stroke-linecap="round"${dashAttr}/>
             <path d="${fCfg.headPath}" stroke="${forceColor}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <rect x="${lb.x}" y="${lb.y}" width="${lb.w}" height="26" rx="13" fill="${pillBg}" stroke="${forceColor}" stroke-width="1.5"/>
             <text x="${lb.x + lb.w / 2}" y="${lb.y + 17.5}" text-anchor="middle" class="ap-svg-xs" fill="${pillText}" style="font-size:12px !important;">${lb.text}</text>
           `;
+          requestAnimationFrame(() => {
+            cellOneArrowLayer.style.transition = 'opacity 0.45s ease-in-out';
+            cellOneArrowLayer.style.opacity = '1';
+          });
         }
 
         // Update side explanation panel
@@ -18221,14 +18360,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           apLiveMvVal.style.direction = isHeb ? 'rtl' : 'ltr';
         }
 
-        // Reveal graph annotations & threshold marker progressively (ZERO spoilers at initial t=6!)
-        if (apAnnSub) apAnnSub.setAttribute('opacity', (t >= 17 && t < 95 && inhibitLevel === 0) ? '1' : '0');
-        if (apAnnInhibit) apAnnInhibit.setAttribute('opacity', (t >= 15 && t <= 34 && inhibitLevel > 0) ? '1' : '0');
+        // Reveal graph annotations & threshold marker progressively with smooth ease-in-out float!
+        function setApAnnVisible(el, vis) {
+          if (!el) return;
+          el.setAttribute('opacity', vis ? '1' : '0');
+          el.style.transform = vis ? 'translateY(0px)' : 'translateY(6px)';
+        }
+        const showInhibitAnn = (t >= 15 && t <= 34 && inhibitLevel > 0);
+        setApAnnVisible(apAnnSub, t >= 17 && t < 95 && inhibitLevel === 0);
+        setApAnnVisible(apAnnInhibit, showInhibitAnn);
+        const apTimeAxisLabel = document.getElementById('ap-time-axis-label');
+        if (apTimeAxisLabel) apTimeAxisLabel.setAttribute('opacity', showInhibitAnn ? '0' : '1');
         if (apThresholdRing) apThresholdRing.setAttribute('opacity', (t >= 47.5 && t < 95) ? '1' : '0');
-        if (apAnnDepol) apAnnDepol.setAttribute('opacity', (t >= 49.5 && t < 95) ? '1' : '0');
-        if (apAnnPeak) apAnnPeak.setAttribute('opacity', (t >= 58 && t < 95) ? '1' : '0');
-        if (apAnnRepol) apAnnRepol.setAttribute('opacity', (t >= 66 && t < 95) ? '1' : '0');
-        if (apAnnHyper) apAnnHyper.setAttribute('opacity', (t >= 78 && t < 95) ? '1' : '0');
+        setApAnnVisible(apAnnDepol, t >= 49.5 && t < 95);
+        setApAnnVisible(apAnnPeak, t >= 58 && t < 95);
+        setApAnnVisible(apAnnRepol, t >= 66 && t < 95);
+        setApAnnVisible(apAnnHyper, t >= 78 && t < 95);
 
         // Sync Na+ 2-subunit channel (x=172)
         const naOpen = smoothstep(46.5, 49.5, t) * (1 - smoothstep(61.5, 64.5, t));
@@ -18361,18 +18508,65 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       }
 
-      // Play / Pause loop for Action Potential slider
+      // Play / Pause loop & Smooth Animated Glide for Action Potential Graph
       let apPlaying = false;
       let apPlayRaf = null;
+      let apGlideRaf = null;
       let apLastTs = 0;
 
+      function stopApGlide() {
+        if (apGlideRaf) {
+          cancelAnimationFrame(apGlideRaf);
+          apGlideRaf = null;
+        }
+      }
+
       function stopApPlay() {
+        stopApGlide();
         apPlaying = false;
         if (apPlayRaf) {
           cancelAnimationFrame(apPlayRaf);
           apPlayRaf = null;
         }
         if (btnApPlay) btnApPlay.textContent = '▶ הפעלת הגרף';
+      }
+
+      function animateApTo(targetT, opts = {}) {
+        stopApPlay();
+        stopVoteDecay();
+        const destT = Math.max(0, Math.min(100, Number(targetT)));
+        const source = opts.source || 'timeline';
+        if (source !== 'vote') {
+          inhibitLevel = 0;
+          keepVoteFireMsg = false;
+        }
+        const startT = apCurrentT;
+        const delta = Math.abs(destT - startT);
+        if (prefersReducedMotion || delta < 0.35) {
+          updateActionPotential(destT, source);
+          return;
+        }
+        const duration = opts.durationMs || Math.max(300, Math.min(720, Math.round(delta * 9.5)));
+        const t0 = performance.now();
+        let crossedChime = (startT >= 48);
+
+        function glideStep(now) {
+          const raw = Math.min(1, (now - t0) / duration);
+          const e = easeInOutCubic(raw);
+          const nextT = startT + (destT - startT) * e;
+          if (!crossedChime && nextT >= 48) {
+            crossedChime = true;
+            if (window.playFairyChime) window.playFairyChime('success');
+          }
+          updateActionPotential(nextT, source);
+          if (raw < 1) {
+            apGlideRaf = requestAnimationFrame(glideStep);
+          } else {
+            apGlideRaf = null;
+            updateActionPotential(destT, source);
+          }
+        }
+        apGlideRaf = requestAnimationFrame(glideStep);
       }
 
       function startApPlay(fromT, preserveVoteMsg = false) {
@@ -18421,10 +18615,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       }
 
-      // Direct Pointer Dragging on the Voltage Graph SVG
+      // Direct Pointer Click (smooth animated glide!) & Drag Scrubbing on the Voltage Graph SVG
       const apGraphSvg = document.getElementById('ap-graph-svg');
       if (apGraphSvg) {
         let apGraphDragging = false;
+        let apGraphDragged = false;
+        let apPointerDownX = 0;
         let lastDragThresholdCrossed = false;
 
         function clientXToApT(clientX) {
@@ -18470,6 +18666,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         apGraphSvg.addEventListener('pointerdown', (e) => {
           if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
           apGraphDragging = true;
+          apGraphDragged = false;
+          apPointerDownX = e.clientX;
           lastDragThresholdCrossed = (apCurrentT >= 48);
           document.body.classList.add('ap-body-dragging');
           if (window.getSelection) {
@@ -18477,12 +18675,15 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           }
           if (apCursorDot) apCursorDot.classList.add('ap-dragging');
           try { apGraphSvg.setPointerCapture(e.pointerId); } catch (_) {}
-          applyGraphPointerDrag(e.clientX);
+          // On click/tap, glide smoothly to the clicked position instead of jumping instantly!
+          animateApTo(clientXToApT(e.clientX));
           e.preventDefault();
         });
 
         apGraphSvg.addEventListener('pointermove', (e) => {
           if (!apGraphDragging) return;
+          if (!apGraphDragged && Math.abs(e.clientX - apPointerDownX) < 6) return;
+          apGraphDragged = true;
           applyGraphPointerDrag(e.clientX);
           e.preventDefault();
         });
@@ -18503,11 +18704,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       apStageButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-          stopApPlay();
-          stopVoteDecay();
-          inhibitLevel = 0;
-          keepVoteFireMsg = false;
-          updateActionPotential(Number(btn.getAttribute('data-ap-t')));
+          animateApTo(Number(btn.getAttribute('data-ap-t')));
         });
       });
 
@@ -18561,14 +18758,12 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           keepVoteFireMsg = false;
           stopVoteDecay();
           setVoteVisual(40, '#8b5cf6', 'במצב מנוחה (⁦-70 mV⁩ · פולריזציה): הנוירון במצב היכון ומחכה למסרים. נסו להוסיף מסר מעורר (אקסיטטורי) או מעכב (אינהיביטורי) כדי לראות את השקלול.');
-          stopApPlay();
-          updateActionPotential(6, 'vote');
+          animateApTo(6, { source: 'vote', durationMs: 380 });
         } else if (voteLevel < 0) {
           inhibitLevel = Math.abs(voteLevel);
           keepVoteFireMsg = false;
           setVoteVisual(pct, '#059669', 'מסר מעכב (אינהיביטורי) פתח את תעלת ⁦Cl⁻⁩! יוני כלור שליליים נכנסו והורידו את המתח מתחת ל־⁠⁦-70 mV⁩ (רחוק מהסף ⁦-55 mV⁩).');
-          stopApPlay();
-          updateActionPotential(21, 'vote');
+          animateApTo(21, { source: 'vote', durationMs: 360 });
           if (enableDecay) startVoteDecay();
         } else if (voteLevel < VOTE_THRESH) {
           inhibitLevel = 0;
@@ -18578,8 +18773,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             ? 'כמעט שם — עוד מסר מעורר אחד לפריצת הסף (⁦-55 mV⁩)! אם לא יגיע בזמן, המתח דועך חזרה ל־⁠⁦-70 mV⁩.'
             : `עוד ${remaining} מסרים מעוררים עד הסף (⁦-55 mV⁩) — אם לא מגיעים מסרים נוספים בזמן, המתח דועך חזרה ל־⁠⁦-70 mV⁩.`;
           setVoteVisual(pct, '#7c3aed', stepMsg);
-          stopApPlay();
-          updateActionPotential(21, 'vote');
+          animateApTo(21, { source: 'vote', durationMs: 360 });
           if (enableDecay) startVoteDecay();
         } else {
           inhibitLevel = 0;
@@ -18809,6 +19003,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
         stopDiffusion();
         stopElec();
+        stopCellOneAnim();
         stopDamAnim();
         stopApPlay();
         stopVoteDecay();
