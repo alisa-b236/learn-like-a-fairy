@@ -1956,6 +1956,36 @@
     .cell-force-toggle-btn {
       transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
+    .cu-controls-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .cu-ion-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cu-force-buttons-grid:not(.hidden) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cu-all-forces-box:not(.hidden) {
+      display: flex;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .cu-controls-top-grid {
+        grid-template-columns: minmax(220px, 0.92fr) minmax(240px, 1.08fr);
+        gap: 16px;
+      }
+      .cu-force-buttons-grid:not(.hidden) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+    }
     .cell-all-ion-group {
       transition: opacity 0.22s ease;
       cursor: pointer;
@@ -11265,90 +11295,78 @@
 
       <div id="ap-cell-unified-card" class="rounded-2xl bg-gradient-to-b from-[#fcfaff] via-white to-[#fff8fc] border border-[#e3daf9] p-3 sm:p-4">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- Side Controls, Explanation & Compact Legend (Right in RTL on desktop; Top/Bottom on mobile) -->
-          <div class="lg:col-span-5 flex flex-col gap-3">
-            <!-- 1. Unified 4-Button Selector (Cl- / K+ / Na+ / הכל ביחד) -->
-            <div>
+        <div class="flex flex-col gap-3">
+          <!-- Top Compact Controls Row: 2x2 Compact Ions (Right) + 2 Stacked Force Buttons (Left) -->
+          <div class="cu-controls-top-grid">
+            <!-- 1. Compact 2x2 Ion Selector (Cl- / K+ / Na+ / הכל ביחד) -->
+            <div class="flex flex-col">
               <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">1. בחרו יון או את הכל ביחד:</div>
-              <div class="grid grid-cols-2 lg:grid-cols-1 gap-2" role="group" aria-label="בחירת יון או מצב הכל ביחד בעיגול התא">
-                <button type="button" data-cell-ion="cl" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46] flex items-center justify-between gap-1.5 cursor-pointer text-right">
-                  <span class="inline-flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-xs font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
-                    <span class="text-xs sm:text-sm font-bold">כלור</span>
-                  </span>
-                  <span class="text-[11px] text-[#047857] hidden sm:inline">אניון (<span dir="ltr">−</span>)</span>
+              <div class="cu-ion-grid" role="group" aria-label="בחירת יון או מצב הכל ביחד בעיגול התא">
+                <button type="button" data-cell-ion="cl" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46] flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-xs font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
+                  <span class="text-xs sm:text-sm font-bold whitespace-nowrap">כלור</span>
                 </button>
 
-                <button type="button" data-cell-ion="k" aria-pressed="true" class="cell-ion-btn cell-ion-selected w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#2563eb] bg-[#eff6ff] text-[#1e40af] flex items-center justify-between gap-1.5 cursor-pointer text-right">
-                  <span class="inline-flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full bg-[#bae6fd] border-2 border-[#2563eb] inline-flex items-center justify-center text-xs font-bold text-[#1e3a8a] shrink-0" dir="ltr">K⁺</span>
-                    <span class="text-xs sm:text-sm font-bold">אשלגן</span>
-                  </span>
-                  <span class="text-[11px] text-[#1d4ed8] hidden sm:inline">קטיון (<span dir="ltr">+</span>)</span>
+                <button type="button" data-cell-ion="k" aria-pressed="true" class="cell-ion-btn cell-ion-selected w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#2563eb] bg-[#eff6ff] text-[#1e40af] flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#bae6fd] border-2 border-[#2563eb] inline-flex items-center justify-center text-xs font-bold text-[#1e3a8a] shrink-0" dir="ltr">K⁺</span>
+                  <span class="text-xs sm:text-sm font-bold whitespace-nowrap">אשלגן</span>
                 </button>
 
-                <button type="button" data-cell-ion="na" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#fed7aa] bg-[#fff7ed] text-[#9a3412] flex items-center justify-between gap-1.5 cursor-pointer text-right">
-                  <span class="inline-flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#ea580c] inline-flex items-center justify-center text-xs font-bold text-[#7c2d12] shrink-0" dir="ltr">Na⁺</span>
-                    <span class="text-xs sm:text-sm font-bold">נתרן</span>
-                  </span>
-                  <span class="text-[11px] text-[#c2410c] hidden sm:inline">קטיון (<span dir="ltr">+</span>)</span>
+                <button type="button" data-cell-ion="na" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#fed7aa] bg-[#fff7ed] text-[#9a3412] flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#ea580c] inline-flex items-center justify-center text-xs font-bold text-[#7c2d12] shrink-0" dir="ltr">Na⁺</span>
+                  <span class="text-xs sm:text-sm font-bold whitespace-nowrap">נתרן</span>
                 </button>
 
-                <button type="button" data-cell-ion="all" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#e9d5ff] bg-gradient-to-l from-[#fff5f9] via-[#f8f5ff] to-[#f2f7ff] text-[#5b21b6] flex items-center justify-between gap-1.5 cursor-pointer text-right">
-                  <span class="inline-flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#fce7f3] to-[#ddd6fe] border-2 border-[#c4b5fd] inline-flex items-center justify-center text-xs font-bold text-[#5b21b6] shrink-0">✦</span>
-                    <span class="text-xs sm:text-sm font-bold">הכל ביחד</span>
-                  </span>
-                  <span class="text-[11px] text-[#7c3aed] hidden sm:inline">3 יונים + 2 כוחות</span>
+                <button type="button" data-cell-ion="all" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#e9d5ff] bg-gradient-to-l from-[#fff5f9] via-[#f8f5ff] to-[#f2f7ff] text-[#5b21b6] flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#fce7f3] to-[#ddd6fe] border-2 border-[#c4b5fd] inline-flex items-center justify-center text-xs font-bold text-[#5b21b6] shrink-0">✦</span>
+                  <span class="text-xs sm:text-sm font-bold whitespace-nowrap">הכל ביחד</span>
                 </button>
               </div>
             </div>
 
-            <!-- 2. Force Switch (Single-Ion mode) OR Dual-Force Pill (All-Together mode) -->
-            <div id="cu-force-switch-wrap">
+            <!-- 2. Force Switch Raised Beside Ions (Diffusion on Top, Electrostatic Below) -->
+            <div id="cu-force-switch-wrap" class="flex flex-col">
               <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">2. מתג כוח פעיל (צבע ההילה והחץ):</div>
-              <div id="cu-force-buttons" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#f7f5fc] border border-[#e3dcf8]" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
-                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border border-[#a5b4fc] shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
+              <div id="cu-force-buttons" class="cu-force-buttons-grid flex-1" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
+                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1] border border-white shrink-0" aria-hidden="true"></span>
                   <span>דיפוזיה</span>
                 </button>
-                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#855d0e] border border-transparent hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-1.5">
+                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#855d0e] border-2 border-[#f3df8a] hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#eab308] border border-white shrink-0" aria-hidden="true"></span>
                   <span>אלקטרוסטטי</span>
                 </button>
               </div>
-              <div id="cu-all-forces-badge" class="hidden rounded-xl bg-[#faf8ff] border border-[#dfd5fb] px-3 py-2 text-xs text-[#4c3a66] text-right leading-snug">
-                <strong>שני הכוחות יחד:</strong> <span class="text-[#4338ca] font-bold">דיפוזיה (סגול־כחול מקווקו)</span> + <span class="text-[#92680d] font-bold">אלקטרוסטטי (צהוב פסטלי רציף)</span> פועלים במקביל על כל היונים!
+              <div id="cu-all-forces-badge" class="cu-all-forces-box hidden flex-1 min-h-[92px] rounded-xl bg-[#faf8ff] border-2 border-[#dfd5fb] px-3.5 py-2.5 text-xs sm:text-sm text-[#4c3a66] text-right leading-relaxed">
+                <span><strong>שני הכוחות יחד:</strong> <span class="text-[#4338ca] font-bold">דיפוזיה (סגול־כחול מקווקו)</span> + <span class="text-[#92680d] font-bold">אלקטרוסטטי (צהוב פסטלי רציף)</span> פועלים במקביל על כל היונים!</span>
               </div>
-            </div>
-
-            <!-- 3. Play Channel Transit & Reset Controls -->
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="btn-cu-play" class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5">
-                <span aria-hidden="true">▶</span>
-                <span id="cu-play-label">הפעל מעבר דרך התעלה</span>
-              </button>
-              <button type="button" id="btn-cu-reset" class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition">
-                ↺ איפוס
-              </button>
-            </div>
-
-            <!-- 4. Dynamic Explanation Box -->
-            <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#a5b4fc] p-3 text-right shadow-2xs">
-              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                <span id="cell-one-explain-title" class="text-sm font-bold text-[#1e40af]">אשלגן (<span class="ap-chem">K⁺</span>) — דיפוזיה</span>
-                <span id="cell-one-direction-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#eef2ff] text-[#3730a3] border border-[#818cf8]">כיוון: החוצה ↑</span>
-              </div>
-              <p id="cell-one-explain-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                בתוך התא יש ריכוז גבוה של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ — לחצו להפעיל כדי לראות את התעלה נפתחת, את <span class="ap-chem">K⁺</span> יוצא החוצה, ואת התעלה נסגרת בחזרה.
-              </p>
             </div>
           </div>
 
-          <!-- Unified Circular Cell SVG Stage + Compact Legend (Left in RTL on desktop) -->
-          <div class="lg:col-span-7 flex flex-col gap-2.5">
+          <!-- 3. Play Channel Transit & Reset Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-cu-play" class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5">
+              <span aria-hidden="true">▶</span>
+              <span id="cu-play-label">הפעל מעבר דרך התעלה</span>
+            </button>
+            <button type="button" id="btn-cu-reset" class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition">
+              ↺ איפוס
+            </button>
+          </div>
+
+          <!-- 4. Dynamic Explanation Box -->
+          <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#a5b4fc] p-3 text-right shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+              <span id="cell-one-explain-title" class="text-sm font-bold text-[#1e40af]">אשלגן (<span class="ap-chem">K⁺</span>) — דיפוזיה</span>
+              <span id="cell-one-direction-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#eef2ff] text-[#3730a3] border border-[#818cf8]">כיוון: החוצה ↑</span>
+            </div>
+            <p id="cell-one-explain-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              בתוך התא יש ריכוז גבוה של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ — לחצו להפעיל כדי לראות את התעלה נפתחת, את <span class="ap-chem">K⁺</span> יוצא החוצה, ואת התעלה נסגרת בחזרה.
+            </p>
+          </div>
+
+          <!-- Unified Circular Cell SVG Stage + Compact Legend -->
+          <div class="flex flex-col gap-2.5">
             <!-- Channel State Status Pill -->
             <div class="flex items-center justify-between gap-2 flex-wrap px-1">
               <span id="cu-channel-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f3ff] border border-[#c4b5fd] text-[#4c2e7a] text-xs font-bold">
@@ -17375,11 +17393,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           btnCellForceDiff.setAttribute('aria-pressed', isDiff ? 'true' : 'false');
           btnCellForceElec.setAttribute('aria-pressed', !isDiff ? 'true' : 'false');
           if (isDiff) {
-            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border border-[#a5b4fc] shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
-            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#855d0e] border border-transparent hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceDiff.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-2';
+            btnCellForceElec.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#855d0e] border-2 border-[#f3df8a] hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-2';
           } else {
-            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#4338ca] border border-transparent hover:bg-[#eef2ff] cursor-pointer flex items-center justify-center gap-1.5';
-            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#fef9c3] to-[#fef3c7] text-[#855d0e] border border-[#e2b638] shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceDiff.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#4338ca] border-2 border-[#c7d2fe] hover:bg-[#eef2ff] cursor-pointer flex items-center justify-center gap-2';
+            btnCellForceElec.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#fef9c3] to-[#fef3c7] text-[#855d0e] border-2 border-[#e2b638] shadow-xs cursor-pointer flex items-center justify-center gap-2';
           }
         }
 
