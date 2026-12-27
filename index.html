@@ -10028,8 +10028,8 @@
                     <path d="M 96 86 L 264 86 L 252 198 C 251 205, 245 208, 238 208 L 122 208 C 115 208, 109 205, 108 198 Z"/>
                   </clipPath>
                   <radialGradient id="diff-cloud-grad" cx="50%" cy="22%" r="65%">
-                    <stop offset="0%" stop-color="#ea7c99" stop-opacity="0.64"/>
-                    <stop offset="55%" stop-color="#f3a3b8" stop-opacity="0.32"/>
+                    <stop offset="0%" stop-color="#e35d86" stop-opacity="0.70"/>
+                    <stop offset="55%" stop-color="#f08aa8" stop-opacity="0.38"/>
                     <stop offset="100%" stop-color="#fce7f3" stop-opacity="0"/>
                   </radialGradient>
                   <linearGradient id="vit-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -10116,29 +10116,29 @@
                 <!-- Clear Glass Water Background -->
                 <g clip-path="url(#diff-water-clip)">
                   <rect x="90" y="84" width="180" height="130" fill="#e6f5ff"/>
-                  <!-- Uniform final pastel berry-pink tint (fades in ONLY as diffusion spreads) -->
-                  <rect id="diff-even-tint" x="90" y="84" width="180" height="130" fill="#fbcfe8" opacity="0"/>
+                  <!-- Uniform final pastel berry-pink tint (clearly visible diffused raspberry water, still soft pastel) -->
+                  <rect id="diff-even-tint" x="90" y="84" width="180" height="130" fill="#f7a8c4" opacity="0"/>
                   <!-- Expanding local raspberry plume (opacity 0 at initial state!) -->
                   <ellipse id="diff-plume" cx="180" cy="100" rx="16" ry="12" fill="url(#diff-cloud-grad)" opacity="0"/>
                   <!-- Surface splash ripple (opacity 0 at initial state!) -->
-                  <ellipse id="diff-ripple" cx="180" cy="91" rx="8" ry="2.5" stroke="#e57c98" stroke-width="1.6" fill="none" opacity="0"/>
+                  <ellipse id="diff-ripple" cx="180" cy="91" rx="8" ry="2.5" stroke="#d95b82" stroke-width="1.7" fill="none" opacity="0"/>
 
-                  <!-- 14 Soft Pastel Raspberry Syrup Particles (hidden until droplet enters the water!) -->
+                  <!-- 14 Soft-Rich Raspberry Syrup Particles (clearly visible once diffused, without shouting!) -->
                   <g id="diff-particles" opacity="0">
-                    <circle class="diff-dot" data-tx="126" data-ty="112" cx="180" cy="102" r="4.8" fill="#e57592"/>
-                    <circle class="diff-dot" data-tx="154" data-ty="106" cx="176" cy="105" r="4.4" fill="#ee8aa4"/>
-                    <circle class="diff-dot" data-tx="208" data-ty="108" cx="184" cy="104" r="4.6" fill="#e57592"/>
-                    <circle class="diff-dot" data-tx="236" data-ty="116" cx="182" cy="108" r="4.3" fill="#dd6b8a"/>
-                    <circle class="diff-dot" data-tx="118" data-ty="148" cx="174" cy="107" r="4.6" fill="#dd6b8a"/>
-                    <circle class="diff-dot" data-tx="156" data-ty="142" cx="179" cy="109" r="4.5" fill="#e57592"/>
-                    <circle class="diff-dot" data-tx="196" data-ty="140" cx="185" cy="107" r="4.7" fill="#ee8aa4"/>
-                    <circle class="diff-dot" data-tx="234" data-ty="150" cx="181" cy="103" r="4.5" fill="#e57592"/>
-                    <circle class="diff-dot" data-tx="132" data-ty="184" cx="177" cy="110" r="4.4" fill="#ee8aa4"/>
-                    <circle class="diff-dot" data-tx="168" data-ty="178" cx="180" cy="106" r="4.6" fill="#dd6b8a"/>
-                    <circle class="diff-dot" data-tx="206" data-ty="182" cx="183" cy="110" r="4.4" fill="#e57592"/>
-                    <circle class="diff-dot" data-tx="232" data-ty="188" cx="178" cy="104" r="4.5" fill="#ee8aa4"/>
-                    <circle class="diff-dot" data-tx="148" data-ty="196" cx="182" cy="107" r="4.2" fill="#e57592"/>
-                    <circle class="diff-dot" data-tx="192" data-ty="195" cx="176" cy="103" r="4.3" fill="#dd6b8a"/>
+                    <circle class="diff-dot" data-tx="126" data-ty="112" cx="180" cy="102" r="5.1" fill="#d64d78"/>
+                    <circle class="diff-dot" data-tx="154" data-ty="106" cx="176" cy="105" r="4.8" fill="#e06289"/>
+                    <circle class="diff-dot" data-tx="208" data-ty="108" cx="184" cy="104" r="5.0" fill="#d64d78"/>
+                    <circle class="diff-dot" data-tx="236" data-ty="116" cx="182" cy="108" r="4.7" fill="#c93f6b"/>
+                    <circle class="diff-dot" data-tx="118" data-ty="148" cx="174" cy="107" r="5.0" fill="#c93f6b"/>
+                    <circle class="diff-dot" data-tx="156" data-ty="142" cx="179" cy="109" r="4.9" fill="#d64d78"/>
+                    <circle class="diff-dot" data-tx="196" data-ty="140" cx="185" cy="107" r="5.1" fill="#e06289"/>
+                    <circle class="diff-dot" data-tx="234" data-ty="150" cx="181" cy="103" r="4.9" fill="#d64d78"/>
+                    <circle class="diff-dot" data-tx="132" data-ty="184" cx="177" cy="110" r="4.8" fill="#e06289"/>
+                    <circle class="diff-dot" data-tx="168" data-ty="178" cx="180" cy="106" r="5.0" fill="#c93f6b"/>
+                    <circle class="diff-dot" data-tx="206" data-ty="182" cx="183" cy="110" r="4.8" fill="#d64d78"/>
+                    <circle class="diff-dot" data-tx="232" data-ty="188" cx="178" cy="104" r="4.9" fill="#e06289"/>
+                    <circle class="diff-dot" data-tx="148" data-ty="196" cx="182" cy="107" r="4.6" fill="#d64d78"/>
+                    <circle class="diff-dot" data-tx="192" data-ty="195" cx="176" cy="103" r="4.7" fill="#c93f6b"/>
                   </g>
 
                   <!-- Diffusion Outward Arrows (Blue-Violet force color!) -->
@@ -10521,14 +10521,19 @@
               <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#855d0e">אלקטרוסטטי: ⁦Cl⁻⁩ (−) נדחה מפנים התא השלילי החוצה →</text>
             </g>
 
-            <!-- FORCE OVERLAY 3: Na+ (BOTH forces IN — Blue-Violet & Pastel Yellow!) -->
+            <!-- FORCE OVERLAY 3: Na+ (BOTH forces IN — clearly separated side-by-side Blue-Violet & Pastel Yellow!) -->
             <g id="banana-forces-na" opacity="0" pointer-events="none" style="transition: opacity 0.25s ease;">
-              <path d="M 152 114 L 244 120" stroke="#6366f1" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
-              <path d="M 233 111 L 248 120 L 232 128" stroke="#6366f1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path d="M 152 148 L 248 148" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" opacity="0.72"/>
-              <path d="M 236 139 L 251 148 L 236 157" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.72"/>
-              <path d="M 152 148 L 248 148" stroke="#d9a620" stroke-width="4" stroke-linecap="round"/>
-              <path d="M 236 139 L 251 148 L 236 157" stroke="#d9a620" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- Upper parallel arrow: Diffusion IN (blue-violet dashed) -->
+              <path d="M 154 106 L 238 112" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 227 103 L 242 112 L 226 120" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.72"/>
+              <path d="M 154 106 L 238 112" stroke="#6366f1" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <path d="M 227 103 L 242 112 L 226 120" stroke="#6366f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+              <!-- Lower parallel arrow: Electrostatic IN (soft pastel yellow solid, 40px separated below!) -->
+              <path d="M 154 150 L 248 150" stroke="#ffffff" stroke-width="6.6" stroke-linecap="round" opacity="0.78"/>
+              <path d="M 236 141 L 251 150 L 236 159" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.78"/>
+              <path d="M 154 150 L 248 150" stroke="#d9a620" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M 236 141 L 251 150 L 236 159" stroke="#d9a620" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
               <rect x="18" y="16" width="236" height="26" rx="13" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
               <text x="136" y="34" text-anchor="middle" class="ap-svg-xs" fill="#3730a3">דיפוזיה: ⁦Na⁺⁩ נדחף פנימה →</text>
@@ -16784,7 +16789,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             const appear = smoothstep(0.22, 0.30, p);
             const spread = smoothstep(0.32, 0.92, p);
 
-            if (diffParticles) diffParticles.setAttribute('opacity', (appear * (1 - 0.22 * spread)).toFixed(2));
+            if (diffParticles) diffParticles.setAttribute('opacity', (appear * (1 - 0.08 * spread)).toFixed(2));
             diffDots.forEach(d => {
               const cx = d.sx + (d.tx - d.sx) * spread;
               const cy = d.sy + (d.ty - d.sy) * spread;
@@ -16801,7 +16806,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             }
 
             if (diffEvenTint) {
-              diffEvenTint.setAttribute('opacity', (smoothstep(0.45, 0.95, p) * 0.46).toFixed(2));
+              diffEvenTint.setAttribute('opacity', (smoothstep(0.42, 0.95, p) * 0.62).toFixed(2));
             }
 
             const arrowOp = smoothstep(0.28, 0.36, p) * (1 - smoothstep(0.72, 0.86, p));
@@ -17232,7 +17237,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               from: [94, 206],
               to: [202, 206],
               dirLabel: 'כיוון: פנימה →',
-              arrowPath: 'M 102 184 L 194 184',
+              arrowPath: 'M 96 170 L 194 170',
               labelBox: { x: 16, y: 76, w: 142, text: 'דיפוזיה: פנימה →' },
               explain: 'בנוזל החוץ-תאי יש המון נתרן (<span class="ap-chem">Na⁺</span>) ומעט מאוד בפנים — התעלה נפתחת, <span class="ap-chem">Na⁺</span> נכנס <strong>פנימה</strong> מדיפוזיה, ואז התעלה נסגרת.'
             },
@@ -17240,8 +17245,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               from: [94, 206],
               to: [202, 206],
               dirLabel: 'כיוון: פנימה →',
-              arrowPath: 'M 102 184 L 194 184',
-              labelBox: { x: 14, y: 76, w: 158, text: 'אלקטרוסטטי: פנימה →' },
+              arrowPath: 'M 96 242 L 194 242',
+              labelBox: { x: 14, y: 276, w: 158, text: 'אלקטרוסטטי: פנימה →' },
               explain: '<span class="ap-chem">Na⁺</span> חיובי (<span dir="ltr">+</span>) ונמשך לפנים התא השלילי (<span class="ap-chem">-70 mV</span>). בנתרן <strong>שני הכוחות דוחפים פנימה!</strong> התעלה נפתחת, <span class="ap-chem">Na⁺</span> שוטף פנימה ונסגרת.'
             }
           }
@@ -17266,14 +17271,14 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         { x: 356, y: 74,  sym: 'K⁺',  fill: '#bae6fd', stroke: '#2563eb', text: '#1e3a8a' }
       ];
 
-      // 6 animated transit ions in "הכל ביחד" mode (BOTH diffusion & electrostatic moving through all 3 channels!)
+      // 6 animated transit ions in "הכל ביחד" mode (BOTH diffusion & electrostatic moving side-by-side through all 3 channels!)
       const cuAllTransitDefs = [
-        { id: 'cu-all-k-diff',  ion: 'k',  force: 'diffusion',     from: [240, 148], to: [240, 54],  sym: 'K⁺',  fill: '#bae6fd', stroke: '#2563eb', text: '#1e3a8a' },
-        { id: 'cu-all-k-elec',  ion: 'k',  force: 'electrostatic', from: [260, 54],  to: [260, 148], sym: 'K⁺',  fill: '#bae6fd', stroke: '#2563eb', text: '#1e3a8a' },
-        { id: 'cu-all-cl-diff', ion: 'cl', force: 'diffusion',     from: [406, 196], to: [302, 196], sym: 'Cl⁻', fill: '#a7f3d0', stroke: '#059669', text: '#064e3b' },
-        { id: 'cu-all-cl-elec', ion: 'cl', force: 'electrostatic', from: [302, 216], to: [406, 216], sym: 'Cl⁻', fill: '#a7f3d0', stroke: '#059669', text: '#064e3b' },
-        { id: 'cu-all-na-diff', ion: 'na', force: 'diffusion',     from: [94,  196], to: [198, 196], sym: 'Na⁺', fill: '#fed7aa', stroke: '#ea580c', text: '#7c2d12' },
-        { id: 'cu-all-na-elec', ion: 'na', force: 'electrostatic', from: [94,  216], to: [198, 216], sym: 'Na⁺', fill: '#fed7aa', stroke: '#ea580c', text: '#7c2d12' }
+        { id: 'cu-all-k-diff',  ion: 'k',  force: 'diffusion',     from: [238, 148], to: [238, 54],  sym: 'K⁺',  fill: '#bae6fd', stroke: '#2563eb', text: '#1e3a8a' },
+        { id: 'cu-all-k-elec',  ion: 'k',  force: 'electrostatic', from: [262, 54],  to: [262, 148], sym: 'K⁺',  fill: '#bae6fd', stroke: '#2563eb', text: '#1e3a8a' },
+        { id: 'cu-all-cl-diff', ion: 'cl', force: 'diffusion',     from: [406, 193], to: [302, 193], sym: 'Cl⁻', fill: '#a7f3d0', stroke: '#059669', text: '#064e3b' },
+        { id: 'cu-all-cl-elec', ion: 'cl', force: 'electrostatic', from: [302, 219], to: [406, 219], sym: 'Cl⁻', fill: '#a7f3d0', stroke: '#059669', text: '#064e3b' },
+        { id: 'cu-all-na-diff', ion: 'na', force: 'diffusion',     from: [92,  191], to: [198, 191], sym: 'Na⁺', fill: '#fed7aa', stroke: '#ea580c', text: '#7c2d12' },
+        { id: 'cu-all-na-elec', ion: 'na', force: 'electrostatic', from: [92,  221], to: [198, 221], sym: 'Na⁺', fill: '#fed7aa', stroke: '#ea580c', text: '#7c2d12' }
       ];
 
       function buildTransitIonSvg(id, x, y, cfg, forceType, small = false) {
@@ -17281,9 +17286,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         const auraUrl = isDiff ? 'url(#aura-diff-grad)' : 'url(#aura-elec-grad)';
         const ringCol = isDiff ? '#6366f1' : '#d9a620';
         const dashAttr = isDiff ? ' stroke-dasharray="4 3"' : '';
-        const rAura = small ? 22 : 30;
-        const rRing = small ? 15.5 : 20;
-        const rIon  = small ? 12.5 : 16;
+        const rAura = small ? 19 : 30;
+        const rRing = small ? 14 : 20;
+        const rIon  = small ? 11.5 : 16;
         const fSize = small ? '10.5px' : '13.5px';
         return `<g id="${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
           <circle cx="0" cy="0" r="${rAura}" fill="${auraUrl}" class="cell-force-aura"/>
@@ -17422,30 +17427,34 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (cuArrowsLayer) {
             cuArrowsLayer.innerHTML = `
               <!-- K+ Top: Diffusion OUT (blue-violet dashed) + Electrostatic IN (pastel yellow solid) -->
-              <path d="M 222 134 L 222 60" stroke="#6366f1" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
-              <rect x="94" y="34" width="114" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
-              <text x="151" y="49" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦K⁺⁩ דיפוזיה החוצה ↑</text>
+              <path d="M 214 138 L 214 58" stroke="#6366f1" stroke-width="3" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
+              <rect x="86" y="34" width="114" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
+              <text x="143" y="49" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦K⁺⁩ דיפוזיה החוצה ↑</text>
 
-              <path d="M 278 60 L 278 134" stroke="#d9a620" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
-              <rect x="292" y="34" width="134" height="22" rx="11" fill="#fefce8" stroke="#e2b638" stroke-width="1.3"/>
-              <text x="359" y="49" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:10.5px !important;">⁦K⁺⁩ אלקטרוסטטי פנימה ↓</text>
+              <path d="M 286 58 L 286 138" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 286 58 L 286 138" stroke="#d9a620" stroke-width="3" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
+              <rect x="298" y="34" width="134" height="22" rx="11" fill="#fefce8" stroke="#e2b638" stroke-width="1.3"/>
+              <text x="365" y="49" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:10.5px !important;">⁦K⁺⁩ אלקטרוסטטי פנימה ↓</text>
 
-              <!-- Cl- Right: Diffusion IN + Electrostatic OUT -->
-              <path d="M 402 178 L 314 178" stroke="#6366f1" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
-              <rect x="366" y="106" width="118" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
-              <text x="425" y="121" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦Cl⁻⁩ דיפוזיה פנימה ←</text>
+              <!-- Cl- Right: Diffusion IN + Electrostatic OUT (cleanly clear of opened green gates!) -->
+              <path d="M 404 166 L 308 166" stroke="#6366f1" stroke-width="3" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
+              <rect x="366" y="104" width="118" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
+              <text x="425" y="119" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦Cl⁻⁩ דיפוזיה פנימה ←</text>
 
-              <path d="M 314 234 L 402 234" stroke="#d9a620" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
+              <path d="M 308 246 L 404 246" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 308 246 L 404 246" stroke="#d9a620" stroke-width="3" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
               <rect x="352" y="286" width="136" height="22" rx="11" fill="#fefce8" stroke="#e2b638" stroke-width="1.3"/>
               <text x="420" y="301" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:10.5px !important;">⁦Cl⁻⁩ אלקטרוסטטי החוצה →</text>
 
-              <!-- Na+ Left: BOTH Diffusion IN + Electrostatic IN -->
-              <path d="M 98 178 L 186 178" stroke="#6366f1" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
-              <path d="M 98 234 L 186 234" stroke="#d9a620" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
-              <rect x="14" y="106" width="122" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
-              <text x="75" y="121" text-anchor="middle" class="ap-svg-xs" fill="#9a3412" style="font-size:10.5px !important;">⁦Na⁺⁩ שני הכוחות פנימה →</text>
-              <rect x="14" y="286" width="126" height="22" rx="11" fill="#f7f6ff" stroke="#c7d2fe" stroke-width="1.3"/>
-              <text x="77" y="301" text-anchor="middle" class="ap-svg-xs" fill="#4338ca" style="font-size:10.5px !important;">דיפוזיה + אלקטרוסטטי</text>
+              <!-- Na+ Left: BOTH Diffusion IN (top, blue-violet) & Electrostatic IN (bottom, pastel yellow) clearly separated side-by-side! -->
+              <path d="M 96 166 L 192 166" stroke="#6366f1" stroke-width="3" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
+              <rect x="14" y="104" width="124" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
+              <text x="76" y="119" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦Na⁺⁩ דיפוזיה פנימה →</text>
+
+              <path d="M 96 246 L 192 246" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 96 246 L 192 246" stroke="#d9a620" stroke-width="3" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
+              <rect x="14" y="286" width="140" height="22" rx="11" fill="#fefce8" stroke="#e2b638" stroke-width="1.3"/>
+              <text x="84" y="301" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:10.5px !important;">⁦Na⁺⁩ אלקטרוסטטי פנימה →</text>
             `;
           }
           if (cuTransitLayer) {
