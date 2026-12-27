@@ -1631,9 +1631,10 @@
         transition: background-color 0.18s ease, transform 0.15s ease;
       }
       #btn-mobile-slides-toggle[aria-expanded="true"] {
-        background: linear-gradient(135deg, #be185d 0%, #db2777 100%);
-        border-color: #9d174d;
-        color: #ffffff;
+        background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 100%);
+        border-color: #d8a9c8;
+        color: #5c1d3e;
+        box-shadow: 0 2px 8px rgba(196, 140, 182, 0.24);
       }
       #btn-mobile-slides-toggle .mobile-nav-chev {
         transition: transform 0.2s ease;
@@ -1791,10 +1792,10 @@
     #view-helpers .slide-subnav a.subnav-active,
     #view-action-potential .slide-subnav a.subnav-active,
     #mobile-subnav-slot a.subnav-active {
-      background: linear-gradient(135deg, #be185d 0%, #db2777 100%) !important;
-      border-color: #9d174d !important;
-      color: #ffffff !important;
-      box-shadow: 0 2px 10px rgba(190, 24, 93, 0.3) !important;
+      background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 100%) !important;
+      border-color: #d8a9c8 !important;
+      color: #5c1d3e !important;
+      box-shadow: 0 2px 8px rgba(196, 140, 182, 0.24), 0 0 0 1px rgba(216, 169, 200, 0.45) !important;
     }
 
     /* Reflex Arc Quick-Preview Modal Overlay (Slide 5) */
@@ -9972,152 +9973,152 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- 1A: DIFFUSION (ויטמינצ'יק פטל במים) -->
-        <div class="rounded-2xl bg-[#fff7fb] border-2 border-[#f7c8dc] p-3.5 sm:p-4 flex flex-col justify-between">
+        <!-- 1A: DIFFUSION (ויטמינצ'יק פטל במים — כוח דיפוזיה בצבע סגול־כחול אחיד) -->
+        <div class="rounded-2xl bg-[#f5f6ff] border-2 border-[#c7d2fe] p-3.5 sm:p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-              <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ffe4ef] text-[#831843] border border-[#f9a8d4] text-sm">
+              <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#e8ebff] text-[#3730a3] border border-[#a5b4fc] text-sm">
                 דיפוזיה · מפל ריכוזים
               </span>
               <div class="flex items-center gap-2">
-                <span id="diff-action-hint" class="ap-mini-hint text-[#9f1239]">
+                <span id="diff-action-hint" class="ap-mini-hint text-[#4338ca]">
                   לחצו על הכוס להפעלה
                 </span>
-                <button id="btn-diff-reset" type="button" class="hidden min-h-[30px] px-2.5 py-0.5 rounded-full bg-white hover:bg-[#ffe4ef] text-[#9f1239] border border-[#f472b6] text-xs font-bold cursor-pointer shadow-2xs transition">
+                <button id="btn-diff-reset" type="button" class="hidden min-h-[30px] px-2.5 py-0.5 rounded-full bg-white hover:bg-[#e8ebff] text-[#3730a3] border border-[#818cf8] text-xs font-bold cursor-pointer shadow-2xs transition">
                   ↺ איפוס מים צלולים
                 </button>
               </div>
             </div>
 
-            <!-- Glass of Water + Clickable Vitaminchik Raspberry Bottle SVG (Whole SVG clickable!) -->
-            <div class="rounded-xl bg-white/95 border border-[#f4d4e3] p-2 mb-3 overflow-hidden">
+            <!-- Glass of Water + Clickable Pastel Storybook Vitaminchik Raspberry Bottle SVG -->
+            <div class="rounded-xl bg-white/95 border border-[#dce1fe] p-2 mb-3 overflow-hidden">
               <svg id="ap-diffusion-svg" class="ap-interactive w-full h-auto block select-none cursor-pointer" viewBox="0 -44 360 269" fill="none" role="button" tabindex="0" aria-label="הדמיית דיפוזיה: לחצו כדי לטפטף טיפת ויטמינצ'יק פטל למים ולראות התפשטות מריכוז גבוה לריכוז נמוך">
                 <defs>
                   <clipPath id="diff-water-clip">
                     <path d="M 96 86 L 264 86 L 252 198 C 251 205, 245 208, 238 208 L 122 208 C 115 208, 109 205, 108 198 Z"/>
                   </clipPath>
                   <radialGradient id="diff-cloud-grad" cx="50%" cy="22%" r="65%">
-                    <stop offset="0%" stop-color="#dc2626" stop-opacity="0.72"/>
-                    <stop offset="55%" stop-color="#ef4444" stop-opacity="0.34"/>
-                    <stop offset="100%" stop-color="#fecdd3" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#ea7c99" stop-opacity="0.64"/>
+                    <stop offset="55%" stop-color="#f3a3b8" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#fce7f3" stop-opacity="0"/>
                   </radialGradient>
                   <linearGradient id="vit-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#dc2626"/>
-                    <stop offset="35%" stop-color="#f43f5e"/>
-                    <stop offset="68%" stop-color="#ef4444"/>
-                    <stop offset="100%" stop-color="#b91c1c"/>
+                    <stop offset="0%" stop-color="#ec90a8"/>
+                    <stop offset="35%" stop-color="#f7b6c7"/>
+                    <stop offset="68%" stop-color="#f19cb3"/>
+                    <stop offset="100%" stop-color="#de7b97"/>
                   </linearGradient>
                 </defs>
 
-                <!-- Cute Clickable Vitaminchik Raspberry Bottle (Tilts DOWNWARD clockwise with gravity to pour!) -->
+                <!-- Cute Clickable Pastel-Illustrated Vitaminchik Raspberry Bottle -->
                 <g id="diff-bottle" style="transition: filter 0.2s ease;">
                   <g id="diff-bottle-tilt" transform="translate(180 54) rotate(-66)">
-                    <!-- Red Ribbed Cap (at pouring mouth) -->
-                    <rect x="-8" y="-10" width="16" height="10" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.3"/>
-                    <line x1="-4" y1="-9" x2="-4" y2="-1" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
-                    <line x1="0" y1="-9" x2="0" y2="-1" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
-                    <line x1="4" y1="-9" x2="4" y2="-1" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
+                    <!-- Soft Berry-Pastel Ribbed Cap (at pouring mouth) -->
+                    <rect x="-8" y="-10" width="16" height="10" rx="3" fill="#e9859f" stroke="#bd627e" stroke-width="1.25"/>
+                    <line x1="-4" y1="-9" x2="-4" y2="-1" stroke="#fce7f3" stroke-width="1" opacity="0.8"/>
+                    <line x1="0" y1="-9" x2="0" y2="-1" stroke="#fce7f3" stroke-width="1" opacity="0.8"/>
+                    <line x1="4" y1="-9" x2="4" y2="-1" stroke="#fce7f3" stroke-width="1" opacity="0.8"/>
 
                     <!-- Short Clear Glassy Neck -->
-                    <path d="M -7 -10 L 7 -10 L 10 -20 L -10 -20 Z" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.2"/>
+                    <path d="M -7 -10 L 7 -10 L 10 -20 L -10 -20 Z" fill="#fff8fa" stroke="#f0b6c7" stroke-width="1.2"/>
                     <path d="M -3 -11 L -4 -19" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
 
-                    <!-- Iconic Curvy Hourglass Ribbed Red Vitaminchik Body -->
-                    <path d="M -10 -20 C -19 -23, -23 -31, -21 -39 C -23 -43, -21 -47, -18 -51 C -15 -54, -15 -57, -18 -61 C -22 -66, -24 -73, -22 -80 C -24 -86, -23 -93, -19 -99 C -15 -104, 15 -104, 19 -99 C 23 -93, 24 -86, 22 -80 C 24 -73, 22 -66, 18 -61 C 15 -57, 15 -54, 18 -51 C 21 -47, 23 -43, 21 -39 C 23 -31, 19 -23, 10 -20 Z" fill="url(#vit-body-grad)" stroke="#991b1b" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- Iconic Curvy Hourglass Ribbed Pastel Raspberry Vitaminchik Body -->
+                    <path d="M -10 -20 C -19 -23, -23 -31, -21 -39 C -23 -43, -21 -47, -18 -51 C -15 -54, -15 -57, -18 -61 C -22 -66, -24 -73, -22 -80 C -24 -86, -23 -93, -19 -99 C -15 -104, 15 -104, 19 -99 C 23 -93, 24 -86, 22 -80 C 24 -73, 22 -66, 18 -61 C 15 -57, 15 -54, 18 -51 C 21 -47, 23 -43, 21 -39 C 23 -31, 19 -23, 10 -20 Z" fill="url(#vit-body-grad)" stroke="#c26a85" stroke-width="1.5" stroke-linejoin="round"/>
 
-                    <!-- Signature Lime-Green Top Arc ("מועשר בויטמין") -->
-                    <path d="M -18 -27 Q 0 -21 18 -27 L 19 -33 Q 0 -27 -19 -33 Z" fill="#a3e635" stroke="#4d7c0f" stroke-width="0.9"/>
+                    <!-- Signature Pastel Pistachio-Lime Top Arc ("מועשר בויטמין") -->
+                    <path d="M -18 -27 Q 0 -21 18 -27 L 19 -33 Q 0 -27 -19 -33 Z" fill="#d9f4a8" stroke="#89ab5e" stroke-width="0.9"/>
 
-                    <!-- Playful Sunny-Yellow Curved Logo Stripe with Navy Outline -->
-                    <path d="M -17 -39 Q 0 -33 17 -39" stroke="#1e3a8a" stroke-width="8.5" stroke-linecap="round" fill="none"/>
-                    <path d="M -17 -39 Q 0 -33 17 -39" stroke="#fde047" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+                    <!-- Playful Butter-Yellow Curved Logo Stripe with Soft Periwinkle Outline -->
+                    <path d="M -17 -39 Q 0 -33 17 -39" stroke="#6b7db8" stroke-width="8.2" stroke-linecap="round" fill="none"/>
+                    <path d="M -17 -39 Q 0 -33 17 -39" stroke="#fef08a" stroke-width="5.2" stroke-linecap="round" fill="none"/>
 
-                    <!-- Cute White-with-Blue-Outline "פטל" Mini Pill under Logo -->
-                    <rect x="-11" y="-51" width="22" height="8" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
-                    <line x1="-6" y1="-47" x2="6" y2="-47" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Cute White-with-Soft-Blue-Outline "פטל" Mini Pill under Logo -->
+                    <rect x="-11" y="-51" width="22" height="8" rx="4" fill="#ffffff" stroke="#7e99d6" stroke-width="1.15"/>
+                    <line x1="-6" y1="-47" x2="6" y2="-47" stroke="#8ca7e0" stroke-width="1.8" stroke-linecap="round"/>
 
-                    <!-- Soft Swirl Highlight Behind Mini Cartoon Lion -->
-                    <circle cx="0" cy="-76" r="16" fill="#ffe4e6" opacity="0.38"/>
+                    <!-- Soft Cream Swirl Highlight Behind Mini Illustrated Lion -->
+                    <circle cx="0" cy="-76" r="16" fill="#fff5f8" opacity="0.52"/>
 
-                    <!-- Cute Cartoon Mini Lion (Orange-Red Fluffy Mane, Yellow Face, Pink Tongue & Blue Shirt!) -->
-                    <!-- Blue T-shirt toward bottle bottom -->
-                    <path d="M -8 -83 C -9 -88, -8 -94, -5 -96 L 5 -96 C 8 -94, 9 -88, 8 -83 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.1"/>
-                    <!-- Cute little raised yellow paw -->
-                    <circle cx="11" cy="-82" r="3.4" fill="#fde047" stroke="#b45309" stroke-width="1"/>
-                    <!-- Fluffy orange-red mane petals -->
-                    <circle cx="-9" cy="-72" r="5" fill="#f97316" stroke="#c2410c" stroke-width="0.9"/>
-                    <circle cx="9" cy="-72" r="5" fill="#f97316" stroke="#c2410c" stroke-width="0.9"/>
-                    <circle cx="-6" cy="-65" r="5" fill="#fb923c" stroke="#c2410c" stroke-width="0.9"/>
-                    <circle cx="6" cy="-65" r="5" fill="#fb923c" stroke="#c2410c" stroke-width="0.9"/>
-                    <circle cx="0" cy="-63" r="5" fill="#f97316" stroke="#c2410c" stroke-width="0.9"/>
-                    <circle cx="-8" cy="-79" r="4.5" fill="#ea580c" stroke="#c2410c" stroke-width="0.9"/>
-                    <circle cx="8" cy="-79" r="4.5" fill="#ea580c" stroke="#c2410c" stroke-width="0.9"/>
+                    <!-- Cute Pastel-Illustrated Mini Lion (Apricot Mane, Buttercream Face, Blush Tongue & Soft Sky Shirt!) -->
+                    <!-- Pastel Sky T-shirt toward bottle bottom -->
+                    <path d="M -8 -83 C -9 -88, -8 -94, -5 -96 L 5 -96 C 8 -94, 9 -88, 8 -83 Z" fill="#93c5fd" stroke="#6482bc" stroke-width="1.05"/>
+                    <!-- Cute little raised buttercream paw -->
+                    <circle cx="11" cy="-82" r="3.4" fill="#fef08a" stroke="#c99b49" stroke-width="0.95"/>
+                    <!-- Fluffy pastel peach-apricot mane petals -->
+                    <circle cx="-9" cy="-72" r="5" fill="#fdba74" stroke="#d4935a" stroke-width="0.85"/>
+                    <circle cx="9" cy="-72" r="5" fill="#fdba74" stroke="#d4935a" stroke-width="0.85"/>
+                    <circle cx="-6" cy="-65" r="5" fill="#fed7aa" stroke="#d4935a" stroke-width="0.85"/>
+                    <circle cx="6" cy="-65" r="5" fill="#fed7aa" stroke="#d4935a" stroke-width="0.85"/>
+                    <circle cx="0" cy="-63" r="5" fill="#fdba74" stroke="#d4935a" stroke-width="0.85"/>
+                    <circle cx="-8" cy="-79" r="4.5" fill="#f9b487" stroke="#d4935a" stroke-width="0.85"/>
+                    <circle cx="8" cy="-79" r="4.5" fill="#f9b487" stroke="#d4935a" stroke-width="0.85"/>
                     <!-- Little lion ears -->
-                    <circle cx="-6.5" cy="-66" r="2.8" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
-                    <circle cx="6.5" cy="-66" r="2.8" fill="#fde047" stroke="#b45309" stroke-width="0.9"/>
-                    <!-- Sunny yellow cute lion head -->
-                    <circle cx="0" cy="-73" r="8.2" fill="#fef08a" stroke="#b45309" stroke-width="1.1"/>
-                    <!-- Sparkling eyes -->
-                    <circle cx="-2.8" cy="-71.5" r="1.35" fill="#1e293b"/>
-                    <circle cx="2.8" cy="-71.5" r="1.35" fill="#1e293b"/>
-                    <!-- Tiny rosy cheeks & pink button nose -->
-                    <circle cx="-5" cy="-74" r="1.5" fill="#fda4af" opacity="0.8"/>
-                    <circle cx="5" cy="-74" r="1.5" fill="#fda4af" opacity="0.8"/>
-                    <ellipse cx="0" cy="-74.2" rx="1.9" ry="1.3" fill="#f43f5e"/>
-                    <!-- Happy smile & cute little pink tongue -->
-                    <path d="M -2.6 -76.5 Q 0 -78.6 2.6 -76.5" stroke="#9a3412" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-                    <circle cx="1.2" cy="-78" r="1.4" fill="#fb7185"/>
+                    <circle cx="-6.5" cy="-66" r="2.8" fill="#fef08a" stroke="#c99b49" stroke-width="0.85"/>
+                    <circle cx="6.5" cy="-66" r="2.8" fill="#fef08a" stroke="#c99b49" stroke-width="0.85"/>
+                    <!-- Buttercream cute lion head -->
+                    <circle cx="0" cy="-73" r="8.2" fill="#fef9c3" stroke="#c99b49" stroke-width="1"/>
+                    <!-- Gentle cocoa-plum eyes -->
+                    <circle cx="-2.8" cy="-71.5" r="1.3" fill="#4e3044"/>
+                    <circle cx="2.8" cy="-71.5" r="1.3" fill="#4e3044"/>
+                    <!-- Tiny rosy cheeks & soft berry button nose -->
+                    <circle cx="-5" cy="-74" r="1.5" fill="#fbcfe8" opacity="0.9"/>
+                    <circle cx="5" cy="-74" r="1.5" fill="#fbcfe8" opacity="0.9"/>
+                    <ellipse cx="0" cy="-74.2" rx="1.9" ry="1.3" fill="#eb7c98"/>
+                    <!-- Happy smile & cute little pastel pink tongue -->
+                    <path d="M -2.6 -76.5 Q 0 -78.6 2.6 -76.5" stroke="#a46444" stroke-width="1.05" stroke-linecap="round" fill="none"/>
+                    <circle cx="1.2" cy="-78" r="1.35" fill="#f497b0"/>
 
-                    <!-- Subtle glossy bottle highlight along left curve -->
-                    <path d="M -15 -30 C -16 -40, -13 -52, -15 -66 C -17 -76, -17 -86, -14 -94" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.4" fill="none"/>
+                    <!-- Subtle glossy watercolor bottle highlight along left curve -->
+                    <path d="M -15 -30 C -16 -40, -13 -52, -15 -66 C -17 -76, -17 -86, -14 -94" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.5" fill="none"/>
                   </g>
-                  <!-- Clean horizontal label pill beside the bottle (never rotated) -->
-                  <rect x="242" y="-12" width="110" height="24" rx="12" fill="#fff0f6" stroke="#f43f5e" stroke-width="1.4"/>
-                  <text x="297" y="4.5" text-anchor="middle" class="ap-svg-xs" fill="#9f1239" style="font-size:12.5px !important;">ויטמינצ'יק פטל</text>
+                  <!-- Clean horizontal pastel label pill beside the bottle (never rotated) -->
+                  <rect x="242" y="-12" width="110" height="24" rx="12" fill="#fff6f9" stroke="#e8a8bd" stroke-width="1.3"/>
+                  <text x="297" y="4.5" text-anchor="middle" class="ap-svg-xs" fill="#8a3454" style="font-size:12.5px !important;">ויטמינצ'יק פטל</text>
                 </g>
 
-                <!-- Single Ruby-Red Raspberry Drop (HIDDEN before clicking the bottle — opacity="0"!) -->
+                <!-- Single Soft Berry-Pastel Raspberry Drop (HIDDEN before clicking the bottle — opacity="0"!) -->
                 <g id="diff-drop" transform="translate(180 58)" opacity="0">
-                  <path d="M 0 -7 C 4.5 -1, 6.5 3.5, 6.5 6.5 C 6.5 10.2, 3.6 13, 0 13 C -3.6 13, -6.5 10.2, -6.5 6.5 C -6.5 3.5, -4.5 -1, 0 -7 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2"/>
-                  <circle cx="-2" cy="5.5" r="1.6" fill="#ffe4e6" opacity="0.88"/>
+                  <path d="M 0 -7 C 4.5 -1, 6.5 3.5, 6.5 6.5 C 6.5 10.2, 3.6 13, 0 13 C -3.6 13, -6.5 10.2, -6.5 6.5 C -6.5 3.5, -4.5 -1, 0 -7 Z" fill="#e87a96" stroke="#bd5c78" stroke-width="1.15"/>
+                  <circle cx="-2" cy="5.5" r="1.6" fill="#fff1f5" opacity="0.9"/>
                 </g>
 
                 <!-- Clear Glass Water Background -->
                 <g clip-path="url(#diff-water-clip)">
-                  <rect x="90" y="84" width="180" height="130" fill="#e0f2fe"/>
-                  <!-- Uniform final pastel berry-red tint (fades in ONLY as diffusion spreads) -->
-                  <rect id="diff-even-tint" x="90" y="84" width="180" height="130" fill="#fda4af" opacity="0"/>
+                  <rect x="90" y="84" width="180" height="130" fill="#e6f5ff"/>
+                  <!-- Uniform final pastel berry-pink tint (fades in ONLY as diffusion spreads) -->
+                  <rect id="diff-even-tint" x="90" y="84" width="180" height="130" fill="#fbcfe8" opacity="0"/>
                   <!-- Expanding local raspberry plume (opacity 0 at initial state!) -->
                   <ellipse id="diff-plume" cx="180" cy="100" rx="16" ry="12" fill="url(#diff-cloud-grad)" opacity="0"/>
                   <!-- Surface splash ripple (opacity 0 at initial state!) -->
-                  <ellipse id="diff-ripple" cx="180" cy="91" rx="8" ry="2.5" stroke="#dc2626" stroke-width="1.8" fill="none" opacity="0"/>
+                  <ellipse id="diff-ripple" cx="180" cy="91" rx="8" ry="2.5" stroke="#e57c98" stroke-width="1.6" fill="none" opacity="0"/>
 
-                  <!-- 14 Ruby-Red Raspberry Syrup Particles (hidden until droplet enters the water!) -->
+                  <!-- 14 Soft Pastel Raspberry Syrup Particles (hidden until droplet enters the water!) -->
                   <g id="diff-particles" opacity="0">
-                    <circle class="diff-dot" data-tx="126" data-ty="112" cx="180" cy="102" r="4.8" fill="#dc2626"/>
-                    <circle class="diff-dot" data-tx="154" data-ty="106" cx="176" cy="105" r="4.4" fill="#ef4444"/>
-                    <circle class="diff-dot" data-tx="208" data-ty="108" cx="184" cy="104" r="4.6" fill="#dc2626"/>
-                    <circle class="diff-dot" data-tx="236" data-ty="116" cx="182" cy="108" r="4.3" fill="#e11d48"/>
-                    <circle class="diff-dot" data-tx="118" data-ty="148" cx="174" cy="107" r="4.6" fill="#e11d48"/>
-                    <circle class="diff-dot" data-tx="156" data-ty="142" cx="179" cy="109" r="4.5" fill="#dc2626"/>
-                    <circle class="diff-dot" data-tx="196" data-ty="140" cx="185" cy="107" r="4.7" fill="#ef4444"/>
-                    <circle class="diff-dot" data-tx="234" data-ty="150" cx="181" cy="103" r="4.5" fill="#dc2626"/>
-                    <circle class="diff-dot" data-tx="132" data-ty="184" cx="177" cy="110" r="4.4" fill="#ef4444"/>
-                    <circle class="diff-dot" data-tx="168" data-ty="178" cx="180" cy="106" r="4.6" fill="#e11d48"/>
-                    <circle class="diff-dot" data-tx="206" data-ty="182" cx="183" cy="110" r="4.4" fill="#dc2626"/>
-                    <circle class="diff-dot" data-tx="232" data-ty="188" cx="178" cy="104" r="4.5" fill="#ef4444"/>
-                    <circle class="diff-dot" data-tx="148" data-ty="196" cx="182" cy="107" r="4.2" fill="#dc2626"/>
-                    <circle class="diff-dot" data-tx="192" data-ty="195" cx="176" cy="103" r="4.3" fill="#e11d48"/>
+                    <circle class="diff-dot" data-tx="126" data-ty="112" cx="180" cy="102" r="4.8" fill="#e57592"/>
+                    <circle class="diff-dot" data-tx="154" data-ty="106" cx="176" cy="105" r="4.4" fill="#ee8aa4"/>
+                    <circle class="diff-dot" data-tx="208" data-ty="108" cx="184" cy="104" r="4.6" fill="#e57592"/>
+                    <circle class="diff-dot" data-tx="236" data-ty="116" cx="182" cy="108" r="4.3" fill="#dd6b8a"/>
+                    <circle class="diff-dot" data-tx="118" data-ty="148" cx="174" cy="107" r="4.6" fill="#dd6b8a"/>
+                    <circle class="diff-dot" data-tx="156" data-ty="142" cx="179" cy="109" r="4.5" fill="#e57592"/>
+                    <circle class="diff-dot" data-tx="196" data-ty="140" cx="185" cy="107" r="4.7" fill="#ee8aa4"/>
+                    <circle class="diff-dot" data-tx="234" data-ty="150" cx="181" cy="103" r="4.5" fill="#e57592"/>
+                    <circle class="diff-dot" data-tx="132" data-ty="184" cx="177" cy="110" r="4.4" fill="#ee8aa4"/>
+                    <circle class="diff-dot" data-tx="168" data-ty="178" cx="180" cy="106" r="4.6" fill="#dd6b8a"/>
+                    <circle class="diff-dot" data-tx="206" data-ty="182" cx="183" cy="110" r="4.4" fill="#e57592"/>
+                    <circle class="diff-dot" data-tx="232" data-ty="188" cx="178" cy="104" r="4.5" fill="#ee8aa4"/>
+                    <circle class="diff-dot" data-tx="148" data-ty="196" cx="182" cy="107" r="4.2" fill="#e57592"/>
+                    <circle class="diff-dot" data-tx="192" data-ty="195" cx="176" cy="103" r="4.3" fill="#dd6b8a"/>
                   </g>
 
-                  <!-- Diffusion Outward Arrows (appear ONLY while high->low spread is actively happening!) -->
+                  <!-- Diffusion Outward Arrows (Blue-Violet force color!) -->
                   <g id="diff-arrows" opacity="0">
-                    <path d="M 160 116 L 130 144" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M 131 135 L 128 146 L 139 143" stroke="#be123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <path d="M 200 116 L 230 144" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M 229 135 L 232 146 L 221 143" stroke="#be123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <path d="M 180 124 L 180 166" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M 173 158 L 180 169 L 187 158" stroke="#be123c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 160 116 L 130 144" stroke="#6366f1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <path d="M 131 135 L 128 146 L 139 143" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 200 116 L 230 144" stroke="#6366f1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <path d="M 229 135 L 232 146 L 221 143" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 180 124 L 180 166" stroke="#6366f1" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <path d="M 173 158 L 180 169 L 187 158" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                   </g>
                 </g>
 
@@ -10127,109 +10128,109 @@
                 <path d="M 96 86 Q 180 93 264 86" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7" fill="none"/>
                 <path d="M 105 94 L 114 192" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
 
-                <!-- Concentration Callouts (appear ONLY when droplet forms high-concentration pocket!) -->
-                <rect x="4" y="100" width="84" height="24" rx="12" fill="#fff0f6" stroke="#f9a8d4" stroke-width="1.2" id="diff-hi-pill" opacity="0"/>
-                <text x="46" y="116" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" id="diff-hi-txt" opacity="0">ריכוז גבוה</text>
+                <!-- Concentration Callouts (Blue-Violet for Diffusion!) -->
+                <rect x="4" y="100" width="84" height="24" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2" id="diff-hi-pill" opacity="0"/>
+                <text x="46" y="116" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" id="diff-hi-txt" opacity="0">ריכוז גבוה</text>
                 <rect x="272" y="164" width="84" height="24" rx="12" fill="#f0f9ff" stroke="#93c5fd" stroke-width="1.2" id="diff-lo-pill" opacity="0"/>
                 <text x="314" y="180" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" id="diff-lo-txt" opacity="0">ריכוז נמוך</text>
               </svg>
             </div>
           </div>
 
-          <div class="rounded-xl bg-white/90 border border-[#f5d0e1] p-3 text-right">
-            <p id="diff-status-text" class="text-sm text-[#5c3344] leading-relaxed">
+          <div class="rounded-xl bg-white/90 border border-[#dce1fe] p-3 text-right">
+            <p id="diff-status-text" class="text-sm text-[#4a3a5c] leading-relaxed">
               <strong>דיפוזיה (<span class="ap-chem">Force of diffusion</span>):</strong> חלקיקים נעים באופן טבעי מ<strong>ריכוז גבוה</strong> אל <strong>ריכוז נמוך</strong> — כמו טיפת ויטמינצ'יק פטל שמתפשטת במים עד לפיזור אחיד.
             </p>
           </div>
         </div>
 
-        <!-- 1B: ELECTROSTATIC PRESSURE (2 קטיונים + ו־2 אניונים − — לחיצה ישירה על היונים!) -->
-        <div class="rounded-2xl bg-[#f6f4ff] border-2 border-[#d8cef8] p-3.5 sm:p-4 flex flex-col justify-between">
+        <!-- 1B: ELECTROSTATIC PRESSURE (כוח אלקטרוסטטי בצבע צהוב פסטלי עדין כמו במצגת) -->
+        <div class="rounded-2xl bg-[#fffdf2] border-2 border-[#f6df8c] p-3.5 sm:p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-              <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ede9fe] text-[#4c2e7a] border border-[#c4b5fd] text-sm">
+              <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#fef9c3] text-[#855d0e] border border-[#ebd06b] text-sm">
                 לחץ אלקטרוסטטי
               </span>
-              <span class="ap-mini-hint text-[#4c2e7a]">
+              <span class="ap-mini-hint text-[#855d0e]">
                 לחצו על היונים
               </span>
             </div>
 
-            <!-- Clickable 4-Ion Electrostatic SVG (Clean white backdrop — NO purple banner & NO purple track bar!) -->
-            <div class="rounded-xl bg-white/95 border border-[#e3d9fb] p-2 mb-3 overflow-hidden">
+            <!-- Clickable 4-Ion Electrostatic SVG -->
+            <div class="rounded-xl bg-white/95 border border-[#f8e7a0] p-2 mb-3 overflow-hidden">
               <svg id="ap-elec-svg" class="ap-interactive w-full h-auto block select-none cursor-pointer" viewBox="0 0 360 212" fill="none" role="button" tabindex="0" aria-label="לחצו על היונים כדי לראות משיכה בין קטיון לאניון ודחייה בין מטענים זהים">
-                <!-- Center Attraction Lines & Cute Pink Heart (hidden at initial rest!) -->
+                <!-- Center Attraction Lines & Cute Soft-Yellow Sparkle Heart (hidden at initial rest!) -->
                 <g id="elec-attract-lines" opacity="0">
-                  <path d="M 150 74 Q 180 60 210 74" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
-                  <path id="elec-heart-spark" d="M 180 51 C 180 47.5, 174.5 45, 172 48.5 C 169.5 52, 174 57.5, 180 61 C 186 57.5, 190.5 52, 188 48.5 C 185.5 45, 180 47.5, 180 51 Z" fill="#f472b6" stroke="#db2777" stroke-width="1"/>
-                  <text x="180" y="150" text-anchor="middle" class="ap-svg-xs" fill="#be185d" style="font-size:12px !important;">משיכה (+ ↔ −)</text>
+                  <path d="M 150 74 Q 180 60 210 74" stroke="#d9a620" stroke-width="2.2" fill="none"/>
+                  <path id="elec-heart-spark" d="M 180 51 C 180 47.5, 174.5 45, 172 48.5 C 169.5 52, 174 57.5, 180 61 C 186 57.5, 190.5 52, 188 48.5 C 185.5 45, 180 47.5, 180 51 Z" fill="#fef08a" stroke="#d9a620" stroke-width="1.2"/>
+                  <text x="180" y="150" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:12px !important;">משיכה (+ ↔ −)</text>
                 </g>
 
                 <!-- Outer Repulsion Arrows on Left (+ ⇿ +) & Right (− ⇿ −) (hidden at initial rest!) -->
                 <g id="elec-repel-lines" opacity="0">
                   <!-- Left repulsion between the two Cations (+) -->
-                  <path d="M 92 99 L 72 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 77 94.5 L 70 99 L 77 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <path d="M 96 99 L 116 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 111 94.5 L 118 99 L 111 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="94" y="150" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
+                  <path d="M 92 99 L 72 99" stroke="#d9a620" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 77 94.5 L 70 99 L 77 103.5" stroke="#d9a620" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 96 99 L 116 99" stroke="#d9a620" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 111 94.5 L 118 99 L 111 103.5" stroke="#d9a620" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="94" y="150" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:11.5px !important;">דחייה</text>
 
                   <!-- Right repulsion between the two Anions (−) -->
-                  <path d="M 264 99 L 244 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 249 94.5 L 242 99 L 249 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <path d="M 268 99 L 288 99" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M 283 94.5 L 290 99 L 283 103.5" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <text x="266" y="150" text-anchor="middle" class="ap-svg-xs" fill="#b45309" style="font-size:11.5px !important;">דחייה</text>
+                  <path d="M 264 99 L 244 99" stroke="#d9a620" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 249 94.5 L 242 99 L 249 103.5" stroke="#d9a620" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M 268 99 L 288 99" stroke="#d9a620" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 283 94.5 L 290 99 L 283 103.5" stroke="#d9a620" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <text x="266" y="150" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:11.5px !important;">דחייה</text>
                 </g>
 
                 <!-- OUTER LEFT CATION (+) -->
                 <g id="elec-cat-outer" transform="translate(64 99)">
-                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#f472b6" stroke-width="2"/>
-                  <circle cx="-8" cy="-16" r="1.9" fill="#831843"/>
-                  <circle cx="8" cy="-16" r="1.9" fill="#831843"/>
-                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#be185d" style="font-size:21px !important;">+</text>
-                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">קטיון</text>
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#fff1f5" stroke="#eca0b8" stroke-width="2"/>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#7c2d49"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#7c2d49"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#b04a6c" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#a83b60" style="font-size:21px !important;">+</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#8a3454" style="font-size:11px !important;">קטיון</text>
                 </g>
 
                 <!-- INNER LEFT CATION (+) -->
                 <g id="elec-cat-inner" transform="translate(128 99)">
-                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#ec4899" stroke-width="2.1"/>
-                  <circle cx="-8" cy="-16" r="1.9" fill="#831843"/>
-                  <circle cx="8" cy="-16" r="1.9" fill="#831843"/>
-                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#be185d" style="font-size:21px !important;">+</text>
-                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">קטיון</text>
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#fff1f5" stroke="#e48ea9" stroke-width="2.1"/>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#7c2d49"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#7c2d49"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#b04a6c" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#a83b60" style="font-size:21px !important;">+</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#8a3454" style="font-size:11px !important;">קטיון</text>
                 </g>
 
                 <!-- INNER RIGHT ANION (−) -->
                 <g id="elec-an-inner" transform="translate(232 99)">
-                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#3b82f6" stroke-width="2.1"/>
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2.1"/>
                   <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
                   <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round" fill="none"/>
                   <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
                   <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
                 </g>
 
                 <!-- OUTER RIGHT ANION (−) -->
                 <g id="elec-an-outer" transform="translate(296 99)">
-                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2"/>
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#93c5fd" stroke-width="2"/>
                   <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
                   <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round" fill="none"/>
                   <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
                   <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
                 </g>
 
                 <!-- Bottom Clean Summary Label -->
-                <text x="180" y="190" text-anchor="middle" class="ap-svg-xs" fill="#6b3d50">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
+                <text x="180" y="190" text-anchor="middle" class="ap-svg-xs" fill="#7c5d22">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
               </svg>
             </div>
           </div>
 
-          <div class="rounded-xl bg-white/90 border border-[#dfd5fb] p-3 text-right">
-            <p id="elec-status-text" class="text-sm text-[#5c3344] leading-relaxed">
+          <div class="rounded-xl bg-white/90 border border-[#f8e7a0] p-3 text-right">
+            <p id="elec-status-text" class="text-sm text-[#5c4824] leading-relaxed">
               <strong>לחץ אלקטרוסטטי (<span class="ap-chem">Electrostatic pressure</span>):</strong> קטיון (<strong>+</strong>) ואניון (<strong>−</strong>) נמשכים זה לזה כמו שני מגנטים — <strong>מטענים מנוגדים נמשכים</strong>, ומטענים זהים דוחים זה את זה.
             </p>
           </div>
@@ -10476,43 +10477,49 @@
               <text x="506" y="114" text-anchor="middle" class="ap-svg-sm" fill="#be185d" opacity="0.6">−</text>
             </g>
 
-            <!-- FORCE OVERLAY 1: K+ (Diffusion OUT, Electrostatic IN) -->
+            <!-- FORCE OVERLAY 1: K+ (Diffusion OUT = Blue-Violet, Electrostatic IN = Pastel Yellow) -->
             <g id="banana-forces-k" opacity="0" pointer-events="none" style="transition: opacity 0.25s ease;">
-              <path d="M 328 118 L 274 62" stroke="#e11d74" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
-              <path d="M 276 74 L 271 59 L 287 63" stroke="#e11d74" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <rect x="18" y="16" width="234" height="26" rx="13" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.5"/>
-              <text x="135" y="34" text-anchor="middle" class="ap-svg-xs" fill="#9d174d">דיפוזיה: ⁦K⁺⁩ רוצה לצאת החוצה ↖</text>
+              <path d="M 328 118 L 274 62" stroke="#6366f1" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <path d="M 276 74 L 271 59 L 287 63" stroke="#6366f1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="18" y="16" width="234" height="26" rx="13" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="135" y="34" text-anchor="middle" class="ap-svg-xs" fill="#3730a3">דיפוזיה: ⁦K⁺⁩ רוצה לצאת החוצה ↖</text>
 
-              <path d="M 464 56 L 444 114" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/>
-              <path d="M 438 102 L 443 118 L 455 107" stroke="#6d28d9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <rect x="216" y="188" width="328" height="26" rx="13" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
-              <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">לחץ אלקטרוסטטי: ⁦K⁺⁩ (+) נמשך פנימה למינוס ↙</text>
+              <path d="M 464 56 L 444 114" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 438 102 L 443 118 L 455 107" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.72"/>
+              <path d="M 464 56 L 444 114" stroke="#d9a620" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 438 102 L 443 118 L 455 107" stroke="#d9a620" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="216" y="188" width="328" height="26" rx="13" fill="#fefce8" stroke="#e2b638" stroke-width="1.5"/>
+              <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#855d0e">לחץ אלקטרוסטטי: ⁦K⁺⁩ (+) נמשך פנימה למינוס ↙</text>
             </g>
 
-            <!-- FORCE OVERLAY 2: Cl- (Diffusion IN, Electrostatic OUT) -->
+            <!-- FORCE OVERLAY 2: Cl- (Diffusion IN = Blue-Violet, Electrostatic OUT = Pastel Yellow) -->
             <g id="banana-forces-cl" opacity="0" pointer-events="none" style="transition: opacity 0.25s ease;">
-              <path d="M 602 114 L 516 118" stroke="#e11d74" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
-              <path d="M 527 109 L 512 118 L 528 126" stroke="#e11d74" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <rect x="18" y="16" width="254" height="26" rx="13" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.5"/>
-              <text x="145" y="34" text-anchor="middle" class="ap-svg-xs" fill="#9d174d">דיפוזיה: ⁦Cl⁻⁩ בחוץ רוצה להיכנס פנימה ←</text>
+              <path d="M 602 114 L 516 118" stroke="#6366f1" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <path d="M 527 109 L 512 118 L 528 126" stroke="#6366f1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="18" y="16" width="254" height="26" rx="13" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="145" y="34" text-anchor="middle" class="ap-svg-xs" fill="#3730a3">דיפוזיה: ⁦Cl⁻⁩ בחוץ רוצה להיכנס פנימה ←</text>
 
-              <path d="M 508 148 L 598 148" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/>
-              <path d="M 587 139 L 602 148 L 587 157" stroke="#6d28d9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <rect x="172" y="188" width="416" height="26" rx="13" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
-              <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">אלקטרוסטטי: ⁦Cl⁻⁩ (−) נדחה מפנים התא השלילי החוצה →</text>
+              <path d="M 508 148 L 598 148" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 587 139 L 602 148 L 587 157" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.72"/>
+              <path d="M 508 148 L 598 148" stroke="#d9a620" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 587 139 L 602 148 L 587 157" stroke="#d9a620" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="172" y="188" width="416" height="26" rx="13" fill="#fefce8" stroke="#e2b638" stroke-width="1.5"/>
+              <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#855d0e">אלקטרוסטטי: ⁦Cl⁻⁩ (−) נדחה מפנים התא השלילי החוצה →</text>
             </g>
 
-            <!-- FORCE OVERLAY 3: Na+ (BOTH forces IN!) -->
+            <!-- FORCE OVERLAY 3: Na+ (BOTH forces IN — Blue-Violet & Pastel Yellow!) -->
             <g id="banana-forces-na" opacity="0" pointer-events="none" style="transition: opacity 0.25s ease;">
-              <path d="M 152 114 L 244 120" stroke="#e11d74" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
-              <path d="M 233 111 L 248 120 L 232 128" stroke="#e11d74" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path d="M 152 148 L 248 148" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/>
-              <path d="M 236 139 L 251 148 L 236 157" stroke="#6d28d9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 152 114 L 244 120" stroke="#6366f1" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
+              <path d="M 233 111 L 248 120 L 232 128" stroke="#6366f1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M 152 148 L 248 148" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 236 139 L 251 148 L 236 157" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.72"/>
+              <path d="M 152 148 L 248 148" stroke="#d9a620" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 236 139 L 251 148 L 236 157" stroke="#d9a620" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
-              <rect x="18" y="16" width="236" height="26" rx="13" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.5"/>
-              <text x="136" y="34" text-anchor="middle" class="ap-svg-xs" fill="#9d174d">דיפוזיה: ⁦Na⁺⁩ נדחף פנימה →</text>
-              <rect x="198" y="188" width="364" height="26" rx="13" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
-              <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">אלקטרוסטטי: ⁦Na⁺⁩ (+) נמשך פנימה — שני הכוחות פנימה! →</text>
+              <rect x="18" y="16" width="236" height="26" rx="13" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="136" y="34" text-anchor="middle" class="ap-svg-xs" fill="#3730a3">דיפוזיה: ⁦Na⁺⁩ נדחף פנימה →</text>
+              <rect x="198" y="188" width="364" height="26" rx="13" fill="#fefce8" stroke="#e2b638" stroke-width="1.5"/>
+              <text x="380" y="206" text-anchor="middle" class="ap-svg-xs" fill="#855d0e">אלקטרוסטטי: ⁦Na⁺⁩ (+) נמשך פנימה — שני הכוחות פנימה! →</text>
             </g>
           </svg>
         </div>
@@ -10525,7 +10532,7 @@
         </div>
       </div>
 
-      <!-- Compact 3-Card Cheat Sheet of Force Directions (Arrows match the Banana SVG 1:1!) -->
+      <!-- Compact 3-Card Cheat Sheet of Force Directions (Arrows & Force Colors match everywhere!) -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
         <div data-banana-card="k" role="button" tabindex="0" class="ap-cheat-card rounded-xl bg-[#eff6ff] border border-[#bfdbfe] p-3 text-right">
           <div class="flex items-center justify-between mb-1">
@@ -10533,8 +10540,8 @@
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#1e40af] border border-[#93c5fd]">אשלגן (קטיון +)</span>
           </div>
           <p class="text-sm text-[#334155] leading-snug">
-            <strong>דיפוזיה:</strong> החוצה <span dir="ltr" style="unicode-bidi:isolate">↖</span><br>
-            <strong>אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">↙</span>
+            <strong class="text-[#4338ca]">דיפוזיה:</strong> החוצה <span dir="ltr" style="unicode-bidi:isolate">↖</span><br>
+            <strong class="text-[#92680d]">אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">↙</span>
           </p>
         </div>
 
@@ -10544,8 +10551,8 @@
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#065f46] border border-[#6ee7b7]">כלור (אניון −)</span>
           </div>
           <p class="text-sm text-[#334155] leading-snug">
-            <strong>דיפוזיה:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">←</span><br>
-            <strong>אלקטרוסטטי:</strong> החוצה <span dir="ltr" style="unicode-bidi:isolate">→</span>
+            <strong class="text-[#4338ca]">דיפוזיה:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">←</span><br>
+            <strong class="text-[#92680d]">אלקטרוסטטי:</strong> החוצה <span dir="ltr" style="unicode-bidi:isolate">→</span>
           </p>
         </div>
 
@@ -10555,8 +10562,8 @@
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#92400e] border border-[#fcd34d]">נתרן (קטיון +)</span>
           </div>
           <p class="text-sm text-[#334155] leading-snug">
-            <strong>דיפוזיה:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span><br>
-            <strong>אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span> <span class="text-[#b45309] ap-bold">(שניהם פנימה!)</span>
+            <strong class="text-[#4338ca]">דיפוזיה:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span><br>
+            <strong class="text-[#92680d]">אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span> <span class="text-[#b45309] ap-bold">(שניהם פנימה!)</span>
           </p>
         </div>
       </div>
@@ -11091,8 +11098,8 @@
           <!-- Threshold Crossing Point Marker (-55 mV, appears ONLY once signal reaches threshold!) -->
           <circle id="ap-threshold-ring" cx="488.6" cy="186" r="5.5" fill="#fbcfe8" stroke="#db2777" stroke-width="1.8" opacity="0" style="transition: opacity 0.2s ease;"/>
 
-          <!-- Soft Faint Full Reference Curve in Background -->
-          <path id="ap-curve-ghost" d="" stroke="#d6c8f7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.46"/>
+          <!-- Soft Balanced Reference Curve in Background (shows upcoming peak & dip gently) -->
+          <path id="ap-curve-ghost" d="" stroke="#c7b5f4" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.56"/>
 
           <!-- Active Filled Area & Vibrant Active Curve up to slider t -->
           <path id="ap-curve-area" d="" fill="url(#ap-curve-fill)"/>
@@ -11329,9 +11336,9 @@
                   <span class="text-[11px] text-[#c2410c] hidden sm:inline">קטיון (<span dir="ltr">+</span>)</span>
                 </button>
 
-                <button type="button" data-cell-ion="all" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#e9d5ff] bg-gradient-to-l from-[#fff0f6] via-[#f5f3ff] to-[#eff6ff] text-[#5b21b6] flex items-center justify-between gap-1.5 cursor-pointer text-right">
+                <button type="button" data-cell-ion="all" aria-pressed="false" class="cell-ion-btn w-full rounded-xl p-2 sm:p-2.5 border-2 border-[#e9d5ff] bg-gradient-to-l from-[#fff5f9] via-[#f8f5ff] to-[#f2f7ff] text-[#5b21b6] flex items-center justify-between gap-1.5 cursor-pointer text-right">
                   <span class="inline-flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#f472b6] to-[#8b5cf6] border-2 border-[#7c3aed] inline-flex items-center justify-center text-xs font-bold text-white shrink-0">✦</span>
+                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#fce7f3] to-[#ddd6fe] border-2 border-[#c4b5fd] inline-flex items-center justify-center text-xs font-bold text-[#5b21b6] shrink-0">✦</span>
                     <span class="text-xs sm:text-sm font-bold">הכל ביחד</span>
                   </span>
                   <span class="text-[11px] text-[#7c3aed] hidden sm:inline">3 יונים + 2 כוחות</span>
@@ -11342,37 +11349,37 @@
             <!-- 2. Force Switch (Single-Ion mode) OR Dual-Force Pill (All-Together mode) -->
             <div id="cu-force-switch-wrap">
               <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">2. מתג כוח פעיל (צבע ההילה והחץ):</div>
-              <div id="cu-force-buttons" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#f5f1fb] border border-[#ddd4fb]" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
-                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#e11d74] text-white shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#fbcfe8] border border-white shrink-0" aria-hidden="true"></span>
+              <div id="cu-force-buttons" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#f7f5fc] border border-[#e3dcf8]" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
+                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border border-[#a5b4fc] shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1] border border-white shrink-0" aria-hidden="true"></span>
                   <span>דיפוזיה</span>
                 </button>
-                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#5b21b6] hover:bg-[#ede9fe] cursor-pointer flex items-center justify-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6] border border-[#ddd6fe] shrink-0" aria-hidden="true"></span>
+                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#855d0e] border border-transparent hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#eab308] border border-white shrink-0" aria-hidden="true"></span>
                   <span>אלקטרוסטטי</span>
                 </button>
               </div>
-              <div id="cu-all-forces-badge" class="hidden rounded-xl bg-[#f8f5ff] border border-[#d8b4fe] px-3 py-2 text-xs text-[#4c2e7a] text-right leading-snug">
-                <strong>שני הכוחות יחד:</strong> <span class="text-[#be185d] font-bold">דיפוזיה (ורוד מקווקו)</span> + <span class="text-[#5b21b6] font-bold">אלקטרוסטטי (סגול רציף)</span> פועלים במקביל על כל היונים!
+              <div id="cu-all-forces-badge" class="hidden rounded-xl bg-[#faf8ff] border border-[#dfd5fb] px-3 py-2 text-xs text-[#4c3a66] text-right leading-snug">
+                <strong>שני הכוחות יחד:</strong> <span class="text-[#4338ca] font-bold">דיפוזיה (סגול־כחול מקווקו)</span> + <span class="text-[#92680d] font-bold">אלקטרוסטטי (צהוב פסטלי רציף)</span> פועלים במקביל על כל היונים!
               </div>
             </div>
 
             <!-- 3. Play Channel Transit & Reset Controls -->
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="btn-cu-play" class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#db2777] via-[#c026d3] to-[#7c3aed] hover:from-[#be185d] hover:to-[#6d28d9] text-white font-bold text-xs sm:text-sm shadow-sm cursor-pointer transition flex items-center justify-center gap-1.5">
+              <button type="button" id="btn-cu-play" class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5">
                 <span aria-hidden="true">▶</span>
                 <span id="cu-play-label">הפעל מעבר דרך התעלה</span>
               </button>
-              <button type="button" id="btn-cu-reset" class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#fff0f6] text-[#6e1f43] border border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition">
+              <button type="button" id="btn-cu-reset" class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition">
                 ↺ איפוס
               </button>
             </div>
 
             <!-- 4. Dynamic Explanation Box -->
-            <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#f9a8d4] p-3 text-right shadow-2xs">
+            <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#a5b4fc] p-3 text-right shadow-2xs">
               <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <span id="cell-one-explain-title" class="text-sm font-bold text-[#1e40af]">אשלגן (<span class="ap-chem">K⁺</span>) — דיפוזיה</span>
-                <span id="cell-one-direction-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ffe4ef] text-[#9d174d] border border-[#f9a8d4]">כיוון: החוצה ↑</span>
+                <span id="cell-one-direction-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#eef2ff] text-[#3730a3] border border-[#818cf8]">כיוון: החוצה ↑</span>
               </div>
               <p id="cell-one-explain-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 בתוך התא יש ריכוז גבוה של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ — לחצו להפעיל כדי לראות את התעלה נפתחת, את <span class="ap-chem">K⁺</span> יוצא החוצה, ואת התעלה נסגרת בחזרה.
@@ -11407,20 +11414,20 @@
                     <stop offset="100%" stop-color="#f3e8ff"/>
                   </radialGradient>
                   <radialGradient id="aura-diff-grad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#f472b6" stop-opacity="0.74"/>
-                    <stop offset="60%" stop-color="#ec4899" stop-opacity="0.34"/>
-                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.72"/>
+                    <stop offset="60%" stop-color="#6366f1" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
                   </radialGradient>
                   <radialGradient id="aura-elec-grad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.76"/>
-                    <stop offset="60%" stop-color="#6d28d9" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.86"/>
+                    <stop offset="60%" stop-color="#facc15" stop-opacity="0.40"/>
+                    <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
                   </radialGradient>
                   <marker id="cu-arr-diff" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#e11d74"/>
+                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#6366f1"/>
                   </marker>
                   <marker id="cu-arr-elec" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#6d28d9"/>
+                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#d9a620"/>
                   </marker>
                 </defs>
 
@@ -11501,12 +11508,12 @@
             <!-- Compact Unified Legend Strip (Always clear right underneath the cell on mobile & desktop!) -->
             <div class="rounded-xl bg-white/95 border border-[#e5d5f7] px-3 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[#5c3344]">
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-5 h-0 border-t-[3px] border-dashed border-[#e11d74]" aria-hidden="true"></span>
-                <span><strong class="text-[#9d174d]">דיפוזיה</strong> (הילה ורודה)</span>
+                <span class="w-5 h-0 border-t-[3px] border-dashed border-[#6366f1]" aria-hidden="true"></span>
+                <span><strong class="text-[#3730a3]">דיפוזיה</strong> (הילה סגול־כחול)</span>
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-5 h-0 border-t-[3px] border-solid border-[#6d28d9]" aria-hidden="true"></span>
-                <span><strong class="text-[#5b21b6]">אלקטרוסטטי</strong> (הילה סגולה)</span>
+                <span class="w-5 h-0 border-t-[3px] border-solid border-[#d9a620]" aria-hidden="true"></span>
+                <span><strong class="text-[#855d0e]">אלקטרוסטטי</strong> (הילה צהובה פסטלית)</span>
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-4 h-2.5 rounded-full bg-[#c4b5fd] border border-[#7c3aed]" aria-hidden="true"></span>
@@ -17294,7 +17301,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       function buildTransitIonSvg(id, x, y, cfg, forceType, small = false) {
         const isDiff = (forceType === 'diffusion');
         const auraUrl = isDiff ? 'url(#aura-diff-grad)' : 'url(#aura-elec-grad)';
-        const ringCol = isDiff ? '#e11d74' : '#6d28d9';
+        const ringCol = isDiff ? '#6366f1' : '#d9a620';
         const dashAttr = isDiff ? ' stroke-dasharray="4 3"' : '';
         const rAura = small ? 22 : 30;
         const rRing = small ? 15.5 : 20;
@@ -17368,7 +17375,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             cuChannelStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffbeb] border border-[#f59e0b] text-[#92400e] text-xs font-bold';
           } else if (progress <= 0.78) {
             cuChannelStatusPill.textContent = isAll ? '✦ כל היונים נעים דרך התעלות הפתוחות!' : '✦ היון עובר דרך התעלה הפתוחה!';
-            cuChannelStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffe4ef] border border-[#ec4899] text-[#831843] text-xs font-bold';
+            cuChannelStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef2ff] border border-[#a5b4fc] text-[#3730a3] text-xs font-bold';
           } else if (progress < 1) {
             cuChannelStatusPill.textContent = isAll ? '🔒 כל התעלות נסגרות בחזרה...' : '🔒 התעלה נסגרת בחזרה...';
             cuChannelStatusPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f3ff] border border-[#8b5cf6] text-[#4c2e7a] text-xs font-bold';
@@ -17408,11 +17415,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           btnCellForceDiff.setAttribute('aria-pressed', isDiff ? 'true' : 'false');
           btnCellForceElec.setAttribute('aria-pressed', !isDiff ? 'true' : 'false');
           if (isDiff) {
-            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#e11d74] text-white shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
-            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#5b21b6] hover:bg-[#ede9fe] cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border border-[#a5b4fc] shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#855d0e] border border-transparent hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-1.5';
           } else {
-            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#9d174d] hover:bg-[#ffe4ef] cursor-pointer flex items-center justify-center gap-1.5';
-            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#6d28d9] text-white shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceDiff.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-[#4338ca] border border-transparent hover:bg-[#eef2ff] cursor-pointer flex items-center justify-center gap-1.5';
+            btnCellForceElec.className = 'cell-force-toggle-btn min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-[#fef9c3] to-[#fef3c7] text-[#855d0e] border border-[#e2b638] shadow-xs cursor-pointer flex items-center justify-center gap-1.5';
           }
         }
 
@@ -17436,31 +17443,31 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (isAll) {
           if (cuArrowsLayer) {
             cuArrowsLayer.innerHTML = `
-              <!-- K+ Top: Diffusion OUT (pink dashed) + Electrostatic IN (purple solid) -->
-              <path d="M 222 134 L 222 60" stroke="#e11d74" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
-              <rect x="94" y="34" width="114" height="22" rx="11" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.3"/>
-              <text x="151" y="49" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:10.5px !important;">⁦K⁺⁩ דיפוזיה החוצה ↑</text>
+              <!-- K+ Top: Diffusion OUT (blue-violet dashed) + Electrostatic IN (pastel yellow solid) -->
+              <path d="M 222 134 L 222 60" stroke="#6366f1" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
+              <rect x="94" y="34" width="114" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
+              <text x="151" y="49" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦K⁺⁩ דיפוזיה החוצה ↑</text>
 
-              <path d="M 278 60 L 278 134" stroke="#6d28d9" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
-              <rect x="292" y="34" width="134" height="22" rx="11" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
-              <text x="359" y="49" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:10.5px !important;">⁦K⁺⁩ אלקטרוסטטי פנימה ↓</text>
+              <path d="M 278 60 L 278 134" stroke="#d9a620" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
+              <rect x="292" y="34" width="134" height="22" rx="11" fill="#fefce8" stroke="#e2b638" stroke-width="1.3"/>
+              <text x="359" y="49" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:10.5px !important;">⁦K⁺⁩ אלקטרוסטטי פנימה ↓</text>
 
               <!-- Cl- Right: Diffusion IN + Electrostatic OUT -->
-              <path d="M 402 178 L 314 178" stroke="#e11d74" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
-              <rect x="366" y="106" width="118" height="22" rx="11" fill="#ffe4ef" stroke="#e11d74" stroke-width="1.3"/>
-              <text x="425" y="121" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:10.5px !important;">⁦Cl⁻⁩ דיפוזיה פנימה ←</text>
+              <path d="M 402 178 L 314 178" stroke="#6366f1" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
+              <rect x="366" y="106" width="118" height="22" rx="11" fill="#eef2ff" stroke="#818cf8" stroke-width="1.3"/>
+              <text x="425" y="121" text-anchor="middle" class="ap-svg-xs" fill="#3730a3" style="font-size:10.5px !important;">⁦Cl⁻⁩ דיפוזיה פנימה ←</text>
 
-              <path d="M 314 234 L 402 234" stroke="#6d28d9" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
-              <rect x="352" y="286" width="136" height="22" rx="11" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
-              <text x="420" y="301" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:10.5px !important;">⁦Cl⁻⁩ אלקטרוסטטי החוצה →</text>
+              <path d="M 314 234 L 402 234" stroke="#d9a620" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
+              <rect x="352" y="286" width="136" height="22" rx="11" fill="#fefce8" stroke="#e2b638" stroke-width="1.3"/>
+              <text x="420" y="301" text-anchor="middle" class="ap-svg-xs" fill="#855d0e" style="font-size:10.5px !important;">⁦Cl⁻⁩ אלקטרוסטטי החוצה →</text>
 
               <!-- Na+ Left: BOTH Diffusion IN + Electrostatic IN -->
-              <path d="M 98 178 L 186 178" stroke="#e11d74" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
-              <path d="M 98 234 L 186 234" stroke="#6d28d9" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
+              <path d="M 98 178 L 186 178" stroke="#6366f1" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#cu-arr-diff)"/>
+              <path d="M 98 234 L 186 234" stroke="#d9a620" stroke-width="2.8" stroke-linecap="round" marker-end="url(#cu-arr-elec)"/>
               <rect x="14" y="106" width="122" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
               <text x="75" y="121" text-anchor="middle" class="ap-svg-xs" fill="#9a3412" style="font-size:10.5px !important;">⁦Na⁺⁩ שני הכוחות פנימה →</text>
-              <rect x="14" y="286" width="126" height="22" rx="11" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.3"/>
-              <text x="77" y="301" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95" style="font-size:10.5px !important;">דיפוזיה + אלקטרוסטטי</text>
+              <rect x="14" y="286" width="126" height="22" rx="11" fill="#f7f6ff" stroke="#c7d2fe" stroke-width="1.3"/>
+              <text x="77" y="301" text-anchor="middle" class="ap-svg-xs" fill="#4338ca" style="font-size:10.5px !important;">דיפוזיה + אלקטרוסטטי</text>
             `;
           }
           if (cuTransitLayer) {
@@ -17475,9 +17482,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           }
           if (cellOneDirectionPill) {
             cellOneDirectionPill.textContent = 'דיפוזיה + אלקטרוסטטי';
-            cellOneDirectionPill.style.backgroundColor = '#f3eeff';
+            cellOneDirectionPill.style.backgroundColor = '#f5f3ff';
             cellOneDirectionPill.style.color = '#5b21b6';
-            cellOneDirectionPill.style.borderColor = '#8b5cf6';
+            cellOneDirectionPill.style.borderColor = '#c4b5fd';
           }
           if (cellOneExplainText) {
             cellOneExplainText.innerHTML = 'יש יונים <strong>גם מחוץ לתא וגם בתוכו</strong>. לחצו <strong>״הפעל את הכל בבת אחת״</strong> כדי לראות את שלוש התעלות נפתחות יחד, את כל היונים עוברים לפי שני הכוחות, ואת התעלות נסגרות בחזרה!';
@@ -17485,24 +17492,25 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         } else {
           const cfg = cellIonConfigs[cellSelectedIon] || cellIonConfigs.k;
           const fCfg = cfg.forces[cellSelectedForce];
-          const forceColor = isDiff ? '#e11d74' : '#6d28d9';
+          const forceColor = isDiff ? '#6366f1' : '#d9a620';
           const markerUrl = isDiff ? 'url(#cu-arr-diff)' : 'url(#cu-arr-elec)';
-          const pillBg = isDiff ? '#ffe4ef' : '#ede9fe';
-          const pillText = isDiff ? '#9d174d' : '#4c1d95';
+          const pillBg = isDiff ? '#eef2ff' : '#fefce8';
+          const pillBorder = isDiff ? '#818cf8' : '#e2b638';
+          const pillText = isDiff ? '#3730a3' : '#855d0e';
           const dashAttr = isDiff ? ' stroke-dasharray="6 4"' : '';
           const lb = fCfg.labelBox;
 
           if (cuArrowsLayer) {
             cuArrowsLayer.innerHTML = `
               <path d="${fCfg.arrowPath}" stroke="${forceColor}" stroke-width="3.6" stroke-linecap="round"${dashAttr} marker-end="${markerUrl}"/>
-              <rect x="${lb.x}" y="${lb.y}" width="${lb.w}" height="26" rx="13" fill="${pillBg}" stroke="${forceColor}" stroke-width="1.5"/>
+              <rect x="${lb.x}" y="${lb.y}" width="${lb.w}" height="26" rx="13" fill="${pillBg}" stroke="${pillBorder}" stroke-width="1.5"/>
               <text x="${lb.x + lb.w / 2}" y="${lb.y + 17.5}" text-anchor="middle" class="ap-svg-xs" fill="${pillText}" style="font-size:11.5px !important;">${lb.text}</text>
             `;
           }
           if (cuTransitLayer) {
             cuTransitLayer.innerHTML = buildTransitIonSvg('cu-single-focus-ion', fCfg.from[0], fCfg.from[1], cfg, cellSelectedForce, false);
           }
-          if (cellOneExplainBox) cellOneExplainBox.style.borderColor = isDiff ? '#f9a8d4' : '#c4b5fd';
+          if (cellOneExplainBox) cellOneExplainBox.style.borderColor = isDiff ? '#a5b4fc' : '#f2d06b';
           if (cellOneExplainTitle) {
             cellOneExplainTitle.innerHTML = `${cfg.name} (<span class="ap-chem">${cfg.sym}</span>) — ${isDiff ? 'דיפוזיה' : 'לחץ אלקטרוסטטי'}`;
             cellOneExplainTitle.style.color = cfg.titleColor;
@@ -17511,7 +17519,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             cellOneDirectionPill.textContent = fCfg.dirLabel;
             cellOneDirectionPill.style.backgroundColor = pillBg;
             cellOneDirectionPill.style.color = pillText;
-            cellOneDirectionPill.style.borderColor = forceColor;
+            cellOneDirectionPill.style.borderColor = pillBorder;
           }
           if (cellOneExplainText) cellOneExplainText.innerHTML = fCfg.explain;
         }
