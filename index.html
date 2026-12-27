@@ -9978,9 +9978,14 @@
               <span class="ap-short-label px-3 py-0.5 rounded-full bg-[#ffe4ef] text-[#831843] border border-[#f9a8d4] text-sm">
                 דיפוזיה · מפל ריכוזים
               </span>
-              <span class="ap-mini-hint text-[#9f1239]">
-                לחצו להפעלה / איפוס
-              </span>
+              <div class="flex items-center gap-2">
+                <span id="diff-action-hint" class="ap-mini-hint text-[#9f1239]">
+                  לחצו על הכוס להפעלה
+                </span>
+                <button id="btn-diff-reset" type="button" class="hidden min-h-[30px] px-2.5 py-0.5 rounded-full bg-white hover:bg-[#ffe4ef] text-[#9f1239] border border-[#f472b6] text-xs font-bold cursor-pointer shadow-2xs transition">
+                  ↺ איפוס מים צלולים
+                </button>
+              </div>
             </div>
 
             <!-- Glass of Water + Clickable Vitaminchik Raspberry Bottle SVG (Whole SVG clickable!) -->
@@ -10519,7 +10524,7 @@
         </div>
       </div>
 
-      <!-- Compact 3-Card Cheat Sheet of Force Directions (Clickable & Synced with Banana!) -->
+      <!-- Compact 3-Card Cheat Sheet of Force Directions (Arrows match the Banana SVG 1:1!) -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
         <div data-banana-card="k" role="button" tabindex="0" class="ap-cheat-card rounded-xl bg-[#eff6ff] border border-[#bfdbfe] p-3 text-right">
           <div class="flex items-center justify-between mb-1">
@@ -10527,8 +10532,8 @@
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#1e40af] border border-[#93c5fd]">אשלגן (קטיון +)</span>
           </div>
           <p class="text-sm text-[#334155] leading-snug">
-            <strong>דיפוזיה:</strong> החוצה ↗<br>
-            <strong>אלקטרוסטטי:</strong> פנימה ↙
+            <strong>דיפוזיה:</strong> החוצה <span dir="ltr" style="unicode-bidi:isolate">↖</span><br>
+            <strong>אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">↙</span>
           </p>
         </div>
 
@@ -10538,8 +10543,8 @@
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#065f46] border border-[#6ee7b7]">כלור (אניון −)</span>
           </div>
           <p class="text-sm text-[#334155] leading-snug">
-            <strong>דיפוזיה:</strong> פנימה ↙<br>
-            <strong>אלקטרוסטטי:</strong> החוצה ↗
+            <strong>דיפוזיה:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">←</span><br>
+            <strong>אלקטרוסטטי:</strong> החוצה <span dir="ltr" style="unicode-bidi:isolate">→</span>
           </p>
         </div>
 
@@ -10549,8 +10554,8 @@
             <span class="ap-short-label text-xs px-2 py-0.5 rounded-full bg-white text-[#92400e] border border-[#fcd34d]">נתרן (קטיון +)</span>
           </div>
           <p class="text-sm text-[#334155] leading-snug">
-            <strong>דיפוזיה:</strong> פנימה ↙<br>
-            <strong>אלקטרוסטטי:</strong> פנימה ↙ <span class="text-[#b45309] ap-bold">(שניהם פנימה!)</span>
+            <strong>דיפוזיה:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span><br>
+            <strong>אלקטרוסטטי:</strong> פנימה <span dir="ltr" style="unicode-bidi:isolate">→</span> <span class="text-[#b45309] ap-bold">(שניהם פנימה!)</span>
           </p>
         </div>
       </div>
@@ -11187,10 +11192,10 @@
 
             <!-- === CLEAN FLOATING LABELS (Zero overlap with water or dam!) === -->
             <!-- Dam Pointer & Top Label -->
-            <line x1="532" y1="60" x2="532" y2="106" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line id="dam-top-pointer" x1="532" y1="60" x2="532" y2="106" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3"/>
             <rect x="444" y="20" width="176" height="40" rx="14" fill="#f5f3ff" fill-opacity="0.96" stroke="#8b5cf6" stroke-width="1.7"/>
             <text x="532" y="37" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">הסכר = הממברנה</text>
-            <text x="532" y="53" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#6d28d9" style="font-size:12px !important;">רוב הדרמה קורה כאן!</text>
+            <text id="dam-top-sublabel" x="532" y="53" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#6d28d9" style="font-size:12px !important;">רוב הדרמה קורה כאן!</text>
 
             <!-- Axon Hillock Label (Top Right) -->
             <rect x="634" y="20" width="184" height="40" rx="14" fill="#fffbeb" fill-opacity="0.96" stroke="#f59e0b" stroke-width="1.6"/>
@@ -11316,17 +11321,20 @@
           </span>
         </div>
 
-        <!-- Visual Vote-Weighing Balance Meter with Explicit mV markers! -->
+        <!-- Visual Vote-Weighing Balance Meter (Marker stays strictly inside bar & never exceeds threshold edge!) -->
         <div class="bg-white/95 rounded-xl border border-[#e5dcff] p-3">
           <div class="ap-meter-labels flex items-center justify-between sm:block sm:relative sm:h-5 text-xs nh-bold text-[#6b3d50] mb-1.5 gap-1" dir="ltr">
-            <span class="sm:absolute sm:left-1 sm:top-0 text-[#9d174d] whitespace-nowrap">↓ עיכוב (<span class="ap-chem">-80</span><span class="hidden sm:inline"> mV</span>)</span>
-            <span class="sm:absolute sm:left-[40%] sm:-translate-x-1/2 sm:top-0 text-[#4c2e7a] whitespace-nowrap">מנוחה (<span class="ap-chem">-70</span><span class="hidden sm:inline"> mV</span>)</span>
-            <span class="sm:absolute sm:left-[80%] sm:-translate-x-1/2 sm:top-0 text-[#be185d] whitespace-nowrap">↑ סף (<span class="ap-chem">-55</span><span class="hidden sm:inline"> mV</span>) ✦</span>
+            <span class="sm:absolute sm:left-1 sm:top-0 text-[#065f46] whitespace-nowrap">↓ עיכוב (<span class="ap-chem">-80</span><span class="hidden sm:inline"> mV</span>)</span>
+            <span class="sm:absolute sm:left-[50%] sm:-translate-x-1/2 sm:top-0 text-[#4c2e7a] whitespace-nowrap">מנוחה (<span class="ap-chem">-70</span><span class="hidden sm:inline"> mV</span>)</span>
+            <span class="sm:absolute sm:right-1 sm:top-0 text-[#be185d] whitespace-nowrap">↑ סף (<span class="ap-chem">-55</span><span class="hidden sm:inline"> mV</span>) ✦</span>
           </div>
-          <div class="relative h-5 rounded-full border border-[#d8b4fe] overflow-hidden" dir="ltr" style="background: linear-gradient(90deg, #ffe4ef 0%, #f9e6f3 39.5%, #f3eeff 40.5%, #ede9fe 79.5%, #bbf7d0 80.5%, #86efac 100%);">
-            <div class="absolute top-0 bottom-0 left-[40%] -translate-x-1/2 w-0.5 bg-[#8b5cf6]/80"></div>
-            <div class="absolute top-0 bottom-0 left-[80%] -translate-x-1/2 w-1 bg-[#ec4899] z-10"></div>
-            <div id="ap-vote-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#8b5cf6] border-2 border-white shadow-md z-20" style="left: 40%; transition: left 0.36s ease-in-out, background-color 0.32s ease-in-out;"></div>
+          <div class="relative h-5 rounded-full border border-[#d8b4fe] overflow-hidden" dir="ltr" style="background: linear-gradient(90deg, #d1fae5 0%, #e8faf2 48%, #f3eeff 50%, #ede9fe 86%, #fbcfe8 95%, #f9a8d4 100%);">
+            <div class="absolute top-0 bottom-0 left-[50%] -translate-x-1/2 w-0.5 bg-[#8b5cf6]/80"></div>
+            <div class="absolute top-0 bottom-0 left-[94%] -translate-x-1/2 w-1 bg-[#ec4899] z-10"></div>
+            <div id="ap-vote-marker" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#8b5cf6] border-2 border-white shadow-md z-20" style="left: 50%; transition: left 0.36s ease-in-out, background-color 0.32s ease-in-out;"></div>
+          </div>
+          <div id="ap-vote-lock-hint" class="hidden mt-2 px-2.5 py-1 rounded-lg bg-[#fffbeb] border border-[#fcd34d] text-[#92400e] text-xs font-bold text-center sm:text-right">
+            🔒 כפתורי השקלול זמינים במצב מנוחה בלבד — המתינו לחזרה ל־<span class="ap-chem">-70 mV</span> או לחצו על <strong>איפוס</strong>.
           </div>
           <p id="ap-vote-status" class="mt-2 text-sm text-[#5c3344] text-center sm:text-right leading-relaxed">
             במצב מנוחה (<span class="ap-chem">-70 mV</span> · פולריזציה): הנוירון שקט ומחכה למסרים. נסו להוסיף מסר מעורר או מעכב כדי לראות את השקלול.
@@ -11423,8 +11431,8 @@
           <rect x="6" y="210" width="154" height="24" rx="12" fill="#f4f0ff" stroke="#c4b5fd" stroke-width="1.3"/>
           <text x="83" y="227" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מנוחה (⁦-70 mV⁩)</text>
 
-          <line x1="168" y1="258" x2="836" y2="258" stroke="#e9e1f8" stroke-width="1.3"/>
-          <rect x="6" y="246" width="154" height="24" rx="12" fill="#f0fdf7" stroke="#95d5b2" stroke-width="1.3"/>
+          <line x1="168" y1="258" x2="836" y2="258" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6 5"/>
+          <rect x="6" y="246" width="154" height="24" rx="12" fill="#f0fdf7" stroke="#34d399" stroke-width="1.4"/>
           <text x="83" y="263" text-anchor="middle" class="ap-svg-xs" fill="#164e3a">↓ היפר (⁦-80 mV⁩)</text>
 
           <!-- Axes frame -->
@@ -16858,9 +16866,14 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         }
       }
 
+      const diffActionHint = document.getElementById('diff-action-hint');
+      const btnDiffReset = document.getElementById('btn-diff-reset');
+
       function resetDiffusion() {
         stopDiffusion();
         diffSettled = false;
+        if (diffActionHint) diffActionHint.classList.remove('hidden');
+        if (btnDiffReset) btnDiffReset.classList.add('hidden');
         if (diffBottleTilt) diffBottleTilt.setAttribute('transform', 'translate(180 54) rotate(-66)');
         if (diffDrop) {
           diffDrop.setAttribute('transform', 'translate(180 58)');
@@ -16984,14 +16997,23 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             diffRunning = false;
             diffSettled = true;
             diffRaf = null;
-            // Auto-reset cleanly back to clear water after 4 seconds (or click anytime to reset immediately!)
-            diffResetTimer = setTimeout(() => {
-              diffResetTimer = null;
-              resetDiffusion();
-            }, 4000);
+            // Stay visibly pink until user explicitly clicks Reset (NO silent auto-reset!)
+            if (diffActionHint) diffActionHint.classList.add('hidden');
+            if (btnDiffReset) btnDiffReset.classList.remove('hidden');
+            if (diffStatusText) {
+              diffStatusText.innerHTML = '<strong>איזון!</strong> הוויטמינצ\'יק התפזר באחידות בכל הכוס — זוהי <strong>דיפוזיה</strong> (מריכוז גבוה לריכוז נמוך). לחצו על <strong>איפוס מים צלולים</strong> כדי להתחיל מחדש.';
+            }
           }
         }
         diffRaf = requestAnimationFrame(tick);
+      }
+
+      if (btnDiffReset) {
+        btnDiffReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetDiffusion();
+          if (window.playFairyChime) window.playFairyChime('click');
+        });
       }
 
       const diffClickTarget = diffSvg || diffBottle;
@@ -17540,6 +17562,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const damSvg = document.getElementById('ap-dam-svg');
       const damGate = document.getElementById('dam-gate');
       const damGateLock = document.getElementById('dam-gate-lock');
+      const damTopPointer = document.getElementById('dam-top-pointer');
+      const damTopSublabel = document.getElementById('dam-top-sublabel');
       const damHillockSpark = document.getElementById('dam-hillock-spark');
       const damReservoirWater = document.getElementById('dam-reservoir-water');
       const damReservoirDeep = document.getElementById('dam-reservoir-deep');
@@ -17605,6 +17629,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function resetDamVisualsBase() {
         if (damGate) damGate.setAttribute('transform', 'translate(0 0)');
+        if (damTopPointer) damTopPointer.setAttribute('y2', '106');
+        if (damTopSublabel) damTopSublabel.textContent = 'רוב הדרמה קורה כאן!';
         if (damHillockSpark) damHillockSpark.setAttribute('opacity', '0');
         if (damReservoirWater) damReservoirWater.setAttribute('d', 'M 550 124 Q 618 119 688 124 T 830 124 L 830 274 L 550 274 Z');
         if (damReservoirDeep) damReservoirDeep.setAttribute('d', 'M 550 198 Q 625 190 700 198 T 830 196 L 830 274 L 550 274 Z');
@@ -17763,9 +17789,13 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           damHillockSpark.setAttribute('transform', `translate(658 98) scale(${sScale.toFixed(2)})`);
         }
 
-        // Step 2 (0.08 -> 0.42): Dam wall slides smoothly DOWN into בסיס הסכר
+        // Step 2 (0.08 -> 0.42): Dam gate lowers cleanly PARTWAY (78px) so the open gate stays clearly visible inside viewport
+        // while water cascades right over its lowered crest, and top pointer tracks its top edge!
         const gateP = smoothstep(0.08, 0.42, p);
-        if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 132).toFixed(1)})`);
+        const gateOffset = gateP * 78;
+        if (damGate) damGate.setAttribute('transform', `translate(0 ${gateOffset.toFixed(1)})`);
+        if (damTopPointer) damTopPointer.setAttribute('y2', (106 + gateOffset).toFixed(1));
+        if (damTopSublabel) damTopSublabel.textContent = gateP > 0.35 ? 'שער פתוח — המים זורמים!' : 'רוב הדרמה קורה כאן!';
         if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
 
         // Step 3: Rising gauge bar fills smoothly to 100% (width=183) in sync with rising wave;
@@ -17962,7 +17992,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (t <= 30) {
           const u = (t - 12) / 18;
           if (inhibitLevel > 0) {
-            const depth = Math.min(36, inhibitLevel * 18);
+            const depth = Math.min(36, inhibitLevel * 22);
             return Y_REST + Math.sin(u * Math.PI) * depth;
           }
           let bumpHeight = 23;
@@ -18000,11 +18030,24 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           const mv = -70 + ((Y_REST - y) / (Y_REST - Y_THRESH)) * 15;
           return `${Math.round(mv)} mV`;
         }
-        if (y >= Y_ZERO) {
+        if (y >= Y_ZERO + 6) {
           const mv = -55 + ((Y_THRESH - y) / (Y_THRESH - Y_ZERO)) * 55;
           return `${Math.round(mv)} mV`;
         }
+        if (y >= Y_ZERO - 6) {
+          return '0 mV';
+        }
         return 'חיובי (+)';
+      }
+
+      // Single source of truth for AP phase classification — ensures stage pill, card, polarity, and graph labels NEVER disagree!
+      function classifyApPhase(t) {
+        if (t < 13 || t >= 93) return 'rest';
+        if (t < 35) return inhibitLevel > 0 ? 'inhibit' : 'sub';
+        if (t < 49.5) return 'threshold';
+        if (t <= 63) return 'depol';
+        if (t <= 77.8) return 'repol';
+        return 'hyper';
       }
 
       function apX(t) {
@@ -18069,6 +18112,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const btnVoteReset = document.getElementById('btn-vote-reset');
       const apVoteMarker = document.getElementById('ap-vote-marker');
       const apVoteStatus = document.getElementById('ap-vote-status');
+      const apVoteLockHint = document.getElementById('ap-vote-lock-hint');
       const VOTE_THRESH = 2.55;
       let voteLevel = 0;
       let voteDecayRaf = null;
@@ -18125,16 +18169,46 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function voteLevelToPct(lvl) {
         if (lvl <= 0) {
-          return Math.max(8, 40 + lvl * 14);
+          return Math.max(6, 50 + lvl * 22);
         }
         if (lvl < VOTE_THRESH) {
-          return 40 + (lvl / VOTE_THRESH) * 37.5;
+          return Math.min(94, 50 + (lvl / VOTE_THRESH) * 44);
         }
-        return 89;
+        return 94;
+      }
+
+      function syncVoteButtonsState() {
+        const phase = classifyApPhase(apCurrentT);
+        const locked = apPlaying || (apCurrentT >= 47.5 && apCurrentT < 93);
+        [btnVoteExcite, btnVoteInhibit].forEach(btn => {
+          if (!btn) return;
+          btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+          btn.classList.toggle('opacity-50', locked);
+          btn.classList.toggle('cursor-not-allowed', locked);
+          btn.classList.toggle('cursor-pointer', !locked);
+        });
+        if (btnVoteReset) {
+          btnVoteReset.classList.toggle('ring-2', locked);
+          btnVoteReset.classList.toggle('ring-[#f472b6]', locked);
+          btnVoteReset.classList.toggle('bg-[#fff0f6]', locked);
+          btnVoteReset.classList.toggle('bg-white', !locked);
+        }
+        if (apVoteLockHint) {
+          apVoteLockHint.classList.toggle('hidden', !locked);
+          if (locked) {
+            if (phase === 'hyper') {
+              apVoteLockHint.innerHTML = '🔒 "פסק זמן של התא" (<span class="ap-chem">-80 mV</span>): כפתורי השקלול מושבתים זמנית — המתינו לחזרה למנוחה או לחצו על <strong>איפוס</strong>.';
+            } else {
+              apVoteLockHint.innerHTML = '🔒 חוק "הכול או כלום": במהלך פוטנציאל הפעולה אי אפשר לשנות את השקלול — המתינו לחזרה למנוחה או לחצו על <strong>איפוס</strong>.';
+            }
+          }
+        }
       }
 
       function getPhaseInfo(t) {
-        if (t < 13 || t >= 95) {
+        const phase = classifyApPhase(t);
+        const y = apVoltageY(t);
+        if (phase === 'rest') {
           return {
             badge: 'מנוחה (⁦-70 mV⁩)',
             title: 'פוטנציאל מנוחה (⁦-70 mV⁩) = פולריזציה (מצב היכון)',
@@ -18149,22 +18223,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             color: '#4c2e7a'
           };
         }
-        if (t < 35) {
-          if (inhibitLevel > 0) {
-            return {
-              badge: 'מסר מעכב · אינהיביטורי (⁦Cl⁻⁩)',
-              title: 'כניסת כלור (⁦Cl⁻⁩) — המתח יורד מתחת ל־⁠⁦-70 mV⁩',
-              desc: 'הגיע מסר מעכב (אינהיביטורי) שפתח את תעלות הכלור (⁦Cl⁻⁩): יוני כלור שליליים נכנסים פנימה והופכים את פנים התא לשלילי עוד יותר, רחוק יותר מקו הסף (⁦-55 mV⁩).',
-              naState: '⁦Na⁺⁩: סגורה',
-              kState: '⁦K⁺⁩: סגורה',
-              clState: '⁦Cl⁻⁩: פתוחה! (נכנס)',
-              polarity: 'פנים: מתחת ל־⁠⁦-70 mV⁩',
-              outPolarity: 'חוץ התא (+)',
-              bg: '#ecfdf5',
-              border: '#34d399',
-              color: '#065f46'
-            };
-          }
+        if (phase === 'inhibit') {
+          return {
+            badge: 'מסר מעכב · אינהיביטורי (⁦Cl⁻⁩)',
+            title: 'כניסת כלור (⁦Cl⁻⁩) — המתח צונח מתחת ל־⁠⁦-70 mV⁩',
+            desc: 'הגיע מסר מעכב (אינהיביטורי) שפתח את תעלות הכלור (⁦Cl⁻⁩): יוני כלור שליליים נכנסים פנימה והופכים את פנים התא לשלילי עוד יותר, רחוק יותר מקו הסף (⁦-55 mV⁩).',
+            naState: '⁦Na⁺⁩: סגורה',
+            kState: '⁦K⁺⁩: סגורה',
+            clState: '⁦Cl⁻⁩: פתוחה! (נכנס)',
+            polarity: `פנים: שלילי (${apYToMvText(y)})`,
+            outPolarity: 'חוץ התא (+)',
+            bg: '#ecfdf5',
+            border: '#34d399',
+            color: '#065f46'
+          };
+        }
+        if (phase === 'sub') {
           return {
             badge: 'גירוי מתחת לסף',
             title: 'גירוי חלש — לא הגיע ל־⁠⁦-55 mV⁩ (עדיין בפוטנציאל מנוחה)',
@@ -18179,7 +18253,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             color: '#6d28d9'
           };
         }
-        if (t < 49.5) {
+        if (phase === 'threshold') {
           return {
             badge: 'סף (⁦-55 mV⁩)',
             title: 'הגעה לסף (⁦-55 mV⁩) — יוצאים לפוטנציאל פעולה!',
@@ -18194,32 +18268,34 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             color: '#9d174d'
           };
         }
-        if (t < 62) {
-          const isPositive = apVoltageY(t) < Y_ZERO;
+        if (phase === 'depol') {
+          const isPositive = y < Y_ZERO - 6;
+          const nearZero = y >= Y_ZERO - 6 && y <= Y_ZERO + 6;
           return {
             badge: 'דפולריזציה ↑',
             title: 'דפולריזציה — הקפיצה כלפי מעלה (כניסת ⁦Na⁺⁩)',
-            desc: 'תעלות הנתרן (⁦Na⁺⁩) פתוחות לרווחה ויונים חיוביים שוטפים פנימה בהשפעת שני הכוחות! המתח מזנק כלפי מעלה (דפולריזציה), פנים התא הופך חיובי ובזמן פוטנציאל הפעולה בחוץ שלילי יותר יחסית לפנים.',
+            desc: 'תעלות הנתרן (⁦Na⁺⁩) פתוחות לרווחה ויונים חיוביים שוטפים פנימה בהשפעת שני הכוחות! המתח מזנק כלפי מעלה (דפולריזציה) עד השיא החיובי, ובזמן פוטנציאל הפעולה בחוץ שלילי יותר יחסית לפנים.',
             naState: '⁦Na⁺⁩: פתוחה לרווחה!',
             kState: '⁦K⁺⁩: סגורה',
             clState: '⁦Cl⁻⁩: סגורה (בחוץ)',
-            polarity: isPositive ? 'פנים: חיובי (+)' : 'פנים: עולה ל־⁠⁦0 mV⁩',
+            polarity: isPositive ? 'פנים: חיובי (+)' : (nearZero ? 'פנים: חוצה ⁦0 mV⁩' : 'פנים: עולה ל־⁠⁦0 mV⁩'),
             outPolarity: isPositive ? 'חוץ התא (שלילי יחסית −)' : 'חוץ התא (+)',
             bg: '#fffbeb',
             border: '#f59e0b',
             color: '#92400e'
           };
         }
-        if (t < 76.5) {
-          const stillPositive = apVoltageY(t) < Y_ZERO;
+        if (phase === 'repol') {
+          const stillPositive = y < Y_ZERO - 6;
+          const nearZero = y >= Y_ZERO - 6 && y <= Y_ZERO + 6;
           return {
             badge: 'רה-פולריזציה ↓',
             title: 'חזרה למטה — יוני אשלגן (⁦K⁺⁩) יוצאים החוצה',
-            desc: 'בשיא הקפיצה תעלות הנתרן (⁦Na⁺⁩) נסגרות ותעלות האשלגן (⁦K⁺⁩) נפתחות. יוני ⁦K⁺⁩ חיוביים יוצאים החוצה דרך הממברנה והמתח צונח בחזרה לכיוון השלילי.',
+            desc: 'בשיא הקפיצה תעלות הנתרן (⁦Na⁺⁩) נסגרות ותעלות האשלגן (⁦K⁺⁩) נפתחות. יוני ⁦K⁺⁩ חיוביים יוצאים החוצה דרך הממברנה והמתח צונח בחזרה דרך ⁦0 mV⁩ אל השלילי.',
             naState: '⁦Na⁺⁩: נסגרת',
             kState: '⁦K⁺⁩: פתוחה לרווחה!',
             clState: '⁦Cl⁻⁩: סגורה',
-            polarity: stillPositive ? 'פנים: יורד ל־⁠⁦0 mV⁩' : 'פנים: חוזר לשלילי (−)',
+            polarity: stillPositive ? 'פנים: חיובי (+) יורד' : (nearZero ? 'פנים: חוצה ⁦0 mV⁩' : 'פנים: חוזר לשלילי (−)'),
             outPolarity: stillPositive ? 'חוץ התא (שלילי יחסית −)' : 'חוץ התא (+)',
             bg: '#eff6ff',
             border: '#60a5fa',
@@ -18233,7 +18309,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           naState: '⁦Na⁺⁩: סגורה',
           kState: '⁦K⁺⁩: נסגרת באיטיות',
           clState: '⁦Cl⁻⁩: סגורה',
-          polarity: 'פנים: ⁦-80 mV⁩ ("פסק זמן")',
+          polarity: `פנים: ${apYToMvText(y)} ("פסק זמן")`,
           outPolarity: 'חוץ התא (+)',
           bg: '#f0fdf7',
           border: '#95d5b2',
@@ -18242,8 +18318,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       function setVoteVisual(pct, markerColor, statusText) {
+        const clampedPct = Math.max(6, Math.min(94, pct));
         if (apVoteMarker) {
-          apVoteMarker.style.left = pct.toFixed(1) + '%';
+          apVoteMarker.style.left = clampedPct.toFixed(1) + '%';
           apVoteMarker.style.backgroundColor = markerColor;
         }
         if (apVoteStatus && typeof statusText === 'string') {
@@ -18256,28 +18333,29 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       let showRefractoryMsg = false;
 
       function syncVoteWidgetFromT(t) {
-        if (t < 13 || t >= 95) {
+        const phase = classifyApPhase(t);
+        if (phase === 'rest') {
           keepVoteFireMsg = false;
           showAllOrNoneExtraMsg = false;
           showInhibitBlockedMsg = false;
           showRefractoryMsg = false;
           voteLevel = 0;
-          setVoteVisual(40, '#8b5cf6', 'במצב מנוחה (⁦-70 mV⁩ · פולריזציה): הנוירון במצב היכון ומחכה למסרים. נסו להוסיף מסר מעורר (אקסיטטורי) או מעכב (אינהיביטורי) כדי לראות את השקלול.');
-        } else if (t < 35) {
+          setVoteVisual(50, '#8b5cf6', 'במצב מנוחה (⁦-70 mV⁩ · פולריזציה): הנוירון במצב היכון ומחכה למסרים. נסו להוסיף מסר מעורר (אקסיטטורי) או מעכב (אינהיביטורי) כדי לראות את השקלול.');
+        } else if (phase === 'sub') {
           keepVoteFireMsg = false;
           showAllOrNoneExtraMsg = false;
           showInhibitBlockedMsg = false;
           showRefractoryMsg = false;
           voteLevel = 1;
-          setVoteVisual(55, '#8b5cf6', 'גירוי מתחת לסף: מסר מעורר העלה מעט את המתח מעל ⁦-70 mV⁩, אך לא הגיע ל־⁠⁦-55 mV⁩ — ולכן נשאר בפוטנציאל מנוחה ונכבה.');
-        } else if (t < 47.5) {
+          setVoteVisual(68, '#8b5cf6', 'גירוי מתחת לסף: מסר מעורר העלה מעט את המתח מעל ⁦-70 mV⁩, אך לא הגיע ל־⁠⁦-55 mV⁩ — ולכן נשאר בפוטנציאל מנוחה ונכבה.');
+        } else if (phase === 'threshold' && t < 47.5) {
           keepVoteFireMsg = false;
           showAllOrNoneExtraMsg = false;
           showInhibitBlockedMsg = false;
           showRefractoryMsg = false;
           voteLevel = 2;
-          setVoteVisual(70, '#7c3aed', 'מסרים מעוררים (אקסיטטוריים) מצטברים ומקרבים את המתח אל קו הסף (⁦-55 mV⁩).');
-        } else if (t < 76.5) {
+          setVoteVisual(84, '#7c3aed', 'מסרים מעוררים (אקסיטטוריים) מצטברים ומקרבים את המתח אל קו הסף (⁦-55 mV⁩).');
+        } else if (phase === 'threshold' || phase === 'depol' || phase === 'repol') {
           showRefractoryMsg = false;
           voteLevel = 3;
           let msg;
@@ -18288,27 +18366,28 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           } else if (keepVoteFireMsg) {
             msg = 'הסף (⁦-55 mV⁩) נחצה! חוק "הכול או כלום" הופעל ונוצרת דפולריזציה מלאה (פוטנציאל פעולה)!';
           } else {
-            msg = 'הסף (⁦-55 mV⁩) נחצה! הנקודה עברה אל האזור הירוק — פוטנציאל הפעולה הופעל!';
+            msg = 'הסף (⁦-55 mV⁩) נחצה! הנקודה הגיעה לקו הסף — פוטנציאל הפעולה הופעל!';
           }
-          setVoteVisual(showAllOrNoneExtraMsg ? 93 : 89, '#10b981', msg);
-        } else {
+          setVoteVisual(94, '#10b981', msg);
+        } else if (phase === 'hyper') {
           keepVoteFireMsg = false;
           showAllOrNoneExtraMsg = false;
           showInhibitBlockedMsg = false;
           voteLevel = -1;
           const refMsg = showRefractoryMsg
-            ? '⏸ "פסק זמן של התא" (היפר-פולריזציה ⁦-80 mV⁩): הנוירון מושבת זמנית וקשה לירות שוב מיד — המתינו לחזרה למנוחה (⁦-70 mV⁩)!'
+            ? '⏸ "פסק זמן של התא" (היפר-פולריזציה ⁦-80 mV⁩): הנוירון מושבת זמנית וקשה לירות שוב מיד — המתינו לחזרה למנוחה (⁦-70 mV⁩) או לחצו איפוס!'
             : 'היפר-פולריזציה (⁦-80 mV⁩ · "פסק זמן של התא"): המתח ירד זמנית מתחת למנוחה ומתאזן בחזרה ל־⁠⁦-70 mV⁩.';
-          setVoteVisual(22, showRefractoryMsg ? '#d97706' : '#059669', refMsg);
+          setVoteVisual(12, showRefractoryMsg ? '#d97706' : '#059669', refMsg);
         }
       }
 
       function getActiveStageKey(t) {
-        if (t < 13 || t >= 95) return '6';
-        if (t < 35) return inhibitLevel > 0 ? '' : '21';
-        if (t < 49.5) return '48';
-        if (t < 62) return '58';
-        if (t < 76.5) return '69';
+        const phase = classifyApPhase(t);
+        if (phase === 'rest') return '6';
+        if (phase === 'sub' || phase === 'inhibit') return '21';
+        if (phase === 'threshold') return '48';
+        if (phase === 'depol') return '58';
+        if (phase === 'repol') return '69';
         return '83';
       }
 
@@ -18341,7 +18420,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         const cy = apVoltageY(t);
         const activeD = buildCurvePath(t);
 
-        if (apCurveActive) apCurveActive.setAttribute('d', activeD);
+        const phase = classifyApPhase(t);
+        if (apCurveActive) {
+          apCurveActive.setAttribute('d', activeD);
+          apCurveActive.setAttribute('stroke', phase === 'inhibit' ? '#10b981' : '#8b5cf6');
+        }
         if (apCurveArea) {
           apCurveArea.setAttribute('d', t > 0.2 ? `${activeD} L ${cx.toFixed(1)} 278 L ${X_MIN} 278 Z` : '');
         }
@@ -18360,22 +18443,22 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           apLiveMvVal.style.direction = isHeb ? 'rtl' : 'ltr';
         }
 
-        // Reveal graph annotations & threshold marker progressively with smooth ease-in-out float!
+        // Show ONLY the active current phase's graph annotation (no cluttered stacking at hyperpolarization!)
         function setApAnnVisible(el, vis) {
           if (!el) return;
           el.setAttribute('opacity', vis ? '1' : '0');
           el.style.transform = vis ? 'translateY(0px)' : 'translateY(6px)';
         }
-        const showInhibitAnn = (t >= 15 && t <= 34 && inhibitLevel > 0);
-        setApAnnVisible(apAnnSub, t >= 17 && t < 95 && inhibitLevel === 0);
+        const showInhibitAnn = (phase === 'inhibit');
+        setApAnnVisible(apAnnSub, phase === 'sub');
         setApAnnVisible(apAnnInhibit, showInhibitAnn);
         const apTimeAxisLabel = document.getElementById('ap-time-axis-label');
         if (apTimeAxisLabel) apTimeAxisLabel.setAttribute('opacity', showInhibitAnn ? '0' : '1');
-        if (apThresholdRing) apThresholdRing.setAttribute('opacity', (t >= 47.5 && t < 95) ? '1' : '0');
-        setApAnnVisible(apAnnDepol, t >= 49.5 && t < 95);
-        setApAnnVisible(apAnnPeak, t >= 58 && t < 95);
-        setApAnnVisible(apAnnRepol, t >= 66 && t < 95);
-        setApAnnVisible(apAnnHyper, t >= 78 && t < 95);
+        if (apThresholdRing) apThresholdRing.setAttribute('opacity', (phase === 'threshold' || phase === 'depol') ? '1' : '0');
+        setApAnnVisible(apAnnDepol, phase === 'depol');
+        setApAnnVisible(apAnnPeak, phase === 'depol' && t >= 58);
+        setApAnnVisible(apAnnRepol, phase === 'repol');
+        setApAnnVisible(apAnnHyper, phase === 'hyper');
 
         // Sync Na+ 2-subunit channel (x=172)
         const naOpen = smoothstep(46.5, 49.5, t) * (1 - smoothstep(61.5, 64.5, t));
@@ -18455,21 +18538,29 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (apCl1) apCl1.setAttribute('transform', `translate(${pCl1.x.toFixed(1)} ${pCl1.y.toFixed(1)})`);
         if (apCl2) apCl2.setAttribute('transform', `translate(${pCl2.x.toFixed(1)} ${pCl2.y.toFixed(1)})`);
 
-        // Highlight active stage pill
+        // Highlight active stage pill (inhibit highlights "מתחת לסף" in mint-green so the matching rectangle is clearly marked!)
         const activeStageKey = getActiveStageKey(t);
+        const isInhibitPhase = (phase === 'inhibit');
         apStageButtons.forEach(btn => {
-          const isAct = btn.getAttribute('data-ap-t') === activeStageKey;
+          const key = btn.getAttribute('data-ap-t');
+          const isAct = key === activeStageKey;
           btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
           btn.classList.toggle('ring-2', isAct);
-          btn.classList.toggle('ring-[#f472b6]', isAct);
-          btn.classList.toggle('bg-[#fff0f6]', isAct);
+          btn.classList.toggle('ring-[#f472b6]', isAct && !isInhibitPhase);
+          btn.classList.toggle('ring-[#10b981]', isAct && isInhibitPhase);
+          btn.classList.toggle('bg-[#fff0f6]', isAct && !isInhibitPhase);
+          btn.classList.toggle('bg-[#ecfdf5]', isAct && isInhibitPhase);
           btn.classList.toggle('bg-white', !isAct);
+          if (key === '21') {
+            btn.textContent = isInhibitPhase ? 'מסר מעכב ↓' : 'מתחת לסף';
+          }
         });
 
         if (source !== 'vote') {
           stopVoteDecay();
           syncVoteWidgetFromT(t);
         }
+        syncVoteButtonsState();
 
         // Sync explanation box
         const info = getPhaseInfo(t);
@@ -18529,6 +18620,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           apPlayRaf = null;
         }
         if (btnApPlay) btnApPlay.textContent = '▶ הפעלת הגרף';
+        syncVoteButtonsState();
       }
 
       function animateApTo(targetT, opts = {}) {
@@ -18716,9 +18808,15 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             voteDecayRaf = null;
             return;
           }
+          // Wait for any active glide animation to settle before decaying!
+          if (apGlideRaf) {
+            voteLastTickTs = now;
+            voteDecayRaf = requestAnimationFrame(decayTick);
+            return;
+          }
           const dt = Math.min(0.06, Math.max(0, (now - voteLastTickTs) / 1000));
           voteLastTickTs = now;
-          if (now - voteLastClickTs > 950) {
+          if (now - voteLastClickTs > 1900) {
             const decayRate = 0.22;
             if (voteLevel > 0) {
               voteLevel = Math.max(0, voteLevel - decayRate * dt);
@@ -18729,8 +18827,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               voteLevel = 0;
               inhibitLevel = 0;
               voteFromClicks = false;
-              setVoteVisual(40, '#8b5cf6', 'המסרים דעכו והנוירון חזר למנוחה (⁦-70 mV⁩). צרפו כמה מסרים מעוררים ברצף כדי לחצות את ⁦-55 mV⁩!');
-              updateActionPotential(6, 'vote');
+              setVoteVisual(50, '#8b5cf6', 'המסרים דעכו והנוירון חזר למנוחה (⁦-70 mV⁩). צרפו כמה מסרים מעוררים ברצף כדי לחצות את ⁦-55 mV⁩!');
+              animateApTo(6, { source: 'vote', durationMs: 360 });
               voteDecayRaf = null;
               return;
             }
@@ -18757,7 +18855,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           inhibitLevel = 0;
           keepVoteFireMsg = false;
           stopVoteDecay();
-          setVoteVisual(40, '#8b5cf6', 'במצב מנוחה (⁦-70 mV⁩ · פולריזציה): הנוירון במצב היכון ומחכה למסרים. נסו להוסיף מסר מעורר (אקסיטטורי) או מעכב (אינהיביטורי) כדי לראות את השקלול.');
+          setVoteVisual(50, '#8b5cf6', 'במצב מנוחה (⁦-70 mV⁩ · פולריזציה): הנוירון במצב היכון ומחכה למסרים. נסו להוסיף מסר מעורר (אקסיטטורי) או מעכב (אינהיביטורי) כדי לראות את השקלול.');
           animateApTo(6, { source: 'vote', durationMs: 380 });
         } else if (voteLevel < 0) {
           inhibitLevel = Math.abs(voteLevel);
@@ -18779,7 +18877,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           inhibitLevel = 0;
           keepVoteFireMsg = true;
           stopVoteDecay();
-          setVoteVisual(89, '#10b981', 'הסף (⁦-55 mV⁩) נחצה! חוק "הכול או כלום" הופעל ונוצרת דפולריזציה מלאה (פוטנציאל פעולה)!');
+          setVoteVisual(94, '#10b981', 'הסף (⁦-55 mV⁩) נחצה! חוק "הכול או כלום" הופעל ונוצרת דפולריזציה מלאה (פוטנציאל פעולה)!');
           if (window.playFairyChime) window.playFairyChime('success');
           if (triggerSpikeIfHit) {
             startApPlay(48, true);
@@ -18792,26 +18890,26 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (btnVoteExcite) {
         btnVoteExcite.addEventListener('click', () => {
           voteLastClickTs = performance.now();
-          // Protect active action potential (All-or-None) regardless of how playback started!
-          if (apPlaying && apCurrentT >= 47.5 && apCurrentT < 76.5) {
+          // Protect active or paused Action Potential (All-or-None) with explicit feedback!
+          if (apCurrentT >= 47.5 && apCurrentT <= 77.8) {
             showAllOrNoneExtraMsg = true;
             showInhibitBlockedMsg = false;
-            setVoteVisual(93, '#10b981', '✦ חוק "הכול או כלום": גם מסר מעורר חזק עוד יותר לא מגביה את הקפיצה — גובה פוטנציאל הפעולה תמיד זהה!');
+            setVoteVisual(94, '#10b981', '✦ חוק "הכול או כלום": במהלך פוטנציאל פעולה מסר מעורר נוסף לא מגביה את הקפיצה — לחצו "איפוס" או המתינו לחזרה למנוחה (⁦-70 mV⁩).');
             if (apAnnPeak) {
-              apAnnPeak.style.transition = 'filter 0.22s ease';
               apAnnPeak.style.filter = 'drop-shadow(0 0 6px rgba(245, 158, 11, 0.75))';
               setTimeout(() => { if (apAnnPeak) apAnnPeak.style.filter = ''; }, 700);
             }
-            return;
-          }
-          // Protect Refractory Period / Hyperpolarization (-80 mV "פסק זמן של התא")!
-          if (apCurrentT >= 76.5 && apCurrentT < 95) {
-            showRefractoryMsg = true;
-            setVoteVisual(22, '#d97706', '⏸ "פסק זמן של התא" (היפר-פולריזציה ⁦-80 mV⁩): הנוירון מושבת זמנית וקשה לירות שוב מיד — המתינו לחזרה למנוחה (⁦-70 mV⁩)!');
             if (window.playFairyChime) window.playFairyChime('click');
             return;
           }
-          if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH) {
+          // Protect Refractory Period / Hyperpolarization (-80 mV "פסק זמן של התא")!
+          if (apCurrentT > 77.8 && apCurrentT < 93) {
+            showRefractoryMsg = true;
+            setVoteVisual(12, '#d97706', '⏸ "פסק זמן של התא" (היפר-פולריזציה ⁦-80 mV⁩): הנוירון מושבת זמנית — המתינו לחזרה למנוחה (⁦-70 mV⁩) או לחצו "איפוס"!');
+            if (window.playFairyChime) window.playFairyChime('click');
+            return;
+          }
+          if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH || apCurrentT >= 93) {
             stopApPlay();
             stopVoteDecay();
             showAllOrNoneExtraMsg = false;
@@ -18828,21 +18926,21 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       if (btnVoteInhibit) {
         btnVoteInhibit.addEventListener('click', () => {
           voteLastClickTs = performance.now();
-          // Protect active action potential: once threshold is crossed, inhibition cannot cancel it mid-flight!
-          if (apPlaying && apCurrentT >= 47.5 && apCurrentT < 76.5) {
+          // Protect active or paused Action Potential: once threshold is crossed, inhibition cannot cancel it mid-flight!
+          if (apCurrentT >= 47.5 && apCurrentT <= 77.8) {
             showInhibitBlockedMsg = true;
             showAllOrNoneExtraMsg = false;
-            setVoteVisual(89, '#10b981', '✦ חוק "הכול או כלום": ברגע שהסף (⁦-55 mV⁩) נחצה ופוטנציאל הפעולה יצא לדרך, מסר מעכב (אינהיביטורי) כבר לא יכול לעצור אותו באמצע!');
+            setVoteVisual(94, '#10b981', '✦ חוק "הכול או כלום": ברגע שהסף (⁦-55 mV⁩) נחצה ופוטנציאל הפעולה יצא לדרך, מסר מעכב לא יכול לעצור אותו — לחצו "איפוס" או המתינו לחזרה למנוחה.');
             if (window.playFairyChime) window.playFairyChime('click');
             return;
           }
-          if (apCurrentT >= 76.5 && apCurrentT < 95) {
+          if (apCurrentT > 77.8 && apCurrentT < 93) {
             showRefractoryMsg = true;
-            setVoteVisual(22, '#d97706', '⏸ "פסק זמן של התא" (היפר-פולריזציה ⁦-80 mV⁩): הנוירון מושבת זמנית עד לחזרה למנוחה (⁦-70 mV⁩)!');
+            setVoteVisual(12, '#d97706', '⏸ "פסק זמן של התא" (היפר-פולריזציה ⁦-80 mV⁩): הנוירון מושבת זמנית — המתינו לחזרה למנוחה (⁦-70 mV⁩) או לחצו "איפוס"!');
             if (window.playFairyChime) window.playFairyChime('click');
             return;
           }
-          if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH) {
+          if (apPlaying || !voteFromClicks || voteLevel >= VOTE_THRESH || apCurrentT >= 93) {
             stopApPlay();
             stopVoteDecay();
             showAllOrNoneExtraMsg = false;
