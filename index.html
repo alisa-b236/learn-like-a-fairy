@@ -9265,23 +9265,21 @@
                 <!-- INNER LEFT CATION (+) -->
                 <g id="elec-cat-inner" transform="translate(128 99)">
                   <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#ffe4ef" stroke="#ec4899" stroke-width="2.1"/>
-                  <rect x="19" y="-20" width="8" height="40" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-                  <circle cx="-10" cy="-16" r="1.9" fill="#831843"/>
-                  <circle cx="5" cy="-16" r="1.9" fill="#831843"/>
-                  <path d="M -6 -12 Q -2.5 -9 1 -12" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                  <text x="-3" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#be185d" style="font-size:21px !important;">+</text>
-                  <text x="-3" y="22" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">קטיון</text>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#831843"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#831843"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#be185d" style="font-size:21px !important;">+</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#9d174d" style="font-size:11px !important;">קטיון</text>
                 </g>
 
                 <!-- INNER RIGHT ANION (−) -->
                 <g id="elec-an-inner" transform="translate(232 99)">
                   <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#3b82f6" stroke-width="2.1"/>
-                  <rect x="-27" y="-20" width="8" height="40" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-                  <circle cx="-5" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <circle cx="10" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <path d="M -1 -12 Q 2.5 -9 6 -12" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                  <text x="3" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
-                  <text x="3" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
                 </g>
 
                 <!-- OUTER RIGHT ANION (−) -->
@@ -9904,12 +9902,12 @@
             <text x="152" y="120" text-anchor="middle" class="ap-svg-xs" fill="#0369a1">הנהר = האקסון</text>
             <text id="dam-river-sub" x="152" y="137" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#475569" style="font-size:12px !important;">שקט במנוחה — מחכה לפתיחת הסכר</text>
 
-            <!-- Tension / Polarization Gauge (Top Left — Compact mV Bridge to Graph!) -->
+            <!-- Tension / Polarization Gauge (Top Left — Compact & Airy mV Bridge!) -->
             <g id="dam-tension-gauge" transform="translate(24 20)">
-              <rect x="0" y="0" width="246" height="58" rx="14" fill="#ffffff" fill-opacity="0.96" stroke="#c4b5fd" stroke-width="1.6"/>
-              <text id="dam-gauge-title" x="123" y="21" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a">מתח הסכר: ⁦-70 mV⁩ (פולריזציה)</text>
-              <rect x="20" y="32" width="206" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-              <rect id="dam-gauge-bar" x="22" y="34" width="188" height="10" rx="5" fill="#8b5cf6"/>
+              <rect x="0" y="0" width="188" height="44" rx="12" fill="#ffffff" fill-opacity="0.94" stroke="#c4b5fd" stroke-width="1.4"/>
+              <text id="dam-gauge-title" x="94" y="17.5" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a" style="font-size:11.5px !important;">מתח: ⁦-70 mV⁩ (פולריזציה)</text>
+              <rect x="16" y="26" width="156" height="9" rx="4.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <rect id="dam-gauge-bar" x="17.5" y="27.5" width="142" height="6" rx="3" fill="#8b5cf6"/>
             </g>
           </g>
 
@@ -10335,7 +10333,11 @@
             <span id="ap-quiz-score" class="ap-short-label px-2.5 py-0.5 rounded-full text-xs bg-[#fff0f6] text-[#9d174d] border border-[#f9a8d4]">
               0 / 3
             </span>
-            <span class="ap-quiz-chevron inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#fdf2f8] border border-[#f5c8dc] text-[#9d174d] transition-transform duration-200" aria-hidden="true">⌄</span>
+            <span class="ap-quiz-chevron inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-b from-[#fff0f6] to-[#fce7f3] border border-[#f9a8d4] text-[#db2777] shadow-2xs transition-transform duration-200" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none">
+                <path d="M 5 7.5 L 10 12.5 L 15 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </div>
         </summary>
 
@@ -15571,9 +15573,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (damSplashFoam) damSplashFoam.setAttribute('opacity', '0');
         if (damFlowArrow) damFlowArrow.setAttribute('opacity', '0');
         if (damRiverSub) damRiverSub.textContent = 'שקט במנוחה — מחכה לפתיחת הסכר';
-        if (damGaugeTitle) damGaugeTitle.textContent = 'מתח הסכר: ⁦-70 mV⁩ (פולריזציה)';
+        if (damGaugeTitle) damGaugeTitle.textContent = 'מתח: ⁦-70 mV⁩ (פולריזציה)';
         if (damGaugeBar) {
-          damGaugeBar.setAttribute('width', '188');
+          damGaugeBar.setAttribute('width', '142');
           damGaugeBar.setAttribute('fill', '#8b5cf6');
         }
         if (damInfoPanel) {
@@ -15706,7 +15708,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (damGate) damGate.setAttribute('transform', `translate(0 ${(gateP * 132).toFixed(1)})`);
           if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
 
-          const tensionW = 188 - gateP * 150;
+          const tensionW = 142 - gateP * 112;
           if (damGaugeBar) {
             damGaugeBar.setAttribute('width', tensionW.toFixed(1));
             damGaugeBar.setAttribute('fill', gateP > 0.42 ? '#38bdf8' : '#8b5cf6');
