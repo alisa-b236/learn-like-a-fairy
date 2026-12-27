@@ -46,7 +46,7 @@
       background-attachment: fixed;
       color: #5c3344;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg%3E%3Cline x1='9.5' y1='9.5' x2='28.5' y2='28.5' stroke='%23883955' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='9.5' y1='9.5' x2='28.5' y2='28.5' stroke='%23f9a8d4' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M13.5 13.5 C10 15.5 11.5 18.5 14.5 15.5 C17.5 18.5 18.5 14.5 15.5 13.5 Z' fill='%23f472b6' stroke='%239d174d' stroke-width='0.9'/%3E%3Cpath d='M7.5 1.5 L9.3 5.3 L13.5 5.9 L10.4 8.8 L11.2 13 L7.5 11 L3.8 13 L4.6 8.8 L1.5 5.9 L5.7 5.3 Z' fill='%23fde047' stroke='%23be185d' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='7.5' cy='7.6' r='2' fill='%23f472b6'/%3E%3C/g%3E%3C/svg%3E") 7 7, auto;
     }
 
@@ -898,7 +898,7 @@
     /* =========================================================================
        SLIDE 3: NERVOUS SYSTEM STYLES (Pastel Fairy Palette, Clean Typography & A11y)
        ========================================================================= */
-    /* Clean Hebrew typography inside Slide 3: Hofont for headings/pills, Fredoka for dense body & SVG labels */
+    /* Clean Hebrew typography inside Slide 3 & Reflex Modal: Hofont for headings/pills, Fredoka for dense body & SVG labels */
     #view-nervous p,
     #view-nervous li,
     #view-nervous button,
@@ -906,7 +906,15 @@
     #view-nervous div,
     #view-nervous span,
     #view-nervous svg,
-    #view-nervous svg text {
+    #view-nervous svg text,
+    #reflex-modal p,
+    #reflex-modal li,
+    #reflex-modal button,
+    #reflex-modal a,
+    #reflex-modal div,
+    #reflex-modal span,
+    #reflex-modal svg,
+    #reflex-modal svg text {
       font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
     }
     #view-nervous h1,
@@ -915,7 +923,14 @@
     #view-nervous h2 span,
     #view-nervous .hofont-title,
     #view-nervous .fairy-pill-badge,
-    #view-nervous .fairy-pill-badge span {
+    #view-nervous .fairy-pill-badge span,
+    #reflex-modal h1,
+    #reflex-modal h1 span,
+    #reflex-modal h2,
+    #reflex-modal h2 span,
+    #reflex-modal .hofont-title,
+    #reflex-modal .fairy-pill-badge,
+    #reflex-modal .fairy-pill-badge span {
       font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
       font-weight: 400 !important;
       font-synthesis: none !important;
@@ -924,25 +939,33 @@
     #view-nervous h4,
     #view-nervous h5,
     #view-nervous strong,
-    #view-nervous .ns-bold {
+    #view-nervous .ns-bold,
+    #reflex-modal h3,
+    #reflex-modal h4,
+    #reflex-modal h5,
+    #reflex-modal strong,
+    #reflex-modal .ns-bold {
       font-weight: 700 !important;
     }
     #view-nervous button,
-    #view-nervous a {
+    #view-nervous a,
+    #reflex-modal button,
+    #reflex-modal a {
       font-weight: 600 !important;
     }
 
-    /* Intentional, legible SVG label sizes inside Slide 3 (overriding global max(15px)) */
-    #view-nervous svg text {
+    /* Intentional, legible SVG label sizes inside Slide 3 & Reflex Modal (overriding global max(15px)) */
+    #view-nervous svg text,
+    #reflex-modal svg text {
       font-weight: 700 !important;
       font-synthesis: none !important;
     }
-    #view-nervous svg text.ns-svg-xs  { font-size: 12px !important; }
-    #view-nervous svg text.ns-svg-sm  { font-size: 13.5px !important; }
-    #view-nervous svg text.ns-svg-md  { font-size: 15px !important; }
-    #view-nervous svg text.ns-svg-lg  { font-size: 16.5px !important; }
-    #view-nervous svg text.ns-svg-xl  { font-size: 18px !important; }
-    #view-nervous svg text.ns-svg-sub { font-weight: 600 !important; }
+    #view-nervous svg text.ns-svg-xs,  #reflex-modal svg text.ns-svg-xs  { font-size: 12px !important; }
+    #view-nervous svg text.ns-svg-sm,  #reflex-modal svg text.ns-svg-sm  { font-size: 13.5px !important; }
+    #view-nervous svg text.ns-svg-md,  #reflex-modal svg text.ns-svg-md  { font-size: 15px !important; }
+    #view-nervous svg text.ns-svg-lg,  #reflex-modal svg text.ns-svg-lg  { font-size: 16.5px !important; }
+    #view-nervous svg text.ns-svg-xl,  #reflex-modal svg text.ns-svg-xl  { font-size: 18px !important; }
+    #view-nervous svg text.ns-svg-sub, #reflex-modal svg text.ns-svg-sub { font-weight: 600 !important; }
 
     /* Soft Pastel Mint Synapse Highlight (no harsh neon) */
     .synapse-green-mark {
@@ -1393,6 +1416,9 @@
       #view-nervous *,
       #view-nervous *::before,
       #view-nervous *::after,
+      #reflex-modal *,
+      #reflex-modal *::before,
+      #reflex-modal *::after,
       #view-helpers *,
       #view-helpers *::before,
       #view-helpers *::after,
@@ -1407,10 +1433,10 @@
        FAIRY UPGRADES: STICKY NAV, DOCKED BUBBLE-FAIRY, SILVERY-PINK TRAIL,
        PASTEL SVG ICONS, DISCOVERY PROGRESS & DRAGGABLE AP GRAPH
        ========================================================================= */
-    /* Prevent sticky top tab navbar from clipping internal anchor headings */
+    /* Prevent sticky top tab navbar & sticky subnav from clipping internal anchor headings */
     section[id],
     header[id] {
-      scroll-margin-top: 108px;
+      scroll-margin-top: var(--anchor-scroll-margin, 126px);
     }
 
     /* Sticky frosted top tab navigation */
@@ -1425,6 +1451,171 @@
         0 8px 24px -6px rgba(236, 114, 174, 0.22),
         0 0 0 1px rgba(251, 207, 232, 0.9),
         0 1px 0 rgba(255, 255, 255, 0.95) inset;
+    }
+
+    /* Compact Sticky Internal Slide Navigation Bar (Desktop & Mobile) */
+    .slide-subnav {
+      position: -webkit-sticky;
+      position: sticky;
+      top: var(--sticky-subnav-top, 70px);
+      z-index: 40;
+      width: 100%;
+      margin: -2px 0 12px;
+      padding: 5px 8px;
+      border-radius: 14px;
+      background: rgba(255, 251, 253, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(242, 198, 216, 0.9);
+      box-shadow:
+        0 6px 18px -6px rgba(236, 114, 174, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.95) inset;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .slide-subnav::-webkit-scrollbar {
+      display: none;
+    }
+    .slide-subnav a:first-child {
+      margin-inline-start: auto;
+    }
+    .slide-subnav a:last-child {
+      margin-inline-end: auto;
+    }
+    .slide-subnav a,
+    #view-lobes .slide-subnav a,
+    #view-nervous .slide-subnav a,
+    #view-helpers .slide-subnav a,
+    #view-action-potential .slide-subnav a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      min-height: 30px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(242, 198, 216, 0.88);
+      color: #6e1f43;
+      font-family: 'Hofont', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+      font-weight: 400 !important;
+      font-synthesis: none !important;
+      font-size: 0.94rem !important;
+      line-height: 1.25 !important;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .slide-subnav--many a {
+      padding: 4px 9.5px;
+      font-size: 0.88rem !important;
+    }
+    .slide-subnav a:hover {
+      background: #fff0f6;
+      border-color: #f472b6;
+      color: #831843;
+    }
+    .slide-subnav a.subnav-active {
+      background: linear-gradient(135deg, #ffe4ef 0%, #fbcfe8 100%);
+      border-color: #ec4899;
+      color: #6e1f43;
+      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.22);
+    }
+
+    /* Reflex Arc Quick-Preview Modal Overlay (Slide 5) */
+    html.reflex-modal-open,
+    body.reflex-modal-open {
+      overflow: hidden !important;
+    }
+    @keyframes reflex-modal-pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.975); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .reflex-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .reflex-modal.hidden {
+      display: none !important;
+    }
+    .reflex-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(78, 39, 55, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .reflex-modal-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      background: #fffbfd;
+      border: 2px solid #f4b6d2;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px -12px rgba(92, 36, 56, 0.36);
+      overflow: hidden;
+      animation: reflex-modal-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reflex-modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #fff5fa 0%, #fceaf3 100%);
+      border-bottom: 1.5px solid #f2c6d8;
+      flex-shrink: 0;
+    }
+    .reflex-modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #831843;
+      border: 1.5px solid #f472b6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.2);
+      transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .reflex-modal-close-btn:hover {
+      background: #ffe4ef;
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+    .reflex-modal-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 12px 14px 18px;
+      flex: 1 1 auto;
+    }
+    #reflex-modal-body #section-reflex {
+      margin-bottom: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 4px 2px !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
 
     /* Consistent Pastel Inline SVG Icon Helper */
@@ -1850,10 +2041,10 @@
         box-shadow: 0 1px 5px rgba(244, 114, 182, 0.1);
       }
 
-      /* Non-sticky, cleaner top tab nav on mobile (frees ~90px of scroll viewport) */
+      /* Non-sticky top tab nav on mobile (frees ~90px), while compact internal .slide-subnav stays sticky at top */
       section[id],
       header[id] {
-        scroll-margin-top: 12px;
+        scroll-margin-top: var(--anchor-scroll-margin, 56px);
       }
       #main-tabs-nav {
         position: static !important;
@@ -1909,23 +2100,54 @@
         box-shadow: none !important;
       }
 
-      /* Compact delicate pill-chips for internal quick-nav on phones */
-      .fairy-header-card nav {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        gap: 6px !important;
-        margin-top: 10px !important;
+      /* Ultra-compact single-row sticky internal anchor bar on phones */
+      .slide-subnav {
+        top: 4px !important;
+        margin: -2px 0 10px !important;
+        padding: 4px 6px !important;
+        gap: 5px !important;
+        border-radius: 12px !important;
+        background: rgba(255, 252, 254, 0.95) !important;
+        box-shadow:
+          0 4px 14px -4px rgba(236, 114, 174, 0.22),
+          0 0 0 1px rgba(244, 182, 210, 0.78) !important;
       }
-      .fairy-header-card nav a {
-        min-height: 30px !important;
-        padding: 4px 11px !important;
+      .slide-subnav a,
+      .slide-subnav a.hofont-title {
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-weight: 600 !important;
+        min-height: 28px !important;
+        padding: 4px 10px !important;
         border-radius: 9999px !important;
-        font-size: 0.88rem !important;
-        line-height: 1.25 !important;
-        background: rgba(255, 255, 255, 0.92) !important;
-        border: 1px solid rgba(242, 198, 216, 0.75) !important;
-        box-shadow: none !important;
+        font-size: 0.8rem !important;
+        line-height: 1.2 !important;
+        border: 1px solid rgba(242, 198, 216, 0.82) !important;
+      }
+
+      /* Mobile-friendly Reflex Arc Modal */
+      .reflex-modal {
+        padding: 8px;
+      }
+      .reflex-modal-dialog {
+        max-height: 92dvh;
+        border-radius: 18px;
+      }
+      .reflex-modal-topbar {
+        padding: 8px 10px;
+      }
+      .reflex-modal-close-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .reflex-modal-body {
+        padding: 8px 8px 14px;
+      }
+      #reflex-modal button,
+      #reflex-modal button span,
+      #reflex-modal .fairy-pill-badge,
+      #reflex-modal .fairy-pill-badge span {
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-weight: 600 !important;
       }
 
       /* Lighter, softer section cards & badges */
@@ -1962,6 +2184,10 @@
       /* Mobile-only crisp typography for small buttons, tabs & badges (keep Hofont on h1/h2) */
       #main-tabs-nav button,
       #main-tabs-nav button span,
+      #view-lobes .slide-subnav a,
+      #view-nervous .slide-subnav a,
+      #view-helpers .slide-subnav a,
+      #view-action-potential .slide-subnav a,
       #view-action-potential button,
       #view-action-potential button span,
       #view-action-potential .ap-short-label,
@@ -2463,20 +2689,14 @@
       <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl mx-auto font-medium" style="text-wrap: balance;">
         הכירו את שתי ההמיספרות וארבע האונות העיקריות, מסלולי ההצלבה בגוף, בחוש הריח ובשדות הראייה, ומנגנון <span class="whitespace-nowrap">הגיבוי המרחבי</span>
       </p>
-
-      <!-- Internal Quick-Nav Buttons in Hofont (Matching Slides 3 & 4) -->
-      <nav aria-label="ניווט פנימי בהמיספרות ואונות המוח" class="mt-3.5 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2 relative z-10">
-        <a href="#section-lobes-intro" class="hofont-title min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm sm:text-base">
-          ארבע האונות
-        </a>
-        <a href="#section-crossings" class="hofont-title min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm sm:text-base">
-          הצלבה, ריח וראייה
-        </a>
-        <a href="#section-clinical" class="hofont-title min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-sm sm:text-base">
-          הזנחת צד ואפזיה
-        </a>
-      </nav>
     </header>
+
+    <!-- Sticky Compact Internal Quick-Nav (Slide 1) -->
+    <nav aria-label="ניווט פנימי בהמיספרות ואונות המוח" class="slide-subnav" data-subnav-slide="lobes">
+      <a href="#section-lobes-intro" class="hofont-title">ארבע האונות</a>
+      <a href="#section-crossings" class="hofont-title">הצלבה, ריח וראייה</a>
+      <a href="#section-clinical" class="hofont-title">הזנחת צד ואפזיה</a>
+    </nav>
 
     <!-- SECTION 1: THE 4 LOBES OF THE BRAIN -->
     <section id="section-lobes-intro" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3 sm:p-5 mb-4">
@@ -5151,35 +5371,19 @@
       <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl mx-auto font-medium leading-relaxed">
         מערכת העצבים המרכזית וההיקפית, נתיבי <span dir="ltr" style="unicode-bidi:isolate">Afferent</span> ו־<span dir="ltr" style="unicode-bidi:isolate">Efferent</span>, קשת הרפלקס, מבנה הנוירון והסומה, סימולציית הסינפסה וסינתזת חלבונים
       </p>
-
-            <!-- Quick Nav Buttons inside Slide 3 (Balanced 2x4 grid on desktop, 2x4 compact on mobile) -->
-      <nav aria-label="ניווט פנימי במערכת העצבים" class="mt-3.5 max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <a href="#section-cns-pns" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          מרכזית והיקפית
-        </a>
-        <a href="#section-pathways" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          נתיבי מידע
-        </a>
-        <a href="#section-reflex" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          קשת רפלקס
-        </a>
-        <a href="#section-neuron-structure" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          הנוירון
-        </a>
-        <a href="#section-soma-organelles" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          אברוני הסומה
-        </a>
-        <a href="#section-synapse-sim" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          תקשורת וסינפסה
-        </a>
-        <a href="#section-protein-synthesis" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          סינתזת חלבונים
-        </a>
-        <a href="#section-neuron-types" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          סוגי נוירונים
-        </a>
-      </nav>
     </header>
+
+    <!-- Sticky Compact Internal Quick-Nav (Slide 3) -->
+    <nav aria-label="ניווט פנימי במערכת העצבים" class="slide-subnav slide-subnav--many" data-subnav-slide="nervous">
+      <a href="#section-cns-pns" class="hofont-title">מרכזית והיקפית</a>
+      <a href="#section-pathways" class="hofont-title">נתיבי מידע</a>
+      <a href="#section-reflex" class="hofont-title">קשת רפלקס</a>
+      <a href="#section-neuron-structure" class="hofont-title">הנוירון</a>
+      <a href="#section-soma-organelles" class="hofont-title">אברוני הסומה</a>
+      <a href="#section-synapse-sim" class="hofont-title">תקשורת וסינפסה</a>
+      <a href="#section-protein-synthesis" class="hofont-title">סינתזת חלבונים</a>
+      <a href="#section-neuron-types" class="hofont-title">סוגי נוירונים</a>
+    </nav>
 
     <!-- ========================================================================= -->
     <!-- SECTION א: CENTRAL & PERIPHERAL NERVOUS SYSTEM (מערכת העצבים המרכזית וההיקפית) -->
@@ -6337,6 +6541,7 @@
 
       </div>
     </section>
+    <div id="reflex-home-placeholder" class="hidden" aria-hidden="true"></div>
 
     <!-- ========================================================================= -->
     <!-- SECTION ג1: THE NEURON (הנוירון - מבנה כללי וכיוון זרימת המידע)            -->
@@ -7706,20 +7911,14 @@
           מסע קצר אל תוך המוח, בעזרת החברים שעובדים מאחורי הקלעים — תאי גלייה ומחסום דם־מוח.
         </p>
       </div>
-
-      <!-- Internal Quick-Nav Buttons in Hofont (Same layout & style as Nervous System slide) -->
-      <nav aria-label="ניווט פנימי בצוות התמיכה של הנוירון" class="mt-4 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2 relative z-10">
-        <a href="#section-glia-team" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          תאי גלייה
-        </a>
-        <a href="#section-glia-compare" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          מרכזית מול היקפית
-        </a>
-        <a href="#section-bbb" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          מחסום דם־מוח
-        </a>
-      </nav>
     </header>
+
+    <!-- Sticky Compact Internal Quick-Nav (Slide 4) -->
+    <nav aria-label="ניווט פנימי בצוות התמיכה של הנוירון" class="slide-subnav" data-subnav-slide="helpers">
+      <a href="#section-glia-team" class="hofont-title">תאי גלייה</a>
+      <a href="#section-glia-compare" class="hofont-title">מרכזית מול היקפית</a>
+      <a href="#section-bbb" class="hofont-title">מחסום דם־מוח</a>
+    </nav>
 
     <!-- ======================================================================= -->
     <!-- PART 2: GLIAL CELLS (תאי גלייה — הפרדה ברורה בין מערכת מרכזית להיקפית)   -->
@@ -9085,23 +9284,15 @@
           איך שני כוחות פשוטים, יונים טעונים וממברנה אחת שפועלת כמו סכר יוצרים את הדחף החשמלי של הנוירון.
         </p>
       </div>
-
-      <!-- Internal Quick-Nav Buttons in Hofont -->
-      <nav aria-label="ניווט פנימי בסלייד פוטנציאל פעולה" class="mt-4 max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2 relative z-10">
-        <a href="#section-ap-forces" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          מעשה בשני כוחות
-        </a>
-        <a href="#section-ap-ions" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          היונים
-        </a>
-        <a href="#section-ap-dam" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          הדמיית הסכר
-        </a>
-        <a href="#section-action-potential" class="hofont-title min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-[#fff0f6] text-[#6e1f43] border border-[#f2c6d8] transition shadow-2xs flex items-center justify-center text-center text-base">
-          הגרף והיונים
-        </a>
-      </nav>
     </header>
+
+    <!-- Sticky Compact Internal Quick-Nav (Slide 5) -->
+    <nav aria-label="ניווט פנימי בסלייד פוטנציאל פעולה" class="slide-subnav" data-subnav-slide="action-potential">
+      <a href="#section-ap-forces" class="hofont-title">מעשה בשני כוחות</a>
+      <a href="#section-ap-ions" class="hofont-title">היונים</a>
+      <a href="#section-ap-dam" class="hofont-title">הדמיית הסכר</a>
+      <a href="#section-action-potential" class="hofont-title">הגרף והיונים</a>
+    </nav>
 
     <!-- ======================================================================= -->
     <!-- PART 1: "מעשה בשני כוחות" (דיפוזיה עם ויטמינצ'יק פטל + לחץ אלקטרוסטטי)  -->
@@ -10080,7 +10271,7 @@
             ✦ לזכירה: <span class="ap-chem">Excitatory</span> ← <span class="ap-chem">EXCITED</span> ← התרגשות ← <strong>מסר מעודד (מעורר)</strong>
           </span>
           <span class="text-[#6b3d50] leading-snug">
-            💡 זוכרים את הסיר החם ב<button type="button" data-bridge-tab="nervous" data-bridge-section="section-reflex" class="underline decoration-pink-400 hover:text-[#9d174d] cursor-pointer mx-0.5" style="font-family: 'Fredoka', 'Assistant', sans-serif !important; font-weight: 700 !important;">קשת הרפלקס</button>? מסר אינהיביטורי מהמוח מעכב את השריר כדי שלא נפיל את הסיר!
+            💡 זוכרים את הסיר החם ב<button id="btn-open-reflex-modal" type="button" aria-haspopup="dialog" aria-controls="reflex-modal" class="underline decoration-pink-400 hover:text-[#9d174d] cursor-pointer mx-0.5" style="font-family: 'Fredoka', 'Assistant', sans-serif !important; font-weight: 700 !important;">קשת הרפלקס</button>? מסר אינהיביטורי מהמוח מעכב את השריר כדי שלא נפיל את הסיר!
           </span>
         </div>
 
@@ -10555,6 +10746,26 @@
       הדמיות לימודיות אינטראקטיביות | פסיכולוגיה פיזיולוגית
     </div>
   </footer>
+
+  <!-- Reflex Arc Quick-Preview Modal Overlay (opened from Action Potential slide without losing place) -->
+  <div id="reflex-modal" class="reflex-modal hidden" role="dialog" aria-modal="true" aria-labelledby="reflex-modal-title" dir="rtl">
+    <div id="reflex-modal-backdrop" class="reflex-modal-backdrop" aria-hidden="true"></div>
+    <div id="reflex-modal-dialog" class="reflex-modal-dialog">
+      <div class="reflex-modal-topbar">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ffe4ef] text-[#b53d6e] border border-[#f4a8c8] text-xs shrink-0" aria-hidden="true">✦</span>
+          <span id="reflex-modal-title" class="hofont-title text-base sm:text-lg text-[#5c2438] truncate">קשת רפלקס — תזכורת מהירה</span>
+        </div>
+        <button id="btn-close-reflex-modal" type="button" class="reflex-modal-close-btn" aria-label="סגירת חלונית קשת הרפלקס" title="סגירה וחזרה לפוטנציאל הפעולה">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="reflex-modal-body" class="reflex-modal-body"></div>
+    </div>
+  </div>
 
   <!-- Simulation Logic Script -->
   <script>
@@ -12128,6 +12339,9 @@
     };
 
     function switchTab(tabName, scrollUp = false) {
+      if (window.__reflexModal && window.__reflexModal.isOpen()) {
+        window.__reflexModal.close({ skipRestoreScroll: true, skipRestoreFocus: true });
+      }
       const normalizedTab = (tabName === 'split-brain' || tabName === 'nervous' || tabName === 'helpers' || tabName === 'action-potential') ? tabName : 'lobes';
       const previousTab = currentActiveTab;
       if (currentActiveTab && currentActiveTab !== normalizedTab && typeof window.__slideLifecycle.onLeave[currentActiveTab] === 'function') {
@@ -12259,6 +12473,9 @@
 
       if (scrollUp) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (typeof window.__syncStickySubnav === 'function') {
+        requestAnimationFrame(() => window.__syncStickySubnav());
       }
     }
 
@@ -13353,6 +13570,116 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       });
     }
+
+    function stopReflexSimulation(resetToReady = false) {
+      cancelReflexPulses();
+      clearTimeout(reflexStageTimer);
+      reflexStageTimer = null;
+      reflexPendingFn = null;
+      if (isReflexAnimating) {
+        isReflexAnimating = false;
+        if (btnTriggerReflex) {
+          btnTriggerReflex.disabled = false;
+          btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+      }
+      if (resetToReady) {
+        resetReflexVisuals(true);
+        setReflexStepState(null);
+        if (reflexBadgeTimer) {
+          reflexBadgeTimer.textContent = 'מוכן להפעלה';
+          reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#fff0f6] text-[#7a1f47] border border-[#eab8cb] ns-bold text-xs';
+        }
+      }
+    }
+
+    // Reflex Arc Quick-Preview Modal Controller (re-parents #section-reflex so SVG IDs & animation work 100% natively)
+    (function initReflexModal() {
+      const modalEl = document.getElementById('reflex-modal');
+      const backdropEl = document.getElementById('reflex-modal-backdrop');
+      const bodyEl = document.getElementById('reflex-modal-body');
+      const closeBtn = document.getElementById('btn-close-reflex-modal');
+      const openBtn = document.getElementById('btn-open-reflex-modal');
+      const reflexSection = document.getElementById('section-reflex');
+      const homePlaceholder = document.getElementById('reflex-home-placeholder');
+      if (!modalEl || !bodyEl || !reflexSection || !homePlaceholder) return;
+
+      let modalOpen = false;
+      let savedScrollY = 0;
+      let returnFocusEl = null;
+
+      function openModal(triggerEl) {
+        if (modalOpen) return;
+        modalOpen = true;
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        returnFocusEl = triggerEl || document.activeElement;
+
+        stopReflexSimulation(true);
+        bodyEl.appendChild(reflexSection);
+        bodyEl.scrollTop = 0;
+
+        modalEl.classList.remove('hidden');
+        document.documentElement.classList.add('reflex-modal-open');
+        document.body.classList.add('reflex-modal-open');
+
+        if (closeBtn) {
+          requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
+        }
+        if (window.playFairyChime) window.playFairyChime('soft');
+      }
+
+      function closeModal(opts = {}) {
+        if (!modalOpen) return;
+        modalOpen = false;
+
+        stopReflexSimulation(true);
+        if (homePlaceholder.parentNode) {
+          homePlaceholder.parentNode.insertBefore(reflexSection, homePlaceholder);
+        }
+
+        modalEl.classList.add('hidden');
+        document.documentElement.classList.remove('reflex-modal-open');
+        document.body.classList.remove('reflex-modal-open');
+
+        if (!opts.skipRestoreScroll) {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          if (Math.abs(currentY - savedScrollY) > 1) {
+            window.scrollTo(0, savedScrollY);
+          }
+        }
+        if (!opts.skipRestoreFocus && returnFocusEl && typeof returnFocusEl.focus === 'function') {
+          try {
+            returnFocusEl.focus({ preventScroll: true });
+          } catch (e) {}
+        }
+        returnFocusEl = null;
+      }
+
+      window.__reflexModal = {
+        open: openModal,
+        close: closeModal,
+        isOpen: () => modalOpen
+      };
+
+      if (openBtn) {
+        openBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(openBtn);
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => closeModal());
+      }
+      if (backdropEl) {
+        backdropEl.addEventListener('click', () => closeModal());
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOpen) {
+          e.preventDefault();
+          closeModal();
+        }
+      });
+    })();
     // =========================================================================
     // SOMA ORGANELLES (ג2) - Single Unified Interactive Panel with In-Diagram Highlight
     // =========================================================================
@@ -14159,17 +14486,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       cancelAnimationFrame(synRafId);
       synRafId = null;
       synLastTs = null;
-      cancelReflexPulses();
-      clearTimeout(reflexStageTimer);
-      reflexStageTimer = null;
-      reflexPendingFn = null;
-      if (isReflexAnimating) {
-        isReflexAnimating = false;
-        if (btnTriggerReflex) {
-          btnTriggerReflex.disabled = false;
-          btnTriggerReflex.classList.remove('opacity-60', 'cursor-not-allowed');
-        }
-      }
+      stopReflexSimulation(false);
       clearAllPsTimers();
     };
     window.__slideLifecycle.onEnter['nervous'] = () => {
@@ -17095,6 +17412,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       }
 
       window.__slideLifecycle.onLeave['action-potential'] = () => {
+        if (window.__reflexModal && window.__reflexModal.isOpen()) {
+          window.__reflexModal.close({ skipRestoreScroll: true, skipRestoreFocus: true });
+        }
         stopDiffusion();
         stopElec();
         stopDamAnim();
@@ -17110,8 +17430,136 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
     })();
 
+    // =========================================================================
+    // STICKY COMPACT INTERNAL SLIDE SUB-NAVIGATION (Desktop & Mobile + Scroll-Spy)
+    // =========================================================================
+    (function initStickySubnavs() {
+      const mainTabsNav = document.getElementById('main-tabs-nav');
+      const subnavs = Array.from(document.querySelectorAll('.slide-subnav'));
+      if (!subnavs.length) return;
+
+      let currentAnchorMargin = 126;
+      const lastActiveHrefByNav = new WeakMap();
+      let scrollSpyRaf = null;
+
+      function getActiveSubnav() {
+        return subnavs.find(nav => nav.offsetParent !== null) || null;
+      }
+
+      function syncStickyNavMetrics() {
+        let subnavTop = 4;
+        if (mainTabsNav) {
+          const cs = window.getComputedStyle(mainTabsNav);
+          if (cs.position === 'sticky' || cs.position === '-webkit-sticky') {
+            const topOffset = parseFloat(cs.top) || 6;
+            subnavTop = Math.ceil(mainTabsNav.getBoundingClientRect().height + topOffset + 4);
+          }
+        }
+        const visibleNav = getActiveSubnav();
+        const subnavHeight = visibleNav ? Math.ceil(visibleNav.getBoundingClientRect().height) : 40;
+        currentAnchorMargin = subnavTop + subnavHeight + 12;
+
+        document.documentElement.style.setProperty('--sticky-subnav-top', subnavTop + 'px');
+        document.documentElement.style.setProperty('--anchor-scroll-margin', currentAnchorMargin + 'px');
+      }
+
+      function setActiveLink(nav, activeLink, allowHorizontalCenter) {
+        const href = activeLink ? activeLink.getAttribute('href') : null;
+        if (lastActiveHrefByNav.get(nav) === href) return;
+        lastActiveHrefByNav.set(nav, href);
+
+        nav.querySelectorAll('a[href^="#"]').forEach(link => {
+          const isMatch = link === activeLink;
+          link.classList.toggle('subnav-active', isMatch);
+          if (isMatch) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+
+        if (allowHorizontalCenter && activeLink && nav.scrollWidth > nav.clientWidth + 4) {
+          const navRect = nav.getBoundingClientRect();
+          const linkRect = activeLink.getBoundingClientRect();
+          const delta = (linkRect.left + linkRect.width / 2) - (navRect.left + navRect.width / 2);
+          if (Math.abs(delta) > 8 && typeof nav.scrollBy === 'function') {
+            nav.scrollBy({ left: delta, behavior: 'smooth' });
+          }
+        }
+      }
+
+      function updateActiveSubnav() {
+        const nav = getActiveSubnav();
+        if (!nav) return;
+        const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        const threshold = currentAnchorMargin + 28;
+        let chosen = links[0];
+        for (const link of links) {
+          const id = link.getAttribute('href').slice(1);
+          const sec = document.getElementById(id);
+          if (!sec || sec.offsetParent === null) continue;
+          const top = sec.getBoundingClientRect().top;
+          if (top <= threshold) {
+            chosen = link;
+          }
+        }
+        setActiveLink(nav, chosen, true);
+      }
+
+      subnavs.forEach(nav => {
+        nav.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href.length < 2) return;
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+            e.preventDefault();
+            syncStickyNavMetrics();
+            const targetY = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - currentAnchorMargin));
+            history.replaceState(null, '', href);
+            setActiveLink(nav, link, true);
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          });
+        });
+      });
+
+      window.__syncStickySubnav = () => {
+        syncStickyNavMetrics();
+        updateActiveSubnav();
+      };
+
+      window.addEventListener('scroll', () => {
+        if (scrollSpyRaf !== null) return;
+        scrollSpyRaf = requestAnimationFrame(() => {
+          scrollSpyRaf = null;
+          updateActiveSubnav();
+        });
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        syncStickyNavMetrics();
+        updateActiveSubnav();
+      }, { passive: true });
+
+      if (mainTabsNav && typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(() => syncStickyNavMetrics());
+        ro.observe(mainTabsNav);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          syncStickyNavMetrics();
+          updateActiveSubnav();
+        });
+      }
+
+      syncStickyNavMetrics();
+    })();
+
     // Run initial hash route AFTER all slides (1–5) have registered their __slideLifecycle hooks!
     applyHashRoute(window.location.hash);
+    if (typeof window.__syncStickySubnav === 'function') {
+      requestAnimationFrame(() => window.__syncStickySubnav());
+    }
 
 
   </script>
