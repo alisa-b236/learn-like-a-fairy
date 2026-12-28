@@ -1959,32 +1959,36 @@
     .cu-controls-top-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
+      gap: 6px;
       align-items: stretch;
     }
     .cu-ion-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
     .cu-force-buttons-grid:not(.hidden) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
     .cu-play-actions-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: 8px;
+      gap: 6px;
     }
     .cu-all-forces-box:not(.hidden) {
       display: flex;
       align-items: center;
+      justify-content: center;
     }
     @media (min-width: 768px) {
       .cu-controls-top-grid {
         grid-template-columns: minmax(215px, 1.12fr) minmax(185px, 1.05fr) minmax(150px, 0.78fr);
         gap: 12px;
+      }
+      .cu-ion-grid {
+        gap: 8px;
       }
       .cu-force-buttons-grid:not(.hidden) {
         grid-template-columns: minmax(0, 1fr);
@@ -10242,28 +10246,29 @@
                   <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#8a3454" style="font-size:11px !important;">קטיון</text>
                 </g>
 
-                <!-- INNER RIGHT ANION (−) -->
+                <!-- INNER RIGHT ANION (−) — Soft Lilac-Lavender (distinct from K+ sky-blue!) -->
                 <g id="elec-an-inner" transform="translate(232 99)">
-                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2.1"/>
-                  <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
-                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#f3e8ff" stroke="#a78bfa" stroke-width="2.1"/>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#4c1d95"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#4c1d95"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#6b21a8" style="font-size:21px !important;">−</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#5b21b6" style="font-size:11px !important;">אניון</text>
                 </g>
 
-                <!-- OUTER RIGHT ANION (−) -->
+                <!-- OUTER RIGHT ANION (−) — Soft Lilac-Lavender (distinct from K+ sky-blue!) -->
                 <g id="elec-an-outer" transform="translate(296 99)">
-                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#e0f2fe" stroke="#93c5fd" stroke-width="2"/>
-                  <circle cx="-8" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <circle cx="8" cy="-16" r="1.9" fill="#1e3a8a"/>
-                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#1d4ed8" style="font-size:21px !important;">−</text>
-                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#1e40af" style="font-size:11px !important;">אניון</text>
+                  <rect x="-27" y="-29" width="54" height="58" rx="16" fill="#f3e8ff" stroke="#c4b5fd" stroke-width="2"/>
+                  <circle cx="-8" cy="-16" r="1.9" fill="#4c1d95"/>
+                  <circle cx="8" cy="-16" r="1.9" fill="#4c1d95"/>
+                  <path d="M -4 -12 Q 0 -9 4 -12" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <text x="0" y="7" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-lg" fill="#6b21a8" style="font-size:21px !important;">−</text>
+                  <text x="0" y="22" text-anchor="middle" class="ap-svg-xs" fill="#5b21b6" style="font-size:11px !important;">אניון</text>
                 </g>
 
                 <!-- Bottom Clean Summary Label -->
-                <text x="180" y="190" text-anchor="middle" class="ap-svg-xs" fill="#7c5d22">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
+                <text x="180" y="184" text-anchor="middle" class="ap-svg-xs" fill="#7c5d22">מינוס (−) נמשך לפלוס (+) · ומטענים זהים דוחים זה את זה</text>
+                <text x="180" y="201" text-anchor="middle" class="ap-svg-xs" fill="#8d7240" style="font-size:10.5px !important;">הצבעים כאן מייצגים מטען כללי (+ / −), לא יון מסוים</text>
               </svg>
             </div>
           </div>
@@ -10292,8 +10297,8 @@
 
       <!-- Compact Mnemonics Row: Anion (Crying Onion) & Cation (Cute Positive Cat) — NO emojis -->
       <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
-        <!-- Anion Card: Crying Onion -->
-        <div class="rounded-xl bg-[#f0f9ff] border border-[#bae6fd] p-2.5 sm:p-3 flex items-center gap-2.5">
+        <!-- Anion Card: Crying Onion (Soft Lilac matching Anion charge, distinct from K+ sky-blue) -->
+        <div class="rounded-xl bg-[#faf5ff] border border-[#e9d5ff] p-2.5 sm:p-3 flex items-center gap-2.5">
           <svg class="w-14 h-14 sm:w-16 sm:h-16 shrink-0" viewBox="0 0 100 100" fill="none" role="img" aria-label="איור חמוד של בצל בוכה — מנמוניקה לאניון שלילי">
             <path d="M 50 22 C 48 12, 42 8, 39 10 C 42 15, 45 19, 48 24" fill="#86efac" stroke="#16a34a" stroke-width="1.4" stroke-linejoin="round"/>
             <path d="M 50 22 C 53 11, 59 7, 62 10 C 59 15, 55 19, 52 24" fill="#a7f3d0" stroke="#16a34a" stroke-width="1.4" stroke-linejoin="round"/>
@@ -10307,11 +10312,11 @@
             <path d="M 37 62 C 34 67, 34 71, 37 71 C 40 71, 40 67, 37 62 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
             <path d="M 63 62 C 60 67, 60 71, 63 71 C 66 71, 66 67, 63 62 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="1"/>
             <path d="M 45 71 Q 50 66 55 71" stroke="#6b21a8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <circle cx="80" cy="24" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-            <text x="80" y="30" text-anchor="middle" direction="ltr" class="ap-svg-lg" fill="#1e40af" style="font-size:20px !important;">−</text>
+            <circle cx="80" cy="24" r="13" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+            <text x="80" y="30" text-anchor="middle" direction="ltr" class="ap-svg-lg" fill="#6b21a8" style="font-size:20px !important;">−</text>
           </svg>
           <div class="text-right flex-1 min-w-0">
-            <p class="text-sm text-[#1e3a8a] leading-snug">
+            <p class="text-sm text-[#4c1d95] leading-snug">
               <strong>אניון</strong> כמו <span class="ap-chem text-[#6d28d9]">onion</span> — בצל ← בוכי ← <strong>שלילי (−)</strong>
             </p>
             <p class="text-xs sm:text-sm text-[#1e40af] mt-1">
@@ -10356,7 +10361,7 @@
       <div class="max-w-2xl mx-auto rounded-2xl bg-[#f5fbff] border-2 border-[#c7e6fb] p-2.5 sm:p-3.5 mb-4">
         <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
           <h3 class="text-sm sm:text-base text-[#0c4a6e] ap-bold">🍌 בננה צפה בים — כיווני הכוחות במנוחה</h3>
-          <span class="ap-mini-hint text-[#0369a1]">לחצו על היונים</span>
+          <span class="ap-mini-hint text-[#0369a1]">בחרו יון למטה</span>
         </div>
 
         <!-- Compact Banana Floating in Salty Sea SVG -->
@@ -10413,8 +10418,8 @@
               <circle cx="138" cy="21" r="1.3" fill="#ffffff" stroke="#93c5fd" stroke-width="0.6"/>
             </g>
 
-            <!-- Extracellular Na+ & Cl- Ions resting calmly in the sea (directly clickable!) -->
-            <g id="banana-sea-na" class="ap-banana-ion-hit" dir="ltr" role="button" tabindex="0" aria-label="הצגת כיווני הכוחות על נתרן Na+">
+            <!-- Extracellular Na+ & Cl- Ions resting calmly in the sea (visual only — cards below are the single selector!) -->
+            <g id="banana-sea-na" dir="ltr">
               <g transform="translate(74 96)">
                 <circle r="15.5" fill="#ffd8a8" stroke="#d97706" stroke-width="1.9"/>
                 <text y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#7c2d12">Na⁺</text>
@@ -10433,7 +10438,7 @@
               </g>
             </g>
 
-            <g id="banana-sea-cl" class="ap-banana-ion-hit" dir="ltr" role="button" tabindex="0" aria-label="הצגת כיווני הכוחות על כלור Cl-">
+            <g id="banana-sea-cl" dir="ltr">
               <g transform="translate(686 110)">
                 <circle r="15.5" fill="#a7f3d0" stroke="#059669" stroke-width="1.9"/>
                 <text y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#064e3b">Cl⁻</text>
@@ -10476,8 +10481,8 @@
               <rect x="342" y="64" width="76" height="24" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
               <text x="380" y="81" text-anchor="middle" class="ap-svg-xs" fill="#92400e">קליפה</text>
 
-              <!-- K+ Ions neatly tucked inside the curved banana belly (directly clickable!) -->
-              <g id="banana-inside-k" class="ap-banana-ion-hit" dir="ltr" role="button" tabindex="0" aria-label="הצגת כיווני הכוחות על אשלגן K+">
+              <!-- K+ Ions neatly tucked inside the curved banana belly (visual only — cards below are the single selector!) -->
+              <g id="banana-inside-k" dir="ltr">
                 <g transform="translate(290 134)">
                   <circle r="15" fill="#bae6fd" stroke="#2563eb" stroke-width="1.9"/>
                   <text y="5" text-anchor="middle" direction="ltr" unicode-bidi="isolate" class="ap-svg-xs" fill="#1e3a8a">K⁺</text>
@@ -10555,7 +10560,7 @@
         <!-- Compact Dynamic Selected Ion Explanation -->
         <div id="banana-info-box" class="rounded-xl bg-white/95 border border-[#c7e6fb] p-2.5 text-right">
           <p id="banana-info-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-            <strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. לחצו על היונים בציור או בכרטיסיות למטה כדי לראות את כיווני הכוחות!
+            <strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. בחרו בכרטיס יון למטה כדי לראות את כיווני הכוחות!
           </p>
         </div>
       </div>
@@ -10841,14 +10846,16 @@
               <path d="M 0 -18 L 4.5 -4.5 L 18 0 L 4.5 4.5 L 0 18 L -4.5 4.5 L -18 0 L -4.5 -4.5 Z" fill="#fde047" stroke="#d97706" stroke-width="1.4"/>
             </g>
 
-            <!-- === CLEAN FLOATING LABELS (Only Dam & Voltage Gauge — Hillock/Water/River live in the 4 cards below!) === -->
-            <!-- Dam Pointer & Top Label -->
-            <line id="dam-top-pointer" x1="532" y1="60" x2="532" y2="106" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 3"/>
-            <rect x="444" y="20" width="176" height="40" rx="14" fill="#f5f3ff" fill-opacity="0.96" stroke="#8b5cf6" stroke-width="1.7"/>
-            <text x="532" y="37" text-anchor="middle" class="ap-svg-xs" fill="#4c1d95">הסכר = הממברנה</text>
-            <text id="dam-top-sublabel" x="532" y="53" text-anchor="middle" class="ap-svg-xs ap-svg-sub" fill="#6d28d9" style="font-size:12px !important;">רוב הדרמה קורה כאן!</text>
+            <!-- Clear Open-Sluice Gap Indicator & Waterfall Spill (visible immediately in open stills too!) -->
+            <g id="dam-open-gap" opacity="0">
+              <rect x="514" y="110" width="36" height="84" rx="7" fill="#e0f7ff" fill-opacity="0.32" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <path d="M 556 154 C 538 154, 524 166, 510 192 C 501 208, 488 220, 470 224" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.92"/>
+              <path d="M 554 164 C 538 164, 526 176, 514 200 C 504 218, 492 228, 474 232" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.86"/>
+              <rect x="466" y="72" width="132" height="24" rx="12" fill="#e0f2fe" fill-opacity="0.96" stroke="#38bdf8" stroke-width="1.4"/>
+              <text x="532" y="88.5" text-anchor="middle" class="ap-svg-xs" fill="#0369a1" style="font-size:11.5px !important;">שער פתוח · זרימה ←</text>
+            </g>
 
-            <!-- Voltage / Threshold Progress Gauge (Top Left — Fills smoothly with rising wave past -55 mV tick!) -->
+            <!-- Voltage / Threshold Progress Gauge (Top Left — Only gauge in SVG; all 4 analogy cards sit below!) -->
             <g id="dam-tension-gauge" transform="translate(24 20)">
               <rect x="0" y="0" width="218" height="46" rx="12" fill="#ffffff" fill-opacity="0.95" stroke="#c4b5fd" stroke-width="1.4"/>
               <text id="dam-gauge-title" x="109" y="18" text-anchor="middle" class="ap-svg-xs" fill="#4c2e7a" style="font-size:11.5px !important;">מנוחה: ⁦-70 mV⁩ (פולריזציה)</text>
@@ -11297,42 +11304,42 @@
     <!-- ======================================================================= -->
     <!-- PART 5: UNIFIED CELL CIRCLE (תצוגת פנים וחוץ התא)                       -->
     <!-- ======================================================================= -->
-    <section id="section-ap-cell" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
-      <div class="mb-4 text-center">
-        <h2 class="text-xl sm:text-2xl text-[#5c2438]">
+    <section id="section-ap-cell" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-2.5 sm:p-6 mb-4">
+      <div class="mb-2 sm:mb-4 text-center">
+        <h2 class="text-lg sm:text-2xl text-[#5c2438]">
           <span class="ap-heading-marker">תצוגת פנים וחוץ התא</span>
         </h2>
-        <p class="text-sm text-[#7a495d] mt-1.5 max-w-2xl mx-auto">
-          בחרו יון בודד או <strong>הכל ביחד</strong>, ולחצו להפעיל — התעלות נפתחות למעבר היונים ואז נסגרות מחדש
+        <p class="text-xs sm:text-sm text-[#7a495d] mt-1 max-w-2xl mx-auto">
+          בחרו יון בודד או <strong>הכל ביחד</strong>, ולחצו להפעיל — התעלות נפתחות למעבר ונסגרות מחדש
         </p>
       </div>
 
-      <div id="ap-cell-unified-card" class="rounded-2xl bg-gradient-to-b from-[#fcfaff] via-white to-[#fff8fc] border border-[#e3daf9] p-3 sm:p-4">
+      <div id="ap-cell-unified-card" class="rounded-2xl bg-gradient-to-b from-[#fcfaff] via-white to-[#fff8fc] border border-[#e3daf9] p-2 sm:p-4">
 
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-2 sm:gap-3">
           <!-- Top Compact 3-Column Controls Row: Ions (Right) + Forces (Middle) + Play/Reset (Left) -->
           <div class="cu-controls-top-grid">
             <!-- 1. Compact 2x2 Ion Selector (Cl- / K+ / Na+ / הכל ביחד) -->
             <div class="flex flex-col">
-              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">1. בחרו יון או את הכל ביחד:</div>
+              <div class="text-[11px] sm:text-xs font-bold text-[#6e1f43] mb-1 sm:mb-1.5 text-right">1. בחרו יון או הכל ביחד:</div>
               <div class="cu-ion-grid" role="group" aria-label="בחירת יון או מצב הכל ביחד בתצוגת פנים וחוץ התא">
-                <button type="button" data-cell-ion="cl" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46] flex items-center justify-center gap-2 cursor-pointer">
-                  <span class="w-7 h-7 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-xs font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
+                <button type="button" data-cell-ion="cl" aria-pressed="false" class="cell-ion-btn w-full min-h-[36px] sm:min-h-[42px] rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                  <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
                   <span class="text-xs sm:text-sm font-bold whitespace-nowrap">כלור</span>
                 </button>
 
-                <button type="button" data-cell-ion="k" aria-pressed="true" class="cell-ion-btn cell-ion-selected w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#2563eb] bg-[#eff6ff] text-[#1e40af] flex items-center justify-center gap-2 cursor-pointer">
-                  <span class="w-7 h-7 rounded-full bg-[#bae6fd] border-2 border-[#2563eb] inline-flex items-center justify-center text-xs font-bold text-[#1e3a8a] shrink-0" dir="ltr">K⁺</span>
+                <button type="button" data-cell-ion="k" aria-pressed="true" class="cell-ion-btn cell-ion-selected w-full min-h-[36px] sm:min-h-[42px] rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-[#2563eb] bg-[#eff6ff] text-[#1e40af] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                  <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#bae6fd] border-2 border-[#2563eb] inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#1e3a8a] shrink-0" dir="ltr">K⁺</span>
                   <span class="text-xs sm:text-sm font-bold whitespace-nowrap">אשלגן</span>
                 </button>
 
-                <button type="button" data-cell-ion="na" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#fed7aa] bg-[#fff7ed] text-[#9a3412] flex items-center justify-center gap-2 cursor-pointer">
-                  <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#ea580c] inline-flex items-center justify-center text-xs font-bold text-[#7c2d12] shrink-0" dir="ltr">Na⁺</span>
+                <button type="button" data-cell-ion="na" aria-pressed="false" class="cell-ion-btn w-full min-h-[36px] sm:min-h-[42px] rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-[#fed7aa] bg-[#fff7ed] text-[#9a3412] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                  <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#fed7aa] border-2 border-[#ea580c] inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#7c2d12] shrink-0" dir="ltr">Na⁺</span>
                   <span class="text-xs sm:text-sm font-bold whitespace-nowrap">נתרן</span>
                 </button>
 
-                <button type="button" data-cell-ion="all" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#e9d5ff] bg-gradient-to-l from-[#fff5f9] via-[#f8f5ff] to-[#f2f7ff] text-[#5b21b6] flex items-center justify-center gap-2 cursor-pointer">
-                  <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#fce7f3] to-[#ddd6fe] border-2 border-[#c4b5fd] inline-flex items-center justify-center text-xs font-bold text-[#5b21b6] shrink-0">✦</span>
+                <button type="button" data-cell-ion="all" aria-pressed="false" class="cell-ion-btn w-full min-h-[36px] sm:min-h-[42px] rounded-xl px-2 sm:px-2.5 py-1 sm:py-1.5 border-2 border-[#e9d5ff] bg-gradient-to-l from-[#fff5f9] via-[#f8f5ff] to-[#f2f7ff] text-[#5b21b6] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer">
+                  <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#fce7f3] to-[#ddd6fe] border-2 border-[#c4b5fd] inline-flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#5b21b6] shrink-0">✦</span>
                   <span class="text-xs sm:text-sm font-bold whitespace-nowrap">הכל ביחד</span>
                 </button>
               </div>
@@ -11340,63 +11347,59 @@
 
             <!-- 2. Force Switch Beside Ions (Diffusion on Top, Electrostatic Below) -->
             <div id="cu-force-switch-wrap" class="flex flex-col">
-              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">2. מתג כוח פעיל:</div>
+              <div class="text-[11px] sm:text-xs font-bold text-[#6e1f43] mb-1 sm:mb-1.5 text-right">2. מתג כוח פעיל:</div>
               <div id="cu-force-buttons" class="cu-force-buttons-grid flex-1" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
-                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-2">
+                <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1] border border-white shrink-0" aria-hidden="true"></span>
                   <span>דיפוזיה</span>
                 </button>
-                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#855d0e] border-2 border-[#f3df8a] hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-2">
+                <button type="button" id="btn-cell-force-elec" data-cell-force="electrostatic" aria-pressed="false" class="cell-force-toggle-btn w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#855d0e] border-2 border-[#f3df8a] hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#eab308] border border-white shrink-0" aria-hidden="true"></span>
                   <span>אלקטרוסטטי</span>
                 </button>
               </div>
-              <div id="cu-all-forces-badge" class="cu-all-forces-box hidden flex-1 min-h-[92px] rounded-xl bg-[#faf8ff] border-2 border-[#dfd5fb] px-3 py-2 text-xs text-[#4c3a66] text-right leading-relaxed">
-                <span><strong>שני הכוחות יחד:</strong> <span class="text-[#4338ca] font-bold">דיפוזיה (סגול־כחול מקווקו)</span> + <span class="text-[#92680d] font-bold">אלקטרוסטטי (צהוב פסטלי רציף)</span> פועלים במקביל!</span>
+              <div id="cu-all-forces-badge" class="cu-all-forces-box hidden flex-1 min-h-[36px] md:min-h-[92px] rounded-xl bg-[#faf8ff] border-2 border-[#dfd5fb] px-3 py-1.5 text-xs sm:text-sm font-bold text-[#4c3a66] text-center">
+                <span class="inline-flex items-center justify-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1] shrink-0" aria-hidden="true"></span>
+                  <span>שני הכוחות פעילים</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#eab308] shrink-0" aria-hidden="true"></span>
+                </span>
               </div>
             </div>
 
             <!-- 3. Play & Reset Stacked Right Beside the Controls -->
             <div class="flex flex-col">
-              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">3. הפעלה:</div>
+              <div class="text-[11px] sm:text-xs font-bold text-[#6e1f43] mb-1 sm:mb-1.5 text-right">3. הפעלה:</div>
               <div class="cu-play-actions-grid flex-1">
-                <button type="button" id="btn-cu-play" class="w-full min-h-[42px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <button type="button" id="btn-cu-play" class="w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                   <span aria-hidden="true">▶</span>
                   <span id="cu-play-label">הפעל</span>
                 </button>
-                <button type="button" id="btn-cu-reset" class="w-full min-h-[42px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border-2 border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <button type="button" id="btn-cu-reset" class="w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border-2 border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                   <span>↺ איפוס</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- 4. Dynamic Explanation Box -->
-          <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#a5b4fc] p-3 text-right shadow-2xs">
-            <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-              <span id="cell-one-explain-title" class="text-sm font-bold text-[#1e40af]">אשלגן (<span class="ap-chem">K⁺</span>) — דיפוזיה</span>
-              <span id="cell-one-direction-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#eef2ff] text-[#3730a3] border border-[#818cf8]">כיוון: החוצה ↑</span>
-            </div>
-            <p id="cell-one-explain-text" class="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              בתוך התא יש ריכוז גבוה של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ — לחצו להפעיל כדי לראות את התעלה נפתחת, את <span class="ap-chem">K⁺</span> יוצא החוצה, ואת התעלה נסגרת בחזרה.
+          <!-- 4. Short Dynamic Explanation Line (Reason only — no direction repetition!) -->
+          <div id="cell-one-explain-box" class="rounded-xl bg-white border-2 border-[#a5b4fc] px-2.5 py-1.5 sm:px-3 sm:py-2 text-right shadow-2xs">
+            <p class="text-xs sm:text-sm text-[#475569] leading-snug">
+              <strong id="cell-one-explain-title" class="text-[#1e40af]">אשלגן (<span class="ap-chem">K⁺</span>) — דיפוזיה:</strong>
+              <span id="cell-one-explain-text">ריכוז <span class="ap-chem">K⁺</span> גבוה בפנים ונמוך בחוץ (מפל ריכוזים).</span>
             </p>
           </div>
 
           <!-- Unified Circular Cell SVG Stage + Compact Legend -->
-          <div class="flex flex-col gap-2.5">
-            <!-- Channel State Status Pill -->
-            <div class="flex items-center justify-between gap-2 flex-wrap px-1">
-              <span id="cu-channel-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f3ff] border border-[#c4b5fd] text-[#4c2e7a] text-xs font-bold">
-                🔒 תעלות סגורות — מוכן להפעלה
-              </span>
-              <span class="text-xs text-[#6b3d50]">
-                <span class="ap-chem font-bold text-[#059669]">Cl⁻</span> ירוק ·
-                <span class="ap-chem font-bold text-[#2563eb]">K⁺</span> כחול ·
-                <span class="ap-chem font-bold text-[#ea580c]">Na⁺</span> כתום
+          <div class="flex flex-col gap-1.5 sm:gap-2">
+            <!-- Channel State Status Pill (Cl/K/Na legend removed — ion buttons are already color-coded!) -->
+            <div class="flex items-center justify-start px-0.5">
+              <span id="cu-channel-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#f5f3ff] border border-[#c4b5fd] text-[#4c2e7a] text-[11px] sm:text-xs font-bold">
+                🔒 התעלה סגורה — מוכן למעבר
               </span>
             </div>
 
-            <div class="rounded-2xl bg-white/95 border border-[#e3d9fb] p-2 sm:p-3 overflow-hidden shadow-2xs">
+            <div class="rounded-2xl bg-white/95 border border-[#e3d9fb] p-1.5 sm:p-3 overflow-hidden shadow-2xs">
               <svg id="ap-cell-unified-svg" class="w-full max-w-[520px] mx-auto h-auto block select-none" viewBox="0 0 500 390" fill="none" role="img" aria-label="הדמיית עיגול התא המאוחדת: ממברנה סגולה, תעלות נפתחות ונסגרות, יונים מחוץ ובתוך התא, דיפוזיה ולחץ אלקטרוסטטי">
                 <defs>
                   <radialGradient id="cell-bg-out-1" cx="50%" cy="50%" r="65%">
@@ -16995,7 +16998,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       let currentBananaIon = 'all';
 
       const bananaInfoMap = {
-        all: '<strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. לחצו על היונים בציור או בכרטיסיות למטה כדי לראות את כיווני הכוחות!',
+        all: '<strong>בננה צפה בים:</strong> בחוץ (הים המלוח) יש הרבה <strong>מלח (<span class="ap-chem">NaCl</span>)</strong> — כלומר נתרן (<span class="ap-chem">Na⁺</span>) וכלור (<span class="ap-chem">Cl⁻</span>). בפנים (הבננה) יש שפע של <strong>אשלגן (<span class="ap-chem">K⁺</span>)</strong> והמטען הכללי שלילי במנוחה. בחרו בכרטיס יון למטה כדי לראות את כיווני הכוחות!',
         k: '<strong>אשלגן (<span class="ap-chem">K⁺</span> — קטיון +):</strong> <strong>דיפוזיה החוצה</strong> (כי יש הרבה אשלגן בתוך הבננה ומעט בחוץ), אבל <strong>לחץ אלקטרוסטטי פנימה</strong> (כי הוא חיובי ונמשך אל פנים התא השלילי). שני הכוחות מושכים לכיוונים מנוגדים!',
         cl: '<strong>כלור (<span class="ap-chem">Cl⁻</span> — אניון −):</strong> <strong>דיפוזיה פנימה</strong> (הכלור שבחוץ שואף להיכנס כי יש הרבה ממנו בים המלוח), אבל <strong>לחץ אלקטרוסטטי החוצה</strong> (מכיוון ש־<span class="ap-chem">Cl⁻</span> שלילי ופנים התא שלילי, הכלור שבפנים <strong>נדחה</strong> ושואף לצאת החוצה, והכלור שבחוץ אינו נמשך פנימה חשמלית).',
         na: '<strong>נתרן (<span class="ap-chem">Na⁺</span> — קטיון +):</strong> <strong>שני הכוחות פנימה!</strong> גם <strong>דיפוזיה פנימה</strong> (יש המון נתרן בים שבחוץ ומעט בפנים) וגם <strong>לחץ אלקטרוסטטי פנימה</strong> (הוא חיובי ונמשך לפנים התא השלילי). לכן ברגע שהשער נפתח, <span class="ap-chem">Na⁺</span> שוטף פנימה בעוצמה!'
@@ -17039,22 +17042,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
       });
 
-      // Directly clickable ions inside the Banana SVG & synced 3 cheat-sheet cards!
-      [
-        [bananaInsideK, 'k'],
-        [bananaSeaCl, 'cl'],
-        [bananaSeaNa, 'na']
-      ].forEach(([el, key]) => {
-        if (!el) return;
-        el.addEventListener('click', () => toggleBananaIon(key));
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleBananaIon(key);
-          }
-        });
-      });
-
+      // Single interactive ion selector: the 3 cheat-sheet cards below the banana!
       bananaCards.forEach(card => {
         const key = card.getAttribute('data-banana-card');
         card.addEventListener('click', () => toggleBananaIon(key));
@@ -17179,7 +17167,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               dirLabel: 'כיוון: פנימה ←',
               arrowPath: 'M 398 184 L 306 184',
               labelBox: { x: 356, y: 76, w: 130, text: 'דיפוזיה: פנימה ←' },
-              explain: 'בנוזל החוץ-תאי יש ריכוז גבוה של כלור (<span class="ap-chem">Cl⁻</span>) ומעט בפנים — התעלה נפתחת, <span class="ap-chem">Cl⁻</span> נכנס <strong>פנימה</strong> מדיפוזיה, והתעלה נסגרת בחזרה.'
+              explain: 'ריכוז <span class="ap-chem">Cl⁻</span> גבוה בחוץ ונמוך בפנים (מפל ריכוזים).'
             },
             electrostatic: {
               from: [298, 206],
@@ -17187,7 +17175,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               dirLabel: 'כיוון: החוצה →',
               arrowPath: 'M 306 184 L 398 184',
               labelBox: { x: 342, y: 76, w: 146, text: 'אלקטרוסטטי: החוצה →' },
-              explain: '<span class="ap-chem">Cl⁻</span> שלילי (<span dir="ltr">−</span>) ופנים התא שלילי (<span class="ap-chem">-70 mV</span>) — מטענים זהים דוחים זה את זה, ולכן התעלה נפתחת ו־<span class="ap-chem">Cl⁻</span> נדחף <strong>החוצה</strong> ואז התעלה נסגרת.'
+              explain: '<span class="ap-chem">Cl⁻</span> שלילי (<span dir="ltr">−</span>) ונדחה מפנים התא השלילי (<span class="ap-chem">-70 mV</span>).'
             }
           }
         },
@@ -17215,7 +17203,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               dirLabel: 'כיוון: החוצה ↑',
               arrowPath: 'M 228 144 L 228 58',
               labelBox: { x: 24, y: 42, w: 148, text: 'דיפוזיה: החוצה ↑' },
-              explain: 'בתוך התא יש שפע של אשלגן (<span class="ap-chem">K⁺</span>) ומעט בחוץ — התעלה נפתחת, <span class="ap-chem">K⁺</span> יוצא <strong>החוצה</strong> מדיפוזיה, והתעלה נסגרת בחזרה.'
+              explain: 'ריכוז <span class="ap-chem">K⁺</span> גבוה בפנים ונמוך בחוץ (מפל ריכוזים).'
             },
             electrostatic: {
               from: [250, 52],
@@ -17223,7 +17211,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               dirLabel: 'כיוון: פנימה ↓',
               arrowPath: 'M 272 58 L 272 144',
               labelBox: { x: 20, y: 42, w: 162, text: 'אלקטרוסטטי: פנימה ↓' },
-              explain: '<span class="ap-chem">K⁺</span> הוא קטיון חיובי (<span dir="ltr">+</span>) ופנים התא שלילי (<span class="ap-chem">-70 mV</span>) — התעלה נפתחת, <span class="ap-chem">K⁺</span> נמשך <strong>פנימה</strong> חשמלית, והתעלה נסגרת בחזרה.'
+              explain: '<span class="ap-chem">K⁺</span> חיובי (<span dir="ltr">+</span>) ונמשך אל פנים התא השלילי (<span class="ap-chem">-70 mV</span>).'
             }
           }
         },
@@ -17251,7 +17239,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               dirLabel: 'כיוון: פנימה →',
               arrowPath: 'M 96 170 L 194 170',
               labelBox: { x: 16, y: 76, w: 142, text: 'דיפוזיה: פנימה →' },
-              explain: 'בנוזל החוץ-תאי יש המון נתרן (<span class="ap-chem">Na⁺</span>) ומעט מאוד בפנים — התעלה נפתחת, <span class="ap-chem">Na⁺</span> נכנס <strong>פנימה</strong> מדיפוזיה, ואז התעלה נסגרת.'
+              explain: 'ריכוז <span class="ap-chem">Na⁺</span> גבוה בחוץ ונמוך בפנים (מפל ריכוזים).'
             },
             electrostatic: {
               from: [94, 206],
@@ -17259,7 +17247,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
               dirLabel: 'כיוון: פנימה →',
               arrowPath: 'M 96 242 L 194 242',
               labelBox: { x: 14, y: 276, w: 158, text: 'אלקטרוסטטי: פנימה →' },
-              explain: '<span class="ap-chem">Na⁺</span> חיובי (<span dir="ltr">+</span>) ונמשך לפנים התא השלילי (<span class="ap-chem">-70 mV</span>). בנתרן <strong>שני הכוחות דוחפים פנימה!</strong> התעלה נפתחת, <span class="ap-chem">Na⁺</span> שוטף פנימה ונסגרת.'
+              explain: '<span class="ap-chem">Na⁺</span> חיובי (<span dir="ltr">+</span>) ונמשך אל פנים התא השלילי (<span class="ap-chem">-70 mV</span>).'
             }
           }
         }
@@ -17410,11 +17398,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           btnCellForceDiff.setAttribute('aria-pressed', isDiff ? 'true' : 'false');
           btnCellForceElec.setAttribute('aria-pressed', !isDiff ? 'true' : 'false');
           if (isDiff) {
-            btnCellForceDiff.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-2';
-            btnCellForceElec.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#855d0e] border-2 border-[#f3df8a] hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-2';
+            btnCellForceDiff.className = 'cell-force-toggle-btn w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2';
+            btnCellForceElec.className = 'cell-force-toggle-btn w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#855d0e] border-2 border-[#f3df8a] hover:bg-[#fefce8] cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2';
           } else {
-            btnCellForceDiff.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#4338ca] border-2 border-[#c7d2fe] hover:bg-[#eef2ff] cursor-pointer flex items-center justify-center gap-2';
-            btnCellForceElec.className = 'cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#fef9c3] to-[#fef3c7] text-[#855d0e] border-2 border-[#e2b638] shadow-xs cursor-pointer flex items-center justify-center gap-2';
+            btnCellForceDiff.className = 'cell-force-toggle-btn w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#4338ca] border-2 border-[#c7d2fe] hover:bg-[#eef2ff] cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2';
+            btnCellForceElec.className = 'cell-force-toggle-btn w-full min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#fef9c3] to-[#fef3c7] text-[#855d0e] border-2 border-[#e2b638] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2';
           }
         }
 
@@ -17476,17 +17464,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           }
           if (cellOneExplainBox) cellOneExplainBox.style.borderColor = '#c4b5fd';
           if (cellOneExplainTitle) {
-            cellOneExplainTitle.innerHTML = 'הכל ביחד — כל 3 היונים ו־2 הכוחות';
+            cellOneExplainTitle.innerHTML = 'הכל ביחד:';
             cellOneExplainTitle.style.color = '#5b21b6';
           }
-          if (cellOneDirectionPill) {
-            cellOneDirectionPill.textContent = 'דיפוזיה + אלקטרוסטטי';
-            cellOneDirectionPill.style.backgroundColor = '#f5f3ff';
-            cellOneDirectionPill.style.color = '#5b21b6';
-            cellOneDirectionPill.style.borderColor = '#c4b5fd';
-          }
           if (cellOneExplainText) {
-            cellOneExplainText.innerHTML = 'יש יונים <strong>גם מחוץ לתא וגם בתוכו</strong>. לחצו <strong>״הפעל הכל ביחד״</strong> כדי לראות את שלוש התעלות נפתחות יחד, את כל היונים עוברים לפי שני הכוחות, ואת התעלות נסגרות בחזרה!';
+            cellOneExplainText.innerHTML = 'כל 3 היונים ו־2 הכוחות פעילים יחד — לחצו <strong>״הפעל הכל ביחד״</strong>.';
           }
         } else {
           const cfg = cellIonConfigs[cellSelectedIon] || cellIonConfigs.k;
@@ -17511,14 +17493,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           }
           if (cellOneExplainBox) cellOneExplainBox.style.borderColor = isDiff ? '#a5b4fc' : '#f2d06b';
           if (cellOneExplainTitle) {
-            cellOneExplainTitle.innerHTML = `${cfg.name} (<span class="ap-chem">${cfg.sym}</span>) — ${isDiff ? 'דיפוזיה' : 'לחץ אלקטרוסטטי'}`;
+            cellOneExplainTitle.innerHTML = `${cfg.name} (<span class="ap-chem">${cfg.sym}</span>) — ${isDiff ? 'דיפוזיה' : 'לחץ אלקטרוסטטי'}:`;
             cellOneExplainTitle.style.color = cfg.titleColor;
-          }
-          if (cellOneDirectionPill) {
-            cellOneDirectionPill.textContent = fCfg.dirLabel;
-            cellOneDirectionPill.style.backgroundColor = pillBg;
-            cellOneDirectionPill.style.color = pillText;
-            cellOneDirectionPill.style.borderColor = pillBorder;
           }
           if (cellOneExplainText) cellOneExplainText.innerHTML = fCfg.explain;
         }
@@ -17597,6 +17573,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const damSvg = document.getElementById('ap-dam-svg');
       const damGate = document.getElementById('dam-gate');
       const damGateLock = document.getElementById('dam-gate-lock');
+      const damOpenGap = document.getElementById('dam-open-gap');
       const damTopPointer = document.getElementById('dam-top-pointer');
       const damTopSublabel = document.getElementById('dam-top-sublabel');
       const damHillockSpark = document.getElementById('dam-hillock-spark');
@@ -17664,6 +17641,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
       function resetDamVisualsBase() {
         if (damGate) damGate.setAttribute('transform', 'translate(0 0)');
+        if (damOpenGap) damOpenGap.setAttribute('opacity', '0');
         if (damTopPointer) damTopPointer.setAttribute('y2', '106');
         if (damTopSublabel) damTopSublabel.textContent = 'רוב הדרמה קורה כאן!';
         if (damHillockSpark) damHillockSpark.setAttribute('opacity', '0');
@@ -17826,11 +17804,11 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           damHillockSpark.setAttribute('transform', `translate(658 98) scale(${sScale.toFixed(2)})`);
         }
 
-        // Step 2 (0.08 -> 0.42): Dam gate lowers cleanly PARTWAY (78px) so the open gate stays clearly visible inside viewport
-        // while water cascades right over its lowered crest, and top pointer tracks its top edge!
-        const gateP = smoothstep(0.08, 0.42, p);
-        const gateOffset = gateP * 78;
+        // Step 2: Dam gate lowers cleanly PARTWAY (84px) so the open sluice gap & waterfall are immediately obvious even in stills!
+        const gateP = smoothstep(0.06, 0.36, p);
+        const gateOffset = gateP * 84;
         if (damGate) damGate.setAttribute('transform', `translate(0 ${gateOffset.toFixed(1)})`);
+        if (damOpenGap) damOpenGap.setAttribute('opacity', smoothstep(0.18, 0.42, p).toFixed(2));
         if (damTopPointer) damTopPointer.setAttribute('y2', (106 + gateOffset).toFixed(1));
         if (damTopSublabel) damTopSublabel.textContent = gateP > 0.35 ? 'שער פתוח — המים זורמים!' : 'רוב הדרמה קורה כאן!';
         if (damGateLock) damGateLock.setAttribute('fill', gateP > 0.35 ? '#fde047' : '#ffffff');
@@ -17949,7 +17927,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       function animateDamOpen() {
         stopDamAnim();
         damState = 'open';
-        damOpenElapsed = 0;
+        // Start with the open sluice gap & cascading river stream IMMEDIATELY visible (even in instant stills or reduced-motion!)
+        damOpenElapsed = prefersReducedMotion ? DAM_OPEN_DURATION : 1350;
         styleDamButtons('open');
         if (window.playFairyChime) window.playFairyChime('success');
 
@@ -17976,8 +17955,8 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           damStateDesc.classList.remove('hidden');
           damStateDesc.innerHTML = 'מתחילים ב<strong>תלולית האקסון (<span class="ap-chem">Axon hillock</span>)</strong> — ברגע שהמתח חוצה את סף <strong><span class="ap-chem">-55 mV</span></strong>, הסכר (<strong>הממברנה</strong>) נפתח, <strong>הקוטביות (הפולריזציה) נמחקת</strong> והאנרגיה האגורה משתחררת בבת אחת: המתח מזנק כלפי מעלה והמים (<strong>פוטנציאל הפעולה</strong>) שוטפים לאורך הנהר (<strong>האקסון</strong>)!';
         }
-        renderDamOpenFrame(0);
-        startDamLoop();
+        renderDamOpenFrame(damOpenElapsed);
+        if (!prefersReducedMotion) startDamLoop();
       }
 
       if (damSection && 'IntersectionObserver' in window) {
