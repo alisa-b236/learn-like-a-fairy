@@ -1972,16 +1972,25 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
+    .cu-play-actions-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 8px;
+    }
     .cu-all-forces-box:not(.hidden) {
       display: flex;
       align-items: center;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 768px) {
       .cu-controls-top-grid {
-        grid-template-columns: minmax(220px, 0.92fr) minmax(240px, 1.08fr);
-        gap: 16px;
+        grid-template-columns: minmax(215px, 1.12fr) minmax(185px, 1.05fr) minmax(150px, 0.78fr);
+        gap: 12px;
       }
       .cu-force-buttons-grid:not(.hidden) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+      .cu-play-actions-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 8px;
       }
@@ -9986,7 +9995,7 @@
       <a href="#section-ap-ions" class="hofont-title">היונים</a>
       <a href="#section-ap-dam" class="hofont-title">הדמיית הסכר</a>
       <a href="#section-action-potential" class="hofont-title">הגרף והיונים</a>
-      <a href="#section-ap-cell" class="hofont-title">עיגול התא</a>
+      <a href="#section-ap-cell" class="hofont-title">פנים וחוץ התא</a>
     </nav>
 
     <!-- ======================================================================= -->
@@ -11286,12 +11295,12 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- PART 5: UNIFIED CELL CIRCLE (עיגול התא — תעלות ושני הכוחות)             -->
+    <!-- PART 5: UNIFIED CELL CIRCLE (תצוגת פנים וחוץ התא)                       -->
     <!-- ======================================================================= -->
     <section id="section-ap-cell" class="w-full bg-white/95 border border-pink-200/90 rounded-2xl fairy-section-card p-3.5 sm:p-6 mb-4">
       <div class="mb-4 text-center">
         <h2 class="text-xl sm:text-2xl text-[#5c2438]">
-          <span class="ap-heading-marker">עיגול התא — תעלות ושני הכוחות</span>
+          <span class="ap-heading-marker">תצוגת פנים וחוץ התא</span>
         </h2>
         <p class="text-sm text-[#7a495d] mt-1.5 max-w-2xl mx-auto">
           בחרו יון בודד או <strong>הכל ביחד</strong>, ולחצו להפעיל — התעלות נפתחות למעבר היונים ואז נסגרות מחדש
@@ -11301,12 +11310,12 @@
       <div id="ap-cell-unified-card" class="rounded-2xl bg-gradient-to-b from-[#fcfaff] via-white to-[#fff8fc] border border-[#e3daf9] p-3 sm:p-4">
 
         <div class="flex flex-col gap-3">
-          <!-- Top Compact Controls Row: 2x2 Compact Ions (Right) + 2 Stacked Force Buttons (Left) -->
+          <!-- Top Compact 3-Column Controls Row: Ions (Right) + Forces (Middle) + Play/Reset (Left) -->
           <div class="cu-controls-top-grid">
             <!-- 1. Compact 2x2 Ion Selector (Cl- / K+ / Na+ / הכל ביחד) -->
             <div class="flex flex-col">
               <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">1. בחרו יון או את הכל ביחד:</div>
-              <div class="cu-ion-grid" role="group" aria-label="בחירת יון או מצב הכל ביחד בעיגול התא">
+              <div class="cu-ion-grid" role="group" aria-label="בחירת יון או מצב הכל ביחד בתצוגת פנים וחוץ התא">
                 <button type="button" data-cell-ion="cl" aria-pressed="false" class="cell-ion-btn w-full min-h-[42px] rounded-xl px-2.5 py-1.5 border-2 border-[#a7f3d0] bg-[#ecfdf5] text-[#065f46] flex items-center justify-center gap-2 cursor-pointer">
                   <span class="w-7 h-7 rounded-full bg-[#a7f3d0] border-2 border-[#059669] inline-flex items-center justify-center text-xs font-bold text-[#064e3b] shrink-0" dir="ltr">Cl⁻</span>
                   <span class="text-xs sm:text-sm font-bold whitespace-nowrap">כלור</span>
@@ -11329,9 +11338,9 @@
               </div>
             </div>
 
-            <!-- 2. Force Switch Raised Beside Ions (Diffusion on Top, Electrostatic Below) -->
+            <!-- 2. Force Switch Beside Ions (Diffusion on Top, Electrostatic Below) -->
             <div id="cu-force-switch-wrap" class="flex flex-col">
-              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">2. מתג כוח פעיל (צבע ההילה והחץ):</div>
+              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">2. מתג כוח פעיל:</div>
               <div id="cu-force-buttons" class="cu-force-buttons-grid flex-1" role="group" aria-label="מתג דיפוזיה או לחץ אלקטרוסטטי">
                 <button type="button" id="btn-cell-force-diff" data-cell-force="diffusion" aria-pressed="true" class="cell-force-toggle-btn w-full min-h-[42px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#e8ebff] to-[#eef2ff] text-[#3730a3] border-2 border-[#818cf8] shadow-xs cursor-pointer flex items-center justify-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1] border border-white shrink-0" aria-hidden="true"></span>
@@ -11342,21 +11351,24 @@
                   <span>אלקטרוסטטי</span>
                 </button>
               </div>
-              <div id="cu-all-forces-badge" class="cu-all-forces-box hidden flex-1 min-h-[92px] rounded-xl bg-[#faf8ff] border-2 border-[#dfd5fb] px-3.5 py-2.5 text-xs sm:text-sm text-[#4c3a66] text-right leading-relaxed">
-                <span><strong>שני הכוחות יחד:</strong> <span class="text-[#4338ca] font-bold">דיפוזיה (סגול־כחול מקווקו)</span> + <span class="text-[#92680d] font-bold">אלקטרוסטטי (צהוב פסטלי רציף)</span> פועלים במקביל על כל היונים!</span>
+              <div id="cu-all-forces-badge" class="cu-all-forces-box hidden flex-1 min-h-[92px] rounded-xl bg-[#faf8ff] border-2 border-[#dfd5fb] px-3 py-2 text-xs text-[#4c3a66] text-right leading-relaxed">
+                <span><strong>שני הכוחות יחד:</strong> <span class="text-[#4338ca] font-bold">דיפוזיה (סגול־כחול מקווקו)</span> + <span class="text-[#92680d] font-bold">אלקטרוסטטי (צהוב פסטלי רציף)</span> פועלים במקביל!</span>
               </div>
             </div>
-          </div>
 
-          <!-- 3. Play Channel Transit & Reset Controls -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-cu-play" class="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5">
-              <span aria-hidden="true">▶</span>
-              <span id="cu-play-label">הפעל מעבר דרך התעלה</span>
-            </button>
-            <button type="button" id="btn-cu-reset" class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition">
-              ↺ איפוס
-            </button>
+            <!-- 3. Play & Reset Stacked Right Beside the Controls -->
+            <div class="flex flex-col">
+              <div class="text-xs font-bold text-[#6e1f43] mb-1.5 text-right">3. הפעלה:</div>
+              <div class="cu-play-actions-grid flex-1">
+                <button type="button" id="btn-cu-play" class="w-full min-h-[42px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#fce7f3] via-[#f3e8ff] to-[#e8eeff] hover:from-[#fbcfe8] hover:via-[#e9d5ff] hover:to-[#dce4ff] text-[#552669] border-2 border-[#d8b4fe] font-bold text-xs sm:text-sm shadow-xs cursor-pointer transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <span aria-hidden="true">▶</span>
+                  <span id="cu-play-label">הפעל</span>
+                </button>
+                <button type="button" id="btn-cu-reset" class="w-full min-h-[42px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#fff5f9] text-[#6e1f43] border-2 border-[#e5c1d6] font-bold text-xs sm:text-sm cursor-pointer transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <span>↺ איפוס</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- 4. Dynamic Explanation Box -->
@@ -17391,7 +17403,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (cuForceButtons) cuForceButtons.classList.toggle('hidden', isAll);
         if (cuAllForcesBadge) cuAllForcesBadge.classList.toggle('hidden', !isAll);
         if (cuPlayLabel) {
-          cuPlayLabel.textContent = isAll ? 'הפעל את הכל בבת אחת' : 'הפעל מעבר דרך התעלה';
+          cuPlayLabel.textContent = isAll ? 'הפעל הכל ביחד' : 'הפעל';
         }
 
         if (!isAll && btnCellForceDiff && btnCellForceElec) {
@@ -17474,7 +17486,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             cellOneDirectionPill.style.borderColor = '#c4b5fd';
           }
           if (cellOneExplainText) {
-            cellOneExplainText.innerHTML = 'יש יונים <strong>גם מחוץ לתא וגם בתוכו</strong>. לחצו <strong>״הפעל את הכל בבת אחת״</strong> כדי לראות את שלוש התעלות נפתחות יחד, את כל היונים עוברים לפי שני הכוחות, ואת התעלות נסגרות בחזרה!';
+            cellOneExplainText.innerHTML = 'יש יונים <strong>גם מחוץ לתא וגם בתוכו</strong>. לחצו <strong>״הפעל הכל ביחד״</strong> כדי לראות את שלוש התעלות נפתחות יחד, את כל היונים עוברים לפי שני הכוחות, ואת התעלות נסגרות בחזרה!';
           }
         } else {
           const cfg = cellIonConfigs[cellSelectedIon] || cellIonConfigs.k;
