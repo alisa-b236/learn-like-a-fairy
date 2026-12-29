@@ -12699,6 +12699,28 @@
     let llafAnalyticsReady = false;
     requestAnimationFrame(() => { llafAnalyticsReady = true; });
 
+    const llafCompletedSims = new Set();
+    window.llafTrackSimComplete = function(slide, simId, extra) {
+      if (!slide || !simId) return;
+      const dedupeKey = `${slide}::${simId}`;
+      if (llafCompletedSims.has(dedupeKey)) return;
+      llafCompletedSims.add(dedupeKey);
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'simulation_complete', Object.assign({
+          slide: slide,
+          sim_id: simId
+        }, extra || {}));
+      }
+    };
+
+    const discoverySlideMeta = {
+      lobes:      { slide: 'lobes',       sim_id: 'lobes_discovery' },
+      split:      { slide: 'split-brain', sim_id: 'split_experiments' },
+      organelles: { slide: 'nervous',     sim_id: 'organelles_discovery' },
+      glia:       { slide: 'helpers',     sim_id: 'glia_discovery' },
+      bbb:        { slide: 'helpers',     sim_id: 'bbb_discovery' }
+    };
+
     window.llafTrackDiscovery = function(groupKey, itemKey) {
       const cfg = discoveryState[groupKey];
       if (!cfg || !itemKey) return;
@@ -12718,13 +12740,52 @@
           is_first_discovery: isNew
         });
         if (justCompleted) {
-          window.gtag('event', 'simulation_complete', {
+          const meta = discoverySlideMeta[groupKey] || { slide: groupKey, sim_id: groupKey };
+          window.llafTrackSimComplete(meta.slide, meta.sim_id, {
             sim_group: groupKey,
             items_total: cfg.total
           });
         }
       }
     };
+
+    // --- PER-SLIDE SCROLL DEPTH TRACKING (25 / 50 / 75 / 90, once per slide per session) ---
+    const llafScrollDepthSent = {};
+    const LLAF_SCROLL_MILESTONES = [25, 50, 75, 90];
+    let llafScrollDepthRaf = null;
+    let llafScrollPauseUntil = 0;
+
+    window.__llafResetScrollDepthGuard = function() {
+      llafScrollPauseUntil = performance.now() + 200;
+    };
+
+    function checkSlideScrollDepth() {
+      llafScrollDepthRaf = null;
+      if (performance.now() < llafScrollPauseUntil) return;
+      const slideKey = (typeof currentActiveTab === 'string' && currentActiveTab) ? currentActiveTab : 'lobes';
+      const docEl = document.documentElement;
+      const scrollable = Math.max(0, docEl.scrollHeight - window.innerHeight);
+      if (scrollable < 80) return;
+      const pct = Math.min(100, Math.round(((window.scrollY || docEl.scrollTop || 0) / scrollable) * 100));
+      if (!llafScrollDepthSent[slideKey]) llafScrollDepthSent[slideKey] = new Set();
+      const sent = llafScrollDepthSent[slideKey];
+      LLAF_SCROLL_MILESTONES.forEach(m => {
+        if (pct >= m && !sent.has(m)) {
+          sent.add(m);
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'scroll_depth', {
+              slide: slideKey,
+              percent: m
+            });
+          }
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (llafScrollDepthRaf) return;
+      llafScrollDepthRaf = requestAnimationFrame(checkSlideScrollDepth);
+    }, { passive: true });
 
     // --- GLOBAL FLOATING BACK-TO-TOP FAIRY BUTTON ---
     const globalScrollTopBtn = document.getElementById('global-scroll-top-btn');
@@ -13003,6 +13064,11 @@
     function toggleFairySparkles() {
       sparklesRunning = !sparklesRunning;
       try { localStorage.setItem('llaf_sparkles_paused', sparklesRunning ? '0' : '1'); } catch (_) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'sparkles_toggle', {
+          state: sparklesRunning ? 'on' : 'off'
+        });
+      }
       clearTimeout(glindaBubbleTimer);
       playFairyChime(sparklesRunning ? 'sparkle' : 'soft');
 
@@ -13484,6 +13550,9 @@
         window.__slideLifecycle.onEnter[normalizedTab]();
       }
 
+      if (typeof window.__llafResetScrollDepthGuard === 'function') {
+        window.__llafResetScrollDepthGuard();
+      }
       if (previousTab !== normalizedTab && typeof window.gtag === 'function') {
         const tabSlugMap = {
           'lobes': 'lobes',
@@ -14704,6 +14773,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
                       if (pulseBrain) pulseBrain.style.opacity = '0';
                       if (pulseBrainM) pulseBrainM.style.opacity = '0';
                       setBrainBulb(true);
+                      if (typeof window.llafTrackSimComplete === 'function') {
+                        window.llafTrackSimComplete('nervous', 'reflex_arc');
+                      }
                       if (reflexBadgeTimer) {
                         reflexBadgeTimer.textContent = 'דיווח מאוחר למוח';
                         reflexBadgeTimer.className = 'px-3 py-1 rounded-xl bg-[#a83c69] text-white ns-bold text-xs shadow-xs';
@@ -16976,6 +17048,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
             diffRunning = false;
             diffSettled = true;
             diffRaf = null;
+            if (typeof window.llafTrackSimComplete === 'function') {
+              window.llafTrackSimComplete('action-potential', 'diffusion_vitaminchik');
+            }
             // Stay visibly pink until user explicitly clicks Reset (NO silent auto-reset!)
             if (diffActionHint) diffActionHint.classList.add('hidden');
             if (btnDiffReset) btnDiffReset.classList.remove('hidden');
@@ -17089,6 +17164,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           } else {
             elecRunning = false;
             elecRaf = null;
+            if (typeof window.llafTrackSimComplete === 'function') {
+              window.llafTrackSimComplete('action-potential', 'electrostatic_forces');
+            }
             // Auto-reset cleanly back to resting state after 4 seconds
             elecResetTimer = setTimeout(() => {
               elecResetTimer = null;
@@ -17849,6 +17927,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         stopCellOneAnim();
         if (prefersReducedMotion) {
           renderUnifiedCellState(1);
+          if (typeof window.llafTrackSimComplete === 'function') {
+            window.llafTrackSimComplete('action-potential', 'cell_view_transit');
+          }
           return;
         }
         renderUnifiedCellState(0);
@@ -17866,6 +17947,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           } else {
             cuPlaying = false;
             cellOneFocusRaf = null;
+            if (typeof window.llafTrackSimComplete === 'function') {
+              window.llafTrackSimComplete('action-potential', 'cell_view_transit');
+            }
           }
         }
         cellOneFocusRaf = requestAnimationFrame(step);
@@ -18312,6 +18396,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           damStateDesc.innerHTML = 'מתחילים ב<strong>תלולית האקסון (<span class="ap-chem">Axon hillock</span>)</strong> — ברגע שהמתח חוצה את סף <strong><span class="ap-chem">-55 mV</span></strong>, הסכר (<strong>הממברנה</strong>) נפתח, <strong>הקוטביות (הפולריזציה) נמחקת</strong> והאנרגיה האגורה משתחררת בבת אחת: המתח מזנק כלפי מעלה והמים (<strong>פוטנציאל הפעולה</strong>) שוטפים לאורך הנהר (<strong>האקסון</strong>)!';
         }
         renderDamOpenFrame(damOpenElapsed);
+        if (typeof window.llafTrackSimComplete === 'function') {
+          window.llafTrackSimComplete('action-potential', 'dam_open');
+        }
         if (!prefersReducedMotion) startDamLoop();
       }
 
@@ -19055,6 +19142,9 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (nextT >= 100) {
             updateActionPotential(100);
             stopApPlay();
+            if (typeof window.llafTrackSimComplete === 'function') {
+              window.llafTrackSimComplete('action-potential', 'ap_graph_run');
+            }
             return;
           }
           updateActionPotential(nextT);
@@ -19063,15 +19153,35 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         apPlayRaf = requestAnimationFrame(tick);
       }
 
+      let apGraphDragTracked = false;
+      function trackGraphDragOnce() {
+        if (apGraphDragTracked) return;
+        apGraphDragTracked = true;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'graph_drag', {
+            slide: 'action-potential'
+          });
+        }
+      }
+
       if (btnApPlay) {
         btnApPlay.addEventListener('click', () => {
-          if (apPlaying) stopApPlay();
-          else startApPlay();
+          if (apPlaying) {
+            stopApPlay();
+          } else {
+            startApPlay();
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'graph_play', {
+                slide: 'action-potential'
+              });
+            }
+          }
         });
       }
 
       if (apTimeSlider) {
         apTimeSlider.addEventListener('input', () => {
+          trackGraphDragOnce();
           stopApPlay();
           stopVoteDecay();
           inhibitLevel = 0;
@@ -19149,6 +19259,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (!apGraphDragging) return;
           if (!apGraphDragged && Math.abs(e.clientX - apPointerDownX) < 6) return;
           apGraphDragged = true;
+          trackGraphDragOnce();
           applyGraphPointerDrag(e.clientX);
           e.preventDefault();
         });
@@ -19345,6 +19456,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       // -----------------------------------------------------------------------
       // PART 5: COMPACT 30-SECOND SELF-CHECK MINI-QUIZ (ACTIVE RECALL)
       // -----------------------------------------------------------------------
+      const apQuizDetails = document.getElementById('ap-quiz-details');
       const apQuizCards = document.querySelectorAll('.ap-quiz-card');
       const apQuizScore = document.getElementById('ap-quiz-score');
       const apQuizBanner = document.getElementById('ap-quiz-banner');
@@ -19360,6 +19472,25 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         'כמעט — רמז: איזה יון הוא אניון שלילי (−) שנכנס במסר מעכב?'
       ];
       const apQuizSolved = [false, false, false];
+      let apQuizStarted = false;
+      let apQuizCompleted = false;
+
+      function trackApQuizStart() {
+        if (apQuizStarted) return;
+        apQuizStarted = true;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'quiz_start', {
+            slide: 'action-potential',
+            quiz_id: 'ap_self_check'
+          });
+        }
+      }
+
+      if (apQuizDetails) {
+        apQuizDetails.addEventListener('toggle', () => {
+          if (apQuizDetails.open) trackApQuizStart();
+        });
+      }
 
       function updateApQuizHeader() {
         const count = apQuizSolved.filter(Boolean).length;
@@ -19372,10 +19503,23 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         if (apQuizBanner) {
           apQuizBanner.textContent = count === 3 ? '✦ 3/3! שלטת בפוטנציאל הפעולה בצורה מושלמת!' : '';
         }
+        if (count === 3 && !apQuizCompleted) {
+          apQuizCompleted = true;
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'quiz_complete', {
+              slide: 'action-potential',
+              quiz_id: 'ap_self_check',
+              score: 3,
+              total: 3
+            });
+          }
+        }
       }
 
       function resetApQuiz() {
         apQuizSolved.fill(false);
+        apQuizStarted = false;
+        apQuizCompleted = false;
         apQuizCards.forEach(card => {
           const fb = card.querySelector('.ap-quiz-fb');
           if (fb) {
@@ -19400,6 +19544,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
 
         opts.forEach(btn => {
           btn.addEventListener('click', () => {
+            trackApQuizStart();
             const chosen = btn.getAttribute('data-opt');
             if (btnApQuizReset) btnApQuizReset.classList.remove('hidden');
             opts.forEach(o => {
