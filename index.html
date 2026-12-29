@@ -13003,6 +13003,11 @@
     function toggleFairySparkles() {
       sparklesRunning = !sparklesRunning;
       try { localStorage.setItem('llaf_sparkles_paused', sparklesRunning ? '0' : '1'); } catch (_) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'sparkles_toggle', {
+          state: sparklesRunning ? 'on' : 'off'
+        });
+      }
       clearTimeout(glindaBubbleTimer);
       playFairyChime(sparklesRunning ? 'sparkle' : 'soft');
 
@@ -19063,15 +19068,35 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         apPlayRaf = requestAnimationFrame(tick);
       }
 
+      let apGraphDragTracked = false;
+      function trackGraphDragOnce() {
+        if (apGraphDragTracked) return;
+        apGraphDragTracked = true;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'graph_drag', {
+            slide: 'action-potential'
+          });
+        }
+      }
+
       if (btnApPlay) {
         btnApPlay.addEventListener('click', () => {
-          if (apPlaying) stopApPlay();
-          else startApPlay();
+          if (apPlaying) {
+            stopApPlay();
+          } else {
+            startApPlay();
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'graph_play', {
+                slide: 'action-potential'
+              });
+            }
+          }
         });
       }
 
       if (apTimeSlider) {
         apTimeSlider.addEventListener('input', () => {
+          trackGraphDragOnce();
           stopApPlay();
           stopVoteDecay();
           inhibitLevel = 0;
@@ -19149,6 +19174,7 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
           if (!apGraphDragging) return;
           if (!apGraphDragged && Math.abs(e.clientX - apPointerDownX) < 6) return;
           apGraphDragged = true;
+          trackGraphDragOnce();
           applyGraphPointerDrag(e.clientX);
           e.preventDefault();
         });
