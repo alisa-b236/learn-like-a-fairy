@@ -33,7 +33,7 @@
     })();
   </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>המיספרות ואונות המוח — מבנה ותפקוד | Learn Like a Fairy</title>
   <meta name="description" content="הדמיות לימודיות אינטראקטיביות בפסיכולוגיה פיזיולוגית — Learn Like a Fairy">
   <meta property="og:type" content="website">
@@ -1613,6 +1613,9 @@
       display: none;
     }
     @media (max-width: 767px) {
+      body {
+        background-attachment: scroll !important;
+      }
       #mobile-sticky-nav {
         position: -webkit-sticky;
         position: sticky;
@@ -1622,11 +1625,11 @@
         max-width: 64rem;
         margin-bottom: 8px;
         padding: 4px 6px;
-        border-radius: 13px;
-        background: rgba(255, 252, 254, 0.95);
+        border-radius: 14px;
+        background: rgba(255, 252, 254, 0.97);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(244, 182, 210, 0.9);
+        border: 1px solid rgba(244, 182, 210, 0.92);
         box-shadow:
           0 5px 16px -5px rgba(236, 114, 174, 0.24),
           0 1px 0 rgba(255, 255, 255, 0.95) inset;
@@ -1638,16 +1641,16 @@
         flex: 0 0 auto;
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        min-height: 30px;
-        padding: 4px 10px;
+        gap: 5px;
+        min-height: 38px;
+        padding: 5px 11px;
         border-radius: 9999px;
         background: linear-gradient(135deg, #ffe4ef 0%, #fbcfe8 100%);
         border: 1px solid #f472b6;
         color: #6e1f43;
         font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
         font-weight: 600 !important;
-        font-size: 0.8rem !important;
+        font-size: 0.84rem !important;
         line-height: 1.15 !important;
         white-space: nowrap;
         box-shadow: 0 1px 4px rgba(236, 72, 153, 0.16);
@@ -1667,36 +1670,93 @@
       }
       .mobile-sticky-divider {
         width: 1px;
-        height: 20px;
+        height: 22px;
         background: rgba(242, 198, 216, 0.9);
         flex-shrink: 0;
+      }
+      #mobile-subnav-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
       }
       #mobile-subnav-slot {
         flex: 1 1 auto;
         min-width: 0;
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         overflow-x: auto;
         overflow-y: hidden;
+        scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        padding-inline-end: 2px;
       }
       #mobile-subnav-slot::-webkit-scrollbar {
         display: none;
       }
+      #mobile-subnav-wrap .mobile-subnav-cue {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 22px;
+        height: 36px;
+        border: none;
+        padding: 0;
+        background: transparent;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #9d174d;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1;
+        z-index: 2;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      #mobile-subnav-wrap .mobile-subnav-cue-end {
+        left: 0;
+        justify-content: flex-start;
+        padding-left: 2px;
+      }
+      #mobile-subnav-wrap .mobile-subnav-cue-start {
+        right: 0;
+        justify-content: flex-end;
+        padding-right: 2px;
+      }
+      #mobile-subnav-wrap.has-overflow-end:not(.has-overflow-start) #mobile-subnav-slot {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0px, transparent 22px, #000 40px, #000 100%);
+        mask-image: linear-gradient(90deg, transparent 0px, transparent 22px, #000 40px, #000 100%);
+      }
+      #mobile-subnav-wrap.has-overflow-start:not(.has-overflow-end) #mobile-subnav-slot {
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 40px), transparent calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 40px), transparent calc(100% - 22px), transparent 100%);
+      }
+      #mobile-subnav-wrap.has-overflow-start.has-overflow-end #mobile-subnav-slot {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0px, transparent 22px, #000 40px, #000 calc(100% - 40px), transparent calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0px, transparent 22px, #000 40px, #000 calc(100% - 40px), transparent calc(100% - 22px), transparent 100%);
+      }
+      #mobile-subnav-wrap.has-overflow-end .mobile-subnav-cue-end,
+      #mobile-subnav-wrap.has-overflow-start .mobile-subnav-cue-start {
+        opacity: 1;
+        pointer-events: auto;
+      }
       #mobile-subnav-slot a {
         flex: 0 0 auto;
         white-space: nowrap;
-        min-height: 28px;
-        padding: 4px 10px;
+        min-height: 36px;
+        padding: 5px 11px;
         border-radius: 9999px;
         background: rgba(255, 255, 255, 0.96);
-        border: 1px solid rgba(242, 198, 216, 0.85);
+        border: 1px solid rgba(242, 198, 216, 0.88);
         color: #6e1f43;
         font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
         font-weight: 600 !important;
-        font-size: 0.78rem !important;
+        font-size: 0.82rem !important;
         line-height: 1.15 !important;
         text-decoration: none;
         display: inline-flex;
@@ -1707,7 +1767,7 @@
       #mobile-subnav-slot .mobile-subnav-slide-title {
         font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
         font-weight: 600 !important;
-        font-size: 0.82rem;
+        font-size: 0.86rem;
         color: #6e1f43;
         white-space: nowrap;
         overflow: hidden;
@@ -1722,14 +1782,14 @@
       #main-tabs-nav {
         display: none !important;
         position: sticky !important;
-        top: 48px !important;
+        top: var(--mobile-drawer-top, 56px) !important;
         z-index: 47 !important;
         margin-top: -4px !important;
         margin-bottom: 10px !important;
-        padding: 6px !important;
-        border-radius: 14px !important;
-        background: rgba(255, 252, 254, 0.98) !important;
-        box-shadow: 0 14px 32px -8px rgba(131, 24, 67, 0.25), 0 0 0 1.5px rgba(244, 182, 210, 0.95) !important;
+        padding: 8px !important;
+        border-radius: 16px !important;
+        background: rgba(255, 252, 254, 0.99) !important;
+        box-shadow: 0 14px 32px -8px rgba(131, 24, 67, 0.28), 0 0 0 1.5px rgba(244, 182, 210, 0.95) !important;
       }
       #main-tabs-nav.mobile-nav-open {
         display: grid !important;
@@ -2058,10 +2118,14 @@
         padding-inline-start: 0;
         margin-inline-start: 0;
         border-inline-start: none;
-        padding-top: 5px;
+        padding-top: 6px;
         margin-top: 2px;
         border-top: 1px dashed #e9d5ff;
-        justify-content: flex-start;
+        justify-content: center;
+      }
+      .cu-ion-all-sep button {
+        width: 100%;
+        justify-content: center;
       }
     }
     @media (min-width: 640px) and (max-width: 899px) {
@@ -2352,14 +2416,14 @@
         position: static;
       }
       #global-scroll-top-btn {
-        bottom: 10px;
-        right: 8px;
-        width: 36px;
-        height: 36px;
-        opacity: 0.82;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        right: 10px;
+        width: 42px;
+        height: 42px;
+        opacity: 0;
       }
       #global-scroll-top-btn.visible {
-        opacity: 0.84;
+        opacity: 0.92;
       }
     }
     /* Pocket Kitten gentle cozy peek animation, click peek-out & paw meow bubble */
@@ -2489,40 +2553,65 @@
       animation: fairy-body-giggle 0.82s ease-in-out;
     }
 
+    /* Mobile-only Diagram Zoom Bar (hidden on desktop >= 640px) */
+    .mobile-svg-zoom-bar {
+      display: none;
+    }
+    .mobile-svg-stage {
+      width: 100%;
+    }
+    .mobile-svg-stage > svg {
+      margin-inline: auto;
+    }
+
     /* =========================================================================
-       MOBILE DE-CLUTTER & SOFTENING (Calmer, Airier, Lighter on Small Screens)
+       MOBILE DE-CLUTTER, TOUCH TARGETS & READABLE DIAGRAMS (<= 639px)
        ========================================================================= */
     @media (max-width: 639px) {
       body {
-        padding: 8px 10px 18px !important;
+        padding: 6px 6px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
       }
       /* Lighter, sparser background sparkles on small screens (max 8 ambient sparkles) */
       #sparkles-layer {
-        opacity: 0.28;
+        opacity: 0.24;
       }
       #sparkles-layer .fairy-sparkle:nth-child(n+9) {
         display: none;
       }
 
-      /* Sleeker, softer top utility bar */
+      /* Sleeker, comfortable-tap top utility bar */
       #fairy-sound-toggle {
-        height: 29px;
-        padding: 0 9px;
-        font-size: 12px !important;
+        min-height: 38px;
+        height: auto;
+        padding: 4px 11px;
+        font-size: 13px !important;
         border-width: 1px;
-        border-color: rgba(244, 168, 208, 0.8);
-        box-shadow: 0 1px 5px rgba(244, 114, 182, 0.1);
+        border-color: rgba(244, 168, 208, 0.85);
+        box-shadow: 0 1px 5px rgba(244, 114, 182, 0.12);
+      }
+      #fairy-header-dock,
+      #floating-fairy-btn.fairy-docked {
+        width: 38px !important;
+        height: 38px !important;
+      }
+      #floating-fairy-btn.fairy-docked svg.fairy-inner-art {
+        width: 24px !important;
+        height: 24px !important;
       }
 
-      /* Unified single-row sticky bar on mobile frees ~10% vertical space */
+      /* Unified single-row sticky bar on mobile frees vertical space */
       section[id],
       header[id] {
-        scroll-margin-top: var(--anchor-scroll-margin, 56px);
+        scroll-margin-top: var(--anchor-scroll-margin, 64px);
+      }
+      #main-tabs-nav {
+        gap: 6px !important;
       }
       #main-tabs-nav button {
-        padding: 7px 6px !important;
-        border-radius: 10px !important;
-        font-size: 12.5px !important;
+        min-height: 42px !important;
+        padding: 8px 8px !important;
+        border-radius: 12px !important;
+        font-size: 13.5px !important;
         line-height: 1.25 !important;
       }
       /* Hide extra decorative stars around tab labels on narrow phones */
@@ -2531,76 +2620,66 @@
         display: none;
       }
 
-      /* Calmer, lighter header banner without crowded corner ornaments */
+      /* Calmer, more compact header banner above the fold */
       .fairy-header-card {
-        padding: 12px 12px !important;
+        padding: 9px 10px !important;
         margin-bottom: 10px !important;
         border-radius: 16px !important;
-        background: linear-gradient(155deg, rgba(255, 254, 255, 0.96) 0%, rgba(255, 245, 250, 0.94) 100%) !important;
+        background: linear-gradient(155deg, rgba(255, 254, 255, 0.98) 0%, rgba(255, 245, 250, 0.97) 100%) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        border: 1px solid rgba(249, 206, 226, 0.78) !important;
+        border: 1px solid rgba(249, 206, 226, 0.8) !important;
         box-shadow: 0 4px 14px -6px rgba(236, 114, 174, 0.13) !important;
       }
       .fairy-header-card > svg.pointer-events-none,
       .fairy-header-card .flex > svg.twinkle-star-1 {
         display: none !important;
       }
+      .fairy-header-card svg.header-fairy-interactive {
+        width: 3.1rem !important;
+        height: 3.5rem !important;
+      }
       .fairy-header-card h1 {
         font-size: 1.32rem !important;
-        line-height: 1.3 !important;
+        line-height: 1.25 !important;
+      }
+      .fairy-header-card p {
+        font-size: 13.5px !important;
+        line-height: 1.4 !important;
+        margin-top: 4px !important;
       }
       .fairy-header-card > .fairy-pill-badge,
       .fairy-header-card > div > .fairy-pill-badge {
         padding: 2px 10px !important;
-        margin-bottom: 5px !important;
-        font-size: 11px !important;
-        background: rgba(255, 242, 248, 0.85) !important;
-        border-color: rgba(249, 198, 222, 0.65) !important;
+        margin-bottom: 4px !important;
+        font-size: 11.5px !important;
+        background: rgba(255, 242, 248, 0.9) !important;
+        border-color: rgba(249, 198, 222, 0.7) !important;
         box-shadow: none !important;
-      }
-
-      /* Ultra-compact single-row sticky internal anchor bar on phones */
-      .slide-subnav {
-        top: 4px !important;
-        margin: -2px 0 10px !important;
-        padding: 4px 6px !important;
-        gap: 5px !important;
-        border-radius: 12px !important;
-        background: rgba(255, 252, 254, 0.95) !important;
-        box-shadow:
-          0 4px 14px -4px rgba(236, 114, 174, 0.22),
-          0 0 0 1px rgba(244, 182, 210, 0.78) !important;
-      }
-      .slide-subnav a,
-      .slide-subnav a.hofont-title {
-        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
-        font-weight: 600 !important;
-        min-height: 28px !important;
-        padding: 4px 10px !important;
-        border-radius: 9999px !important;
-        font-size: 0.8rem !important;
-        line-height: 1.2 !important;
-        border: 1px solid rgba(242, 198, 216, 0.82) !important;
       }
 
       /* Mobile-friendly Reflex Arc Modal */
       .reflex-modal {
-        padding: 8px;
+        padding: 6px;
       }
       .reflex-modal-dialog {
-        max-height: 92dvh;
+        max-height: 94dvh;
         border-radius: 18px;
       }
       .reflex-modal-topbar {
         padding: 8px 10px;
       }
       .reflex-modal-close-btn {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
       }
       .reflex-modal-body {
-        padding: 8px 8px 14px;
+        padding: 6px 6px 14px;
+      }
+      #reflex-modal-body #reflex-svg-mobile {
+        max-height: 66dvh;
+        width: 100%;
+        max-width: 324px;
       }
       #reflex-modal button,
       #reflex-modal button span,
@@ -2610,15 +2689,15 @@
         font-weight: 600 !important;
       }
 
-      /* Lighter, softer section cards & badges */
+      /* Lighter, softer, edge-to-edge section cards & badges (prevents sparkles bleeding through text) */
       .fairy-section-card {
-        padding: 12px !important;
+        padding: 10px 9px !important;
         margin-bottom: 12px !important;
         border-radius: 16px !important;
-        background: rgba(255, 255, 255, 0.96) !important;
+        background: rgba(255, 255, 255, 0.99) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        border-color: rgba(249, 206, 226, 0.72) !important;
+        border-color: rgba(249, 206, 226, 0.76) !important;
         box-shadow:
           0 4px 16px -8px rgba(236, 114, 174, 0.12),
           0 0 0 1px rgba(249, 206, 226, 0.6) !important;
@@ -2641,9 +2720,15 @@
         padding: 10px 12px !important;
       }
 
-      /* Mobile-only crisp typography for small buttons, tabs & badges (keep Hofont on h1/h2) */
+      /* Mobile-only crisp Fredoka typography for buttons, tabs, badges & SVG labels (keep Hofont on h1/h2) */
       #main-tabs-nav button,
       #main-tabs-nav button span,
+      #view-lobes button,
+      #view-lobes button span,
+      #view-lobes svg text,
+      #view-split-brain button,
+      #view-split-brain button span,
+      #view-split-brain svg text,
       #view-lobes .slide-subnav a,
       #view-nervous .slide-subnav a,
       #view-helpers .slide-subnav a,
@@ -2659,18 +2744,234 @@
         font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
         font-weight: 600 !important;
       }
-      /* Give AP graph & membrane SVGs maximum breathing room & legible text on narrow phones */
+
+      /* Crisp readable labels on Slide 1 brain diagram */
+      #lobes-brain-svg #svg-lobe-occipital text {
+        font-size: 18px !important;
+      }
+
+      /* =====================================================================
+         TOUCH TARGETS >= 38px-42px ACROSS ALL 5 SLIDES ON MOBILE
+         ===================================================================== */
+      /* Speed control minus/plus buttons (previously 24x24 & 28x28) */
+      #btn-ap-slower,
+      #btn-ap-faster,
+      #btn-reflex-slower,
+      #btn-reflex-faster,
+      #btn-syn-slower,
+      #btn-syn-faster,
+      #btn-ps-slower,
+      #btn-ps-faster {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+        font-size: 18px !important;
+        line-height: 1 !important;
+      }
+
+      /* Action Potential Time Slider: generous 38px touch hit-area + 30px thumb */
+      .nh-range-slider {
+        height: 38px !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .nh-range-slider::-webkit-slider-runnable-track {
+        height: 12px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #ede7ff 0%, #fbcfe8 48%, #fde68a 65%, #d1fae5 100%);
+        border: 1.5px solid #e9c2da;
+      }
+      .nh-range-slider::-webkit-slider-thumb {
+        width: 30px;
+        height: 30px;
+        margin-top: -10px;
+      }
+      .nh-range-slider::-moz-range-track {
+        height: 12px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #ede7ff 0%, #fbcfe8 48%, #fde68a 65%, #d1fae5 100%);
+        border: 1.5px solid #e9c2da;
+      }
+      .nh-range-slider::-moz-range-thumb {
+        width: 30px;
+        height: 30px;
+      }
+
+      /* Reflex step chips & toggle */
+      .reflex-strip-pill {
+        min-height: 36px !important;
+        padding: 5px 10px !important;
+        display: inline-flex;
+        align-items: center;
+      }
+      #btn-toggle-reflex-steps {
+        min-height: 38px !important;
+        padding: 6px 12px !important;
+      }
+
+      /* Slide 1 & Slide 2 action buttons */
+      #toggle-btn,
+      #btn-toggle-guess,
+      #btn-toggle-aroma,
+      #btn-reset,
+      #btn-reset-lobes,
+      #btn-vp-blue,
+      #btn-vp-red,
+      #btn-goto-split-brain,
+      #btn-mini-blindsight {
+        min-height: 40px !important;
+        padding: 7px 11px !important;
+      }
+
+      /* Slide 5 controls: Play, Votes, Stage Jumps, Unified Cell */
+      #btn-ap-play,
+      #btn-vote-excite,
+      #btn-vote-inhibit,
+      #btn-vote-reset,
+      .btn-ap-stage,
+      #btn-cu-state-rest,
+      #btn-cu-state-ap,
+      .cell-ion-btn,
+      .cell-force-toggle-btn,
+      #btn-cu-play,
+      #btn-cu-reset {
+        min-height: 40px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      #btn-cu-state-rest,
+      #btn-cu-state-ap {
+        white-space: normal !important;
+        text-align: center;
+        line-height: 1.2 !important;
+      }
+      #ap-quiz-details summary {
+        min-height: 44px;
+        padding-block: 4px;
+      }
+
+      /* Bottom slide navigation buttons across all 5 slides */
+      [data-goto-tab],
+      [id^="btn-back-to-"],
+      [id^="btn-goto-"] {
+        min-height: 40px !important;
+        padding: 7px 11px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Footer spacing so scroll-top button never covers signature or subtitle */
+      footer {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      #signature-instagram-link {
+        min-height: 44px !important;
+        padding: 6px 10px !important;
+      }
+
+      /* =====================================================================
+         MOBILE DIAGRAM WIDTH RECOVERY & ONE-TAP ZOOM (P0 SVG READABILITY FIX)
+         ===================================================================== */
       #ap-graph-wrap,
-      #ap-ions-sticky-wrap {
-        padding: 4px !important;
+      #ap-ions-sticky-wrap,
+      #glia-stage-cns,
+      #glia-stage-pns,
+      #ap-cell-unified-card {
+        padding: 6px 5px !important;
+      }
+      #view-split-brain main {
+        padding: 8px 6px !important;
       }
       #view-action-potential #ap-graph-svg text.ap-svg-xs,
       #view-action-potential #ap-ions-svg text.ap-svg-xs {
-        font-size: 14.5px !important;
+        font-size: 15px !important;
       }
-      /* Extra clearance at bottom of Slide 5 cards so compact scroll-top button doesn't cover text */
+      /* Extra clearance at bottom of Slide 5 cards so scroll-top button doesn't cover text */
       #view-action-potential #ap-info-panel {
         padding-bottom: 18px !important;
+      }
+
+      /* Mobile-only Zoom Bar & Interactive Pan-Zoom Stage for Wide SVGs */
+      .mobile-svg-zoom-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+        padding: 0 2px;
+      }
+      .mobile-svg-zoom-btn {
+        min-height: 36px !important;
+        padding: 4px 11px !important;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #fff2f8 0%, #f3ecff 100%);
+        border: 1px solid #e7b5d4;
+        color: #6e1f43;
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 12.5px !important;
+        line-height: 1.2 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        box-shadow: 0 1px 4px rgba(219, 39, 119, 0.14);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .mobile-svg-zoom-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+        border-color: #c084fc;
+        color: #4c1d95;
+      }
+      .mobile-svg-zoom-bar--dark .mobile-svg-zoom-btn {
+        background: rgba(118, 72, 105, 0.92);
+        border-color: #b484a6;
+        color: #fff2f7;
+      }
+      .mobile-svg-zoom-bar--dark .mobile-svg-zoom-btn[aria-pressed="true"] {
+        background: #f5b3cb;
+        border-color: #ffffff;
+        color: #4e1730;
+      }
+      .mobile-svg-zoom-hint {
+        font-family: 'Fredoka', 'Assistant', 'Rubik', 'Segoe UI', 'Arial', sans-serif !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        color: #8c586d;
+        line-height: 1.25 !important;
+      }
+      .mobile-svg-zoom-bar--dark .mobile-svg-zoom-hint {
+        color: #f9d5e5;
+      }
+      .mobile-svg-parent-col {
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      .mobile-svg-stage {
+        width: 100%;
+        padding: 3px !important;
+      }
+      .mobile-svg-stage.is-zoomed {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px !important;
+      }
+      .mobile-svg-stage.is-zoomed > svg {
+        min-width: var(--zoom-min-w, 640px) !important;
+        max-height: none !important;
+        width: var(--zoom-min-w, 640px) !important;
+        height: auto !important;
+      }
+      .mobile-svg-stage.is-fit > svg {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .mobile-svg-stage.is-zoomed > #ap-graph-svg {
+        touch-action: pan-x pan-y !important;
       }
     }
   </style>
@@ -2792,7 +3093,11 @@
       </svg>
     </button>
     <span class="mobile-sticky-divider" aria-hidden="true"></span>
-    <nav id="mobile-subnav-slot" aria-label="ניווט פנימי בסלייד הנוכחי"></nav>
+    <div id="mobile-subnav-wrap">
+      <button type="button" id="mobile-subnav-cue-start" class="mobile-subnav-cue mobile-subnav-cue-start" aria-label="גלילה ימינה בתפריט החלקים" tabindex="-1">›</button>
+      <nav id="mobile-subnav-slot" aria-label="ניווט פנימי בסלייד הנוכחי"></nav>
+      <button type="button" id="mobile-subnav-cue-end" class="mobile-subnav-cue mobile-subnav-cue-end" aria-label="גלילה שמאלה לחלקים נוספים" tabindex="-1">‹</button>
+    </div>
   </div>
 
   <!-- Top Navigation Tabs (Compact Sticky Frosted Bar on Desktop; On-Demand Drawer on Mobile) -->
@@ -4054,14 +4359,8 @@
           </div>
         </div>
 
-        <!-- Subtle mobile-only scroll hint so wide Visual Pathways SVG stays 100% legible at 390px -->
-        <div class="sm:hidden text-center text-xs text-pink-800/90 font-semibold mb-1.5 flex items-center justify-center gap-1">
-          <span>↔</span>
-          <span>גללו לצד לצפייה מוגדלת וקריאה במסלולי הראייה</span>
-        </div>
-
         <!-- High-Detail SVG Recreation of Britannica "Visual pathways" (1024x540) with ZERO black lines (Warm rose-brown outlines) -->
-        <div class="w-full bg-[#fffafa] border border-pink-200 rounded-xl p-2 sm:p-3 overflow-x-auto shadow-inner">
+        <div class="w-full bg-[#fffafa] border border-pink-200 rounded-xl p-2 sm:p-3 shadow-inner">
           <svg id="visual-pathways-svg" viewBox="0 0 1024 540" class="w-full min-w-[620px] sm:min-w-0 h-auto select-none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <filter id="vpGlowBlue" x="-15%" y="-15%" width="130%" height="130%">
@@ -4999,16 +5298,16 @@
 
   <!-- Educational Background Card (Collapsible) -->
   <div class="w-full max-w-5xl mb-3 bg-white/95 border border-pink-200/90 rounded-2xl p-3 sm:p-4 shadow-md shadow-pink-100/50 transition-all">
-    <div class="flex items-center justify-between cursor-pointer select-none" id="theory-toggle">
-      <div class="flex items-center gap-2.5">
-        <span class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-pink-100 text-pink-600 font-bold text-base sm:text-lg shadow-inner">
+    <div class="flex items-center justify-between gap-2 cursor-pointer select-none" id="theory-toggle">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-pink-100 text-pink-600 font-bold text-base sm:text-lg shadow-inner">
           <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5z" fill="#fce7f3"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5z" fill="#fff0f6"/></svg>
         </span>
-        <h2 class="text-xs sm:text-base font-bold text-pink-950">
+        <h2 class="text-xs sm:text-base font-bold text-pink-950 leading-snug">
           תופעת המוח החצוי והשלכותיה (רקע תיאורטי)
         </h2>
       </div>
-      <button id="toggle-btn" class="text-xs sm:text-sm text-pink-700 hover:text-pink-900 flex items-center gap-1 font-semibold px-2.5 py-1 bg-pink-50 hover:bg-pink-100 rounded-lg border border-pink-200 transition">
+      <button id="toggle-btn" class="shrink-0 whitespace-nowrap text-xs sm:text-sm text-pink-700 hover:text-pink-900 flex items-center gap-1 font-semibold px-2.5 py-1 bg-pink-50 hover:bg-pink-100 rounded-lg border border-pink-200 transition">
         <span id="toggle-text">הצג רקע</span>
         <span id="toggle-icon">▼</span>
       </button>
@@ -7765,14 +8064,8 @@
           </div>
         </div>
 
-        <!-- Subtle mobile-only scroll hint so Synapse labels stay crisp & readable at 390px -->
-        <div class="sm:hidden text-center text-xs text-[#f9d5e5] font-semibold mb-1.5 flex items-center justify-center gap-1">
-          <span>↔</span>
-          <span>גללו לצד לצפייה מוגדלת בסינפסה</span>
-        </div>
-
         <!-- Enlarged 2-Neuron + Synapse Stage Filling the Whole Box (viewBox 860x295, horizontally scrollable on narrow phones) -->
-        <div class="w-full overflow-x-auto pb-1">
+        <div class="w-full pb-1">
           <svg id="synapse-simulation-svg" viewBox="0 0 860 295" class="w-full min-w-[560px] sm:min-w-0 h-auto select-none block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="סימולציה סיבתית של שני נוירונים: דחף חשמלי זוהר בנוירון 1, שחרור נוירוטרנסמיטורים בסינפסה וקליטתם בדנדריטים של נוירון 2, והצתת דחף חשמלי בנוירון 2">
             <defs>
               <!-- Luminous Electric Yellow Aura Filter -->
@@ -11088,8 +11381,8 @@
           </div>
         </div>
 
-        <!-- 6 Slim Stage Jump Pills (dir="ltr" matches graph time axis 1:1) -->
-        <div dir="ltr" class="grid grid-cols-3 md:grid-cols-6 gap-1.5 pb-2.5 mb-2 border-b border-[#ede7fb]" role="group" aria-label="קפיצה לשלבי פוטנציאל הפעולה משמאל לימין לפי ציר הזמן בגרף">
+        <!-- 6 Slim Stage Jump Pills (dir="ltr" matches graph time axis 1:1; 2 cols on narrow phones prevents mid-word wrapping) -->
+        <div dir="ltr" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-1.5 pb-2.5 mb-2 border-b border-[#ede7fb]" role="group" aria-label="קפיצה לשלבי פוטנציאל הפעולה משמאל לימין לפי ציר הזמן בגרף">
           <button type="button" dir="rtl" data-ap-t="6" class="btn-ap-stage min-h-[32px] px-2 py-1 rounded-lg text-[11px] sm:text-xs bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#e2d4fd] cursor-pointer transition">מנוחה <span class="ap-chem">-70</span></button>
           <button type="button" dir="rtl" data-ap-t="21" class="btn-ap-stage min-h-[32px] px-2 py-1 rounded-lg text-[11px] sm:text-xs bg-white hover:bg-[#f3eeff] text-[#4c2e7a] border border-[#e2d4fd] cursor-pointer transition">מתחת לסף</button>
           <button type="button" dir="rtl" data-ap-t="48" class="btn-ap-stage min-h-[32px] px-2 py-1 rounded-lg text-[11px] sm:text-xs bg-white hover:bg-[#fff0f6] text-[#9d174d] border border-[#f9c2dd] cursor-pointer transition">סף <span class="ap-chem">-55</span></button>
@@ -19649,9 +19942,43 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       const mainTabsNav = document.getElementById('main-tabs-nav');
       const mobileStickyNav = document.getElementById('mobile-sticky-nav');
       const mobileToggleBtn = document.getElementById('btn-mobile-slides-toggle');
+      const mobileSubnavWrap = document.getElementById('mobile-subnav-wrap');
       const mobileSubnavSlot = document.getElementById('mobile-subnav-slot');
+      const mobileCueStart = document.getElementById('mobile-subnav-cue-start');
+      const mobileCueEnd = document.getElementById('mobile-subnav-cue-end');
       const subnavs = Array.from(document.querySelectorAll('.slide-subnav'));
       if (!subnavs.length) return;
+
+      function updateMobileSubnavOverflowCues() {
+        if (!mobileSubnavWrap || !mobileSubnavSlot) return;
+        const links = mobileSubnavSlot.querySelectorAll('a[href^="#"]');
+        if (!links.length || mobileSubnavSlot.scrollWidth <= mobileSubnavSlot.clientWidth + 4) {
+          mobileSubnavWrap.classList.remove('has-overflow-start', 'has-overflow-end');
+          return;
+        }
+        const wrapRect = mobileSubnavSlot.getBoundingClientRect();
+        const firstRect = links[0].getBoundingClientRect();
+        const lastRect = links[links.length - 1].getBoundingClientRect();
+        // In RTL: first link is on the right (start), last link is on the left (end)
+        mobileSubnavWrap.classList.toggle('has-overflow-start', firstRect.right > wrapRect.right + 4);
+        mobileSubnavWrap.classList.toggle('has-overflow-end', lastRect.left < wrapRect.left - 4);
+      }
+
+      if (mobileSubnavSlot) {
+        mobileSubnavSlot.addEventListener('scroll', () => {
+          requestAnimationFrame(updateMobileSubnavOverflowCues);
+        }, { passive: true });
+      }
+      if (mobileCueEnd && mobileSubnavSlot) {
+        mobileCueEnd.addEventListener('click', () => {
+          mobileSubnavSlot.scrollBy({ left: -130, behavior: 'smooth' });
+        });
+      }
+      if (mobileCueStart && mobileSubnavSlot) {
+        mobileCueStart.addEventListener('click', () => {
+          mobileSubnavSlot.scrollBy({ left: 130, behavior: 'smooth' });
+        });
+      }
 
       const slideShortTitles = {
         'lobes': 'המיספרות ואונות המוח',
@@ -19753,14 +20080,17 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
         });
         mobileSubnavSlot.scrollLeft = 0;
         lastActiveHref = null;
+        requestAnimationFrame(updateMobileSubnavOverflowCues);
       }
 
       function syncStickyNavMetrics() {
         if (isMobileSingleRowMode()) {
-          const barH = mobileStickyNav ? Math.ceil(mobileStickyNav.getBoundingClientRect().height) : 40;
+          const barH = mobileStickyNav ? Math.ceil(mobileStickyNav.getBoundingClientRect().height) : 48;
           currentAnchorMargin = barH + 14;
           document.documentElement.style.setProperty('--sticky-subnav-top', '4px');
+          document.documentElement.style.setProperty('--mobile-drawer-top', (barH + 8) + 'px');
           document.documentElement.style.setProperty('--anchor-scroll-margin', currentAnchorMargin + 'px');
+          requestAnimationFrame(updateMobileSubnavOverflowCues);
           return;
         }
         setMobileMenuOpen(false);
@@ -19915,6 +20245,92 @@ const lobeNames = ['occipital', 'temporal', 'frontal', 'parietal'];
       targets.forEach(el => {
         el.classList.add('sim-offscreen');
         observer.observe(el);
+      });
+    })();
+
+    // =========================================================================
+    // MOBILE ONE-TAP DIAGRAM ZOOM (<= 639px ONLY — Keeps Wide SVGs Crisp & Readable!)
+    // =========================================================================
+    (function initMobileDiagramZoom() {
+      const configs = [
+        { id: 'visual-pathways-svg', zoomW: 680, defaultZoomed: true, dark: false },
+        { id: 'simulation-svg',      zoomW: 680, defaultZoomed: false, dark: false },
+        { id: 'neuron-main-svg',     zoomW: 620, defaultZoomed: false, dark: false },
+        { id: 'soma-interior-svg',   zoomW: 540, defaultZoomed: false, dark: false },
+        { id: 'synapse-simulation-svg', zoomW: 620, defaultZoomed: true, dark: true },
+        { id: 'ps-svg',              zoomW: 660, defaultZoomed: false, dark: false },
+        { id: 'glia-cns-svg',        zoomW: 660, defaultZoomed: false, dark: false },
+        { id: 'glia-pns-svg',        zoomW: 640, defaultZoomed: false, dark: false },
+        { id: 'bbb-stage-svg',       zoomW: 660, defaultZoomed: false, dark: false },
+        { id: 'ap-banana-svg',       zoomW: 640, defaultZoomed: false, dark: false },
+        { id: 'ap-dam-svg',          zoomW: 660, defaultZoomed: false, dark: false },
+        { id: 'ap-graph-svg',        zoomW: 660, defaultZoomed: false, dark: false },
+        { id: 'ap-ions-svg',         zoomW: 660, defaultZoomed: false, dark: false }
+      ];
+
+      configs.forEach(cfg => {
+        const svg = document.getElementById(cfg.id);
+        if (!svg || !svg.parentElement) return;
+        const parent = svg.parentElement;
+        if (parent.dataset.mobileZoomReady === '1') return;
+        parent.dataset.mobileZoomReady = '1';
+        if (parent.classList.contains('flex')) {
+          parent.classList.add('mobile-svg-parent-col');
+        }
+
+        // Wrap SVG inside a dedicated scroll stage so sibling controls/headers stay full-width
+        const stage = document.createElement('div');
+        stage.className = 'mobile-svg-stage ' + (cfg.defaultZoomed ? 'is-zoomed' : 'is-fit');
+        stage.style.setProperty('--zoom-min-w', cfg.zoomW + 'px');
+
+        const bar = document.createElement('div');
+        bar.className = 'mobile-svg-zoom-bar' + (cfg.dark ? ' mobile-svg-zoom-bar--dark' : '');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-svg-zoom-btn';
+        btn.setAttribute('aria-pressed', cfg.defaultZoomed ? 'true' : 'false');
+
+        const hint = document.createElement('span');
+        hint.className = 'mobile-svg-zoom-hint';
+
+        function renderState(isZoomed) {
+          stage.classList.toggle('is-zoomed', isZoomed);
+          stage.classList.toggle('is-fit', !isZoomed);
+          btn.setAttribute('aria-pressed', isZoomed ? 'true' : 'false');
+          if (isZoomed) {
+            btn.textContent = '↩ התאמה למסך';
+            hint.textContent = '↔ גררו לצדדים לצפייה בתרשים';
+          } else {
+            btn.textContent = '🔍 הגדלת תרשים';
+            hint.textContent = 'לקריאה מוגדלת של התוויות';
+          }
+        }
+
+        renderState(cfg.defaultZoomed);
+
+        btn.addEventListener('click', () => {
+          const nextZoomed = !stage.classList.contains('is-zoomed');
+          renderState(nextZoomed);
+          if (nextZoomed) {
+            requestAnimationFrame(() => {
+              const overflow = stage.scrollWidth - stage.clientWidth;
+              if (overflow > 0) {
+                const isRtl = window.getComputedStyle(stage).direction === 'rtl';
+                stage.scrollLeft = isRtl ? -Math.round(overflow / 2) : Math.round(overflow / 2);
+              }
+            });
+          } else {
+            stage.scrollLeft = 0;
+          }
+        });
+
+        bar.appendChild(btn);
+        bar.appendChild(hint);
+
+        parent.insertBefore(bar, svg);
+        parent.insertBefore(stage, svg);
+        stage.appendChild(svg);
       });
     })();
 
