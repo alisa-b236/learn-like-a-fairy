@@ -941,22 +941,23 @@
 
     @media (max-width: 640px) {
       #floating-fairy-widget {
-        bottom: 10px;
-        left: 10px;
-        gap: 6px;
+        bottom: clamp(120px, 24vh, 210px);
+        left: 12px;
+        gap: 8px;
       }
       #floating-fairy-btn {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
+        opacity: 0.96;
       }
       #glinda-speech-bubble {
-        max-width: min(195px, calc(100vw - 70px));
-        padding: 8px 12px;
-        border-radius: 22px;
+        max-width: min(240px, calc(100vw - 82px));
+        padding: 10px 14px;
+        border-radius: 24px;
       }
       #glinda-bubble-text {
-        font-size: 13px !important;
-        line-height: 1.35 !important;
+        font-size: 13.5px !important;
+        line-height: 1.4 !important;
       }
     }
 
@@ -2215,31 +2216,55 @@
       transform: scale(1.08);
     }
 
-    /* Docked toast under top bar when toggling sparkles */
+    /* Docked toast / arrival speech bubble under top bar when arriving or toggling sparkles */
     #fairy-dock-toast {
       position: fixed;
-      top: 48px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
+      top: 52px;
+      left: 12px;
+      transform: translateY(-6px) scale(0.96);
+      transform-origin: top left;
       z-index: 80;
-      max-width: calc(100vw - 24px);
-      padding: 7px 14px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(255,238,247,0.96));
+      max-width: min(295px, calc(100vw - 24px));
+      padding: 9px 15px;
+      border-radius: 22px;
+      background: radial-gradient(
+        circle at 22% 20%,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 238, 247, 0.96) 55%,
+        rgba(251, 207, 232, 0.92) 100%
+      );
       border: 1.5px solid #f9a8d4;
-      box-shadow: 0 8px 24px -4px rgba(236, 72, 153, 0.28);
-      color: #6e1f43;
-      font-size: 13px;
+      box-shadow:
+        0 10px 26px -4px rgba(236, 72, 153, 0.32),
+        0 0 12px rgba(255, 255, 255, 0.92) inset;
+      color: #5c3344;
+      font-size: 13.5px;
       font-weight: 600;
-      text-align: center;
+      line-height: 1.4;
+      text-align: right;
       white-space: normal;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #fairy-dock-toast::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 16px;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #fbcfe8);
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 1px 4px rgba(236, 72, 153, 0.22);
+      pointer-events: none;
     }
     #fairy-dock-toast.toast-visible {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     /* Silvery-Pink Fairy Dust Flight Trail */
@@ -12882,10 +12907,11 @@
     let savedSparklesPaused = false;
     let glindaMobileDockSeen = false;
     let glindaDesktopIntroSeen = false;
+    const forceFairyIntro = new URLSearchParams(window.location.search).get('fairy_intro') === '1';
     try {
       savedSparklesPaused = localStorage.getItem('llaf_sparkles_paused') === '1';
-      glindaMobileDockSeen = localStorage.getItem('llaf_glinda_mobile_v3') === '1';
-      glindaDesktopIntroSeen = localStorage.getItem('llaf_glinda_intro_seen') === '1';
+      glindaMobileDockSeen = !forceFairyIntro && localStorage.getItem('llaf_glinda_mobile_v4') === '1';
+      glindaDesktopIntroSeen = !forceFairyIntro && localStorage.getItem('llaf_glinda_intro_seen') === '1';
     } catch (_) {}
     let sparklesRunning = !prefersReducedMotion && !savedSparklesPaused;
     const isMobileGlindaViewport = () => window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
@@ -13236,12 +13262,17 @@
       }
     }, { passive: true });
 
+    const glindaIntroCaption = 'תמיד תוכלי לבקש ממני להפסיק לפזר אבק פיות ונצנצים';
+
     // Theatrical Wicked-style Glinda bubble ascent — MOBILE ONLY!
-    function glideBubbleFairyToTopBar() {
+    function glideBubbleFairyToTopBar(showArrivalCaption = true) {
       if (!isMobileGlindaViewport()) return;
       if (fairyDocked || fairyGliding || !floatingFairyBtn || !fairyHeaderDock || !floatingFairyWidget) return;
       if (prefersReducedMotion) {
         dockFairyIntoHeaderImmediate();
+        if (showArrivalCaption) {
+          showFairyDockToast(`✦ ${glindaIntroCaption}`, 3200);
+        }
         return;
       }
       fairyGliding = true;
@@ -13304,19 +13335,29 @@
           floatingFairyWidget.classList.remove('fairy-gliding');
           spawnSilveryPinkTrailParticle(endX, endY, true);
           dockFairyIntoHeaderImmediate();
+          if (showArrivalCaption) {
+            showFairyDockToast(`✦ ${glindaIntroCaption}`, 3200);
+          }
         }
       }
       requestAnimationFrame(flightStep);
     }
 
-    function showFairyDockToast(msg) {
+    function showFairyDockToast(msg, durationMs = 2600) {
       if (!fairyDockToast) return;
       clearTimeout(fairyDockToastTimer);
       fairyDockToast.textContent = msg;
       fairyDockToast.classList.add('toast-visible');
       fairyDockToastTimer = setTimeout(() => {
         fairyDockToast.classList.remove('toast-visible');
-      }, 2400);
+      }, durationMs);
+    }
+    if (fairyDockToast) {
+      fairyDockToast.title = 'לחצו לסגירה';
+      fairyDockToast.addEventListener('click', () => {
+        clearTimeout(fairyDockToastTimer);
+        fairyDockToast.classList.remove('toast-visible');
+      });
     }
 
     if (glindaSpeechBubble) {
@@ -13325,21 +13366,22 @@
       glindaSpeechBubble.addEventListener('click', () => {
         clearTimeout(glindaBubbleTimer);
         if (isMobileGlindaViewport() && !fairyDocked) {
-          glideBubbleFairyToTopBar();
+          glideBubbleFairyToTopBar(true);
         } else {
           glindaSpeechBubble.classList.add('glinda-bubble-hidden');
         }
       });
 
       if (isMobileGlindaViewport()) {
-        // MOBILE: Show speech bubble at bottom for 2s, then float gracefully up to top bar like Glinda!
+        // MOBILE: Show speech bubble higher up (~24vh from bottom) for ~4.8s so users notice & read it,
+        // then float gracefully up to top bar and re-show the caption for ~3.2s upon arrival!
         if (glindaMobileDockSeen) {
           dockFairyIntoHeaderImmediate();
         } else {
-          try { localStorage.setItem('llaf_glinda_mobile_v3', '1'); } catch (_) {}
+          try { localStorage.setItem('llaf_glinda_mobile_v4', '1'); } catch (_) {}
           glindaBubbleTimer = setTimeout(() => {
-            glideBubbleFairyToTopBar();
-          }, 2000);
+            glideBubbleFairyToTopBar(true);
+          }, 4800);
         }
       } else {
         // DESKTOP: Keep Glinda gently floating in the bottom-left corner (no fly-up)
@@ -13349,7 +13391,7 @@
           try { localStorage.setItem('llaf_glinda_intro_seen', '1'); } catch (_) {}
           glindaBubbleTimer = setTimeout(() => {
             glindaSpeechBubble.classList.add('glinda-bubble-hidden');
-          }, 4200);
+          }, 5200);
         }
       }
     }
@@ -13384,7 +13426,7 @@
         glindaSpeechBubble.classList.remove('glinda-bubble-hidden');
         glindaBubbleTimer = setTimeout(() => {
           if (isMobileGlindaViewport() && !fairyDocked) {
-            glideBubbleFairyToTopBar();
+            glideBubbleFairyToTopBar(false);
           } else {
             glindaSpeechBubble.classList.add('glinda-bubble-hidden');
           }
